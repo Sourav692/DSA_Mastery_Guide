@@ -1,0 +1,101 @@
+/* Hallmark · shape: Split Studio · genre: editorial · theme: Grid (deal 2/3, seed minimal-aesthetic-educational-data-93da·a6265ca4·2026-12-30·r0) · job: learn · draw: f590ac
+ * hero: Settled · nav: edge-aligned · footer: index columns · imagery: the product · signature: a sliding-window dry run you step through
+ * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, lesson pages keep their own markup and take only the shared tokens and chrome */
+/* Loaded last on every page, so it restyles each course stylesheet without editing it. */
+@font-face { font-family: "Radio Canada Big"; src: url("fonts/radio-canada-big.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Radio Canada"; src: url("fonts/radio-canada.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Anek Bangla"; src: url("fonts/anek-bangla.woff2") format("woff2"); font-weight: 400 700; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+200C-200D, U+20B9, U+25CC; }
+:root {
+  color-scheme: light;
+  --color-paper: oklch(97.5% 0.005 90); --color-paper-2: oklch(94.2% 0.006 90);
+  --color-ink: oklch(19% 0.022 266); --color-ink-2: oklch(31% 0.02 266); --color-muted: oklch(47% 0.016 266);
+  --color-rule: oklch(87.5% 0.008 90);
+  --color-field: oklch(44% 0.2 266); --color-field-ink: oklch(97.5% 0.005 90); --color-field-pale: oklch(94% 0.025 266);
+  --color-mark: oklch(55% 0.215 29); --color-mark-ink: oklch(98.5% 0.005 90);
+  --font-display: "Radio Canada Big", "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Radio Canada", "Anek Bangla", ui-sans-serif, system-ui, sans-serif;
+  --font-code: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --gutter: clamp(1rem, 4vw, 4rem);
+
+  /* Names used by the course stylesheets, the tracker and the study plans. */
+  --paper: var(--color-paper); --bg: var(--color-paper); --surface: var(--color-paper); --card: var(--color-paper);
+  --ink: var(--color-ink); --muted: var(--color-muted); --border: var(--color-rule); --line: var(--color-rule);
+  --link: var(--color-field); --green: var(--color-field); --accent: var(--color-field);
+  --pale: var(--color-field-pale); --wash: var(--color-field-pale); --soft: var(--color-field-pale);
+  --code: var(--color-ink); --code-ink: var(--color-field-ink);
+  --focus: var(--color-field); --focus-inverse: var(--color-field-ink);
+  --body-font: var(--font-body); --mono-font: var(--font-code);
+  --radius: 0; --soft-shadow: none;
+}
+html, body { overflow-x: clip; }
+body { font-family: var(--font-body); font-size: 1.0625rem; -webkit-font-smoothing: antialiased; }
+a { color: var(--color-field); }
+::selection { background: var(--color-mark); color: var(--color-mark-ink); }
+:focus-visible { outline: 2px solid var(--color-field); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.03em; overflow-wrap: break-word; }
+/* Bengali conjuncts and vowel signs collide under negative tracking and tight leading. */
+:lang(bn) :is(h1, h2, h3) { letter-spacing: -.01em; line-height: 1.25; }
+code, pre { font-family: var(--font-code); }
+.home { color: var(--color-ink); display: inline-flex; align-items: center; gap: .55rem; font-family: var(--font-display); font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.home::before { content: ""; width: .85em; height: .85em; background: var(--color-mark); }
+
+@media screen {
+  .skip { background: var(--color-paper); }
+  .top { background: var(--color-paper); color: var(--color-ink); border-bottom: 1px solid var(--color-rule); }
+  .top-inner { justify-content: flex-start; align-items: baseline; flex-wrap: wrap; gap: .3rem 1.5rem; }
+  .top-inner > :last-child { margin-inline-start: auto; }
+  .top a, .top .brand { color: var(--color-ink); text-decoration-thickness: 1px; }
+  .top a:hover, .brand:hover, a:hover { color: var(--color-mark); }
+  .top a:focus-visible { outline-color: var(--color-field); }
+  .top .brand { font-weight: 400; letter-spacing: 0; color: var(--color-muted); }
+  .sidebar a, .mobile-menu nav a { color: var(--color-ink); text-decoration: none; border-radius: 0; }
+  .sidebar a:hover, .mobile-menu nav a:hover { background: none; color: var(--color-mark); }
+  .sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: none; box-shadow: none; color: var(--color-mark); font-weight: 700; }
+  .hero { background: var(--color-field); color: var(--color-field-ink); border: 0; border-radius: 0; box-shadow: none; }
+  .hero p, .hero a { color: var(--color-field-ink); }
+  .hero a:hover { color: var(--color-field-ink); text-decoration-thickness: 3px; }
+  .hero :focus-visible { outline-color: var(--color-field-ink); }
+  .hero :not(pre) > code { background: none; color: inherit; }
+  .hero h1:focus { outline: 0; }
+  .table-wrap { border: 0; border-block: 1px solid var(--color-rule); border-radius: 0; background: none; }
+  th, thead { background: none; }
+  thead th { color: var(--color-muted); font-weight: 500; border-bottom: 1px solid var(--color-ink); }
+  .snippet, .note, .tree, .drill, .drill-nav, .choice, .mobile-menu, .pager a, details, .example-output,
+  .controls button, .actions button, button, textarea, .bfs-panel, .bst-panel, .ser-panel, .adv-panel, .trie-panel, .trace-panel,
+  .bfs-metrics div, .stat, .panel, .course-card, .module, .pill { border-radius: 0; }
+  .snippet { background: var(--color-ink); color: var(--color-field-ink); }
+  .snippet figcaption { color: var(--color-rule); border-color: var(--color-ink-2); }
+  .note, .example-output { background: var(--color-paper-2); border: 0; }
+  .example-output code, .drill, .drill-nav, .mobile-menu, .pager a, .bfs-metrics div, .stat, .panel, .course-card, .module { background: var(--color-paper); }
+  :not(pre) > code { background: var(--color-paper-2); color: var(--color-ink); }
+  .controls button, .actions button, .drill-nav button, .print-actions button { background: var(--color-ink); color: var(--color-field-ink); border: 0; min-height: 2.5rem; padding: .45rem .9rem; }
+  .controls button:hover, .actions button:hover, .drill-nav button:hover, .print-actions button:hover { background: var(--color-field); }
+  .controls button[aria-disabled="true"], button:disabled { background: var(--color-paper-2); color: var(--color-muted); }
+  .trace-row-active td { background: var(--color-field-pale); box-shadow: none; }
+
+  /* Tree and trie diagrams carry colours as SVG attributes. Neutral nodes and edges
+     take the palette; the state colours (current, visited, result) stay as drawn. */
+  svg [fill="#e6f5ed"] { fill: var(--color-field-pale); }
+  svg :is([fill="#183c31"], [fill="#173d31"], [fill="#182c29"], [fill="#385b4b"]) { fill: var(--color-ink); }
+  svg [fill="#13644e"] { fill: var(--color-field); }
+  svg :is([stroke="#498d73"], [stroke="#13644e"], [stroke="#087153"]) { stroke: var(--color-field); }
+
+  svg :is([stroke="#8fa59a"], [stroke="#829c90"], [stroke="#89a398"], [stroke="#91a69b"], [stroke="#809b90"], [stroke="#94aaa0"], [stroke="#879e96"], [stroke="#98aaa1"], [stroke="#91a6a0"]) { stroke: var(--color-muted); }
+
+  /* Tree study plan and problem tracker, which have no .top bar. */
+  body > header { background: var(--color-field); color: var(--color-field-ink); }
+  body > header.top { background: var(--color-paper); color: var(--color-ink); }
+  body > header:not(.top) :is(p, .home) { color: var(--color-field-ink); }
+  body > header:not(.top) .home::before { background: var(--color-field-ink); }
+  .progress, .progress button { background: var(--color-paper); }
+  .layout-note, .import-label, .metric, .filters, .table-shell, .filters input, .filters select, .progress-select, .list-tag,
+  .graph-materials, .core-pattern-materials, .applied-pattern-materials { border-radius: 0; }
+  .eyebrow { text-transform: none; letter-spacing: 0; font-size: 1rem; color: var(--color-ink); }
+  .problem > a { color: var(--color-ink); }
+  .problem > a:hover { color: var(--color-mark); }
+  .table-shell th { text-transform: none; letter-spacing: 0; font-size: .8125rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
