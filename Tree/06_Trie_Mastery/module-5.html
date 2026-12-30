@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 · Trie + Backtracking (Word Search II) | Trie Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Trie Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Trie Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Word Search II</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Word Search II</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · Trie + Backtracking (Word Search II)</h1><p>Grid path, simultaneous Trie traversal, deduplication ও safe pruning।</p></header>
+<figure class="tree"><svg viewBox="0 0 300 220" role="img" aria-label="Three by three word-search board" style="width:100%;max-width:400px;display:block;margin:auto"><rect x="65" y="20" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="91" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">c</text><rect x="125" y="20" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">a</text><rect x="185" y="20" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">t</text><rect x="65" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="91" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">a</text><rect x="125" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">r</text><rect x="185" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">x</text><rect x="65" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="91" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">d</text><rect x="125" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">o</text><rect x="185" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">g</text></svg><figcaption>Reference board · dictionary: cat, car, dog, cart, ca, caa</figcaption></figure><h2>1. Why combine Trie with grid DFS?</h2><p>Word Search II asks which dictionary words can be built from adjacent cells (up/down/left/right), no cell reuse on one path. Naive approach runs Word Search separately for each dictionary word. Trie merges common prefixes: while exploring grid, if next letter not in trie children, prune; no dictionary word can extend this path.</p><h3>Baseline: one word search</h3><figure class="snippet"><figcaption>Python · word_exists</figcaption><pre><code class="python">def word_exists(board, word):
+    if not word:
+        return True
+    if not board or not board[0]:
+        return False
+    rows, cols = len(board), len(board[0])
+    used = set()
+    def dfs(r,c,i):
+        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
+            return False
+        if (r,c) in used or board[r][c] != word[i]:
+            return False
+        if i == len(word)-1:
+            return True
+        used.add((r,c))
+        found = any(dfs(r+dr,c+dc,i+1)
+                    for dr,dc in ((0,1),(1,0),(0,-1),(-1,0)))
+        used.remove((r,c))
+        return found
+    return any(dfs(r,c,0) for r in range(rows) for c in range(cols))</code></pre></figure><p>For B=rows·cols and word length L, worst O(B·4·3^(L−1)) loose for L≥1: first neighbor ≤4, later ≤3 because cannot immediately revisit previous cell. Path length bounded by min(L,B); O(min(L,B)) recursion and visited. Running for every word repeats prefix exploration.</p><h2>2. Trie-backed board search</h2><p>Use separate node with terminal word (or None). Storing word avoids rebuilding string for result. At DFS entry given trie node representing prefix before current cell. Validate bounds and unvisited cell, check child. If child terminal add once, clear terminal word; still explore children unless branch exhausted. Mark visited on current path, recurse, restore.</p><div class="tree trie-viewer" data-viewer="grid"><div data-tree><svg viewBox="0 0 300 220" role="img" aria-label="Three by three word-search board" style="width:100%;max-width:400px;display:block;margin:auto"><rect x="65" y="20" width="52" height="52" rx="7" fill="#f8d28a" stroke="#829c90"/><text x="91" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">c</text><text x="73" y="32" font-size="10" fill="#13644e">1</text><rect x="125" y="20" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">a</text><rect x="185" y="20" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">t</text><rect x="65" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="91" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">a</text><rect x="125" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">r</text><rect x="185" y="80" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="112" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">x</text><rect x="65" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="91" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">d</text><rect x="125" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="151" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">o</text><rect x="185" y="140" width="52" height="52" rx="7" fill="#e6f5ed" stroke="#829c90"/><text x="211" y="172" text-anchor="middle" font-size="20" font-weight="700" fill="#183c31">g</text></svg></div><div class="trie-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p></div><div class="actions trie-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="10" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · BoardTrieNode</figcaption><pre><code class="python">class BoardTrieNode:
+    def __init__(self):
+        self.children = {}
+        self.word = None</code></pre></figure><figure class="snippet"><figcaption>Python · find_words</figcaption><pre><code class="python">def find_words(board, words):
+    if not board or not board[0]:
+        return []
+    root = BoardTrieNode()
+    for word in words:
+        if not word:
+            continue  # problem assumes nonempty words
+        node = root
+        for ch in word:
+            if ch not in node.children:
+                node.children[ch] = BoardTrieNode()
+            node = node.children[ch]
+        node.word = word
+
+    rows, cols = len(board), len(board[0])
+    out = []
+    def dfs(r,c,parent):
+        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols):
+            return
+        ch = board[r][c]
+        if ch == &quot;#&quot; or ch not in parent.children:
+            return
+        node = parent.children[ch]
+        if node.word is not None:
+            out.append(node.word)
+            node.word = None  # deduplicate found word
+        board[r][c] = &quot;#&quot;
+        for dr,dc in ((0,1),(1,0),(0,-1),(-1,0)):
+            dfs(r+dr,c+dc,node)
+        board[r][c] = ch
+        # Optional: no unfound word begins with this prefix.
+        if node.word is None and not node.children:
+            del parent.children[ch]
+
+    for r in range(rows):
+        for c in range(cols):
+            if not root.children:
+                return out
+            dfs(r,c,root)
+    return out</code></pre></figure><p>Expected result set {ca,cat,car,dog}. cart cannot continue to adjacent t from r; caa impossible because two a cells not adjacent after c. Output order arbitrary; if needed sort. Lowercase board means "#" safe sentinel. Paths can reuse cells across different searches after restoration but not current path. Trie local to call and mutated for dedup/pruning; original word list untouched, board restored.</p><h2>3. Why the optional prune is safe</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Mutation</th><th>Reason</th></tr></thead><tbody><tr><td>node.word=None</td><td>Same dictionary word should appear once</td></tr><tr><td>board[r][c]=&quot;#&quot;</td><td>Prevent current path revisit</td></tr><tr><td>board[r][c]=ch</td><td>Restore for other paths</td></tr><tr><td>del parent.children[ch] if no word/children</td><td>No unfound complete word under this edge</td></tr><tr><td>Do not delete terminal with children</td><td>Longer words may remain</td></tr></tbody></table></div><aside class="note"><strong>Important</strong><p>Report word at terminal, but do not immediately stop if child branches remain. Example ca is terminal and cat/car are longer matches. Optional pruning removes only exhausted leaf edges, recursively propagating on unwind. If the Trie needs reuse across searches, do not mutate terminal flags or edges; use separate found set.</p></aside><h2>4. Complexity and follow-ups</h2><p>Build trie expected O(S) time/space, S=sum lengths of dictionary words. Grid DFS explores only paths that match live trie prefixes. For longest word L and K=min(L,B), loose worst O(B·4·3^(K−1)) path extensions for nonempty words, plus O(S) build; prefix pruning and dedup improve practical runtime but not a guaranteed polynomial bound. Aux O(S) trie + O(K) recursion, output O(total returned word characters). If board cannot mutate, use a visited set and restore via remove; O(K) additional space.</p><h2>5. Mixed pattern recognition</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Cue</th><th>Approach</th></tr></thead><tbody><tr><td>Exact membership</td><td>Trie.search or set</td></tr><tr><td>Prefix existence</td><td>Trie._walk</td></tr><tr><td>List words with prefix</td><td>Trie + DFS</td></tr><tr><td>Dot wildcard</td><td>Trie state (node,i)</td></tr><tr><td>Grid single word</td><td>Grid DFS/backtracking</td></tr><tr><td>Grid dictionary words</td><td>Trie + grid DFS + prefix prune</td></tr><tr><td>Ranked autocomplete repeated queries</td><td>Trie + maintained metadata</td></tr></tbody></table></div><article class="drill"><strong>Can visited be global across all starting cells?</strong><details><summary>Hint</summary><p>Different paths may reuse cells.</p></details><details><summary>Answer and reasoning</summary><p>No. Visited scoped to current path, restore on exit.</p></details></article><article class="drill"><strong>Found ca terminal: delete entire ca branch?</strong><details><summary>Hint</summary><p>cat/car may remain.</p></details><details><summary>Answer and reasoning</summary><p>No. Clear terminal only; remove edge once terminal absent AND children empty.</p></details></article><article class="drill"><strong>One candidate word cannot fit current grid path, but same prefix fits another start. Can delete prefix?</strong><details><summary>Hint</summary><p>Failure of one path is not global failure.</p></details><details><summary>Answer and reasoning</summary><p>No. Delete only if no unfound dictionary words under node, independent of this board path.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I explore the board and trie together. If a grid letter has no trie edge, no remaining word can match that prefix. I mark cells only on the current path, restore them on exit, and deduplicate terminal words.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html" data-page="module-4">← 04 · Wildcard</a><a href="practice.html" data-page="practice">Practice · 18 drills →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

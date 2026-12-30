@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Parenthesis String | DSA Mastery Guide</title>
+<meta name="description" content="Valid Parenthesis String in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html" aria-current="page">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html" aria-current="page">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-8">
+<header class="hero"><h1>08 · Valid Parenthesis String</h1><p>* একটি opening, closing বা empty string হতে পারে। সব assignments enumerate না করে প্রতিটি prefix-এর possible open counts-এর minimum ও maximum রাখো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>lo ও hi feasible nonnegative unmatched opens-এর contiguous range। ( দুই bound বাড়ায়, ) দুইটি কমায়, আর * range দুই দিকে extend করে। hi&lt;0 হলে কোনো interpretation prefix-টিকে valid রাখতে পারে না। lo-কে 0-তে clamp করো। শেষে lo=0 হলে balanced interpretation আছে।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Parenthesis String dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read ( from (*)</th><td role="cell">lo=1, hi=1</td><td role="cell">One unmatched open</td></tr><tr role="row"><th scope="row" role="rowheader">Read *</th><td role="cell">lo=0, hi=2</td><td role="cell">Allow zero through two opens</td></tr><tr role="row"><th scope="row" role="rowheader">Read )</th><td role="cell">lo=0 after clamp, hi=1</td><td role="cell">Zero is reachable; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def check_valid_string(text):
+    low = high = 0
+    for ch in text:
+        if ch == &quot;(&quot;:
+            low += 1
+            high += 1
+        elif ch == &quot;)&quot;:
+            low -= 1
+            high -= 1
+        else:
+            low -= 1
+            high += 1
+        if high &lt; 0:
+            return False
+        low = max(0, low)
+    return low == 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert check_valid_string(&quot;(*)&quot;)
+assert check_valid_string(&quot;(*))&quot;)
+assert check_valid_string(&quot;**&quot;)
+assert check_valid_string(&quot;&quot;)
+assert not check_valid_string(&quot;)*(&quot;)
+assert not check_valid_string(&quot;(((*)&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>hi negative হলে পরের * দিয়ে ঠিক করা যায়?</summary><p>না। Prefix-এ already too many closes। পরের character ওই prefix-এর order বদলাবে না।</p></details>
+<h3>Enumerate short assignments to verify</h3>
+<p>ছোট input-এ প্রতিটি *-কে (, ) বা empty করে brute-force checker লেখো।</p>
+<details><summary>Expected result and hint</summary><p>(*))-এর জন্য * কে ( করলে valid। Prefix balance negative হলেই assignment reject করো।</p></details>
+<p><a href="Notebooks/Module_08_Valid_Parenthesis_String.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150">Valid Parenthesis String (LC 678)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

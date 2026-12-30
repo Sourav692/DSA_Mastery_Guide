@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Top k largest রাখতে retained values-এর smallest root দরকার। Nearest k points রাখতে retained values-এর farthest root।</li><li>Repeated largest extraction-এ max-heap-এর মতো negative keys রাখো। Sorted timelines merge করতে প্রতি author-এর next tweet heap-এ রাখো।</li><li>Median-এ দুই half ordered ও balanced রাখো। Cooldown length-এ largest frequency আর tie count দেখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Kth Largest in a Stream</a></th><td role="cell">Initial stream-এর n items process করতে O(n log(k+1)) সময়। প্রতি add worst case O(log(k+1)) সময় এবং heap O(k) space।</td><td role="cell"><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" aria-label="Kth Largest Element in a Stream (LC 703)">Kth Largest in a Stream (LC 703)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Last Stone Weight</a></th><td role="cell">n weights heapify করতে O(n) সময়। প্রতিটি round stone count কমায়, তাই মোট O(n log(n+1)) সময় ও O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150">Last Stone Weight (LC 1046)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">K Closest Points</a></th><td role="cell">n points-এর জন্য O(n log(k+1)) সময় ও O(k) heap space। Output-এর জন্য heap sort করতে হয় না।</td><td role="cell"><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" aria-label="K Closest Points to Origin (LC 973)">K Closest Points (LC 973)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Kth Largest in an Array</a></th><td role="cell">Heap O(n log(k+1)) সময় ও O(k) space। Randomized iterative Quickselect expected O(n) সময়, worst case O(n²), O(1) auxiliary space। Quickselect input array বদলায়।</td><td role="cell"><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" aria-label="Kth Largest Element in an Array (LC 215)">Kth Largest in an Array (LC 215)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Task Scheduler</a></th><td role="cell">T tasks আর u distinct labels-এর জন্য expected O(T+u) সময় ও O(u) space। 26 uppercase labels হলে count storage constant।</td><td role="cell"><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150">Task Scheduler (LC 621)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Design Twitter</a></th><td role="cell">Post, follow ও unfollow expected O(1)। F eligible users হলে feed seed ও heapify O(F), পরে সর্বোচ্চ 10 pop এবং push O(10 log(F+1))। Feed auxiliary O(F); service storage মোট tweets ও follows-এর সমান।</td><td role="cell"><a href="https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150">Design Twitter (LC 355)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Median From Data Stream</a></th><td role="cell">প্রতি add O(log(n+1)) সময়, median O(1) এবং heaps O(n) space। Median call-এর আগে অন্তত একটি value থাকতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150" aria-label="Find Median From Data Stream (LC 295)">Streaming Median (LC 295)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervals · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Intervals · All lessons in the Applied Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Insert Interval</a>
+<a href="#module-2">02 · Merge Intervals</a>
+<a href="#module-3">03 · Earliest Finish</a>
+<a href="#module-4">04 · Meeting Rooms</a>
+<a href="#module-5">05 · Meeting Rooms II</a>
+<a href="#module-6">06 · Offline Queries</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Insert Interval</a>
+<a href="#module-2">02 · Merge Intervals</a>
+<a href="#module-3">03 · Earliest Finish</a>
+<a href="#module-4">04 · Meeting Rooms</a>
+<a href="#module-5">05 · Meeting Rooms II</a>
+<a href="#module-6">06 · Offline Queries</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Intervals</h1><p>Closed intervals আর meeting-time endpoints আলাদা করে পড়ো। Scan, earliest finish, active heap ও offline query pattern solve করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Insert Interval</a></th><td role="cell"><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150">Insert Interval (LC 57)</a></td><td role="cell"><a href="Notebooks/Module_01_Insert_Interval.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Merge Intervals</a></th><td role="cell"><a href="https://neetcode.io/problems/merge-intervals/question?list=neetcode150">Merge Intervals (LC 56)</a></td><td role="cell"><a href="Notebooks/Module_02_Merge_Intervals.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Earliest Finish</a></th><td role="cell"><a href="https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150" aria-label="Non Overlapping Intervals (LC 435)">Non-overlapping Intervals (LC 435)</a></td><td role="cell"><a href="Notebooks/Module_03_Non_overlapping_Intervals.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Meeting Rooms</a></th><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150">Meeting Rooms (LC 252)</a></td><td role="cell"><a href="Notebooks/Module_04_Meeting_Rooms.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Meeting Rooms II</a></th><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150">Meeting Rooms II (LC 253)</a></td><td role="cell"><a href="Notebooks/Module_05_Meeting_Rooms_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Offline Queries</a></th><td role="cell"><a href="https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150" aria-label="Minimum Interval to Include Each Query (LC 1851)">Minimum Interval Query (LC 1851)</a></td><td role="cell"><a href="Notebooks/Module_06_Minimum_Interval_for_Each_Query.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../04-intervals.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Insert Interval</h2><p>Input intervals start অনুযায়ী sorted এবং একে অপরের সঙ্গে overlap করে না। New closed interval-এর আগে যা শেষ হয় তা copy করো, overlapping run merge করো, তারপর বাকি suffix copy করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Merge চলাকালীন start/end হলো new interval আর এখন পর্যন্ত touched intervals-এর union। Next interval-এর start merged end-এর পরে হলে sorted order-এর কারণে পরে আর overlap আসবে না। Closed intervals-এ endpoint সমান হলে merge হয়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Insert Interval dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [1,2], [3,5], [6,7], [8,10], [12,16]; insert [4,8]</th><td role="cell">[1,2] ends before 4</td><td role="cell">Copy it</td></tr><tr role="row"><th scope="row" role="rowheader">Read [3,5] then [6,7]</th><td role="cell">Both overlap the growing interval</td><td role="cell">Merged [3,8]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [8,10]</th><td role="cell">Shared endpoint 8 overlaps</td><td role="cell">Merged [3,10]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [12,16]</th><td role="cell">Start 12 exceeds 10</td><td role="cell">Append merged interval, then suffix</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def insert_interval(intervals, new_interval):
+    start, end = new_interval
+    i = 0
+    result = []
+    while i &lt; len(intervals) and intervals[i][1] &lt; start:
+        result.append(list(intervals[i]))
+        i += 1
+    while i &lt; len(intervals) and intervals[i][0] &lt;= end:
+        lo, hi = intervals[i]
+        start = min(start, lo)
+        end = max(end, hi)
+        i += 1
+    result.append([start, end])
+    while i &lt; len(intervals):
+        result.append(list(intervals[i]))
+        i += 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert insert_interval([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]) == [
+    [1, 2], [3, 10], [12, 16]
+]
+assert insert_interval([[1, 3], [6, 9]], [3, 6]) == [[1, 9]]
+assert insert_interval([[3, 4]], [0, 1]) == [[0, 1], [3, 4]]
+assert insert_interval([], [2, 2]) == [[2, 2]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary state, returned list ও copied interval pairs বাদে। Input বদলায় না।</p>
+<h2>Practice</h2>
+<details><summary>Merged end বদলালে next interval test-এ কোন end ব্যবহার করবে?</summary><p>Updated end। আগের overlap interval-কে ডানে বাড়ালে নতুন overlap পাওয়া যেতে পারে।</p></details>
+<h3>Insert with half-open endpoints</h3>
+<p>Nonempty [start,end) ranges-এর জন্য touching ranges disjoint রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1,3],[5,7]]-এ [3,5] insert করলে তিনটি range থাকবে। Before phase-এ end &lt;= start এবং overlap phase-এ next start &lt; end।</p></details>
+<p><a href="Notebooks/Module_01_Insert_Interval.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150">Insert Interval (LC 57)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Merge Intervals</h2><p>Unsorted closed intervals-কে start দিয়ে sort করো। একটিমাত্র pending interval রাখো। Next interval তার সঙ্গে overlap করলে pending end বাড়াও, gap থাকলে pending commit করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Pending interval হলো current connected union। Previously committed intervals-এর পরে gap confirmed। Next start sorted বলে কোনো ভবিষ্যৎ interval সেই gap-এর বাঁ দিক পর্যন্ত পৌঁছাবে না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge Intervals dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sort [8,10], [2,6], [1,3], [15,18]</th><td role="cell">Start [1,3]</td><td role="cell">Pending [1,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [2,6]</th><td role="cell">2 ≤ 3</td><td role="cell">Pending extends to [1,6]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [8,10]</th><td role="cell">8 &gt; 6</td><td role="cell">Commit [1,6], start [8,10]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [15,18] and finish</th><td role="cell">Another gap</td><td role="cell">Return [1,6], [8,10], [15,18]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def merge_intervals(intervals):
+    merged = []
+    for start, end in sorted(intervals, key=lambda interval: interval[0]):
+        if merged and start &lt;= merged[-1][1]:
+            merged[-1][1] = max(merged[-1][1], end)
+        else:
+            merged.append([start, end])
+    return merged</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert merge_intervals([[8, 10], [2, 6], [1, 3], [15, 18]]) == [[1, 6], [8, 10], [15, 18]]
+assert merge_intervals([[1, 4], [2, 3], [4, 5]]) == [[1, 5]]
+assert merge_intervals([[2, 2], [1, 3]]) == [[1, 3]]
+assert merge_intervals([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময়, sorting-এর copy ও result-সহ O(n) space।</p>
+<h2>Practice</h2>
+<details><summary>Pending [1,9]-এর মধ্যে [2,5] আছে। End সরাসরি 5 করলে কী bug?</summary><p>Pending union ছোট হয়ে যাবে। পরের [8,10] তখন ভুল করে disjoint ধরা হবে।</p></details>
+<h3>Measure merged length</h3>
+<p>Integer points inclusive ধরে merged union-এ কয়টি integer আছে গুনো।</p>
+<details><summary>Expected result and hint</summary><p>[1,4], [4,6], [9,9] → 7। Merge করে প্রতিটি [lo,hi]-এর hi−lo+1 যোগ করো।</p></details>
+<p><a href="Notebooks/Module_02_Merge_Intervals.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-intervals/question?list=neetcode150">Merge Intervals (LC 56)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Non-overlapping Intervals</h2><p>Minimum removals মানে maximum number of compatible intervals রাখা। Earliest finish বেছে নিলে পরের intervals-এর জন্য সবচেয়ে বেশি room থাকে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একটি optimal schedule-এর প্রথম interval-কে earliest-ending interval দিয়ে বদলানো যায়। নতুনটি পরে শেষ হয় না, তাই বাকি selections compatible থাকে। Problem touching intervals allowed ধরে, start ≥ last_end হলেই keep।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Non-overlapping Intervals dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sort [1,3], [1,2], [2,3], [3,4] by end</th><td role="cell">First interval [1,2]</td><td role="cell">Keep; end 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read [1,3]</th><td role="cell">Start 1 &lt; 2</td><td role="cell">Remove</td></tr><tr role="row"><th scope="row" role="rowheader">Read [2,3] then [3,4]</th><td role="cell">Each starts at prior end</td><td role="cell">Keep both; one removal total</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def erase_overlap_intervals(intervals):
+    end = float(&quot;-inf&quot;)
+    kept = 0
+    for start, finish in sorted(intervals, key=lambda interval: interval[1]):
+        if start &gt;= end:
+            kept += 1
+            end = finish
+    return len(intervals) - kept</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert erase_overlap_intervals([[1, 3], [1, 2], [2, 3], [3, 4]]) == 1
+assert erase_overlap_intervals([[1, 2], [1, 2], [1, 2]]) == 2
+assert erase_overlap_intervals([[-3, -2], [-2, 3]]) == 0
+assert erase_overlap_intervals([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময় ও sorted copy-এর জন্য O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Earliest start নিলে optimum miss করার example?</summary><p>[0,10], [1,2], [2,3]। Earliest start রাখলে একটি interval, earliest end রাখলে দুটি রাখা যায়।</p></details>
+<h3>Return the saved schedule</h3>
+<p>Removal count-এর বদলে রাখা intervals ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[[1,3],[1,2],[2,3]] → [[1,2],[2,3]]। Compatible interval পেলে kept count-এর বদলে list append করো।</p></details>
+<p><a href="Notebooks/Module_03_Non_overlapping_Intervals.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150" aria-label="Non Overlapping Intervals (LC 435)">Non-overlapping Intervals (LC 435)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Meeting Rooms</h2><p>একজন সব meeting attend করতে পারবে কি না জানতে start দিয়ে sort করে adjacent intervals compare করো। Next meeting ঠিক previous end-এ শুরু হলে conflict নেই।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Already checked meetings sorted order-এ যদি overlap না করে, তাহলে previous meeting ছাড়া অন্য কোনো earlier meeting current start-এর পরে শেষ হতে পারে না। তাই current start &lt; previous end দেখলেই fail।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meeting Rooms dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sort [7,10], [0,5], [5,7]</th><td role="cell">[0,5], [5,7], [7,10]</td><td role="cell">Scan in this order</td></tr><tr role="row"><th scope="row" role="rowheader">Compare starts 5 and 7</th><td role="cell">Equal to preceding end each time</td><td role="cell">No conflict</td></tr><tr role="row"><th scope="row" role="rowheader">Try [0,5] and [4,6]</th><td role="cell">4 &lt; 5</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_attend_meetings(intervals):
+    ordered = sorted(intervals, key=lambda interval: interval[0])
+    for i in range(1, len(ordered)):
+        if ordered[i][0] &lt; ordered[i - 1][1]:
+            return False
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_attend_meetings([[7, 10], [0, 5], [5, 7]])
+assert not can_attend_meetings([[0, 5], [4, 6]])
+assert not can_attend_meetings([[1, 10], [2, 3], [4, 5]])
+assert can_attend_meetings([])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময়, sorted copy-এর জন্য O(n) space। Meetings nonempty half-open ranges।</p>
+<h2>Practice</h2>
+<details><summary>Previous end-এর বদলে previous start compare করলে কোন case miss হবে?</summary><p>[0,5] আর [4,6]। Starts sorted হলেও 4 previous end 5-এর আগে।</p></details>
+<h3>Report a conflicting pair</h3>
+<p>False-এর জায়গায় প্রথম pair-এর original indices ফেরাও, না থাকলে None।</p>
+<details><summary>Expected result and hint</summary><p>[[4,6],[0,5]] → (1,0)। Sort করার সময় enumerate-এর index সঙ্গে রাখো।</p></details>
+<p><a href="Notebooks/Module_04_Meeting_Rooms.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150">Meeting Rooms (LC 252)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Meeting Rooms II</h2><p>একাধিক rooms থাকলে maximum simultaneous meetings গুনতে হবে। Start দিয়ে sort করো, আর active meetings-এর end times min-heap-এ রাখো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Current start-এর সময় যেসব end ≤ start তাদের rooms free। Heap থেকে সব expired ends pop করার পর current end push করো। Heap size তখন current active count। Peak count-ই প্রয়োজনীয় minimum rooms।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meeting Rooms II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Meetings [0,30], [5,10], [10,15]</th><td role="cell">Start at 0</td><td role="cell">Active ends [30]; peak 1</td></tr><tr role="row"><th scope="row" role="rowheader">Start at 5</th><td role="cell">30 has not expired</td><td role="cell">Active ends 10,30; peak 2</td></tr><tr role="row"><th scope="row" role="rowheader">Start at 10</th><td role="cell">Pop end 10 before adding end 15</td><td role="cell">Active ends 15,30; peak 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+
+
+def min_meeting_rooms(intervals):
+    active = []
+    peak = 0
+    for start, end in sorted(intervals, key=lambda interval: interval[0]):
+        while active and active[0] &lt;= start:
+            heappop(active)
+        heappush(active, end)
+        peak = max(peak, len(active))
+    return peak</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_meeting_rooms([[0, 30], [5, 10], [10, 15]]) == 2
+assert min_meeting_rooms([[7, 10], [2, 4]]) == 1
+assert min_meeting_rooms([[1, 4], [1, 5], [1, 6], [7, 8]]) == 3
+assert min_meeting_rooms([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময় ও O(n) auxiliary space, sorted copy ও heap-সহ।</p>
+<h2>Practice</h2>
+<details><summary>Sweep line-এ একই timestamp-এ start আর end এলে কোনটা আগে process করবে?</summary><p>End আগে। Meeting শেষ হওয়ার timestamp-এই সেই room reuse করা যায়।</p></details>
+<h3>Assign room IDs</h3>
+<p>Minimum count-এর সঙ্গে original meeting order-এ room assignment ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[[0,30],[5,10],[10,15]] → count 2; assignment [0,1,1] সম্ভব। Active heap-এ (end,room_id), free IDs আলাদা heap-এ রাখো।</p></details>
+<p><a href="Notebooks/Module_05_Meeting_Rooms_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150">Meeting Rooms II (LC 253)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Minimum Interval for Each Query</h2><p>Queries sort করলে সময়ের মতো তাদের increasing order-এ process করা যায়। Query q-এর আগে start ≤ q intervals heap-এ ঢোকাও। Heap key হবে length, কারণ shortest covering interval চাই।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Front interval-এর end &lt; q হলে সেটি current এবং সব later queries-এর জন্য expired, তাই pop করো। Expired interval নিচে থাকলে answer-এ প্রভাব নেই যতক্ষণ root valid। Original query index ধরে answer write করলে sorting output order বদলায় না।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum Interval for Each Query dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Intervals [1,4],[2,4],[3,6],[4,4]; queries 2,3,4,5</th><td role="cell">At 2 push first two intervals</td><td role="cell">Shortest length 3</td></tr><tr role="row"><th scope="row" role="rowheader">At 3 add [3,6]</th><td role="cell">Length 4 cannot beat 3</td><td role="cell">Answer 3</td></tr><tr role="row"><th scope="row" role="rowheader">At 4 add [4,4]</th><td role="cell">Length 1 becomes top</td><td role="cell">Answer 1</td></tr><tr role="row"><th scope="row" role="rowheader">At 5 pop expired tops</th><td role="cell">Remove expired end-4 candidates from the root</td><td role="cell">[3,6] supplies length 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+
+
+def min_interval(intervals, queries):
+    ordered = sorted(intervals, key=lambda interval: interval[0])
+    query_order = sorted(enumerate(queries), key=lambda item: item[1])
+    answers = [-1] * len(queries)
+    candidates = []
+    i = 0
+    for original_index, query in query_order:
+        while i &lt; len(ordered) and ordered[i][0] &lt;= query:
+            start, end = ordered[i]
+            heappush(candidates, (end - start + 1, end))
+            i += 1
+        while candidates and candidates[0][1] &lt; query:
+            heappop(candidates)
+        if candidates:
+            answers[original_index] = candidates[0][0]
+    return answers</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_interval([[1, 4], [2, 4], [3, 6], [4, 4]], [2, 3, 4, 5]) == [3, 3, 1, 4]
+assert min_interval([[2, 3], [2, 5], [1, 8], [20, 25]], [2, 19, 5, 22]) == [2, -1, 4, 6]
+assert min_interval([[4, 4]], [4, 1, 4]) == [1, -1, 1]
+assert min_interval([], [1]) == [-1]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n intervals, q queries-এর জন্য O(n log(n+1) + q log(q+1) + q) সময় ও O(n+q) space। Closed interval length end−start+1।</p>
+<h2>Practice</h2>
+<details><summary>Query q=end হলে interval expired?</summary><p>না। End inclusive। Heap থেকে সরাবে কেবল end&lt;q হলে।</p></details>
+<h3>Return the selected interval</h3>
+<p>Size-এর বদলে shortest covering [start,end] দাও। No match হলে None।</p>
+<details><summary>Expected result and hint</summary><p>[1,4] আর [2,4], q=3 → [2,4]। Heap key-তে length-এর সঙ্গে endpoints রাখো। Equal length হলে কোন tie order চাও ঠিক করো।</p></details>
+<p><a href="Notebooks/Module_06_Minimum_Interval_for_Each_Query.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150" aria-label="Minimum Interval to Include Each Query (LC 1851)">Minimum Interval Query (LC 1851)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Insert Interval</h2><details><summary>Merged end বদলালে next interval test-এ কোন end ব্যবহার করবে?</summary><p>Updated end। আগের overlap interval-কে ডানে বাড়ালে নতুন overlap পাওয়া যেতে পারে।</p></details><details><summary>Insert with half-open endpoints</summary><p>Nonempty [start,end) ranges-এর জন্য touching ranges disjoint রাখো। [[1,3],[5,7]]-এ [3,5] insert করলে তিনটি range থাকবে। Before phase-এ end &lt;= start এবং overlap phase-এ next start &lt; end।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Intervals</h2><details><summary>Pending [1,9]-এর মধ্যে [2,5] আছে। End সরাসরি 5 করলে কী bug?</summary><p>Pending union ছোট হয়ে যাবে। পরের [8,10] তখন ভুল করে disjoint ধরা হবে।</p></details><details><summary>Measure merged length</summary><p>Integer points inclusive ধরে merged union-এ কয়টি integer আছে গুনো। [1,4], [4,6], [9,9] → 7। Merge করে প্রতিটি [lo,hi]-এর hi−lo+1 যোগ করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Non-overlapping Intervals</h2><details><summary>Earliest start নিলে optimum miss করার example?</summary><p>[0,10], [1,2], [2,3]। Earliest start রাখলে একটি interval, earliest end রাখলে দুটি রাখা যায়।</p></details><details><summary>Return the saved schedule</summary><p>Removal count-এর বদলে রাখা intervals ফেরাও। [[1,3],[1,2],[2,3]] → [[1,2],[2,3]]। Compatible interval পেলে kept count-এর বদলে list append করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Meeting Rooms</h2><details><summary>Previous end-এর বদলে previous start compare করলে কোন case miss হবে?</summary><p>[0,5] আর [4,6]। Starts sorted হলেও 4 previous end 5-এর আগে।</p></details><details><summary>Report a conflicting pair</summary><p>False-এর জায়গায় প্রথম pair-এর original indices ফেরাও, না থাকলে None। [[4,6],[0,5]] → (1,0)। Sort করার সময় enumerate-এর index সঙ্গে রাখো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Meeting Rooms II</h2><details><summary>Sweep line-এ একই timestamp-এ start আর end এলে কোনটা আগে process করবে?</summary><p>End আগে। Meeting শেষ হওয়ার timestamp-এই সেই room reuse করা যায়।</p></details><details><summary>Assign room IDs</summary><p>Minimum count-এর সঙ্গে original meeting order-এ room assignment ফেরাও। [[0,30],[5,10],[10,15]] → count 2; assignment [0,1,1] সম্ভব। Active heap-এ (end,room_id), free IDs আলাদা heap-এ রাখো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Minimum Interval for Each Query</h2><details><summary>Query q=end হলে interval expired?</summary><p>না। End inclusive। Heap থেকে সরাবে কেবল end&lt;q হলে।</p></details><details><summary>Return the selected interval</summary><p>Size-এর বদলে shortest covering [start,end] দাও। No match হলে None। [1,4] আর [2,4], q=3 → [2,4]। Heap key-তে length-এর সঙ্গে endpoints রাখো। Equal length হলে কোন tie order চাও ঠিক করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Merge ও Insert-এ closed endpoints touch করলেও overlap। Meeting এবং Non-overlapping Intervals-এ end-এ next start allowed।</li><li>Compatible intervals maximize করতে earliest end। Concurrent room count জানতে active end times track করো।</li><li>Offline minimum interval query-তে query sorted order-এ process করো এবং heap key interval length রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Insert Interval</a></th><td role="cell">O(n) সময় ও O(1) auxiliary state, returned list ও copied interval pairs বাদে। Input বদলায় না।</td><td role="cell"><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150">Insert Interval (LC 57)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Merge Intervals</a></th><td role="cell">O(n log(n+1)) সময়, sorting-এর copy ও result-সহ O(n) space।</td><td role="cell"><a href="https://neetcode.io/problems/merge-intervals/question?list=neetcode150">Merge Intervals (LC 56)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Non-overlapping Intervals</a></th><td role="cell">O(n log(n+1)) সময় ও sorted copy-এর জন্য O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150" aria-label="Non Overlapping Intervals (LC 435)">Non-overlapping Intervals (LC 435)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Meeting Rooms</a></th><td role="cell">O(n log(n+1)) সময়, sorted copy-এর জন্য O(n) space। Meetings nonempty half-open ranges।</td><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150">Meeting Rooms (LC 252)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Meeting Rooms II</a></th><td role="cell">O(n log(n+1)) সময় ও O(n) auxiliary space, sorted copy ও heap-সহ।</td><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150">Meeting Rooms II (LC 253)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Minimum Interval for Each Query</a></th><td role="cell">n intervals, q queries-এর জন্য O(n log(n+1) + q log(q+1) + q) সময় ও O(n+q) space। Closed interval length end−start+1।</td><td role="cell"><a href="https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150" aria-label="Minimum Interval to Include Each Query (LC 1851)">Minimum Interval Query (LC 1851)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

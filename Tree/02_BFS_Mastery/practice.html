@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed BFS Practice | Tree BFS Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree BFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree BFS Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed BFS Practice</h1><p>নিজের queue invariant/contract লিখে তারপর approach check করো।</p></header>
+<p>১৫টি original interactive drill: queue, boundary, views, depth, graph এবং DFS-vs-BFS।</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>FIFO</h2><p>Queue [2,3]; pop 2, append 4 and 5. Which is next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>4</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>5</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>2</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Elements at front were discovered first.</p></details>
+<details class="solution"><summary>Show solution</summary><p>3; queue=[3,4,5]. FIFO. Each end operation O(1) with deque.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Python queue</h2><p>Which Python operation efficiently removes front?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>list.pop(0)</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>list.pop()</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>deque.popleft()</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>deque.appendleft()</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>We need constant-time front removal.</p></details>
+<details class="solution"><summary>Show solution</summary><p>deque.popleft; list.pop(0) shifts remaining elements.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Trace</h2><p>After node 3 processed in reference tree, queue?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[4,5,6]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[5,6]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[6,4,5]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>[1,2,3]</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>3 contributes only its right child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[4,5,6]: all depth-2 nodes wait.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Peak queue space</h2><p>A skewed binary tree of n nodes has BFS queue space?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>O(n) always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>O(log n)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>O(n²)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>O(1)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Each node has one child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>One pending node at a time; excluding output.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Level boundaries</h2><p>What do you capture before processing a level?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Number of total nodes</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>len(queue)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Root value</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Height in edges</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>New child enqueues change length.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Take size at batch start; process exactly size nodes.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Empty tree</h2><p>Level order of None?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[[]]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[None]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No levels exist.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[]; initialize only real root.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Queue invariant</h2><p>At start of each outer level loop queue contains?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Exactly that level</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only leaves</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>All remaining nodes in tree</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only next level</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Previous fixed batch is finished.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Exactly current level, ordered left-to-right.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Average</h2><p>Average values at level 1 [2,3]?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>5</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>2.5</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>sum / count.</p></details>
+<details class="solution"><summary>Show solution</summary><p>5/2=2.5; reset total every level.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Right side view</h2><p>Root 1 with children 2,3; 2 has child 4; 3 is leaf. Right view?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[1,3]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[1,3,4]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[1,2,4]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>[3,4]</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Deepest level has only node 4.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[1,3,4]. Choose last node of each existing level.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Zigzag</h2><p>How to implement alternate order while preserving queue order?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Reverse children each time</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Reverse entire final answer</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Reverse completed row on odd levels</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Use arbitrary stack</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Separate discovery order from output order.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Reverse the row, not the queue. Total O(n).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Minimum depth</h2><p>Root has right child but no left. Root considered leaf?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Yes</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only with even value</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if balanced</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Both child pointers must be absent.</p></details>
+<details class="solution"><summary>Show solution</summary><p>No; continue until a real leaf. First dequeued leaf is closest.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Graph visited</h2><p>When mark newly discovered vertices visited?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>After full traversal</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Never</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>After all its children</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>When enqueueing</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Avoid duplicate discovery from multiple frontier nodes.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Mark on enqueue; ensures once per vertex, O(V+E).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Shortest weighted path</h2><p>If edges have arbitrary unequal nonnegative costs, is plain BFS guaranteed cost-optimal?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only if depth is even</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if using recursion</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>FIFO optimizes edge count.</p></details>
+<details class="solution"><summary>Show solution</summary><p>No. Cost differs from hop count; e.g. Dijkstra for nonnegative edges.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Subtree summary</h2><p>Balanced Tree requires both children heights. Which pattern is simplest?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>BFS level count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Queue reverse</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Bottom-up DFS</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Top-down min depth</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent needs subtree information.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Bottom-up DFS returns height/validity. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Mixed interview</h2><p>Return nodes exactly distance K from target node, including ancestors. What extra state?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Parent map + visited</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only left child stack</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only kth inorder</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>No state at all</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Rooted tree needs upward links for this requirement.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Build parent mapping, then BFS from target with visited by identity; stop at K. O(n) time, O(n) additional space.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html" data-page="module-7">← 07 · Pattern recognition</a><a href="revision.html" data-page="revision">Revision card →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

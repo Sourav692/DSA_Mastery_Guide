@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DFS Mastery Guide | Tree DFS Mastery Interview Prep</title><style>
+:root{color-scheme:light;--ink:#182c29;--muted:#4f6560;--green:#13644e;--accent:#087153;--line:#d7e5de;--bg:#f3f8f5;--card:#fff;--wash:#e6f5ed;--code:#132923;--soft-shadow:0 16px 46px #193c2510}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:.22em}
+a:hover{color:#023224}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #a36000;outline-offset:3px}
+.skip{position:absolute;left:.75rem;top:-5rem;z-index:10;padding:.5rem 1rem;background:white}
+.skip:focus{top:.5rem}
+.top{background:#102e26;color:#fff;position:sticky;top:0;z-index:2}
+.top-inner{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.82rem clamp(.85rem,4vw,2.5rem)}
+.brand{color:white;font-weight:790;text-decoration:none;letter-spacing:.025em}
+.brand:hover,.top a:hover{color:#c9f8dd}
+.top a{color:#ecfff4}
+.top nav{display:flex;gap:clamp(.55rem,2vw,1.4rem);font-size:.88rem}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1260px;gap:clamp(1rem,4vw,3rem);margin:auto;padding:clamp(1.4rem,4vw,3rem) clamp(.85rem,4vw,2.5rem) 4rem}
+.sidebar{position:sticky;top:5.2rem;align-self:start}
+.sidebar strong{display:block;margin:.25rem 0 .7rem .65rem;color:var(--muted)}
+.sidebar a{display:block;text-decoration:none;padding:.52rem .7rem;color:var(--ink);border-radius:.55rem;margin:.12rem 0;line-height:1.35}
+.sidebar a:hover,.sidebar a[aria-current=page]{background:var(--wash);color:var(--green)}
+.sidebar a[aria-current=page]{font-weight:750;box-shadow:inset 3px 0 var(--accent)}
+.mobile-menu{display:none}
+main{min-width:0}
+.lesson{max-width:880px}
+.hero{padding:clamp(1.2rem,4vw,2.75rem);border:1px solid var(--line);background:radial-gradient(ellipse at top right,#d8f0df,transparent 72%),linear-gradient(120deg,#fff,#ebf6ee);border-radius:1.25rem;box-shadow:var(--soft-shadow);margin-bottom:1rem}
+.hero p{max-width:64ch;margin:.75rem 0 0;color:#34544a;font-size:clamp(1.02rem,2vw,1.2rem)}
+h1,h2,h3{line-height:1.18;letter-spacing:-.028em}
+h1{font-size:clamp(2rem,5.5vw,3.6rem);margin:0;max-width:18ch}
+h2{font-size:clamp(1.35rem,3.3vw,2.05rem);margin:1.65rem 0 .7rem}
+p,li{max-width:77ch}
+li+li{margin-top:.32rem}
+.steps li{margin-bottom:.55rem}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:.85rem;margin:1rem 0 1.3rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.59rem .85rem;vertical-align:top}
+th{background:var(--wash);font-size:.92rem}
+td{border-top:1px solid var(--line)}
+table td:first-child{font-weight:650}
+.snippet{margin:1.15rem 0;background:var(--code);color:#e2faed;border-radius:.85rem;overflow:hidden}
+.snippet figcaption{color:#bce8d3;padding:.45rem 1rem;border-bottom:1px solid #47645a;font-size:.84rem}
+pre{margin:0;padding:.95rem 1rem;overflow:auto;line-height:1.58;tab-size:4}
+code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{background:#e4efe8;color:#194835;padding:.08em .28em;border-radius:.22em;overflow-wrap:anywhere}
+.note,.tree{border:1px solid var(--line);border-radius:.85rem;background:var(--card);margin:1rem 0;padding:1rem 1.15rem}
+.note{border-left:4px solid var(--accent)}
+.note p{margin:.25rem 0 0}
+.tree{text-align:center}
+.tree-root,.tree-children span{display:table;padding:.25rem .8rem;border:1px solid #89baa5;border-radius:.5rem;background:var(--wash);font-weight:750;margin:auto}
+.tree-children{position:relative;display:flex;justify-content:space-between;max-width:280px;margin:0 auto;padding-top:1.1rem}
+.tree-children:before{content:"";position:absolute;top:0;left:50%;height:.6rem;border-left:1px solid var(--green)}
+.tree-children:after{content:"";position:absolute;left:24%;right:24%;top:.6rem;height:.52rem;border:1px solid var(--green);border-bottom:0}
+.tree figcaption{color:var(--muted);margin-top:.7rem}
+.drill,.drill-nav{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3vw,1.45rem);margin:.9rem 0}
+.drill h2{margin:.1rem 0 .65rem}
+.drill-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.drill-status{font-weight:750}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.reason{font-weight:750}
+.choice{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .65rem;border:1px solid var(--line);border-radius:.55rem;margin:.44rem 0;cursor:pointer}
+.choice input{accent-color:var(--green);flex:none}
+.choice:has(input:checked){border-color:var(--green);background:var(--wash)}
+.reason{display:block;margin:.85rem 0}
+textarea{width:100%;margin-top:.3rem;border:1px solid #8ba99d;border-radius:.5rem;padding:.55rem .7rem;resize:vertical}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap}
+button{background:var(--green);color:#fff;border:0;border-radius:.55rem;padding:.42rem .73rem;cursor:pointer}
+button:hover{background:#084536}
+button:disabled{background:#e4ece8;color:#4e645c;cursor:default}
+.feedback{font-weight:650;color:var(--green);margin:.45rem 0}
+details{margin-top:.6rem}
+summary{cursor:pointer;color:var(--green);font-weight:730}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.pager a{background:white;border:1px solid var(--line);padding:.45rem .75rem;border-radius:.5rem}
+.print-actions{margin:1rem 0}
+@media(max-width:760px){
+ .layout{display:block;padding-top:.75rem}
+ .sidebar{display:none}
+ .mobile-menu{display:block;margin:0 0 .8rem;background:white;border-radius:.65rem;border:1px solid var(--line);padding:.55rem .75rem}
+ .mobile-menu a{display:inline-block;margin:.22rem .7rem .22rem 0}
+ th,td{padding:.48rem .57rem}
+}
+@media(max-width:370px){.top nav{font-size:.77rem}.brand{font-size:.89rem}}
+@media print{
+ @page{margin:10mm}
+ body{background:white;color:#000;font-size:9pt;line-height:1.35}
+ .top,.sidebar,.mobile-menu,.pager,.skip,.coverage,.print-actions{display:none!important}
+ .layout{display:block;max-width:none;padding:0}
+ .hero{background:white;border:0;margin:0;padding:0;box-shadow:none}
+ .hero h1{font-size:22pt}
+ .hero p,h2{margin:.5rem 0}
+ .table-wrap{border:0;overflow:visible}
+ th,td{padding:.22rem .4rem}
+ tr{break-inside:avoid}
+}
+</style><style>.trace-legend{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.trace-panel{background:var(--bg);text-align:left;border-radius:.7rem;padding:1rem;margin:1rem 0}.trace-panel h3{margin:.25rem 0}.trace-panel p{margin:.4rem 0 1rem}.stack-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;min-height:2.5rem}.stack-row span{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.25rem .55rem;font-family:monospace}.stack-row span:last-child{background:#f8d28a;border-color:#c68b20}.trace-controls{justify-content:center;margin-bottom:.65rem}.trace-note{font-size:.85rem;color:var(--muted);margin:.4rem auto}</style></head>
+<body data-single="true" data-course="Tree DFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree DFS Mastery</span><nav aria-label="Quick links"><a href="#practice" data-page="practice">Practice</a><a href="#revision" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="#index" data-page="index" aria-current="page">Roadmap</a><a href="#recursive-thinking" data-page="recursive-thinking">Recursive thinking</a><a href="#patterns" data-page="patterns">Pattern map</a><a href="#practice" data-page="practice">Practice</a><a href="#revision" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="#index" data-page="index" aria-current="page">Roadmap</a><a href="#recursive-thinking" data-page="recursive-thinking">Recursive thinking</a><a href="#patterns" data-page="patterns">Pattern map</a><a href="#practice" data-page="practice">Practice</a><a href="#revision" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="index">
+<header class="hero"><h1 tabindex="-1">DFS Mastery Guide</h1><p>Tree DFS problem দেখে নিজে থেকেই recursive solution তৈরি করার জন্য একটি Python study guide।</p></header>
+<h2>৮টি learning module</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Module</th><th>বিষয়</th></tr></thead><tbody><tr><td>1</td><td>Recursion এবং recursive thinking</td></tr><tr><td>2</td><td>Call stack ও recursion unwinding</td></tr><tr><td>3</td><td>DFS: Preorder, Inorder, Postorder</td></tr><tr><td>4</td><td>Recursive function contract ও return value</td></tr><tr><td>5</td><td>Top-down DFS vs Bottom-up DFS</td></tr><tr><td>6</td><td>Path tracking ও backtracking</td></tr><tr><td>7</td><td>DFS pattern recognition</td></tr><tr><td>8</td><td>Interview problems ও advanced variations</td></tr></tbody></table></div><aside class="note"><strong>এই guide-এর scope</strong><p>আগের আলোচনার roadmap, Module 1, interactive recursion trace এবং pattern map এখানে রাখা হয়েছে। বাকি module-এর বিস্তারিত lesson এই সংস্করণে নেই।</p></aside><p><a href="#recursive-thinking">Module 1 শুরু করো →</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#recursive-thinking" data-page="recursive-thinking">Recursive thinking →</a></nav>
+</section>
+<section class="lesson" id="recursive-thinking">
+<header class="hero"><h1 tabindex="-1">Module 1: Recursive Thinking</h1><p>একবারে পুরো tree নিয়ে ভাববে না। শুধু current node এবং তার দুই child-এর contract নিয়ে ভাববে।</p></header>
+<h2>Problem: মোট কতগুলো node আছে?</h2><figure class="tree"><svg viewBox="0 0 320 200" role="img" aria-label="Binary tree: root 1, children 2 and 3, node 2 has children 4 and 5, node 3 has right child 6" style="width:100%;max-width:440px;margin:auto;display:block"><line x1="160" y1="29" x2="85" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="160" y1="29" x2="235" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="40" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="125" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="235" y1="96" x2="275" y2="166" stroke="#94aaa0" stroke-width="2"/><g data-static-node="1"><circle cx="160" cy="29" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="160" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">1</text><text data-static-result="1" x="183" y="17" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="2"><circle cx="85" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="85" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">2</text><text data-static-result="2" x="108" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="3"><circle cx="235" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="235" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">3</text><text data-static-result="3" x="258" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="4"><circle cx="40" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="40" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">4</text><text data-static-result="4" x="63" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="5"><circle cx="125" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="125" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">5</text><text data-static-result="5" x="148" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="6"><circle cx="275" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="275" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">6</text><text data-static-result="6" x="298" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g></svg><figcaption>একই ৬-node tree পুরো lesson-এ ব্যবহার করব।</figcaption></figure><ol><li>Left subtree-তে কতগুলো node আছে?</li><li>Right subtree-তে কতগুলো node আছে?</li><li>Current node-এর contribution কত?</li></ol><h2>Recursive contract</h2><p><code>dfs(node)</code> যতগুলো node আছে ওই subtree-তে, সেই সংখ্যা return করে। Empty subtree-এর count 0। Current node-এর জন্য 1 যোগ করব।</p><figure class="snippet"><figcaption>Python</figcaption><pre><code class="python">def dfs(node):
+    if node is None:
+        return 0
+
+    left = dfs(node.left)
+    right = dfs(node.right)
+
+    return 1 + left + right</code></pre></figure><aside class="note"><strong>Recursive Leap of Faith</strong><p><code>dfs(node.left)</code> কীভাবে internally কাজ করছে, সেটা প্রতিবার চিন্তা করার প্রয়োজন নেই। ছোট subtree-তে function-টি নিজের contract মেনে সঠিক result return করবে। Base case recursion থামায়।</p></aside><h2>Interactive DFS execution</h2><div class="tree" id="dfs-visual"><svg viewBox="0 0 320 200" role="img" aria-label="Binary tree: root 1, children 2 and 3, node 2 has children 4 and 5, node 3 has right child 6" style="width:100%;max-width:440px;margin:auto;display:block"><line x1="160" y1="29" x2="85" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="160" y1="29" x2="235" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="40" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="125" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="235" y1="96" x2="275" y2="166" stroke="#94aaa0" stroke-width="2"/><g data-tree-node="1"><circle cx="160" cy="29" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="160" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">1</text><text data-result="1" x="183" y="17" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="2"><circle cx="85" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="85" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">2</text><text data-result="2" x="108" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="3"><circle cx="235" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="235" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">3</text><text data-result="3" x="258" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="4"><circle cx="40" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="40" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">4</text><text data-result="4" x="63" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="5"><circle cx="125" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="125" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">5</text><text data-result="5" x="148" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="6"><circle cx="275" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="275" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">6</text><text data-result="6" x="298" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g></svg><div class="trace-legend"><span>🟡 Active call</span><span>🟢 Returned subtree count</span><span>⚪ Not visited</span></div>
+<div class="trace-panel" aria-live="polite"><small id="trace-step">Step 1</small><h3 id="trace-title">dfs(1)</h3><p id="trace-desc">Root থেকে শুরু</p><strong>Call stack (bottom → top)</strong><div id="trace-stack" class="stack-row"></div></div>
+<div class="actions trace-controls"><button id="trace-prev">Previous</button><button id="trace-next">Next</button><button id="trace-reset">Reset</button><button id="trace-play">Play</button></div><label for="trace-range">Jump to step</label><input id="trace-range" type="range" min="0" max="38" value="0" style="width:100%;accent-color:#13644e"><p class="trace-note">এখানে None call-ও দেখানো হয়েছে। Green node-এর পাশে তার subtree-এর node count দেখাবে।</p></div><h2>Why it works</h2><p>Node 2 returns 3, node 3 returns 2, root returns 1 + 3 + 2 = 6। প্রতিটি node একবার visit হয়: time O(n), auxiliary stack O(h), যেখানে h হলো সর্বোচ্চ root-to-leaf path-এর node count। Skewed tree-তে O(n), balanced tree-তে O(log n)।</p><h3>Edge cases</h3><ul><li>Empty tree → 0</li><li>Single node → 1</li><li>Only one child → অন্য child থেকে 0</li></ul>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index" data-page="index">← Roadmap</a><a href="#patterns" data-page="patterns">Pattern map →</a></nav>
+</section>
+<section class="lesson" id="patterns">
+<header class="hero"><h1 tabindex="-1">DFS Pattern Recognition</h1><p>Problem আলাদা হলেও recursive structure অনেকটা একই।</p></header>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Problem</th><th>Recursive thinking</th></tr></thead><tbody><tr><td>Count Nodes</td><td><code>1 + left + right</code></td></tr><tr><td>Maximum Depth</td><td><code>1 + max(left, right)</code></td></tr><tr><td>Sum of Nodes</td><td><code>node.val + left + right</code></td></tr><tr><td>Same Tree</td><td><code>Compare current and both children</code></td></tr><tr><td>Balanced Tree</td><td><code>Calculate height and validate</code></td></tr><tr><td>Diameter</td><td><code>Combine left and right heights</code></td></tr><tr><td>Path Sum</td><td><code>Pass remaining sum downward</code></td></tr><tr><td>Good Nodes</td><td><code>Pass maximum value downward</code></td></tr><tr><td>Lowest Common Ancestor</td><td><code>Combine subtree results</code></td></tr><tr><td>Maximum Path Sum</td><td><code>Return gain, track global maximum</code></td></tr></tbody></table></div><aside class="note"><strong>Depth convention</strong><p>Maximum Depth-এর base case 0 ধরলে depth node-count হয়। Height edges-এ চাইলে empty subtree-এর height −1, leaf-এর height 0। আগে convention clarify করো।</p></aside><h2>Three questions before coding</h2><ol><li>Recursive function কী input নেবে?</li><li>Recursive function কী return করবে?</li><li>Left এবং right subtree-এর result কীভাবে ব্যবহার করব?</li></ol><h3>Top-down vs Bottom-up</h3><p>Parent থেকে state নিচে গেলে top-down (Path Sum, Good Nodes)। Child-এর result parent-এ combine করলে bottom-up (Count Nodes, Maximum Depth)। কিছু problem-এ দুটোই ব্যবহার করা যায়।</p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#recursive-thinking" data-page="recursive-thinking">← Recursive thinking</a><a href="#practice" data-page="practice">Practice →</a></nav>
+</section>
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Practice: Think before coding</h1><p>Pattern বেছে নিয়ে নিজের helper contract লিখে তারপর answer check করো।</p></header>
+<p>প্রতিটি drill-এ base case, return value আর combine rule নিজের ভাষায় লিখবে।</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Count a subtree</h2><p>Node 2-এর subtree-তে কতগুলো node? Parent-এর কাছে কী return করবে?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>5</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>6</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>নিজেকে এবং দুই child-এর count যোগ করো।</p></details>
+<details class="solution"><summary>Show solution</summary><p>3 = 1 + 1 + 1। dfs(node) returns subtree count; None returns 0। O(n) time, O(h) stack।</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Maximum depth</h2><p>Node-count convention-এ longest root-to-leaf path চাই। কোন combine rule?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>1 + left + right</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>min(left,right)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>1 + max(left,right)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>left - right</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>দুই branch একসঙ্গে follow করা যায় না।</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return 1 + max(left,right), None → 0। এই tree-তে depth 3 nodes। O(n) time, O(h) space।</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Path Sum</h2><p>Root থেকে leaf পর্যন্ত একটি path-এর sum target-এর সমান কি না জানতে চাই। কী track করবে?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Remaining target downward</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Global sum of all nodes</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only left and right height</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Number of DFS calls</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent-এর value বাদ দিয়ে child-এ target পাঠাও।</p></details>
+<details class="solution"><summary>Show solution</summary><p>dfs(node, remaining) tests a root-to-leaf continuation. At a leaf, compare remaining with node.val. Empty node returns False. O(n) time, O(h) stack।</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#patterns" data-page="patterns">← Pattern map</a><a href="#revision" data-page="revision">Revision card →</a></nav>
+</section>
+<section class="lesson" id="revision">
+<header class="hero"><h1 tabindex="-1">DFS Revision Card</h1><p>Interview-এর আগে এক মিনিটে recall।</p></header>
+<div class="print-actions"><button type="button" data-print>Print revision card</button></div><h2>Helper contract</h2><ol><li>Input: current node এবং দরকার হলে parent state।</li><li>Return: কোন subtree result?</li><li>Base: node is None হলে কী return?</li><li>Combine: left/right result দিয়ে current answer।</li></ol><figure class="snippet"><figcaption>Python</figcaption><pre><code class="python">def dfs(node):
+    if node is None:
+        return 0
+
+    left = dfs(node.left)
+    right = dfs(node.right)
+
+    return 1 + left + right</code></pre></figure><h2>Pattern cues</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Cue</th><th>Think</th></tr></thead><tbody><tr><td>Count / height</td><td>Bottom-up result</td></tr><tr><td>Root-to-leaf constraint</td><td>Top-down state</td></tr><tr><td>All paths</td><td>Backtracking; copy completed paths</td></tr><tr><td>Diameter / max path</td><td>Return usable branch; maintain best overall</td></tr></tbody></table></div><h2>Common traps</h2><ul><li>None ও leaf-এর পার্থক্য।</li><li>Height nodes না edges?</li><li>Return value বনাম global answer।</li><li>Mutable state undo বা copy করা।</li></ul><p>Interview line: “My helper returns the answer for the subtree rooted at this node. I handle the empty case, recursively solve both children, then combine their results.”</p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice" data-page="practice">← Practice</a></nav>
+</section></main></div></div><script>
+(() => {
+  const lessons = [...document.querySelectorAll(".lesson")];
+  if (document.body.dataset.single === "true") {
+    const route = () => {
+      const requested = location.hash.slice(1);
+      if (requested === "main" && document.querySelector(".lesson[hidden]")) return;
+      const target = document.getElementById(requested);
+      const active = target?.closest(".lesson") || lessons[0];
+      lessons.forEach(lesson => { lesson.hidden = lesson !== active; });
+      document.querySelectorAll("[data-page]").forEach(link => {
+        if (link.dataset.page === active.id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = active.querySelector("h1").textContent + " | " + document.body.dataset.course + " Interview Prep";
+    };
+    window.addEventListener("hashchange", () => {
+      route();
+      if (lessons.some(lesson => "#" + lesson.id === location.hash)) {
+        window.scrollTo(0, 0);
+        document.querySelector(".lesson:not([hidden]) h1").focus({preventScroll:true});
+      } else {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+      const menu = document.querySelector(".mobile-menu");
+      if (menu) menu.open = false;
+    });
+    route();
+  }
+
+  document.querySelectorAll("[data-print]").forEach(button => {
+    button.addEventListener("click", () => window.print());
+  });
+
+  const practice = document.querySelector("#practice");
+  if (!practice) return;
+  const drills = [...practice.querySelectorAll(".drill")];
+  const navigation = practice.querySelector(".drill-nav");
+  const status = navigation.querySelector(".drill-status");
+  const previous = navigation.querySelector('[data-shift="-1"]');
+  const next = navigation.querySelector('[data-shift="1"]');
+  let position = 0;
+
+  function showDrill(index) {
+    position = index;
+    drills.forEach((drill, current) => { drill.hidden = current !== index; });
+    previous.disabled = index === 0;
+    next.disabled = index === drills.length - 1;
+    status.textContent = "Drill " + (index + 1) + " of " + drills.length;
+  }
+
+  navigation.hidden = false;
+  navigation.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      showDrill(position + Number(button.dataset.shift));
+      drills[position].querySelector("h2").focus();
+    });
+  });
+
+  drills.forEach(drill => {
+    drill.querySelector("h2").tabIndex = -1;
+    const solution = drill.querySelector(".solution");
+    solution.hidden = true;
+    drill.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = drill.querySelector("input:checked");
+      if (!selected) return;
+      const correct = Number(selected.value) === Number(drill.dataset.answer);
+      drill.querySelector(".feedback").textContent = correct
+        ? "Correct approach. Compare your helper contract with the solution."
+        : "Try again with the hint, or compare your choice with the solution.";
+      solution.hidden = false;
+    });
+  });
+  showDrill(0);
+})();
+</script><script>(()=>{const states=[{"title": "dfs(1)", "desc": "Root থেকে শুরু", "line": 1, "stack": ["1"], "done": {}}, {"title": "dfs(2)", "desc": "Node 1: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2"], "done": {}}, {"title": "dfs(4)", "desc": "Node 2: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4"], "done": {}}, {"title": "dfs(None)", "desc": "Node 4: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "left = 0", "desc": "Node 4 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2", "4"], "done": {}}, {"title": "dfs(None)", "desc": "Node 4: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "right = 0", "desc": "Node 4 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2", "4"], "done": {}}, {"title": "return 1", "desc": "Node 4: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "2", "4"], "done": {"4": 1}}, {"title": "left = 1", "desc": "Node 2 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2"], "done": {"4": 1}}, {"title": "dfs(5)", "desc": "Node 2: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "dfs(None)", "desc": "Node 5: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "left = 0", "desc": "Node 5 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "dfs(None)", "desc": "Node 5: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "right = 0", "desc": "Node 5 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "return 1", "desc": "Node 5: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "2", "5"], "done": {"4": 1, "5": 1}}, {"title": "right = 1", "desc": "Node 2 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2"], "done": {"4": 1, "5": 1}}, {"title": "return 3", "desc": "Node 2: 1 + 1 + 1 = 3", "line": 7, "stack": ["1", "2"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 3", "desc": "Node 1 তার left subtree-এর result পেল।", "line": 4, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(3)", "desc": "Node 1: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 3: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 0", "desc": "Node 3 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(6)", "desc": "Node 3: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 6: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 0", "desc": "Node 6 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 6: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "right = 0", "desc": "Node 6 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 1", "desc": "Node 6: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3, "6": 1}}, {"title": "right = 1", "desc": "Node 3 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3, "6": 1}}, {"title": "return 2", "desc": "Node 3: 1 + 0 + 1 = 2", "line": 7, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2}}, {"title": "right = 2", "desc": "Node 1 তার right subtree-এর result পেল।", "line": 5, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2}}, {"title": "return 6", "desc": "Node 1: 1 + 3 + 2 = 6", "line": 7, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2, "1": 6}}, {"title": "Final result = 6", "desc": "সব call শেষ। Root 6 return করেছে।", "line": 0, "stack": [], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2, "1": 6}}],root=document.querySelector('#dfs-visual');let pos=0,timer=null;const by=id=>document.getElementById(id);function stop(){if(timer!==null){clearInterval(timer);timer=null;}by('trace-play').textContent='Play';}function show(i){pos=Math.min(states.length-1,Math.max(0,i));const s=states[pos];by('trace-step').textContent='Step '+(pos+1)+' / '+states.length;by('trace-title').textContent=s.title;by('trace-desc').textContent=s.desc;by('trace-range').value=pos;by('trace-stack').replaceChildren(...s.stack.map(n=>{const span=document.createElement('span');span.textContent='dfs('+n+')';return span;}));if(!s.stack.length)by('trace-stack').textContent='Empty';root.querySelectorAll('[data-tree-node]').forEach(g=>{let n=g.dataset.treeNode,finished=Object.hasOwn(s.done,n),active=s.stack.includes(n);g.querySelector('circle').setAttribute('fill',finished?'#bce7cb':active?'#f8d28a':'#e5e7eb');g.querySelector('[data-result]').textContent=finished?s.done[n]:'';});by('trace-prev').disabled=pos===0;by('trace-next').disabled=pos===states.length-1;if(pos===states.length-1)stop();}by('trace-prev').onclick=()=>{stop();show(pos-1)};by('trace-next').onclick=()=>{stop();show(pos+1)};by('trace-reset').onclick=()=>{stop();show(0)};by('trace-range').oninput=e=>{stop();show(+e.target.value)};by('trace-play').onclick=()=>{if(timer!==null){stop();return;}if(pos===states.length-1)show(0);by('trace-play').textContent='Pause';timer=setInterval(()=>show(pos+1),900)};window.addEventListener('hashchange',stop);show(0);})();</script></body></html>

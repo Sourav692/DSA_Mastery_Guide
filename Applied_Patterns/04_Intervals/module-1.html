@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Insert Interval | DSA Mastery Guide</title>
+<meta name="description" content="Insert Interval in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Insert Interval</h1><p>Input intervals start অনুযায়ী sorted এবং একে অপরের সঙ্গে overlap করে না। New closed interval-এর আগে যা শেষ হয় তা copy করো, overlapping run merge করো, তারপর বাকি suffix copy করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Merge চলাকালীন start/end হলো new interval আর এখন পর্যন্ত touched intervals-এর union। Next interval-এর start merged end-এর পরে হলে sorted order-এর কারণে পরে আর overlap আসবে না। Closed intervals-এ endpoint সমান হলে merge হয়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Insert Interval dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [1,2], [3,5], [6,7], [8,10], [12,16]; insert [4,8]</th><td role="cell">[1,2] ends before 4</td><td role="cell">Copy it</td></tr><tr role="row"><th scope="row" role="rowheader">Read [3,5] then [6,7]</th><td role="cell">Both overlap the growing interval</td><td role="cell">Merged [3,8]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [8,10]</th><td role="cell">Shared endpoint 8 overlaps</td><td role="cell">Merged [3,10]</td></tr><tr role="row"><th scope="row" role="rowheader">Read [12,16]</th><td role="cell">Start 12 exceeds 10</td><td role="cell">Append merged interval, then suffix</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def insert_interval(intervals, new_interval):
+    start, end = new_interval
+    i = 0
+    result = []
+    while i &lt; len(intervals) and intervals[i][1] &lt; start:
+        result.append(list(intervals[i]))
+        i += 1
+    while i &lt; len(intervals) and intervals[i][0] &lt;= end:
+        lo, hi = intervals[i]
+        start = min(start, lo)
+        end = max(end, hi)
+        i += 1
+    result.append([start, end])
+    while i &lt; len(intervals):
+        result.append(list(intervals[i]))
+        i += 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert insert_interval([[1, 2], [3, 5], [6, 7], [8, 10], [12, 16]], [4, 8]) == [
+    [1, 2], [3, 10], [12, 16]
+]
+assert insert_interval([[1, 3], [6, 9]], [3, 6]) == [[1, 9]]
+assert insert_interval([[3, 4]], [0, 1]) == [[0, 1], [3, 4]]
+assert insert_interval([], [2, 2]) == [[2, 2]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary state, returned list ও copied interval pairs বাদে। Input বদলায় না।</p>
+<h2>Practice</h2>
+<details><summary>Merged end বদলালে next interval test-এ কোন end ব্যবহার করবে?</summary><p>Updated end। আগের overlap interval-কে ডানে বাড়ালে নতুন overlap পাওয়া যেতে পারে।</p></details>
+<h3>Insert with half-open endpoints</h3>
+<p>Nonempty [start,end) ranges-এর জন্য touching ranges disjoint রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1,3],[5,7]]-এ [3,5] insert করলে তিনটি range থাকবে। Before phase-এ end &lt;= start এবং overlap phase-এ next start &lt; end।</p></details>
+<p><a href="Notebooks/Module_01_Insert_Interval.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150">Insert Interval (LC 57)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

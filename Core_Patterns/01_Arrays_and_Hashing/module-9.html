@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Consecutive Sequence | DSA Mastery Guide</title>
+<meta name="description" content="Longest Consecutive Sequence in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html" aria-current="page">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html" aria-current="page">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-9">
+<header class="hero"><h1>09 · Longest Consecutive Sequence</h1><p>Set থেকে run শুরু করো শুধু সেই value x-এ যার predecessor x−1 নেই। তারপর x+1, x+2 যতক্ষণ set-এ আছে গুনে যাও।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি maximal consecutive run-এর ঠিক একটি start আছে। Duplicates set-এ collapse হয়। Inner loop সব starts মিলিয়ে প্রতিটি distinct value বেশি হলে একবার traverse করে।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Consecutive Sequence dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Build set</th><td role="cell">[100,4,200,1,3,2,2]</td><td role="cell">{1,2,3,4,100,200}</td></tr><tr role="row"><th scope="row" role="rowheader">Check 3</th><td role="cell">2 exists</td><td role="cell">Skip; 3 cannot start a run</td></tr><tr role="row"><th scope="row" role="rowheader">Start 1</th><td role="cell">1,2,3,4 exist; 5 missing</td><td role="cell">Best length 4</td></tr><tr role="row"><th scope="row" role="rowheader">Start 100 and 200</th><td role="cell">Two length-1 runs</td><td role="cell">Best remains 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def longest_consecutive(nums):
+    values = set(nums)
+    best = 0
+    for value in values:
+        if value - 1 in values:
+            continue
+        end = value + 1
+        while end in values:
+            end += 1
+        best = max(best, end - value)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert longest_consecutive([100, 4, 200, 1, 3, 2, 2]) == 4
+assert longest_consecutive([-2, -1, 0, 2]) == 3
+assert longest_consecutive([7, 7]) == 1
+assert longest_consecutive([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। Input sort করতে হয় না।</p>
+<h2>Practice</h2>
+<details><summary>nums-এর প্রতিটি x থেকে x+1 scan করলে কী হয়?</summary><p>একই run-এর suffix বারবার গোনা হয়। [1,2,…,n]-এ মোট Θ(n²) lookups।</p></details>
+<h3>Return the winning interval</h3>
+<p>Length-এর বদলে inclusive start ও end return করো। Tie হলে ছোট start নাও।</p>
+<details><summary>Expected result and hint</summary><p>[9,10,1,2] → (1,2)। end loop থেকে বের হলে missing value, তাই actual endpoint end − 1।</p></details>
+<p><a href="Notebooks/Module_09_Longest_Consecutive_Sequence.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" aria-label="Longest Consecutive Sequence (LC 128)">Consecutive Sequence (LC 128)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-8.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

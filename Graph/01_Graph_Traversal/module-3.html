@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clone Graph | DSA Mastery Guide</title>
+<meta name="description" content="Clone Graph in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html" aria-current="page">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html" aria-current="page">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Clone Graph</h1><p>Copy-তে প্রতিটি reachable original node-এর জন্য ঠিক একটি নতুন node বানাও। Original object-কে dict key করলে একই label থাকলেও আলাদা object আলাদা থাকে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Clone বানিয়েই dict-এ রাখো, তারপর neighbors traverse করো। A→B→A ফিরে এলে B আগে তৈরি A-এর clone-কে ব্যবহার করতে পারে। Original neighbor-এর প্রতিটি entry copy-তে রাখো।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Clone Graph dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Discover A</th><td role="cell">Create A′</td><td role="cell">Map {A: A′}; queue [A]</td></tr><tr role="row"><th scope="row" role="rowheader">Expand A</th><td role="cell">Create B′; add A′→B′</td><td role="cell">Map {A: A′, B: B′}; queue [B]</td></tr><tr role="row"><th scope="row" role="rowheader">Expand B</th><td role="cell">Reuse A′; add B′→A′</td><td role="cell">Queue empty; copied cycle closes</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.neighbors = []
+
+
+def clone_graph(node):
+    if node is None:
+        return None
+    clones = {node: Node(node.value)}
+    queue = deque([node])
+    while queue:
+        original = queue.popleft()
+        for neighbor in original.neighbors:
+            if neighbor not in clones:
+                clones[neighbor] = Node(neighbor.value)
+                queue.append(neighbor)
+            clones[original].neighbors.append(clones[neighbor])
+    return clones[node]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>a, b = Node(7), Node(7)
+a.neighbors = [b, a]
+b.neighbors = [a]
+copy = clone_graph(a)
+assert copy is not a and copy.value == 7
+copy_b, copy_self = copy.neighbors
+assert copy_b is not b and copy_b is not copy
+assert copy_self is copy and copy_b.neighbors == [copy]
+assert clone_graph(None) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(V + E) সময়। Map ও queue O(V), আর output graph O(V + E)। এখানে V ও E source থেকে reachable অংশের।</p>
+<h2>Practice</h2>
+<details><summary>A-এর neighbors-এ A নিজে আছে। Clone-এ কী থাকবে?</summary><p>A′-এর neighbors-এ A′ থাকবে। Map আগে লেখায় self-loop দ্বিতীয় clone বানায় না।</p></details><details><summary>শুধু values কপি করলে shared neighbor-এর কী হয়?</summary><p>একই original neighbor-এর একাধিক clone হতে পারে। Object-to-clone map shared connection ধরে রাখে।</p></details>
+<h3>Verify shared neighbors</h3>
+<p>Clone function-এর জন্য diamond-shaped graph বানাও। দুই branch থেকে একই original node reachable হবে। Clone-এর দুই branch একই copied object-এ পৌঁছায় কি না assert করো।</p>
+<details><summary>Expected result and hint</summary><p>A→B, A→C, B→D, C→D। Cloned B এবং cloned C একই cloned D ব্যবহার করবে। Equality-এর বদলে Python-এর is দিয়ে identity check করো।</p></details>
+<p><a href="Notebooks/Module_03_Clone_Graph.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/clone-graph/question?list=neetcode150">Clone Graph (LC 133)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

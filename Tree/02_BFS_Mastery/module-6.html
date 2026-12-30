@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Minimum Depth &amp; Shortest Paths | Tree BFS Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree BFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree BFS Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Minimum Depth &amp; Shortest Paths</h1><p>BFS কখন early stop করতে পারে, এবং কখন visited map দরকার, সেটা বুঝো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Minimum depth = first actual leaf</h2><p>For node-count convention minimum depth is length of shortest root-to-leaf path. Root is depth 1 node; edge distance starts at 0. Leaf means both children absent। Reference tree leaves 4,5,6 at node-depth 3. Missing left child of node 3 is not a leaf।</p><figure class="snippet"><figcaption>Python · min_depth_bfs</figcaption><pre><code class="python">from collections import deque
+def min_depth_bfs(root):
+    if root is None:
+        return 0
+    q = deque([(root, 1)])
+    while q:
+        node, depth = q.popleft()
+        if node.left is None and node.right is None:
+            return depth
+        for child in (node.left, node.right):
+            if child is not None:
+                q.append((child, depth + 1))
+    return 0</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Queue before</th><th>Dequeue</th><th>Leaf?</th><th>Result</th></tr></thead><tbody><tr><td>[(1,1)]</td><td>1</td><td>No</td><td>enqueue 2,3</td></tr><tr><td>[(2,2),(3,2)]</td><td>2</td><td>No</td><td>enqueue 4,5</td></tr><tr><td>[(3,2),(4,3),(5,3)]</td><td>3</td><td>No</td><td>enqueue 6</td></tr><tr><td>[(4,3),(5,3),(6,3)]</td><td>4</td><td>Yes</td><td>return 3</td></tr></tbody></table></div><p>Because queue processes nondecreasing depth, first dequeued leaf has minimum depth। Early return avoids deeper nodes; worst O(n) and O(w). DFS can also solve min depth, but special-case missing child and may explore deeper branches first।</p><figure class="snippet"><figcaption>Python · min_depth_dfs</figcaption><pre><code class="python">def min_depth_dfs(root):
+    if root is None:
+        return 0
+    if root.left is None:
+        return 1 + min_depth_dfs(root.right)
+    if root.right is None:
+        return 1 + min_depth_dfs(root.left)
+    return 1 + min(min_depth_dfs(root.left), min_depth_dfs(root.right))</code></pre></figure><p>Skewed tree has min depth n, not 1. The DFS helper returns shortest real root-to-leaf path in nodes. O(n) time and O(h) stack।</p><h2>2. Nearest node matching a predicate</h2><figure class="snippet"><figcaption>Python · nearest_match</figcaption><pre><code class="python">from collections import deque
+def nearest_match(root, predicate):
+    if root is None:
+        return None
+    q = deque([(root, 0)])
+    while q:
+        node, distance = q.popleft()
+        if predicate(node):
+            return node.val, distance
+        for child in (node.left, node.right):
+            if child is not None:
+                q.append((child, distance + 1))
+    return None</code></pre></figure><p>Example nearest value ≥ 5 returns (5,2), since 5 before 6 at equal distance. If target 1 → (1,0). Unweighted edges only; if edge costs differ use cost-aware method (e.g. Dijkstra for nonnegative weights).</p><h2>3. General graph BFS: visited on enqueue</h2><p>A genuine rooted tree with child pointers has no cycles/repeated children. If we convert to undirected adjacency (parent edges) or general graph, node can be reached again। Mark when enqueue to avoid duplicate queue entries and cycles।</p><figure class="snippet"><figcaption>Python · shortest_graph_path</figcaption><pre><code class="python">from collections import deque
+def shortest_graph_path(graph, start, target):
+    q = deque([start])
+    parent = {start: None}
+    while q:
+        node = q.popleft()
+        if node == target:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            return path[::-1]
+        for nxt in graph.get(node, []):
+            if nxt not in parent:
+                parent[nxt] = node
+                q.append(nxt)
+    return None</code></pre></figure><p>Assume node IDs are not None. parent map doubles as visited and reconstructs shortest edge-count path. Undirected adjacency example from reference: 4→2→1→3→6 is shortest path (4 edges). O(V+E) time, O(V) auxiliary. For general graph output path no return if unreachable. For tree as graph, unique path can also be found using DFS; BFS becomes especially useful for distance layers or multiple candidate endpoints।</p><h2>4. Try it</h2><article class="drill"><strong>Node has a missing left child and an existing right child. Is it a leaf?</strong><details><summary>Hint</summary><p>Both must be absent.</p></details><details><summary>Answer and reasoning</summary><p>No. Continue traversal to the right subtree.</p></details></article><article class="drill"><strong>Why mark visited at enqueue rather than dequeue?</strong><details><summary>Hint</summary><p>Two frontier nodes can share a neighbor.</p></details><details><summary>Answer and reasoning</summary><p>If marked late, they can each enqueue same node. Marking immediately ensures one queue entry per vertex and shortest first discovery.</p></details></article><aside class="note"><strong>Interview line</strong><p>“For an unweighted traversal, FIFO processes nodes by distance. I can safely stop at the first valid endpoint; if the structure is a graph, I mark nodes visited when I enqueue them.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · Views &amp; zigzag</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

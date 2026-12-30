@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · Recursive Index Management | Tree Serialization &amp; Reconstruction Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree Serialization &amp; Reconstruction Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree Serialization &amp; Reconstruction Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-3">
+<header class="hero"><h1 tabindex="-1">Module 3 · Recursive Index Management</h1><p>Inclusive vs half-open bounds, cursor sharing এবং reverse postorder reconstruction।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 225" role="img" aria-label="Binary tree diagram" style="width:100%;max-width:470px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="82" x2="51.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="94" y1="82" x2="137.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">5</text><circle cx="94" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="180" y1="25" x2="266" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="82" x2="309.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="266" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">3</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">1</text></svg><figcaption>Reference tree · 1 root; 2 children 4,5; 3 right child 6</figcaption></figure><h2>1. Cursor vs bounds: two different meanings</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>State</th><th>Meaning</th><th>Update</th></tr></thead><tbody><tr><td>cursor</td><td>Next unconsumed preorder root index</td><td>Increment only for nonempty interval</td></tr><tr><td>lo, hi</td><td>Allowed inorder region of one subtree</td><td>Split using mid</td></tr><tr><td>pos</td><td>Value to global inorder index</td><td>Read only</td></tr></tbody></table></div><p>Cursor is shared across recursive calls because preorder is a consumption stream. Bounds are local per frame. Passing cursor unchanged into both children would reuse the same token. nonlocal is needed when inner function writes outer variable in Python.</p><h2>2. Half-open intervals [lo, hi)</h2><figure class="snippet"><figcaption>Python · build_half_open</figcaption><pre><code class="python">def build_half_open(preorder, inorder):
+    pos = {v: i for i, v in enumerate(inorder)}
+    cursor = 0
+    def build(lo, hi):
+        nonlocal cursor
+        if lo &gt;= hi:
+            return None
+        v = preorder[cursor]
+        cursor += 1
+        mid = pos[v]
+        node = TreeNode(v)
+        node.left = build(lo, mid)
+        node.right = build(mid + 1, hi)
+        return node
+    return build(0, len(inorder))</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Convention</th><th>Initial bounds</th><th>Empty</th><th>Left</th><th>Right</th></tr></thead><tbody><tr><td>Inclusive</td><td>0,n−1</td><td>lo&gt;hi</td><td>lo,mid−1</td><td>mid+1,hi</td></tr><tr><td>Half-open</td><td>0,n</td><td>lo&gt;=hi</td><td>lo,mid</td><td>mid+1,hi</td></tr></tbody></table></div><p>Both versions O(n) expected time, O(n) map plus O(h) stack. Choose one and do not mix. For [lo,hi) the interval size is hi−lo and mid excluded from both children.</p><h2>3. Follow-up: inorder + postorder</h2><p>Postorder order L,R,N, so consume from the end N,R,L. Build right before left. Inorder bounds remain unchanged; cursor decrements.</p><figure class="snippet"><figcaption>Python · build_in_post</figcaption><pre><code class="python">def build_in_post(inorder, postorder):
+    pos = {v: i for i, v in enumerate(inorder)}
+    cursor = len(postorder) - 1
+    def build(lo, hi):
+        nonlocal cursor
+        if lo &gt; hi:
+            return None
+        v = postorder[cursor]
+        cursor -= 1
+        mid = pos[v]
+        node = TreeNode(v)
+        node.right = build(mid + 1, hi)
+        node.left = build(lo, mid - 1)
+        return node
+    return build(0, len(inorder)-1)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Root consumed backwards</th><th>Interval inclusive</th><th>Next subtree</th></tr></thead><tbody><tr><td>1</td><td>0..5</td><td>right 4..5</td></tr><tr><td>3</td><td>4..5</td><td>right 5..5</td></tr><tr><td>6</td><td>5..5</td><td>empty right/left</td></tr><tr><td>2</td><td>0..2</td><td>right 2..2</td></tr><tr><td>5</td><td>2..2</td><td>empty children</td></tr><tr><td>4</td><td>0..0</td><td>empty children</td></tr></tbody></table></div><p>Both assume valid sequences, unique keys. O(n) expected, O(n)+O(h). If postorder consumed from end but left built first, cursor assigns right-subtree root to left interval incorrectly.</p><h2>4. Return cursor explicitly instead of nonlocal</h2><figure class="snippet"><figcaption>Python · build_return_cursor</figcaption><pre><code class="python">def build_return_cursor(preorder, inorder):
+    pos = {v: i for i, v in enumerate(inorder)}
+    def build(lo, hi, i):
+        if lo &gt;= hi:
+            return None, i
+        v = preorder[i]
+        mid = pos[v]
+        node = TreeNode(v)
+        node.left, i = build(lo, mid, i+1)
+        node.right, i = build(mid+1, hi, i)
+        return node, i
+    root, consumed = build(0, len(inorder), 0)
+    return root</code></pre></figure><p>Tuple contract (subtree root, next unconsumed index); right starts at index returned by left. Same asymptotic cost as nonlocal. Useful pure-state reasoning and mirrors parser contract.</p><article class="drill"><strong>When lo=hi in inclusive version, subtree empty?</strong><details><summary>Hint</summary><p>Both endpoints included.</p></details><details><summary>Answer and reasoning</summary><p>No, exactly one inorder value. Half-open lo=hi is empty.</p></details></article><article class="drill"><strong>Reverse postorder cursor: why right first?</strong><details><summary>Hint</summary><p>Read reverse L,R,N.</p></details><details><summary>Answer and reasoning</summary><p>Reverse sequence is N,R,L. Cursor must follow that order.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I distinguish global stream cursor from local inorder bounds. Each nonempty frame consumes one root; the return index or shared cursor preserves traversal order.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html" data-page="module-2">← 02 · Build from traversals</a><a href="module-4.html" data-page="module-4">04 · DFS encoder →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

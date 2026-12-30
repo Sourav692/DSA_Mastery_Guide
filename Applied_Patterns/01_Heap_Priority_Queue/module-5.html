@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task Scheduler | DSA Mastery Guide</title>
+<meta name="description" content="Task Scheduler in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html" aria-current="page">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html" aria-current="page">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Task Scheduler</h1><p>সব tasks unit time নেয়। একই label-এর দুই execution-এর মাঝখানে n slots gap চাই। Max frequency f এবং ওই frequency-তে tied label count m বের করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>শেষে যে max-frequency labels-এর শেষ copy গুলো আসে, তাদের earliest span ধরতে (f−1) groups of n+1 slots এবং শেষের m slots লাগে। অন্য labels দিয়ে gaps ভরতে পারলে total task count dominate করে। Global bound হলো max(task count, (f−1)(n+1)+m)। Fixed alphabet-এর জন্য এই count formula schedule না বানিয়েই length দেয়।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Task Scheduler dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Tasks [A,A,A,B,B,B], cooldown 2</th><td role="cell">f=3; m=2</td><td role="cell">Frame length (3−1)(2+1)+2 = 8</td></tr><tr role="row"><th scope="row" role="rowheader">Place repeated labels</th><td role="cell">A B idle / A B idle / A B</td><td role="cell">Two idle slots are required</td></tr><tr role="row"><th scope="row" role="rowheader">Add two C tasks</th><td role="cell">Use the idle slots for C</td><td role="cell">Eight tasks fit in eight slots</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def least_interval(tasks, cooldown):
+    if not tasks:
+        return 0
+    counts = Counter(tasks)
+    highest = max(counts.values())
+    tied = sum(count == highest for count in counts.values())
+    frame = (highest - 1) * (cooldown + 1) + tied
+    return max(len(tasks), frame)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert least_interval(list(&quot;AAABBB&quot;), 2) == 8
+assert least_interval(list(&quot;AAABBBCC&quot;), 2) == 8
+assert least_interval(list(&quot;ABCABC&quot;), 0) == 6
+assert least_interval(list(&quot;AAAA&quot;), 2) == 10
+assert least_interval([], 2) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>T tasks আর u distinct labels-এর জন্য expected O(T+u) সময় ও O(u) space। 26 uppercase labels হলে count storage constant।</p>
+<h2>Practice</h2>
+<details><summary>AAABBB cooldown 2-এ highest frequency 3। Tail-এ কয়টি slot লাগবে?</summary><p>দুটি। A আর B দুটো label-ই frequency 3-তে tied।</p></details>
+<h3>Build an actual schedule</h3>
+<p>Max heap of available labels আর cooldown queue দিয়ে execution order লেখো।</p>
+<details><summary>Expected result and hint</summary><p>AAABBB, n=2 → A B idle A B idle A B একটি valid answer। Time t-তে run করা label-এর next ready index t+n+1।</p></details>
+<p><a href="Notebooks/Module_05_Task_Scheduler.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150">Task Scheduler (LC 621)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Contains Duplicate</h2><details><summary>Indices দরকার হলে set যথেষ্ট?</summary><p>না। value → first index map রাখলে matching pair-এর দুই index পাওয়া যায়।</p></details><details><summary>Return the first repeated index</summary><p>Left to right scan-এ প্রথম যে index-এ repeated value পাওয়া যায়, সেটি return করো। Duplicate না থাকলে -1। [4, 7, 4, 7] → 2। enumerate দিয়ে index রাখো।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Anagram</h2><details><summary>দুই string-এর distinct character set সমান হলেই কি anagram?</summary><p>না। aab ও abb-এর set একই, কিন্তু a আর b-এর frequency আলাদা।</p></details><details><summary>Compare 26 counters</summary><p>শুধু a-z input ধরে Counter-এর বদলে fixed length array ব্যবহার করো। listen ও silent → True, aab ও abb → False। Index হিসেবে ord(ch) - ord(&#x27;a&#x27;) ব্যবহার করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Two Sum</h2><details><summary>Complement 0 হলে truthiness দিয়ে map value check করা যায়?</summary><p>Index 0 falsy। complement in index_by_value দিয়ে key membership check করো।</p></details><details><summary>Count two-sum index pairs</summary><p>একটি pair ফেরানোর বদলে target যোগ হয় এমন i &lt; j pairs গুনো। [1,1,2,2], target 3 → 4। প্রতি x-এ আগের target − x-এর frequency answer-এ যোগ করো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Group Anagrams</h2><details><summary>Frequency list সরাসরি dict key হিসেবে রাখা যাবে?</summary><p>Python list unhashable। Counts-এর tuple বানালে key হিসেবে রাখা যায়।</p></details><details><summary>Group with count signatures</summary><p>lowercase English words-এর জন্য 26 counts দিয়ে key বানাও। [eat, tea, tan] → [[eat, tea], [tan]]। প্রতিটি word-এর জন্য নতুন counts array, তারপর tuple(counts)।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Top K Frequent Elements</h2><details><summary>সংখ্যার maximum value 10⁹ হলেও কত bucket?</summary><p>n+1। Bucket index হলো frequency, input value নয়।</p></details><details><summary>Break ties by numeric value</summary><p>Equal frequency হলে ছোট value আগে দিয়ে result return করো। [3,3,2,2,1], k=2 → [2,3]। প্রয়োজনীয় bucket-গুলো sort করো এবং complexity আবার হিসাব করো।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Encode and Decode Strings</h2><details><summary>Encoded input পুরোটা # দিয়ে split করা যায়?</summary><p>Payload-এ # থাকতেই পারে। Decoder কেবল প্রতিটি record-এর length field-এ # খোঁজে।</p></details><details><summary>Reject a truncated record</summary><p>Valid prefix কিন্তু incomplete payload এলে ValueError দাও। 4#ab invalid। Slice করার আগে start + length &lt;= len(encoded) check করো।</p></details><p><a href="module-6.html">Review the lesson</a></p></section><section class="practice-group"><h2>Product Except Self</h2><details><summary>Exclusive prefix-এর initial value 0 হলে কী হবে?</summary><p>সব products 0 হয়ে যাবে। Empty product-এর identity 1।</p></details><details><summary>Show both exclusive products</summary><p>প্রতি index-এর জন্য (left product, right product) pair ফেরাও। [2,3,4] → [(1,12),(2,4),(6,1)]। Output-এ pair রাখা যায়। Forward আর reverse pass আগের মতোই।</p></details><p><a href="module-7.html">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Sudoku</h2><details><summary>Cells (2, 5) আর (0, 3) কি একই box?</summary><p>হ্যাঁ। দুইটির box index (0, 1)।</p></details><details><summary>Report the first conflict</summary><p>False-এর বদলে first conflicting cell এবং group name return করো। (0,0) ও (1,1)-এ 5 → (1,1,&#x27;box&#x27;)। যদি একাধিক group conflict করে, row, column, box order ঘোষণা করে রাখো।</p></details><p><a href="module-8.html">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Consecutive Sequence</h2><details><summary>nums-এর প্রতিটি x থেকে x+1 scan করলে কী হয়?</summary><p>একই run-এর suffix বারবার গোনা হয়। [1,2,…,n]-এ মোট Θ(n²) lookups।</p></details><details><summary>Return the winning interval</summary><p>Length-এর বদলে inclusive start ও end return করো। Tie হলে ছোট start নাও। [9,10,1,2] → (1,2)। end loop থেকে বের হলে missing value, তাই actual endpoint end − 1।</p></details><p><a href="module-9.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

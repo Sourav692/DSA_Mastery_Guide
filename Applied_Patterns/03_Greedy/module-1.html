@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maximum Subarray | DSA Mastery Guide</title>
+<meta name="description" content="Maximum Subarray in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Maximum Subarray</h1><p>প্রতিটি index-এ শেষ হওয়া best nonempty subarray হয় শুধু current value, নয়তো আগের best ending subarray-এর সঙ্গে current value। Kadane এই দুটির maximum রাখে।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>ending হলো current index-এ শেষ হওয়া সর্বোচ্চ sum। best হলো scan করা prefix-এর যেকোনো nonempty subarray-এর maximum। nums[0] দিয়ে initialize করলে all-negative input-এ ভুল করে zero আসবে না।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Maximum Subarray dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read -2 then 1</th><td role="cell">Restart at 1</td><td role="cell">Ending 1, best 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read -3 then 4</th><td role="cell">Ending drops to -2, then restarts at 4</td><td role="cell">Best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Read -1,2,1</th><td role="cell">Extend to sums 3,5,6</td><td role="cell">Best 6</td></tr><tr role="row"><th scope="row" role="rowheader">Read -5,4</th><td role="cell">Ending 1 then 5</td><td role="cell">Best stays 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_subarray(nums):
+    ending = best = nums[0]
+    for i in range(1, len(nums)):
+        value = nums[i]
+        ending = max(value, ending + value)
+        best = max(best, ending)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+assert max_subarray([-8, -3, -6]) == -3
+assert max_subarray([5]) == 5
+assert max_subarray([0, 0]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Input nonempty।</p>
+<h2>Practice</h2>
+<details><summary>Ending sum negative হলে extend করার বদলে restart কেন?</summary><p>Negative prefix current sum কমায়। Current element থেকে শুরু করলে ending sum বেশি হবে।</p></details>
+<h3>Return the winning boundaries</h3>
+<p>Maximum sum-এর সঙ্গে inclusive start ও end দাও।</p>
+<details><summary>Expected result and hint</summary><p>[-2,1,-3,4,-1,2,1] → (6,3,6)। Restart-এর সময় candidate start বদলাও, best improve করলে endpoints save করো।</p></details>
+<p><a href="Notebooks/Module_01_Maximum_Subarray.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150">Maximum Subarray (LC 53)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

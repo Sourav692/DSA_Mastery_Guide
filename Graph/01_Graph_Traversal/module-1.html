@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adjacency lists &amp; reachability | DSA Mastery Guide</title>
+<meta name="description" content="Adjacency lists &amp; reachability in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Adjacency lists &amp; reachability</h1><p>Tree DFS-এ parent থেকে child-এ নামতে পারো। Graph-এ একই vertex-এ একাধিক রাস্তা থাকে। আগে ঠিক করো edge directed কি না, তারপর প্রতিটি vertex-এর outgoing neighbors লেখো। Edges-এ দেখা না গেলেও isolated vertex-এর জন্য empty list রাখো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Stack-এ ঢোকানোর সময় seen-এ লেখো। Stack-এর প্রতিটি vertex source থেকে reachable এবং কোনো vertex দ্বিতীয়বার stack-এ ঢোকে না। এই DFS reachable set দেয়। Recursive DFS-এর visit order দরকার হলে stack frame-এ next-neighbor index রাখো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Adjacency lists &amp; reachability dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Build directed graph</th><td role="cell">0→1, 0→2, 1→2, 2→0; vertex 3 isolated</td><td role="cell">adj = [[1, 2], [2], [0], []]</td></tr><tr role="row"><th scope="row" role="rowheader">Start at 0</th><td role="cell">[0]</td><td role="cell">{0}</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 0, add 1 and 2</th><td role="cell">[1, 2]</td><td role="cell">{0, 1, 2}</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 2 and 1</th><td role="cell">[]</td><td role="cell">{0, 1, 2}; skip seen neighbors</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def build_graph(n, edges, directed=False):
+    adjacency = [[] for _ in range(n)]
+    for u, v in edges:
+        adjacency[u].append(v)
+        if not directed:
+            adjacency[v].append(u)
+    return adjacency
+
+
+def reachable(adjacency, source):
+    seen = {source}
+    stack = [source]
+    while stack:
+        vertex = stack.pop()
+        for neighbor in adjacency[vertex]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return seen</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>edges = [(0, 1), (0, 2), (1, 2), (2, 0)]
+assert reachable(build_graph(4, edges, directed=True), 0) == {0, 1, 2}
+assert build_graph(3, [(0, 1)]) == [[1], [0], []]
+assert reachable(build_graph(3, [(0, 1)], directed=True), 1) == {1}</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Adjacency list তৈরি O(V + E) সময় ও space। Traversal worst case O(V + E) সময় এবং adjacency list বাদে O(V) space। Matrix দিয়ে পুরো traversal করলে O(V²) সময় লাগে।</p>
+<h2>Practice</h2>
+<details><summary>0→1 আছে। Vertex 1 থেকে DFS করলে 0 পাবে?</summary><p>Directed graph-এ 1 থেকে 0 যাওয়ার edge নেই। Undirected list-এ দুই দিকে entry থাকত।</p></details><details><summary>Adjacency matrix কখন কাজে লাগে?</summary><p>u→v edge আছে কি না বারবার দেখতে হলে matrix O(1) lookup দেয়। Space O(V²)।</p></details>
+<h3>Shortest route reconstruction</h3>
+<p>BFS দিয়ে source থেকে target পর্যন্ত shortest path return করো। First discovery-তে parent রাখো। Unreachable হলে [] দাও।</p>
+<details><summary>Expected result and hint</summary><p>0→1, 0→2, 2→3 graph-এ 0 থেকে 3-এর path [0, 2, 3]। Target থেকে parent pointer source পর্যন্ত follow করে list reverse করো।</p></details>
+<p><a href="Notebooks/Module_01_Adjacency_lists_reachability.ipynb" download>Download the Python notebook</a></p>
+
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

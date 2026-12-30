@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge Triplets | DSA Mastery Guide</title>
+<meta name="description" content="Merge Triplets in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html" aria-current="page">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html" aria-current="page">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Merge Triplets</h1><p>Merge coordinate-wise maximum নেয়। কোনো triplet-এর কোনো coordinate target ছাড়ালে সেটি ব্যবহার করা যাবে না, কারণ পরের merge সেই coordinate কমাতে পারবে না।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Compatible triplets-এর প্রতিটি coordinate target-এর সমান বা ছোট। তিনটি target coordinate-এর প্রত্যেকটির জন্য অন্তত একটি compatible witness থাকলে তাদের merge target দেয়। Witness একই triplet-ও হতে পারে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge Triplets dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Target [2,7,5]; read [3,7,5]</th><td role="cell">First coordinate exceeds 2</td><td role="cell">Reject triplet</td></tr><tr role="row"><th scope="row" role="rowheader">Read [2,5,3]</th><td role="cell">Compatible; gives coordinate 0</td><td role="cell">Witness mask 001</td></tr><tr role="row"><th scope="row" role="rowheader">Read [1,7,5]</th><td role="cell">Compatible; gives coordinates 1,2</td><td role="cell">Witness mask 111; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def merge_triplets(triplets, target):
+    matched = [False, False, False]
+    for triplet in triplets:
+        if any(value &gt; goal for value, goal in zip(triplet, target)):
+            continue
+        for i, (value, goal) in enumerate(zip(triplet, target)):
+            if value == goal:
+                matched[i] = True
+        if all(matched):
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert merge_triplets([[3, 7, 5], [2, 5, 3], [1, 7, 5]], [2, 7, 5])
+assert not merge_triplets([[3, 7, 5], [2, 5, 4]], [2, 7, 5])
+assert merge_triplets([[1, 2, 3]], [1, 2, 3])
+assert not merge_triplets([], [1, 2, 3])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n triplets-এর জন্য O(n) সময় ও O(1) space। প্রতিটি triplet-এর length 3।</p>
+<h2>Practice</h2>
+<details><summary>Target-এর একটা coordinate match করলেও triplet reject হবে কখন?</summary><p>যদি অন্য coordinate target ছাড়ায়। Maximum merge overshoot ফিরিয়ে আনতে পারে না।</p></details>
+<h3>Return witness indices</h3>
+<p>False-এর বদলে None, possible হলে সর্বোচ্চ তিনটি distinct triplet indices দাও।</p>
+<details><summary>Expected result and hint</summary><p>[[2,5,3],[1,7,5]], target [2,7,5] → [0,1]। প্রতি coordinate প্রথম match করা compatible triplet-এর index save করো।</p></details>
+<p><a href="Notebooks/Module_06_Merge_Triplets.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" aria-label="Merge Triplets to Form Target Triplet (LC 1899)">Merge Triplets (LC 1899)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

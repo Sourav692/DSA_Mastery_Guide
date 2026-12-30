@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Pointers · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Two Pointers · All lessons in the Core Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Graph course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Valid Palindrome</a>
+<a href="#module-2">02 · Two Sum II</a>
+<a href="#module-3">03 · 3Sum</a>
+<a href="#module-4">04 · Max Water Container</a>
+<a href="#module-5">05 · Trapping Rain Water</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Valid Palindrome</a>
+<a href="#module-2">02 · Two Sum II</a>
+<a href="#module-3">03 · 3Sum</a>
+<a href="#module-4">04 · Max Water Container</a>
+<a href="#module-5">05 · Trapping Rain Water</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Two Pointers</h1><p>Sorted pair elimination, inward matching আর boundary reasoning দিয়ে pointer move justify করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Valid Palindrome</a></th><td role="cell"><a href="https://neetcode.io/problems/is-palindrome/question?list=neetcode150">Valid Palindrome (LC 125)</a></td><td role="cell"><a href="Notebooks/Module_01_Valid_Palindrome.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Two Sum II</a></th><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150" aria-label="Two Sum II Input Array Is Sorted (LC 167)">Two Sum II (LC 167)</a></td><td role="cell"><a href="Notebooks/Module_02_Two_Sum_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · 3Sum</a></th><td role="cell"><a href="https://neetcode.io/problems/three-integer-sum/question?list=neetcode150">3Sum (LC 15)</a></td><td role="cell"><a href="Notebooks/Module_03_3Sum.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Max Water Container</a></th><td role="cell"><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150">Container With Most Water (LC 11)</a></td><td role="cell"><a href="Notebooks/Module_04_Container_With_Most_Water.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Trapping Rain Water</a></th><td role="cell"><a href="https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150">Trapping Rain Water (LC 42)</a></td><td role="cell"><a href="Notebooks/Module_05_Trapping_Rain_Water.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../02-two-pointers.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Valid Palindrome</h2><p>দুই end থেকে scan করো। Punctuation বা space এলে skip করো। দুই alphanumeric character পেলে lowercase করে compare করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>left-এর আগে এবং right-এর পরে থাকা relevant characters ইতিমধ্যে pair হয়ে মিলে গেছে। Next relevant pair mismatch হলে মাঝের কোনো character সেই mismatch বদলাতে পারবে না।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Palindrome dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start A,b:a</th><td role="cell">Compare A and a after lowercase</td><td role="cell">Match</td></tr><tr role="row"><th scope="row" role="rowheader">Move inward</th><td role="cell">Skip comma on left and colon on right</td><td role="cell">Both pointers meet at b</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">No unmatched pair remains</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_palindrome(text):
+    left, right = 0, len(text) - 1
+    while left &lt; right:
+        if not text[left].isalnum():
+            left += 1
+        elif not text[right].isalnum():
+            right -= 1
+        elif text[left].lower() != text[right].lower():
+            return False
+        else:
+            left += 1
+            right -= 1
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_palindrome(&quot;A man, a plan, a canal: Panama&quot;)
+assert not is_palindrome(&quot;race a car&quot;)
+assert is_palindrome(&quot;.,&quot;)
+assert not is_palindrome(&quot;0P&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>ASCII problem input-এ O(n) সময় ও O(1) auxiliary space। Normalized copy বানালে O(n) extra space লাগত।</p>
+<h2>Practice</h2>
+<details><summary>Input-এ শুধু punctuation থাকলে কী return করবে?</summary><p>True। Relevant characters-এর sequence empty।</p></details>
+<h3>Return the mismatch</h3>
+<p>প্রথম unequal alphanumeric pair-এর original indices দাও। Palindrome হলে None।</p>
+<details><summary>Expected result and hint</summary><p>a..b → (0,3)। Comparison branch-এ return bool-এর বদলে pair দাও।</p></details>
+<p><a href="Notebooks/Module_01_Valid_Palindrome.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/is-palindrome/question?list=neetcode150">Valid Palindrome (LC 125)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Two Sum II</h2><p>Sorted input-এ smallest remaining আর largest remaining values দিয়ে sum দেখো। Sum কম হলে smallest value দিয়ে কোনো remaining partner target করতে পারবে না।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি step-এ valid pair থাকলে সেটি [left, right]-এর মধ্যে। Sum বেশি হলে right-এর সঙ্গে অন্য remaining partner নিলে sum একই বা আরও বাড়বে, তাই right সরাও। Problem 1-based indices চায়।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Two Sum II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,3,4,8,10] target 11</th><td role="cell">1+10 = 11</td><td role="cell">Return [1,5]</td></tr><tr role="row"><th scope="row" role="rowheader">Try target 12</th><td role="cell">1+10 = 11, too small</td><td role="cell">Discard the 1</td></tr><tr role="row"><th scope="row" role="rowheader">Move left</th><td role="cell">3+10 = 13, too large</td><td role="cell">Discard the 10</td></tr><tr role="row"><th scope="row" role="rowheader">Move right</th><td role="cell">3+8 = 11, too small; 4+8 = 12 next</td><td role="cell">Return [3,4]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def two_sum_sorted(numbers, target):
+    left, right = 0, len(numbers) - 1
+    while left &lt; right:
+        total = numbers[left] + numbers[right]
+        if total &lt; target:
+            left += 1
+        elif total &gt; target:
+            right -= 1
+        else:
+            return [left + 1, right + 1]
+    return []</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert two_sum_sorted([1, 3, 4, 8, 10], 12) == [3, 4]
+assert two_sum_sorted([2, 7, 11, 15], 9) == [1, 2]
+assert two_sum_sorted([3, 3], 6) == [1, 2]
+assert two_sum_sorted([1, 2], 4) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। নিচে pair না থাকলে [] return করে।</p>
+<h2>Practice</h2>
+<details><summary>Unsorted input-এ একই pointer rules চলবে?</summary><p>না। Endpoint বাদ দেওয়ার যুক্তি sorted order-এর ওপর দাঁড়ায়। Unsorted input-এ hash map ব্যবহার করো।</p></details>
+<h3>Count distinct value pairs</h3>
+<p>Sorted data-তে target sum করা unique value pairs count করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2,2,3,3], target 4 → 2। Pair পেলে একই left ও right value-এর duplicates skip করো।</p></details>
+<p><a href="Notebooks/Module_02_Two_Sum_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150" aria-label="Two Sum II Input Array Is Sorted (LC 167)">Two Sum II (LC 167)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · 3Sum</h2><p>Array sort করে একটি anchor fix করো। তারপর তার ডানের suffix-এ two pointers দিয়ে এমন pair খোঁজো যার sum anchor-কে cancel করে। Sorted values output-এর duplicates skip করতে দেয়।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একই anchor value দ্বিতীয়বার নেওয়ার দরকার নেই। Match পেলে left ও right দুদিক সরাও এবং repeated endpoint values skip করো। Anchor positive হলে বাকি সব values positive, তাই zero sum অসম্ভব।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="3Sum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sort [-1,0,1,2,-1,-4]</th><td role="cell">[-4,-1,-1,0,1,2]</td><td role="cell">Start anchor -4</td></tr><tr role="row"><th scope="row" role="rowheader">Scan suffix for -4</th><td role="cell">Largest pair is 1+2</td><td role="cell">No match</td></tr><tr role="row"><th scope="row" role="rowheader">Use first -1</th><td role="cell">Pairs (-1,2) and (0,1)</td><td role="cell">Save two triplets</td></tr><tr role="row"><th scope="row" role="rowheader">See second -1</th><td role="cell">Anchor already tried</td><td role="cell">Skip duplicate</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def three_sum(nums):
+    values = sorted(nums)
+    result = []
+    for i in range(len(values) - 2):
+        anchor = values[i]
+        if anchor &gt; 0:
+            break
+        if i &gt; 0 and anchor == values[i - 1]:
+            continue
+        left, right = i + 1, len(values) - 1
+        while left &lt; right:
+            total = anchor + values[left] + values[right]
+            if total &lt; 0:
+                left += 1
+            elif total &gt; 0:
+                right -= 1
+            else:
+                result.append([anchor, values[left], values[right]])
+                left += 1
+                right -= 1
+                while left &lt; right and values[left] == values[left - 1]:
+                    left += 1
+                while left &lt; right and values[right] == values[right + 1]:
+                    right -= 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert three_sum([-1, 0, 1, 2, -1, -4]) == [[-1, -1, 2], [-1, 0, 1]]
+assert three_sum([0, 0, 0, 0]) == [[0, 0, 0]]
+assert three_sum([1, 2, 3]) == []
+assert three_sum([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময়। নিচে sorted copy নেওয়ায় O(n) auxiliary space, output ছাড়া।</p>
+<h2>Practice</h2>
+<details><summary>Triplet [-1,-1,2]-তে duplicate -1 allowed?</summary><p>হ্যাঁ। Values repeat করতে পারে যদি indices আলাদা হয়। Output-এ একই triplet একাধিকবার থাকা চলবে না।</p></details>
+<h3>Use a given target</h3>
+<p>Zero-এর বদলে target argument নাও। Anchor &gt; 0 early exit-ও বদলাও বা সরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,3,4] এবং target 8 → [[1,3,4]]। Pointer direction total বনাম target compare করে ঠিক করো।</p></details>
+<p><a href="Notebooks/Module_03_3Sum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/three-integer-sum/question?list=neetcode150">3Sum (LC 15)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Container With Most Water</h2><p>দুই line-এর capacity হলো width × lower height। Widest pair দিয়ে শুরু করো, area হিসাব করো, তারপর shorter line পিছনে ফেলে move করো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Shorter endpoint h fix রেখে ভিতরের যেকোনো line নিলে width কমবে এবং limiting height h-এর বেশি হবে না। সেই endpoint-সহ বর্তমান area-এর চেয়ে ভালো pair বাকি নেই। Equal height-এ যেকোনো একটি side move করা যায়।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Container With Most Water dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start heights [1,5,4,3]</th><td role="cell">Ends 1 and 3, width 3</td><td role="cell">Area 3; move left</td></tr><tr role="row"><th scope="row" role="rowheader">Look at 5 and 3</th><td role="cell">Width 2, limiting height 3</td><td role="cell">Area 6; move right</td></tr><tr role="row"><th scope="row" role="rowheader">Look at 5 and 4</th><td role="cell">Width 1</td><td role="cell">Area 4; best stays 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_area(heights):
+    left, right = 0, len(heights) - 1
+    best = 0
+    while left &lt; right:
+        area = (right - left) * min(heights[left], heights[right])
+        best = max(best, area)
+        if heights[left] &lt;= heights[right]:
+            left += 1
+        else:
+            right -= 1
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_area([1, 5, 4, 3]) == 6
+assert max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+assert max_area([5, 5]) == 5
+assert max_area([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Shorter pointer সরালেই কি area বাড়বে?</summary><p>Guarantee নেই। Move-টি সেই endpoint-এর বাকি pairs বাদ দেয়, আগের best answer ধরে রাখো।</p></details>
+<h3>Return the chosen walls</h3>
+<p>Maximum area-এর সঙ্গে সেই pair-এর indices ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,5,4,3] → (6,1,3)। Area strictly improve করলে witness pair update করো। সব area 0 হলেও প্রথম measured pair ধরে রাখো।</p></details>
+<p><a href="Notebooks/Module_04_Container_With_Most_Water.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150">Container With Most Water (LC 11)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Trapping Rain Water</h2><p>একটি index-এর water depth হলো দুই পাশের highest wall-এর minimum বাদে current height। Two pointers আগের দেখা maximum walls ধরে কোন side এখন settle করা যায় তা ঠিক করে।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>যদি left_max ≤ right_max, তাহলে left index-এর জন্য ডানে অন্তত right_max wall দেখা আছে। Height left_max ছাড়ালে নতুন maximum হয় ও trapped water 0, নইলে depth left_max − height। অন্য side-এ symmetric rule।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Trapping Rain Water dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [3,0,2,0,4]</th><td role="cell">left_max 0, right_max 0</td><td role="cell">Process left wall 3; water 0</td></tr><tr role="row"><th scope="row" role="rowheader">Settle right wall 4</th><td role="cell">right_max becomes 4</td><td role="cell">Now left_max 3 is smaller</td></tr><tr role="row"><th scope="row" role="rowheader">Process middle [0,2,0]</th><td role="cell">Left bound fixed at 3</td><td role="cell">Depths 3,1,3</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">Total trapped water</td><td role="cell">7</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def trap(heights):
+    left, right = 0, len(heights) - 1
+    left_max = right_max = water = 0
+    while left &lt;= right:
+        if left_max &lt;= right_max:
+            left_max = max(left_max, heights[left])
+            water += left_max - heights[left]
+            left += 1
+        else:
+            right_max = max(right_max, heights[right])
+            water += right_max - heights[right]
+            right -= 1
+    return water</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert trap([3, 0, 2, 0, 4]) == 7
+assert trap([0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1]) == 6
+assert trap([4, 2, 0, 3, 2, 5]) == 9
+assert trap([1, 2, 3]) == 0
+assert trap([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Heights nonnegative। Prefix/suffix maxima arrays দিয়েও O(n) সময়ে solve হয়, তবে O(n) space লাগে।</p>
+<h2>Practice</h2>
+<details><summary>কোন side settle হবে তা raw pointer height দিয়ে এই implementation ঠিক করে?</summary><p>এখানে decision চলে processed maxima দিয়ে। অন্য valid formulations raw heights ব্যবহার করে, তাদের invariant আলাদা।</p></details>
+<h3>Return a depth profile</h3>
+<p>Single total-এর বদলে প্রতিটি index-এর trapped depth দাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,0,2,0,4] → [0,3,1,3,0]। যে index settle করছো, তার depth write করো।</p></details>
+<p><a href="Notebooks/Module_05_Trapping_Rain_Water.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150">Trapping Rain Water (LC 42)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Valid Palindrome</h2><details><summary>Input-এ শুধু punctuation থাকলে কী return করবে?</summary><p>True। Relevant characters-এর sequence empty।</p></details><details><summary>Return the mismatch</summary><p>প্রথম unequal alphanumeric pair-এর original indices দাও। Palindrome হলে None। a..b → (0,3)। Comparison branch-এ return bool-এর বদলে pair দাও।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Two Sum II</h2><details><summary>Unsorted input-এ একই pointer rules চলবে?</summary><p>না। Endpoint বাদ দেওয়ার যুক্তি sorted order-এর ওপর দাঁড়ায়। Unsorted input-এ hash map ব্যবহার করো।</p></details><details><summary>Count distinct value pairs</summary><p>Sorted data-তে target sum করা unique value pairs count করো। [1,1,2,2,3,3], target 4 → 2। Pair পেলে একই left ও right value-এর duplicates skip করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>3Sum</h2><details><summary>Triplet [-1,-1,2]-তে duplicate -1 allowed?</summary><p>হ্যাঁ। Values repeat করতে পারে যদি indices আলাদা হয়। Output-এ একই triplet একাধিকবার থাকা চলবে না।</p></details><details><summary>Use a given target</summary><p>Zero-এর বদলে target argument নাও। Anchor &gt; 0 early exit-ও বদলাও বা সরাও। [1,2,3,4] এবং target 8 → [[1,3,4]]। Pointer direction total বনাম target compare করে ঠিক করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Container With Most Water</h2><details><summary>Shorter pointer সরালেই কি area বাড়বে?</summary><p>Guarantee নেই। Move-টি সেই endpoint-এর বাকি pairs বাদ দেয়, আগের best answer ধরে রাখো।</p></details><details><summary>Return the chosen walls</summary><p>Maximum area-এর সঙ্গে সেই pair-এর indices ফেরাও। [1,5,4,3] → (6,1,3)। Area strictly improve করলে witness pair update করো। সব area 0 হলেও প্রথম measured pair ধরে রাখো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Trapping Rain Water</h2><details><summary>কোন side settle হবে তা raw pointer height দিয়ে এই implementation ঠিক করে?</summary><p>এখানে decision চলে processed maxima দিয়ে। অন্য valid formulations raw heights ব্যবহার করে, তাদের invariant আলাদা।</p></details><details><summary>Return a depth profile</summary><p>Single total-এর বদলে প্রতিটি index-এর trapped depth দাও। [3,0,2,0,4] → [0,3,1,3,0]। যে index settle করছো, তার depth write করো।</p></details><p><a href="#module-5">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Palindrome-এ দুই end-এর relevant characters compare করো।</li><li>Sorted pair-এর sum কম হলে left বাড়াও, বেশি হলে right কমাও। 3Sum-এ আগে anchor fix করো।</li><li>Container-এ shorter wall discard করো। Rain Water-এ known maxima দিয়ে এক side-এর depth settle করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Valid Palindrome</a></th><td role="cell">ASCII problem input-এ O(n) সময় ও O(1) auxiliary space। Normalized copy বানালে O(n) extra space লাগত।</td><td role="cell"><a href="https://neetcode.io/problems/is-palindrome/question?list=neetcode150">Valid Palindrome (LC 125)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Two Sum II</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। নিচে pair না থাকলে [] return করে।</td><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150" aria-label="Two Sum II Input Array Is Sorted (LC 167)">Two Sum II (LC 167)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">3Sum</a></th><td role="cell">O(n²) সময়। নিচে sorted copy নেওয়ায় O(n) auxiliary space, output ছাড়া।</td><td role="cell"><a href="https://neetcode.io/problems/three-integer-sum/question?list=neetcode150">3Sum (LC 15)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Container With Most Water</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150">Container With Most Water (LC 11)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Trapping Rain Water</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Heights nonnegative। Prefix/suffix maxima arrays দিয়েও O(n) সময়ে solve হয়, তবে O(n) space লাগে।</td><td role="cell"><a href="https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150">Trapping Rain Water (LC 42)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

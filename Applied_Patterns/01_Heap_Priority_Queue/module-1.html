@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kth Largest in a Stream | DSA Mastery Guide</title>
+<meta name="description" content="Kth Largest in a Stream in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Kth Largest in a Stream</h1><p>Stream-এ এখন পর্যন্ত সবচেয়ে বড় k values রাখো। Python min-heap-এর root এই k values-এর সবচেয়ে ছোট, তাই সেটিই current kth largest।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap full হলে root-এর সমান বা ছোট value top k বদলায় না। বড় value এলে root replace করো। Duplicates আলাদা occurrences হিসেবে count হয়। add-এর পরে অন্তত k observations থাকবে বলে problem ধরে নেয়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kth Largest in a Stream dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start with [4,5,8,2], k=3</th><td role="cell">Retain 4,5,8</td><td role="cell">Root 4</td></tr><tr role="row"><th scope="row" role="rowheader">Add 3</th><td role="cell">3 stays outside top k</td><td role="cell">Return 4</td></tr><tr role="row"><th scope="row" role="rowheader">Add 10</th><td role="cell">Replace 4 with 10</td><td role="cell">Retain 5,8,10; return 5</td></tr><tr role="row"><th scope="row" role="rowheader">Add 9</th><td role="cell">Replace 5 with 9</td><td role="cell">Retain 8,9,10; return 8</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappush, heapreplace
+
+
+class KthLargest:
+    def __init__(self, k, nums):
+        self.k = k
+        self.heap = []
+        for value in nums:
+            self._keep(value)
+
+    def _keep(self, value):
+        if len(self.heap) &lt; self.k:
+            heappush(self.heap, value)
+        elif value &gt; self.heap[0]:
+            heapreplace(self.heap, value)
+
+    def add(self, value):
+        self._keep(value)
+        return self.heap[0]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>stream = KthLargest(3, [4, 5, 8, 2])
+assert [stream.add(x) for x in [3, 5, 10, 9, 4]] == [4, 5, 5, 8, 8]
+stream = KthLargest(2, [5])
+assert stream.add(5) == 5
+assert stream.add(8) == 5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Initial stream-এর n items process করতে O(n log(k+1)) সময়। প্রতি add worst case O(log(k+1)) সময় এবং heap O(k) space।</p>
+<h2>Practice</h2>
+<details><summary>Kth largest রাখতে max-heap root কেন সুবিধা দেবে না?</summary><p>Root-এ সবচেয়ে বড় candidate থাকবে। বাদ দিতে হয় retained top k-এর সবচেয়ে ছোট value।</p></details>
+<h3>Track the kth smallest</h3>
+<p>একই streaming API দিয়ে kth smallest ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>k=2, initial [4,8], add 3 → 4। Negative values-এর min-heap দিয়ে retained bottom k-এর largest value বের করো।</p></details>
+<p><a href="Notebooks/Module_01_Kth_Largest_in_a_Stream.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" aria-label="Kth Largest Element in a Stream (LC 703)">Kth Largest in a Stream (LC 703)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

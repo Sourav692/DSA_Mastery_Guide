@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Word Ladder &amp; implicit BFS</h2><details><summary>hit → hot → dot-এ answer 2, নাকি 3?</summary><p>তিনটি word। Edge count দুই হলেও problem chain length চায়।</p></details><details><summary>BFS-এর জন্য আগে সব word pair compare করতে হবে?</summary><p>না। একবারে একটি position বদলে hash set-এ candidate খোঁজো।</p></details><details><summary>Return one shortest ladder</summary><p>Length-এর সঙ্গে একটি valid shortest chain return করো। hit থেকে cog-এর জন্য [hit, hot, dot, dog, cog] একটি valid result। Candidate discovery-তে parent word save করো। BFS tie-তে একাধিক valid answer থাকতে পারে।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Dijkstra &amp; Network Delay Time</h2><details><summary>Vertex প্রথম heap-এ ঢুকলেই visited final কেন লেখা যাবে না?</summary><p>1→2 cost 8 আগে পাওয়া গেলেও 1→3→2 cost 3 পরে বের হয়। Best heap entry pop হওয়া পর্যন্ত অপেক্ষা করো।</p></details><details><summary>Answer shortest distances-এর sum হবে?</summary><p>না। Signal সব edge ধরে ছড়াতে পারে। শেষ vertex যে সময়ে পায়, সেটিই maximum shortest distance।</p></details><details><summary>Extract one weighted route</summary><p>Dijkstra-তে source থেকে given target পর্যন্ত একটি cheapest route return করো। 1→2 cost 8, 1→3 cost 2, 3→2 cost 1 হলে target 2-এর route [1, 3, 2]। Successful relaxation-এ predecessor বদলাও। Target final pop হলে predecessor chain follow করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Minimax Dijkstra</h2><details><summary>Path heights 0, 6, 2, 3। Minimum water level কত?</summary><p>6। Path-এ height 6 পার হতে হবে।</p></details><details><summary>Threshold 6-এ reachable হলে threshold 7-এ কী হবে?</summary><p>Reachable থাকবে। Height limit বাড়লে কোনো আগের cell বাদ যায় না।</p></details><details><summary>Search for the water threshold</summary><p>Binary search plus reachability দিয়ে minimum water level বের করো। [[0, 5], [2, 3]] থেকে 3। Lower bound দুই endpoint-এর maximum। Upper bound grid-এর maximum।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Bounded Bellman-Ford</h2><details><summary>K = 2 হলে কত relaxation round চালাবে?</summary><p>তিনটি। দুটি intermediate stop-এর flight sequence-এ তিনটি edge থাকে।</p></details><details><summary>City X-এ cheap route বেশি flights নিয়ে এসেছে। Costlier arrival বাদ দেওয়া যাবে?</summary><p>সবসময় নয়। Costlier route-এর হাতে বেশি flights বাকি থাকলে সেটিই destination-এ পৌঁছাতে পারে।</p></details><details><summary>Trace all flight budgets</summary><p>প্রতিটি relaxation round-এর পর destination cost return list-এ রাখো। 0→1 cost 3, 1→2 cost 3, 0→2 cost 10-এর প্রথম দুই round [10, 6]। Round count ধরে result চাইলে early break সরিয়ে দাও অথবা remaining entries একই cost দিয়ে পূরণ করো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

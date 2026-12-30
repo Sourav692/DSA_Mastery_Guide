@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Kadane-তে best ending subarray আর global best আলাদা। Jump Game-এ reachable prefix, Jump Game II-তে layer boundary।</li><li>Gas Station-এ failed prefix বাদ দাও। Hand of Straights-এ smallest remaining card group start করতে বাধ্য।</li><li>Triplet overshoot reject করো। Partition Labels-এ maximum last occurrence পর্যন্ত extend করো। Flexible parentheses-এ feasible balance range রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Maximum Subarray</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Input nonempty।</td><td role="cell"><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150">Maximum Subarray (LC 53)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Jump Game</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। nums nonempty এবং nonnegative।</td><td role="cell"><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150">Jump Game (LC 55)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Jump Game II</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Problem শেষ index reachable ধরে নেয়। এই variant unreachable input-এ -1 ফেরায়।</td><td role="cell"><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150">Jump Game II (LC 45)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Gas Station</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Equal-length nonempty inputs।</td><td role="cell"><a href="https://neetcode.io/problems/gas-station/question?list=neetcode150">Gas Station (LC 134)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Hand of Straights</a></th><td role="cell">n cards ও u distinct values-এর জন্য expected O(n+u log(u+1)) সময় এবং O(u) space। Successful subtraction-এর প্রতিটি step অন্তত একটি card remove করে।</td><td role="cell"><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150">Hand of Straights (LC 846)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Merge Triplets</a></th><td role="cell">n triplets-এর জন্য O(n) সময় ও O(1) space। প্রতিটি triplet-এর length 3।</td><td role="cell"><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" aria-label="Merge Triplets to Form Target Triplet (LC 1899)">Merge Triplets (LC 1899)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Partition Labels</a></th><td role="cell">Expected O(n) সময় এবং O(u) auxiliary space, u distinct characters। Output list আলাদা।</td><td role="cell"><a href="https://neetcode.io/problems/partition-labels/question?list=neetcode150">Partition Labels (LC 763)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">Valid Parenthesis String</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150">Valid Parenthesis String (LC 678)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

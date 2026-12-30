@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · BFS Serialization &amp; Deserialization | Tree Serialization &amp; Reconstruction Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree Serialization &amp; Reconstruction Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree Serialization &amp; Reconstruction Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · BFS Serialization &amp; Deserialization</h1><p>Queue slot grammar, pair decoder এবং compact format trade-off।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 225" role="img" aria-label="Binary tree diagram" style="width:100%;max-width:470px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="82" x2="51.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="94" y1="82" x2="137.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">5</text><circle cx="94" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="180" y1="25" x2="266" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="82" x2="309.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="266" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">3</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">1</text></svg><figcaption>Reference tree · 1 root; 2 children 4,5; 3 right child 6</figcaption></figure><h2>1. BFS encoding with full child slots</h2><p>DFS codec uses subtree grammar. BFS codec follows queue of slots. Emit root, then left/right slots of every real parent in FIFO order. Missing nodes emit N but do not generate children. Full form contains 2n+1 tokens, same count as full DFS but different ordering.</p><div class="tree ser-viewer" data-viewer="bfs"><div data-tree><svg viewBox="0 0 360 225" role="img" aria-label="Binary tree diagram" style="width:100%;max-width:470px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="82" x2="51.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="94" y1="82" x2="137.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">5</text><circle cx="94" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="180" y1="25" x2="266" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="82" x2="309.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="266" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">3</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">1</text></svg></div><div class="ser-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p><div class="ser-tokens" data-tokens></div></div><div class="actions ser-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="13" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · serialize_bfs</figcaption><pre><code class="python">from collections import deque
+def serialize_bfs(root):
+    q = deque([root])
+    tokens = []
+    while q:
+        node = q.popleft()
+        if node is None:
+            tokens.append(&quot;N&quot;)
+        else:
+            tokens.append(str(node.val))
+            q.append(node.left)
+            q.append(node.right)
+    return &quot;,&quot;.join(tokens)</code></pre></figure><p>Reference stream <code>1,2,3,4,5,N,6,N,N,N,N,N,N</code>. Queue may contain None because representation explicitly needs shape, unlike standard BFS search. O(n) tokens/time and O(w) auxiliary queue (pending slots bounded by constant factor of max real level width), O(n) output. Empty root returns N.</p><h2>2. Decode by consuming pairs</h2><figure class="snippet"><figcaption>Python · deserialize_bfs</figcaption><pre><code class="python">from collections import deque
+def deserialize_bfs(data):
+    tokens = data.split(&quot;,&quot;)
+    if tokens[0] == &quot;N&quot;:
+        if len(tokens) != 1:
+            raise ValueError(&quot;extra tokens after empty tree&quot;)
+        return None
+    root = TreeNode(int(tokens[0]))
+    q = deque([root])
+    i = 1
+    while q:
+        parent = q.popleft()
+        if i + 1 &gt;= len(tokens):
+            raise ValueError(&quot;truncated child pair&quot;)
+        for attr in (&quot;left&quot;, &quot;right&quot;):
+            token = tokens[i]
+            i += 1
+            if token != &quot;N&quot;:
+                node = TreeNode(int(token))
+                setattr(parent, attr, node)
+                q.append(node)
+    if i != len(tokens):
+        raise ValueError(&quot;extra tokens&quot;)
+    return root</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Parent dequeued</th><th>Next pair</th><th>Queue after</th></tr></thead><tbody><tr><td>1</td><td>2,3</td><td>[2,3]</td></tr><tr><td>2</td><td>4,5</td><td>[3,4,5]</td></tr><tr><td>3</td><td>N,6</td><td>[4,5,6]</td></tr><tr><td>4</td><td>N,N</td><td>[5,6]</td></tr><tr><td>5</td><td>N,N</td><td>[6]</td></tr><tr><td>6</td><td>N,N</td><td>[]</td></tr></tbody></table></div><p>Decoder queue contains real parents whose child slots not yet consumed. Exactly 2 tokens per real parent. O(n) time, O(n) input tokens + O(w) queue, O(n) output. Do not enqueue null parent.</p><h2>3. Follow-up: compact BFS encoding</h2><p>Trailing N markers can be removed in BFS because omitted suffix slots are all null by protocol. Internal N must remain; [1,N,2] differs from [1,2]. Define compatible decoder explicitly; strict full decoder rejects trimmed strings.</p><figure class="snippet"><figcaption>Python · serialize_bfs_compact</figcaption><pre><code class="python">def serialize_bfs_compact(root):
+    tokens = serialize_bfs(root).split(&quot;,&quot;)
+    while len(tokens) &gt; 1 and tokens[-1] == &quot;N&quot;:
+        tokens.pop()
+    return &quot;,&quot;.join(tokens)</code></pre></figure><figure class="snippet"><figcaption>Python · deserialize_bfs_compact</figcaption><pre><code class="python">from collections import deque
+def deserialize_bfs_compact(data):
+    tokens = data.split(&quot;,&quot;)
+    if tokens[0] == &quot;N&quot;:
+        if len(tokens) != 1:
+            raise ValueError(&quot;extra tokens after empty tree&quot;)
+        return None
+    root = TreeNode(int(tokens[0]))
+    q = deque([root])
+    i = 1
+    while q and i &lt; len(tokens):
+        parent = q.popleft()
+        for attr in (&quot;left&quot;, &quot;right&quot;):
+            if i == len(tokens):
+                break
+            token = tokens[i]
+            i += 1
+            if token != &quot;N&quot;:
+                node = TreeNode(int(token))
+                setattr(parent, attr, node)
+                q.append(node)
+    if i != len(tokens):
+        raise ValueError(&quot;extra tokens&quot;)
+    return root</code></pre></figure><p>Reference compact output 1,2,3,4,5,N,6. Missing suffix inferred null. Compact format cannot tell if a stream was accidentally truncated at any valid prefix, so strict full form better when structural completeness must be checked. Both O(n) worst token/time/storage; compact version may use fewer output tokens.</p><h2>4. Try it</h2><article class="drill"><strong>Compact sequence 1,N,2. Which child is 2?</strong><details><summary>Hint</summary><p>Internal N cannot be removed.</p></details><details><summary>Answer and reasoning</summary><p>Right child of root. All omitted suffix child slots null.</p></details></article><article class="drill"><strong>Should BFS full decoder read pairs from N parents?</strong><details><summary>Hint</summary><p>A null slot has no children.</p></details><details><summary>Answer and reasoning</summary><p>No. Queue real parents only. Exactly two slots per real parent.</p></details></article><aside class="note"><strong>Interview line</strong><p>“For BFS I encode slots in queue order. Decoder processes one real parent at a time, consuming left and right tokens; if compact format is chosen, only missing trailing slots are inferred null.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · DFS decoder</a><a href="module-7.html" data-page="module-7">07 · Edge cases →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

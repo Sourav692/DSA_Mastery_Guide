@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 · Views &amp; Zigzag Traversal | Tree BFS Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree BFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree BFS Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · Views &amp; Zigzag Traversal</h1><p>Level order জানা থাকলে view এবং output-order variation শুধু selection rule বদলালেই হয়।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Right view and left view</h2><p>Right side থেকে দেখলে প্রতিটি depth-এর rightmost existing node visible। Root-এর right subtree অগত্যা deepest নয়; left subtree-এর node-ও visible হতে পারে। BFS-এ one-level batch-এর last node select করলেই right view, first node select করলে left view।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Level</th><th>Nodes left → right</th><th>Left view</th><th>Right view</th></tr></thead><tbody><tr><td>0</td><td>[1]</td><td>1</td><td>1</td></tr><tr><td>1</td><td>[2,3]</td><td>2</td><td>3</td></tr><tr><td>2</td><td>[4,5,6]</td><td>4</td><td>6</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · side_view</figcaption><pre><code class="python">from collections import deque
+def side_view(root, side=&quot;right&quot;):
+    if side not in (&quot;left&quot;, &quot;right&quot;):
+        raise ValueError(&quot;side must be left or right&quot;)
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    while q:
+        size = len(q)
+        for i in range(size):
+            node = q.popleft()
+            if (side == &quot;right&quot; and i == size - 1) or (side == &quot;left&quot; and i == 0):
+                out.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+    return out</code></pre></figure><p>Result right=[1,3,6], left=[1,2,4]. Time O(n), aux O(w), output O(h)। No extra full level list required. Counterexample: root 1, left 2 with left 4, right 3 leaf → right view [1,3,4]।</p><h3>Alternative: right-first DFS</h3><figure class="snippet"><figcaption>Python · right_view_dfs</figcaption><pre><code class="python">def right_view_dfs(root):
+    out = []
+    def dfs(node, depth):
+        if node is None:
+            return
+        if depth == len(out):
+            out.append(node.val)
+        dfs(node.right, depth + 1)
+        dfs(node.left, depth + 1)
+    dfs(root, 0)
+    return out</code></pre></figure><p>First node seen at each depth using right-first DFS is rightmost (left subtree explored later if right side missing). O(n) time, O(h) stack, O(h) output। If left view, visit left first; not just follow left pointer।</p><h2>2. Zigzag traversal</h2><p>Level 0 output left→right; level 1 right→left; level 2 left→right. Keep queue insertion order unchanged, reverse completed row on odd levels।</p><figure class="snippet"><figcaption>Python · zigzag</figcaption><pre><code class="python">from collections import deque
+def zigzag(root):
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    reverse = False
+    while q:
+        size = len(q)
+        row = []
+        for _ in range(size):
+            node = q.popleft()
+            row.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        if reverse:
+            row.reverse()
+        out.append(row)
+        reverse = not reverse
+    return out</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Level</th><th>Queue order used</th><th>Reverse?</th><th>Output</th></tr></thead><tbody><tr><td>0</td><td>[1]</td><td>No</td><td>[1]</td></tr><tr><td>1</td><td>[2,3]</td><td>Yes</td><td>[3,2]</td></tr><tr><td>2</td><td>[4,5,6]</td><td>No</td><td>[4,5,6]</td></tr></tbody></table></div><p>Time O(n): each list reversal O(level size), sum of all sizes n. Auxiliary O(w), output O(n). Avoid reversing child enqueue order randomly; this can corrupt next level order।</p><h2>3. Follow-up: only last value at a selected depth</h2><figure class="snippet"><figcaption>Python · rightmost_at_depth</figcaption><pre><code class="python">from collections import deque
+def rightmost_at_depth(root, target):
+    if root is None or target &lt; 0:
+        return None
+    q = deque([root])
+    depth = 0
+    while q:
+        size = len(q)
+        last = None
+        for _ in range(size):
+            node = q.popleft()
+            last = node.val
+            if depth &lt; target:
+                for child in (node.left, node.right):
+                    if child is not None:
+                        q.append(child)
+        if depth == target:
+            return last
+        depth += 1
+    return None</code></pre></figure><p>For target depth 1, result 3; depth 3 absent → None. Stop after selected level instead of traversing descendants. Worst O(n), O(w).</p><h2>4. Try it</h2><article class="drill"><strong>Right subtree is shallow, left subtree goes deeper. Right view ignores left subtree?</strong><details><summary>Hint</summary><p>Think per depth, not root side.</p></details><details><summary>Answer and reasoning</summary><p>No. Rightmost existing node at that depth can come from left subtree.</p></details></article><article class="drill"><strong>Odd-level reversal costs O(n²)?</strong><details><summary>Hint</summary><p>Sum of level sizes.</p></details><details><summary>Answer and reasoning</summary><p>No, each node belongs to one level. Total reversal O(n).</p></details></article><aside class="note"><strong>Interview line</strong><p>“I preserve left-to-right discovery order. I choose the first/last index of each fixed-size level, or reverse the output row if the required order alternates.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html" data-page="module-4">← 04 · Level boundaries</a><a href="module-6.html" data-page="module-6">06 · Shortest paths →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

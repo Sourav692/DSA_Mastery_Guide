@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bounded Bellman-Ford | DSA Mastery Guide</title>
+<meta name="description" content="Bounded Bellman-Ford in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html" aria-current="page">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html" aria-current="page">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Bounded Bellman-Ford</h1><p>K stops মানে সর্বোচ্চ K+1 flights। Round i-এর array-তে সর্বোচ্চ i flights নিয়ে পৌঁছানোর cheapest cost রাখো। প্রতিটি round আগের array থেকে read করে copy-তে write করে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Round i-তে নতুন candidate-এর prefix সর্বোচ্চ i−1 flights ব্যবহার করে। একই round-এর result আবার read করলে একটি pass-এ একাধিক edge chain হয়ে flight limit ভাঙে। আগের array copy করলে fewer-flight route-ও থাকে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bounded Bellman-Ford dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start at 0</th><td role="cell">0→1 costs 3, 1→2 costs 3, 0→2 costs 10</td><td role="cell">[0, ∞, ∞]</td></tr><tr role="row"><th scope="row" role="rowheader">After 1 flight</th><td role="cell">Read from initial array</td><td role="cell">[0, 3, 10]</td></tr><tr role="row"><th scope="row" role="rowheader">After 2 flights</th><td role="cell">Read [0, 3, 10]</td><td role="cell">[0, 3, 6]</td></tr><tr role="row"><th scope="row" role="rowheader">Check stop budget</th><td role="cell">K = 0 permits 1 flight; K = 1 permits 2</td><td role="cell">Answers 10 and 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from math import inf
+
+
+def cheapest_price(n, flights, source, destination, k):
+    previous = [inf] * n
+    previous[source] = 0
+    for _ in range(k + 1):
+        current = previous.copy()
+        for u, v, price in flights:
+            current[v] = min(current[v], previous[u] + price)
+        if current == previous:
+            break
+        previous = current
+    return -1 if previous[destination] == inf else previous[destination]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>flights = [(0, 1, 3), (1, 2, 3), (0, 2, 10)]
+assert cheapest_price(3, flights, 0, 2, 0) == 10
+assert cheapest_price(3, flights, 0, 2, 1) == 6
+assert cheapest_price(3, list(reversed(flights)), 0, 2, 1) == 6
+assert cheapest_price(3, [(0, 1, 3)], 0, 2, 4) == -1
+assert cheapest_price(3, [], 0, 0, 0) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O((K + 1)(V + E)) সময় এবং O(V) auxiliary space। Flight list input হিসেবে ধরা হয়েছে। Dijkstra variant-এ state-এ flights used রাখতে হয়।</p>
+<h2>Practice</h2>
+<details><summary>K = 2 হলে কত relaxation round চালাবে?</summary><p>তিনটি। দুটি intermediate stop-এর flight sequence-এ তিনটি edge থাকে।</p></details><details><summary>City X-এ cheap route বেশি flights নিয়ে এসেছে। Costlier arrival বাদ দেওয়া যাবে?</summary><p>সবসময় নয়। Costlier route-এর হাতে বেশি flights বাকি থাকলে সেটিই destination-এ পৌঁছাতে পারে।</p></details>
+<h3>Trace all flight budgets</h3>
+<p>প্রতিটি relaxation round-এর পর destination cost return list-এ রাখো।</p>
+<details><summary>Expected result and hint</summary><p>0→1 cost 3, 1→2 cost 3, 0→2 cost 10-এর প্রথম দুই round [10, 6]। Round count ধরে result চাইলে early break সরিয়ে দাও অথবা remaining entries একই cost দিয়ে পূরণ করো।</p></details>
+<p><a href="Notebooks/Module_03_Bounded_Bellman_Ford.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" aria-label="Cheapest Flights Within K Stops (LC 787)">Cheapest Flights (LC 787)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

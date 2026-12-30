@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimax Dijkstra | DSA Mastery Guide</title>
+<meta name="description" content="Minimax Dijkstra in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html" aria-current="page">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html" aria-current="page">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Minimax Dijkstra</h1><p>একটি path swim করা যায় যখন water level path-এর সব cell height-এর সমান বা বেশি। তাই path cost হলো সর্বোচ্চ cell height। নিচু maximum-এর পথ বাছো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Relaxation-এ cost যোগ না করে max(current level, neighbor height) নাও। Extend করলে cost কমে না, তাই heap-এর current-best pop final। Destination pop হলেই stop করো। Start cell-এর height initial cost।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimax Dijkstra dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [[0, 5], [2, 3]]</th><td role="cell">Initial level 0</td><td role="cell">Heap [(0,0,0)]</td></tr><tr role="row"><th scope="row" role="rowheader">Expand (0,0)</th><td role="cell">Levels 2 and 5</td><td role="cell">Bottom-left comes first</td></tr><tr role="row"><th scope="row" role="rowheader">Expand (1,0)</th><td role="cell">Destination candidate max(2,3) = 3</td><td role="cell">Heap has levels 3 and 5</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (1,1)</th><td role="cell">Level 3</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+from math import inf
+
+
+def swim_in_water(grid):
+    rows, cols = len(grid), len(grid[0])
+    best = [[inf] * cols for _ in range(rows)]
+    best[0][0] = grid[0][0]
+    heap = [(best[0][0], 0, 0)]
+    while heap:
+        level, r, c = heappop(heap)
+        if level != best[r][c]:
+            continue
+        if (r, c) == (rows - 1, cols - 1):
+            return level
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+                candidate = max(level, grid[nr][nc])
+                if candidate &lt; best[nr][nc]:
+                    best[nr][nc] = candidate
+                    heappush(heap, (candidate, nr, nc))</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert swim_in_water([[0, 5], [2, 3]]) == 3
+assert swim_in_water([[7]]) == 7
+assert swim_in_water([[8, 1], [2, 3]]) == 8
+assert swim_in_water([[0, 4, 9], [1, 3, 2]]) == 3</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>চার-neighbor R × C grid-এ O(RC log(RC + 1)) সময় ও O(RC) space। এটিকে threshold connectivity হিসেবেও দেখা যায়। Level T fix করে কেবল height ≤ T cell traverse করো।</p>
+<h2>Practice</h2>
+<details><summary>Path heights 0, 6, 2, 3। Minimum water level কত?</summary><p>6। Path-এ height 6 পার হতে হবে।</p></details><details><summary>Threshold 6-এ reachable হলে threshold 7-এ কী হবে?</summary><p>Reachable থাকবে। Height limit বাড়লে কোনো আগের cell বাদ যায় না।</p></details>
+<h3>Search for the water threshold</h3>
+<p>Binary search plus reachability দিয়ে minimum water level বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[[0, 5], [2, 3]] থেকে 3। Lower bound দুই endpoint-এর maximum। Upper bound grid-এর maximum।</p></details>
+<p><a href="Notebooks/Module_02_Minimax_Dijkstra.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150">Swim in Rising Water (LC 778)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

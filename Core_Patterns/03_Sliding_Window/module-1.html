@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy and Sell Stock | DSA Mastery Guide</title>
+<meta name="description" content="Buy and Sell Stock in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Buy and Sell Stock</h1><p>প্রতিটি দিনকে sell day ধরে আগের দিনের সবচেয়ে কম price থেকে profit বের করো। যে দিন নতুন minimum আসে, সেটি পরের দিনের সম্ভাব্য buy day।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Day i-তে profit check-এর আগে min_price হলো days 0..i−1-এর minimum। আজকের price দিয়ে profit দেখে তারপর min_price update করো। সব opportunities loss হলে result 0 থাকে।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Buy and Sell Stock dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [7,1,5,3,6,4]</th><td role="cell">Buy candidate price 7</td><td role="cell">Profit 0</td></tr><tr role="row"><th scope="row" role="rowheader">Day 1, price 1</th><td role="cell">Profit against 7 is -6</td><td role="cell">Record minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Day 2, price 5</th><td role="cell">Profit 4</td><td role="cell">Best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Day 4, price 6</th><td role="cell">Profit 5 against minimum 1</td><td role="cell">Best 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_profit(prices):
+    cheapest = float(&quot;inf&quot;)
+    best = 0
+    for price in prices:
+        best = max(best, price - cheapest)
+        cheapest = min(cheapest, price)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_profit([7, 1, 5, 3, 6, 4]) == 5
+assert max_profit([7, 6, 4, 3, 1]) == 0
+assert max_profit([4]) == 0
+assert max_profit([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। একবার buy করে তার পরের যেকোনো দিনে একবার sell করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>Global min আর global max-এর difference দিলেই চলে?</summary><p>Max day আগে ঘটতে পারে। [9,1,5]-এর answer 4, global range 8।</p></details>
+<h3>Return buy and sell days</h3>
+<p>Positive profit পেলে earliest detected maximum pair-এর indices দাও, profit না হলে None।</p>
+<details><summary>Expected result and hint</summary><p>[7,1,5,3,6,4] → (1,4)। Minimum update করার সময় min_day-ও save করো।</p></details>
+<p><a href="Notebooks/Module_01_Buy_and_Sell_Stock.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock (LC 121)">Buy and Sell Stock (LC 121)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

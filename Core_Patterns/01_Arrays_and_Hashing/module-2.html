@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Anagram | DSA Mastery Guide</title>
+<meta name="description" content="Valid Anagram in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html" aria-current="page">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html" aria-current="page">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Valid Anagram</h1><p>একই letters একই সংখ্যায় থাকলে দুটি string anagram। Character order বাদ দিয়ে frequency compare করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম string count বাড়ায়। দ্বিতীয় string-এর প্রতিটি character তার available count থেকে একটি নেয়। Length একই থাকলে একটি count negative হওয়া মানেই impossible, আর পুরো scan pass করলে সব remaining count zero।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Anagram dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Count aab</th><td role="cell">a: 2, b: 1</td><td role="cell">Three letters available</td></tr><tr role="row"><th scope="row" role="rowheader">Read a then b</th><td role="cell">a: 1, b: 0</td><td role="cell">One a remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read b</th><td role="cell">b had zero remaining</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def is_anagram(first, second):
+    if len(first) != len(second):
+        return False
+    remaining = Counter(first)
+    for ch in second:
+        if remaining[ch] == 0:
+            return False
+        remaining[ch] -= 1
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_anagram(&quot;aab&quot;, &quot;aba&quot;)
+assert not is_anagram(&quot;aab&quot;, &quot;abb&quot;)
+assert not is_anagram(&quot;a&quot;, &quot;aa&quot;)
+assert is_anagram(&quot;&quot;, &quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n + m) সময় এবং O(u) auxiliary space, যেখানে u প্রথম string-এর distinct characters। Fixed alphabet হলে array counters ব্যবহার করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>দুই string-এর distinct character set সমান হলেই কি anagram?</summary><p>না। aab ও abb-এর set একই, কিন্তু a আর b-এর frequency আলাদা।</p></details>
+<h3>Compare 26 counters</h3>
+<p>শুধু a-z input ধরে Counter-এর বদলে fixed length array ব্যবহার করো।</p>
+<details><summary>Expected result and hint</summary><p>listen ও silent → True, aab ও abb → False। Index হিসেবে ord(ch) - ord(&#x27;a&#x27;) ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_02_Valid_Anagram.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150">Valid Anagram (LC 242)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

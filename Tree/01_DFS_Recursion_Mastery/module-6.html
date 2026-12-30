@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Path Tracking &amp; Backtracking | Tree DFS Mastery · Modules 1–8 Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree DFS Mastery · Modules 1–8">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree DFS Mastery · Modules 1–8</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Path Tracking &amp; Backtracking</h1><p>Shared mutable state কখন update, copy এবং undo করতে হবে সেটা master করো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Backtracking = choose → explore → undo</h2><p>একটি root-to-leaf path build করতে node value append করো। Child traversal শেষ হলে pop করে parent-এর path restore করো; sibling যেন আগের branch-এর node না পায়।</p><figure class="snippet"><figcaption>Python · all_paths</figcaption><pre><code class="python">def all_paths(root):
+    result = []
+    path = []
+    def dfs(node):
+        if node is None:
+            return
+        path.append(node.val)
+        if node.left is None and node.right is None:
+            result.append(path.copy())
+        else:
+            dfs(node.left)
+            dfs(node.right)
+        path.pop()
+    dfs(root)
+    return result</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Event</th><th>path after event</th><th>result so far</th></tr></thead><tbody><tr><td>append 1</td><td>[1]</td><td>[]</td></tr><tr><td>append 2</td><td>[1,2]</td><td>[]</td></tr><tr><td>append 4</td><td>[1,2,4]</td><td>[[1,2,4]]</td></tr><tr><td>pop 4</td><td>[1,2]</td><td>unchanged</td></tr><tr><td>append 5</td><td>[1,2,5]</td><td>two paths</td></tr><tr><td>pop 5; pop 2</td><td>[1]</td><td>two paths</td></tr><tr><td>append 3; append 6</td><td>[1,3,6]</td><td>three paths</td></tr><tr><td>pop 6; pop 3; pop 1</td><td>[]</td><td>[[1,2,4],[1,2,5],[1,3,6]]</td></tr></tbody></table></div><aside class="note"><strong>Invariant</strong><p>dfs(node) enter করার আগে path contains ancestors only. Append current; after returning, path ঠিক আগের অবস্থায় ফিরবে।</p></aside><p>Time O(n+S), S = total number of values copied into all output paths; auxiliary O(h), output O(S)। Worst-case S can be O(n²) in a comb-shaped tree।</p><h2>2. Two classic bugs</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Bug</th><th>Why</th><th>Fix</th></tr></thead><tbody><tr><td>result.append(path)</td><td>সব entries একই mutable list reference</td><td>append(path.copy())</td></tr><tr><td>No path.pop()</td><td>Sibling receives previous branch data</td><td>Undo once after each append</td></tr><tr><td>Return at leaf before pop</td><td>Leaf corrupts next sibling path</td><td>Pop before return or avoid early return</td></tr></tbody></table></div><h3>Alternative: immutable branch copy</h3><figure class="snippet"><figcaption>Python · all_paths_copy</figcaption><pre><code class="python">def all_paths_copy(root):
+    result = []
+    def dfs(node, path):
+        if node is None:
+            return
+        current = path + [node.val]
+        if node.left is None and node.right is None:
+            result.append(current)
+        else:
+            dfs(node.left, current)
+            dfs(node.right, current)
+    dfs(root, [])
+    return result</code></pre></figure><p>এখানে shared mutable state নেই; undo দরকার নেই। কিন্তু প্রতিটি step path copy করে: time O(sum of visited node depths + n), worst O(nh); active copies can total O(h²), output O(S)। Append/pop অধিক memory-efficient।</p><h2>3. Path Sum II: Return all matching paths</h2><figure class="snippet"><figcaption>Python · matching_paths</figcaption><pre><code class="python">def matching_paths(root, target):
+    paths, current = [], []
+    def dfs(node, remaining):
+        if node is None:
+            return
+        current.append(node.val)
+        remaining -= node.val
+        if node.left is None and node.right is None:
+            if remaining == 0:
+                paths.append(current.copy())
+        else:
+            dfs(node.left, remaining)
+            dfs(node.right, remaining)
+        current.pop()
+    dfs(root, target)
+    return paths</code></pre></figure><p>Target 8 → [[1,2,5]], target 10 → [[1,3,6]]। Boolean version short-circuit পারে, all paths version পারে না। O(n+S) time, O(h) auxiliary, O(S) result।</p><h2>4. Follow-up: Start anywhere, end at any descendant</h2><p>Root-to-leaf constraint সরিয়ে যেকোনো downward path চাই। Current root-to-node prefix sums count করে prefix difference target কি না বের করা যায়। Backtracking এখানে শুধু list নয়; frequency map-ও undo করতে হয়।</p><figure class="snippet"><figcaption>Python · path_sum_count</figcaption><pre><code class="python">def path_sum_count(root, target):
+    frequencies = {0: 1}
+    def dfs(node, running):
+        if node is None:
+            return 0
+        running += node.val
+        count = frequencies.get(running - target, 0)
+        frequencies[running] = frequencies.get(running, 0) + 1
+        count += dfs(node.left, running)
+        count += dfs(node.right, running)
+        frequencies[running] -= 1
+        if frequencies[running] == 0:
+            del frequencies[running]
+        return count
+    return dfs(root, 0)</code></pre></figure><p>Reference tree target=5 → [5] একমাত্র valid path। [2,3] sibling nodes, তাই path নয়। Target=7 → paths [1,2,4] and [2,5] → 2। Map শুধু current ancestors-এর prefix ধরে, siblings-এর নয়। Expected O(n) time with hash map, O(h) auxiliary।</p><h2>5. Check yourself</h2><article class="drill"><strong>result-এ তিনটি empty list কেন দেখা যাচ্ছে?</strong><details><summary>Hint</summary><p>Same reference?</p></details><details><summary>Answer ও reasoning</summary><p>path.copy() না করে path append করেছ; শেষে shared path empty হয়েছে।</p></details></article><article class="drill"><strong>Prefix map থেকে count undo না করলে কী হবে?</strong><details><summary>Hint</summary><p>Sibling কি ancestor?</p></details><details><summary>Answer ও reasoning</summary><p>না। Previous branch-এর prefix ভুল করে current path-এর valid prefix হিসেবে গণ্য হবে।</p></details></article><aside class="note"><strong>Interview line</strong><p>“My state represents the current root-to-node path. I add the current choice before recursion, capture a copy at valid endpoints, and undo the choice before returning.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · State direction</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

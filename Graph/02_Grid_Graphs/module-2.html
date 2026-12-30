@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-source BFS | DSA Mastery Guide</title>
+<meta name="description" content="Multi-source BFS in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html" aria-current="page">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html" aria-current="page">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Multi-source BFS</h1><p>সব gate বা rotten orange-কে distance 0 দিয়ে একই queue-তে ঢোকাও। Walls and Gates-এ প্রথম arrival-এর distance room-এ লেখো। Rotting Oranges-এ last arrival-এর minute রাখো এবং queue খালি হওয়ার পর fresh orange আছে কি না দেখো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Queue-তে distance nondecreasing। Unit edge-এ first discovery-ই nearest source থেকে minimum distance। Gate বা orange পৌঁছানোর সাথে সাথে grid-এ লিখলে আরেক source একই cell আবার enqueue করে না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Multi-source BFS dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Rooms [0, INF, INF, INF, 0]</th><td role="cell">Queue starts with columns 0 and 4</td><td role="cell">Distance 0</td></tr><tr role="row"><th scope="row" role="rowheader">Expand both gates</th><td role="cell">Columns 1 and 3 enter queue</td><td role="cell">Distance 1</td></tr><tr role="row"><th scope="row" role="rowheader">Expand columns 1 and 3</th><td role="cell">Column 2 enters queue once</td><td role="cell">Distance 2</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">[0, 1, 2, 1, 0]</td><td role="cell">Each room takes its nearest gate</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+INF = 2**31 - 1
+
+
+def grid_bfs(grid, source_value, target_value, replacement):
+    &quot;&quot;&quot;Yield arrival distances while replacing newly reached target cells.&quot;&quot;&quot;
+    if not grid or not grid[0]:
+        return
+    rows, cols = len(grid), len(grid[0])
+    queue = deque((r, c, 0) for r in range(rows) for c in range(cols)
+                  if grid[r][c] == source_value)
+    while queue:
+        r, c, distance = queue.popleft()
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and grid[nr][nc] == target_value:
+                arrival = distance + 1
+                grid[nr][nc] = replacement(arrival)
+                queue.append((nr, nc, arrival))
+                yield arrival
+
+
+def walls_and_gates(grid):
+    for _ in grid_bfs(grid, source_value=0, target_value=INF,
+                      replacement=lambda distance: distance):
+        pass
+
+
+def oranges_rotting(grid):
+    elapsed = max(grid_bfs(grid, source_value=2, target_value=1,
+                           replacement=lambda distance: 2), default=0)
+    return -1 if any(1 in row for row in grid) else elapsed</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>rooms = [[0, INF, INF, INF, 0], [-1, -1, -1, -1, -1], [INF] * 5]
+walls_and_gates(rooms)
+assert rooms == [[0, 1, 2, 1, 0], [-1] * 5, [INF] * 5]
+assert oranges_rotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]]) == 4
+assert oranges_rotting([[2, 0, 1]]) == -1
+assert oranges_rotting([[0, 2]]) == 0
+assert oranges_rotting([[1]]) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>দুই implementation-ই O(RC) সময় ও O(RC) queue space নেয় এবং input grid বদলায়। Walls and Gates-এ empty room-এর value INF, gate 0 এবং wall −1। Rotting Oranges-এ 0 empty, 1 fresh, 2 rotten।</p>
+<h2>Practice</h2>
+<details><summary>[2, 1, 1, 1, 2] পুরো rotten হতে কত সময়?</summary><p>দুই মিনিট। দুই প্রান্ত থেকে একই minute-এ spread শুরু হয়।</p></details><details><summary>Gate না থাকলে Walls and Gates কী বদলাবে?</summary><p>কিছুই বদলাবে না। Initial queue empty, তাই সব empty room INF থাকে।</p></details>
+<h3>Spread time per cell</h3>
+<p>প্রতিটি orange cell কখন rotten হয়েছে তার minute matrix return করো। Empty এবং unreachable cell-এর জন্য −1 রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[[2, 1, 1], [0, 0, 1]] থেকে [[0, 1, 2], [-1, -1, 3]]। Queue seed করার সময় rotten cells-এর সময় 0। Fresh cell প্রথম enqueue হলে parent minute + 1 লেখো।</p></details>
+<p><a href="Notebooks/Module_02_Multi_source_BFS.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150">Walls and Gates (LC 286)</a>, <a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150">Rotting Oranges (LC 994)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

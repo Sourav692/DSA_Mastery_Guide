@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Parentheses | DSA Mastery Guide</title>
+<meta name="description" content="Valid Parentheses in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Valid Parentheses</h1><p>Closing token-কে সবচেয়ে সাম্প্রতিক unmatched opening token বন্ধ করতে হবে। Stack-এর top-এ সেই opening token থাকে।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি step-এর পর stack-এ এখনো close হয়নি এমন openings আছে, input order-এ। Closer এলে empty stack বা wrong type হলে invalid। Scan শেষে stack-ও empty চাই।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Parentheses dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read ([</th><td role="cell">Push ( then [</td><td role="cell">Two open brackets</td></tr><tr role="row"><th scope="row" role="rowheader">Read ]</th><td role="cell">Matches latest opening [</td><td role="cell">Only ( remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read )</th><td role="cell">Matches (</td><td role="cell">Stack empty; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_valid_parentheses(text):
+    matching = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    stack = []
+    for ch in text:
+        if ch in matching:
+            if not stack or stack.pop() != matching[ch]:
+                return False
+        else:
+            stack.append(ch)
+    return not stack</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_valid_parentheses(&quot;([]{})&quot;)
+assert not is_valid_parentheses(&quot;([)]&quot;)
+assert not is_valid_parentheses(&quot;]&quot;)
+assert not is_valid_parentheses(&quot;((&quot;)
+assert is_valid_parentheses(&quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) worst-case stack space। Input-এ শুধু bracket characters ধরা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>([)]-এ সব bracket counts balanced। কোথায় fail?</summary><p>প্রথম )-তেই। Stack top [ কিন্তু )-এর জন্য ( দরকার।</p></details>
+<h3>Return the first bad index</h3>
+<p>Wrong closer বা empty stack-এ closer এলে তার index return করো। End-এ unmatched openings থাকলে earliest opening-এর index দাও।</p>
+<details><summary>Expected result and hint</summary><p>([)] → 2। Stack-এ (opening,index) pair রাখো।</p></details>
+<p><a href="Notebooks/Module_01_Valid_Parentheses.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/validate-parentheses/question?list=neetcode150">Valid Parentheses (LC 20)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

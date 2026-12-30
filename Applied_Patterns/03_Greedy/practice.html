@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Maximum Subarray</h2><details><summary>Ending sum negative হলে extend করার বদলে restart কেন?</summary><p>Negative prefix current sum কমায়। Current element থেকে শুরু করলে ending sum বেশি হবে।</p></details><details><summary>Return the winning boundaries</summary><p>Maximum sum-এর সঙ্গে inclusive start ও end দাও। [-2,1,-3,4,-1,2,1] → (6,3,6)। Restart-এর সময় candidate start বদলাও, best improve করলে endpoints save করো।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Jump Game</h2><details><summary>nums[i] = 0 দেখলেই fail?</summary><p>না। আগের কোনো index থেকে zero-কে overjump করা যেতে পারে। [2,0,0]-এ last index reachable।</p></details><details><summary>Return the reachable end</summary><p>Boolean-এর বদলে last reachable index ফেরাও। [3,2,1,0,4] → 3। Scan শেষ হওয়ার আগে farthest-কে len(nums)−1-এ cap করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Jump Game II</h2><details><summary>i=end হওয়ার আগে jump count বাড়ালে কী সমস্যা?</summary><p>Current layer-এর remaining indices থেকে আরও বেশি reach পাওয়া যেতে পারে। Range সম্পূর্ণ scan করলেই next frontier final।</p></details><details><summary>Cross-check with queue BFS</summary><p>প্রতিটি reachable index-কে node বানিয়ে ছোট input-এর জন্য shortest jump count বের করো। [2,3,1,1,4] → 2। Initial queue-তে (index 0, distance 0) রাখো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Gas Station</h2><details><summary>Total gas ≥ total cost হলে যে কোনো station থেকে শুরু করা যাবে?</summary><p>না। Total শুধু কোনো valid start-এর existence দেয়। Candidate-এর প্রতিটি prefix tank nonnegative থাকতে হবে।</p></details><details><summary>List every feasible starting station</summary><p>ছোট input-এর জন্য প্রতিটি starting station simulate করো। gas [2,2], cost [1,1] → [0,1]। Modulo দিয়ে wrap করো এবং n edges-এর মাঝখানে tank negative হলে reject করো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Hand of Straights</h2><details><summary>Smallest card 2 দুইবার আছে। একটিকে 1 দিয়ে শুরু করা group-এ রাখতে পারি?</summary><p>না। Smallest remaining card 2 হলে আর 1 নেই। দুটি group-ই 2 দিয়ে শুরু করবে।</p></details><details><summary>Return the groups</summary><p>True হলে explicit groups ফেরাও, impossible হলে None। [1,2,2,3,3,4], group size 3 → [[1,2,3],[2,3,4]]। একটি forced batch complete হলে copies সংখ্যক group append করো।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Triplets</h2><details><summary>Target-এর একটা coordinate match করলেও triplet reject হবে কখন?</summary><p>যদি অন্য coordinate target ছাড়ায়। Maximum merge overshoot ফিরিয়ে আনতে পারে না।</p></details><details><summary>Return witness indices</summary><p>False-এর বদলে None, possible হলে সর্বোচ্চ তিনটি distinct triplet indices দাও। [[2,5,3],[1,7,5]], target [2,7,5] → [0,1]। প্রতি coordinate প্রথম match করা compatible triplet-এর index save করো।</p></details><p><a href="module-6.html">Review the lesson</a></p></section><section class="practice-group"><h2>Partition Labels</h2><details><summary>Last occurrence map-এ e দেখার পর end=8। Index 8-এ cut নিশ্চিত?</summary><p>না। Current segment-এর c যদি index 9-এ আবার আসে, end 9 হয়ে যাবে।</p></details><details><summary>Return actual segments</summary><p>Lengths-এর বদলে substrings ফেরাও। abac → [aba,c]। i=end হলে text[start:end+1] append করো।</p></details><p><a href="module-7.html">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Parenthesis String</h2><details><summary>hi negative হলে পরের * দিয়ে ঠিক করা যায়?</summary><p>না। Prefix-এ already too many closes। পরের character ওই prefix-এর order বদলাবে না।</p></details><details><summary>Enumerate short assignments to verify</summary><p>ছোট input-এ প্রতিটি *-কে (, ) বা empty করে brute-force checker লেখো। (*))-এর জন্য * কে ( করলে valid। Prefix balance negative হলেই assignment reject করো।</p></details><p><a href="module-8.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

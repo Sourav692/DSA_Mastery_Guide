@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 · DFS Deserialization | Tree Serialization &amp; Reconstruction Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree Serialization &amp; Reconstruction Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree Serialization &amp; Reconstruction Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · DFS Deserialization</h1><p>Recursive cursor, strict token consumption ও explicit slot stack।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 225" role="img" aria-label="Binary tree diagram" style="width:100%;max-width:470px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="82" x2="51.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="94" y1="82" x2="137.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">5</text><circle cx="94" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="180" y1="25" x2="266" y2="82" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="82" x2="309.0" y2="139" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="139" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="144" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="266" cy="82" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="87" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">3</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">1</text></svg><figcaption>Reference tree · 1 root; 2 children 4,5; 3 right child 6</figcaption></figure><h2>1. Parser contract</h2><p>deserialize input stream using cursor. build() consumes encoding of exactly one subtree; if current token N return None immediately. Otherwise create node and parse exactly two subtrees (left then right). Caller gets root; cursor moved past subtree. Unlike preorder+inorder reconstruction, null markers directly determine children; no map needed.</p><div class="tree ser-viewer" data-viewer="decode"><div data-tree><svg viewBox="0 0 360 225" role="img" aria-label="Binary tree diagram" style="width:100%;max-width:470px;display:block;margin:auto"><text x="180" y="100" text-anchor="middle" fill="#526b62">Empty tree</text></svg></div><div class="ser-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p><div class="ser-tokens" data-tokens></div></div><div class="actions ser-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="13" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · deserialize_dfs</figcaption><pre><code class="python">def deserialize_dfs(data):
+    tokens = data.split(&quot;,&quot;)
+    i = 0
+    def build():
+        nonlocal i
+        if i &gt;= len(tokens):
+            raise ValueError(&quot;truncated tree&quot;)
+        token = tokens[i]
+        i += 1
+        if token == &quot;N&quot;:
+            return None
+        node = TreeNode(int(token))
+        node.left = build()
+        node.right = build()
+        return node
+    root = build()
+    if i != len(tokens):
+        raise ValueError(&quot;extra tokens&quot;)
+    return root</code></pre></figure><p>int(token) rejects invalid integer tokens; whitespace/sign variants accepted by Python int, canonical encoder produces ordinary decimal strings. Empty string is invalid; N is valid empty. Time O(n) tokens, O(n) split tokens + O(h) recursive stack, O(n) output nodes (bounded integer size). Cursor advances once per token.</p><h2>2. Hand trace of subtree parser</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Start index</th><th>Token</th><th>Action</th><th>New index when subtree complete</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>create root; parse left then right</td><td>13</td></tr><tr><td>1</td><td>2</td><td>create left subtree</td><td>8</td></tr><tr><td>2</td><td>4</td><td>create leaf; two Ns</td><td>5</td></tr><tr><td>5</td><td>5</td><td>create leaf; two Ns</td><td>8</td></tr><tr><td>8</td><td>3</td><td>create right subtree</td><td>13</td></tr><tr><td>9</td><td>N</td><td>left child of 3 is None</td><td>10</td></tr><tr><td>10</td><td>6</td><td>create right child; two Ns</td><td>13</td></tr></tbody></table></div><aside class="note"><strong>Failure handling</strong><p>Truncated 1,N triggers missing right slot. 1,N,N,2 has unused tokens. Invalid 1,X,N cannot parse integer. Reject rather than silently returning partial tree. Interview valid-data assumptions may allow simpler code; production input validation is additional.</p></aside><h2>3. Iterative decoder: replace recursion with pending slots</h2><figure class="snippet"><figcaption>Python · deserialize_dfs_iterative</figcaption><pre><code class="python">def deserialize_dfs_iterative(data):
+    holder = TreeNode(0)
+    slots = [(holder, &quot;left&quot;)]
+    for token in data.split(&quot;,&quot;):
+        if not slots:
+            raise ValueError(&quot;extra tokens&quot;)
+        parent, attr = slots.pop()
+        if token == &quot;N&quot;:
+            setattr(parent, attr, None)
+        else:
+            node = TreeNode(int(token))
+            setattr(parent, attr, node)
+            slots.append((node, &quot;right&quot;))
+            slots.append((node, &quot;left&quot;))
+    if slots:
+        raise ValueError(&quot;truncated tree&quot;)
+    return holder.left</code></pre></figure><p>Invariant: stack of unfilled child slots, top is next preorder slot. Dummy holder allows root assignment using same parent/attribute interface. Real token fills one slot and creates two; N fills one with no new slots. O(n) time, O(h+1) pending stack and O(n) split/output. Avoids recursion limit; no need to change sys.setrecursionlimit.</p><h2>4. Structural equivalence</h2><figure class="snippet"><figcaption>Python · same_tree</figcaption><pre><code class="python">def same_tree(a, b):
+    if a is None or b is None:
+        return a is b
+    return (a.val == b.val and same_tree(a.left, b.left)
+            and same_tree(a.right, b.right))</code></pre></figure><p>Check decode(encode(root)) is structurally equal, not the same Python object. O(n) time, O(h) stack. For very deep tree test via iterative encoding equality rather than recursive compare.</p><article class="drill"><strong>Why not return None if cursor reaches end?</strong><details><summary>Hint</summary><p>End may mean malformed stream.</p></details><details><summary>Answer and reasoning</summary><p>Only N represents empty child. Unexpected end must be rejected (under strict protocol).</p></details></article><article class="drill"><strong>Input 1,N,2,N,N gives which shape?</strong><details><summary>Hint</summary><p>First child token N.</p></details><details><summary>Answer and reasoning</summary><p>Root 1 with right child 2. Left absent.</p></details></article><aside class="note"><strong>Interview line</strong><p>“My parser consumes exactly one subtree. N returns None, otherwise a value creates a node whose left and right encodings immediately follow. I verify that the entire stream was consumed.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html" data-page="module-4">← 04 · DFS encoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greedy · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Greedy · All lessons in the Applied Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Maximum Subarray</a>
+<a href="#module-2">02 · Jump Game</a>
+<a href="#module-3">03 · Jump Game II</a>
+<a href="#module-4">04 · Gas Station</a>
+<a href="#module-5">05 · Hand of Straights</a>
+<a href="#module-6">06 · Merge Triplets</a>
+<a href="#module-7">07 · Partition Labels</a>
+<a href="#module-8">08 · Balance Range</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Maximum Subarray</a>
+<a href="#module-2">02 · Jump Game</a>
+<a href="#module-3">03 · Jump Game II</a>
+<a href="#module-4">04 · Gas Station</a>
+<a href="#module-5">05 · Hand of Straights</a>
+<a href="#module-6">06 · Merge Triplets</a>
+<a href="#module-7">07 · Partition Labels</a>
+<a href="#module-8">08 · Balance Range</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Greedy</h1><p>প্রতিটি local choice-এর পক্ষে invariant লেখো। Prefix reset, reachable frontier, forced grouping আর balance range trace করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Maximum Subarray</a></th><td role="cell"><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150">Maximum Subarray (LC 53)</a></td><td role="cell"><a href="Notebooks/Module_01_Maximum_Subarray.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Jump Game</a></th><td role="cell"><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150">Jump Game (LC 55)</a></td><td role="cell"><a href="Notebooks/Module_02_Jump_Game.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Jump Game II</a></th><td role="cell"><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150">Jump Game II (LC 45)</a></td><td role="cell"><a href="Notebooks/Module_03_Jump_Game_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Gas Station</a></th><td role="cell"><a href="https://neetcode.io/problems/gas-station/question?list=neetcode150">Gas Station (LC 134)</a></td><td role="cell"><a href="Notebooks/Module_04_Gas_Station.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Hand of Straights</a></th><td role="cell"><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150">Hand of Straights (LC 846)</a></td><td role="cell"><a href="Notebooks/Module_05_Hand_of_Straights.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Merge Triplets</a></th><td role="cell"><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" aria-label="Merge Triplets to Form Target Triplet (LC 1899)">Merge Triplets (LC 1899)</a></td><td role="cell"><a href="Notebooks/Module_06_Merge_Triplets.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Partition Labels</a></th><td role="cell"><a href="https://neetcode.io/problems/partition-labels/question?list=neetcode150">Partition Labels (LC 763)</a></td><td role="cell"><a href="Notebooks/Module_07_Partition_Labels.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Balance Range</a></th><td role="cell"><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150">Valid Parenthesis String (LC 678)</a></td><td role="cell"><a href="Notebooks/Module_08_Valid_Parenthesis_String.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../03-greedy.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Maximum Subarray</h2><p>প্রতিটি index-এ শেষ হওয়া best nonempty subarray হয় শুধু current value, নয়তো আগের best ending subarray-এর সঙ্গে current value। Kadane এই দুটির maximum রাখে।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>ending হলো current index-এ শেষ হওয়া সর্বোচ্চ sum। best হলো scan করা prefix-এর যেকোনো nonempty subarray-এর maximum। nums[0] দিয়ে initialize করলে all-negative input-এ ভুল করে zero আসবে না।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Maximum Subarray dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read -2 then 1</th><td role="cell">Restart at 1</td><td role="cell">Ending 1, best 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read -3 then 4</th><td role="cell">Ending drops to -2, then restarts at 4</td><td role="cell">Best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Read -1,2,1</th><td role="cell">Extend to sums 3,5,6</td><td role="cell">Best 6</td></tr><tr role="row"><th scope="row" role="rowheader">Read -5,4</th><td role="cell">Ending 1 then 5</td><td role="cell">Best stays 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_subarray(nums):
+    ending = best = nums[0]
+    for i in range(1, len(nums)):
+        value = nums[i]
+        ending = max(value, ending + value)
+        best = max(best, ending)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_subarray([-2, 1, -3, 4, -1, 2, 1, -5, 4]) == 6
+assert max_subarray([-8, -3, -6]) == -3
+assert max_subarray([5]) == 5
+assert max_subarray([0, 0]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Input nonempty।</p>
+<h2>Practice</h2>
+<details><summary>Ending sum negative হলে extend করার বদলে restart কেন?</summary><p>Negative prefix current sum কমায়। Current element থেকে শুরু করলে ending sum বেশি হবে।</p></details>
+<h3>Return the winning boundaries</h3>
+<p>Maximum sum-এর সঙ্গে inclusive start ও end দাও।</p>
+<details><summary>Expected result and hint</summary><p>[-2,1,-3,4,-1,2,1] → (6,3,6)। Restart-এর সময় candidate start বদলাও, best improve করলে endpoints save করো।</p></details>
+<p><a href="Notebooks/Module_01_Maximum_Subarray.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150">Maximum Subarray (LC 53)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Jump Game</h2><p>Index i থেকে 1..nums[i] যেকোনো distance jump করা যায়। তাই reachable indices একটি prefix তৈরি করে। Scan-এর সময় এই prefix-এর farthest boundary রাখো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>i ≤ farthest হলেই i থেকে নতুন reach update করা valid। i &gt; farthest হলে scanned positions থেকে i পেরিয়ে আর কোনো জায়গাতেই পৌঁছানো যায় না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Jump Game dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [3,2,1,0,4]</th><td role="cell">Index 0 extends reach to 3</td><td role="cell">Farthest 3</td></tr><tr role="row"><th scope="row" role="rowheader">Scan indices 1 and 2</th><td role="cell">Neither extends reach past 3</td><td role="cell">Farthest 3</td></tr><tr role="row"><th scope="row" role="rowheader">Scan index 3</th><td role="cell">Jump length 0</td><td role="cell">Farthest stays 3</td></tr><tr role="row"><th scope="row" role="rowheader">Try index 4</th><td role="cell">Outside reachable prefix</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_jump(nums):
+    farthest = 0
+    for i, jump in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + jump)
+        if farthest &gt;= len(nums) - 1:
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_jump([2, 3, 1, 1, 4])
+assert not can_jump([3, 2, 1, 0, 4])
+assert can_jump([0])
+assert not can_jump([0, 1])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। nums nonempty এবং nonnegative।</p>
+<h2>Practice</h2>
+<details><summary>nums[i] = 0 দেখলেই fail?</summary><p>না। আগের কোনো index থেকে zero-কে overjump করা যেতে পারে। [2,0,0]-এ last index reachable।</p></details>
+<h3>Return the reachable end</h3>
+<p>Boolean-এর বদলে last reachable index ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,2,1,0,4] → 3। Scan শেষ হওয়ার আগে farthest-কে len(nums)−1-এ cap করো।</p></details>
+<p><a href="Notebooks/Module_02_Jump_Game.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150">Jump Game (LC 55)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Jump Game II</h2><p>এবার minimum number of jumps চাই। BFS queue না বানিয়ে current jump count-এ reachable contiguous range-এর end রাখো। সেই range scan করে next jump-এর reach বের করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>end হলো বর্তমান jump count-এ reachable farthest index। i=end পর্যন্ত next_end update করলে ওই jump budget-এর সব choices consider হয়েছে। Boundary-তে এক jump count করে next_end-এ যাও।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Jump Game II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [2,3,1,1,4]</th><td role="cell">At i=0, end=0 and next_end=2</td><td role="cell">Commit jump 1; end 2</td></tr><tr role="row"><th scope="row" role="rowheader">Scan i=1</th><td role="cell">Reach becomes 4</td><td role="cell">Keep scanning current range</td></tr><tr role="row"><th scope="row" role="rowheader">Scan i=2</th><td role="cell">Current range complete</td><td role="cell">Commit jump 2; end 4</td></tr><tr role="row"><th scope="row" role="rowheader">Reach last index</th><td role="cell">Two BFS layers used</td><td role="cell">Return 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def jump(nums):
+    if not nums:
+        return -1
+    jumps = end = next_end = 0
+    for i in range(len(nums) - 1):
+        next_end = max(next_end, i + nums[i])
+        if i == end:
+            if next_end == end:
+                return -1
+            jumps += 1
+            end = next_end
+            if end &gt;= len(nums) - 1:
+                return jumps
+    return jumps</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert jump([2, 3, 1, 1, 4]) == 2
+assert jump([2, 1, 1, 1, 4]) == 3
+assert jump([1]) == 0
+assert jump([3, 2, 1, 0, 4]) == -1
+assert jump([0, 2]) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Problem শেষ index reachable ধরে নেয়। এই variant unreachable input-এ -1 ফেরায়।</p>
+<h2>Practice</h2>
+<details><summary>i=end হওয়ার আগে jump count বাড়ালে কী সমস্যা?</summary><p>Current layer-এর remaining indices থেকে আরও বেশি reach পাওয়া যেতে পারে। Range সম্পূর্ণ scan করলেই next frontier final।</p></details>
+<h3>Cross-check with queue BFS</h3>
+<p>প্রতিটি reachable index-কে node বানিয়ে ছোট input-এর জন্য shortest jump count বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,3,1,1,4] → 2। Initial queue-তে (index 0, distance 0) রাখো।</p></details>
+<p><a href="Notebooks/Module_03_Jump_Game_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150">Jump Game II (LC 45)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Gas Station</h2><p>Station i-এর net gain gas[i]−cost[i]। সব gains-এর sum negative হলে কোনো start দিয়ে circuit complete হবে না। Total nonnegative হলে linear scan-এ failed candidate বাদ দাও।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Candidate start থেকে i পর্যন্ত tank প্রথম negative হলে মাঝের কোনো station s থেকে i পার হওয়া যাবে না। start থেকে s−1-এর prefix nonnegative ছিল। সেটি বাদ দিলে s..i sum negative-ই থাকে। তাই next candidate i+1। শেষ candidate global prefix sum-এর minimum-এর পরে, এবং nonnegative total wrap-around cover করে।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Gas Station dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Net gains [-2,-2,-2,3,3]</th><td role="cell">At indices 0 through 2, each candidate fails</td><td role="cell">Next candidate becomes 3</td></tr><tr role="row"><th scope="row" role="rowheader">Scan 3 then 4</th><td role="cell">Tank increases to 6</td><td role="cell">Linear scan keeps start 3</td></tr><tr role="row"><th scope="row" role="rowheader">Wrap through indices 0,1,2</th><td role="cell">Tank goes 6→4→2→0</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_complete_circuit(gas, cost):
+    total = tank = start = 0
+    for i, (fuel, needed) in enumerate(zip(gas, cost)):
+        gain = fuel - needed
+        total += gain
+        tank += gain
+        if tank &lt; 0:
+            start = i + 1
+            tank = 0
+    return start if total &gt;= 0 else -1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_complete_circuit([1, 2, 3, 4, 5], [3, 4, 5, 1, 2]) == 3
+assert can_complete_circuit([2, 3, 4], [3, 4, 3]) == -1
+assert can_complete_circuit([5], [5]) == 0
+assert can_complete_circuit([0, 6, 0], [3, 1, 2]) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Equal-length nonempty inputs।</p>
+<h2>Practice</h2>
+<details><summary>Total gas ≥ total cost হলে যে কোনো station থেকে শুরু করা যাবে?</summary><p>না। Total শুধু কোনো valid start-এর existence দেয়। Candidate-এর প্রতিটি prefix tank nonnegative থাকতে হবে।</p></details>
+<h3>List every feasible starting station</h3>
+<p>ছোট input-এর জন্য প্রতিটি starting station simulate করো।</p>
+<details><summary>Expected result and hint</summary><p>gas [2,2], cost [1,1] → [0,1]। Modulo দিয়ে wrap করো এবং n edges-এর মাঝখানে tank negative হলে reject করো।</p></details>
+<p><a href="Notebooks/Module_04_Gas_Station.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/gas-station/question?list=neetcode150">Gas Station (LC 134)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Hand of Straights</h2><p>সব cards-কে group_size length-এর consecutive groups-এ ভাগ করো। Smallest remaining card x কোনো group-এর middle হতে পারে না, কারণ x−1 নেই। তাই যতগুলো x আছে, ততগুলো group x থেকে শুরু করতে হবে।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Sorted distinct values scan করো। counts[x]=c হলে x থেকে x+group_size−1 পর্যন্ত প্রতিটি value-এর c copies থাকতে হবে। একবারে c groups subtract করলে overlapping groups-এর জন্য remaining counts ঠিক থাকে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hand of Straights dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Hand [1,2,2,3,3,4], group=3</th><td role="cell">Smallest 1 appears once</td><td role="cell">Consume [1,2,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Remaining [2,3,4]</th><td role="cell">Smallest 2 appears once</td><td role="cell">Consume [2,3,4]</td></tr><tr role="row"><th scope="row" role="rowheader">No remaining cards</th><td role="cell">Both groups consecutive</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def is_n_straight_hand(hand, group_size):
+    if len(hand) % group_size != 0:
+        return False
+    counts = Counter(hand)
+    for start in sorted(counts):
+        copies = counts[start]
+        if copies == 0:
+            continue
+        for value in range(start, start + group_size):
+            if counts[value] &lt; copies:
+                return False
+            counts[value] -= copies
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_n_straight_hand([1, 2, 2, 3, 3, 4], 3)
+assert is_n_straight_hand([1, 2, 3, 6, 2, 3, 4, 7, 8], 3)
+assert not is_n_straight_hand([1, 1, 2, 3, 4, 5], 3)
+assert not is_n_straight_hand([1, 2, 3, 4, 5], 4)
+assert is_n_straight_hand([], 2)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n cards ও u distinct values-এর জন্য expected O(n+u log(u+1)) সময় এবং O(u) space। Successful subtraction-এর প্রতিটি step অন্তত একটি card remove করে।</p>
+<h2>Practice</h2>
+<details><summary>Smallest card 2 দুইবার আছে। একটিকে 1 দিয়ে শুরু করা group-এ রাখতে পারি?</summary><p>না। Smallest remaining card 2 হলে আর 1 নেই। দুটি group-ই 2 দিয়ে শুরু করবে।</p></details>
+<h3>Return the groups</h3>
+<p>True হলে explicit groups ফেরাও, impossible হলে None।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,2,3,3,4], group size 3 → [[1,2,3],[2,3,4]]। একটি forced batch complete হলে copies সংখ্যক group append করো।</p></details>
+<p><a href="Notebooks/Module_05_Hand_of_Straights.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150">Hand of Straights (LC 846)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Merge Triplets</h2><p>Merge coordinate-wise maximum নেয়। কোনো triplet-এর কোনো coordinate target ছাড়ালে সেটি ব্যবহার করা যাবে না, কারণ পরের merge সেই coordinate কমাতে পারবে না।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Compatible triplets-এর প্রতিটি coordinate target-এর সমান বা ছোট। তিনটি target coordinate-এর প্রত্যেকটির জন্য অন্তত একটি compatible witness থাকলে তাদের merge target দেয়। Witness একই triplet-ও হতে পারে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge Triplets dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Target [2,7,5]; read [3,7,5]</th><td role="cell">First coordinate exceeds 2</td><td role="cell">Reject triplet</td></tr><tr role="row"><th scope="row" role="rowheader">Read [2,5,3]</th><td role="cell">Compatible; gives coordinate 0</td><td role="cell">Witness mask 001</td></tr><tr role="row"><th scope="row" role="rowheader">Read [1,7,5]</th><td role="cell">Compatible; gives coordinates 1,2</td><td role="cell">Witness mask 111; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def merge_triplets(triplets, target):
+    matched = [False, False, False]
+    for triplet in triplets:
+        if any(value &gt; goal for value, goal in zip(triplet, target)):
+            continue
+        for i, (value, goal) in enumerate(zip(triplet, target)):
+            if value == goal:
+                matched[i] = True
+        if all(matched):
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert merge_triplets([[3, 7, 5], [2, 5, 3], [1, 7, 5]], [2, 7, 5])
+assert not merge_triplets([[3, 7, 5], [2, 5, 4]], [2, 7, 5])
+assert merge_triplets([[1, 2, 3]], [1, 2, 3])
+assert not merge_triplets([], [1, 2, 3])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n triplets-এর জন্য O(n) সময় ও O(1) space। প্রতিটি triplet-এর length 3।</p>
+<h2>Practice</h2>
+<details><summary>Target-এর একটা coordinate match করলেও triplet reject হবে কখন?</summary><p>যদি অন্য coordinate target ছাড়ায়। Maximum merge overshoot ফিরিয়ে আনতে পারে না।</p></details>
+<h3>Return witness indices</h3>
+<p>False-এর বদলে None, possible হলে সর্বোচ্চ তিনটি distinct triplet indices দাও।</p>
+<details><summary>Expected result and hint</summary><p>[[2,5,3],[1,7,5]], target [2,7,5] → [0,1]। প্রতি coordinate প্রথম match করা compatible triplet-এর index save করো।</p></details>
+<p><a href="Notebooks/Module_06_Merge_Triplets.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" aria-label="Merge Triplets to Form Target Triplet (LC 1899)">Merge Triplets (LC 1899)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Partition Labels</h2><p>প্রতিটি letter-এর last occurrence আগে map-এ রাখো। Current partition-এর কোনো letter আরও দূরে থাকলে end সেই index পর্যন্ত বাড়াও।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Scan-এর সময় end হলো current segment-এ দেখা letters-এর সর্বশেষ last position। i=end হলে segment-এর সব letters এখানেই শেষ। এখানেই cut করলে সবচেয়ে বেশি partitions পাওয়া যায়, কারণ এর আগে cut করলে কোনো letter split হতো।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Partition Labels dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input eccbbbbdec</th><td role="cell">e first appears at 0 and last appears at 8</td><td role="cell">Partition end 8</td></tr><tr role="row"><th scope="row" role="rowheader">Read c at index 1</th><td role="cell">Last c is at 9</td><td role="cell">Extend end to 9</td></tr><tr role="row"><th scope="row" role="rowheader">Reach index 9</th><td role="cell">Every seen letter ends here or earlier</td><td role="cell">Emit length 10</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def partition_labels(text):
+    last = {ch: i for i, ch in enumerate(text)}
+    result = []
+    start = end = 0
+    for i, ch in enumerate(text):
+        end = max(end, last[ch])
+        if i == end:
+            result.append(end - start + 1)
+            start = i + 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert partition_labels(&quot;ababcbacadefegdehijhklij&quot;) == [9, 7, 8]
+assert partition_labels(&quot;eccbbbbdec&quot;) == [10]
+assert partition_labels(&quot;abc&quot;) == [1, 1, 1]
+assert partition_labels(&quot;&quot;) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় এবং O(u) auxiliary space, u distinct characters। Output list আলাদা।</p>
+<h2>Practice</h2>
+<details><summary>Last occurrence map-এ e দেখার পর end=8। Index 8-এ cut নিশ্চিত?</summary><p>না। Current segment-এর c যদি index 9-এ আবার আসে, end 9 হয়ে যাবে।</p></details>
+<h3>Return actual segments</h3>
+<p>Lengths-এর বদলে substrings ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>abac → [aba,c]। i=end হলে text[start:end+1] append করো।</p></details>
+<p><a href="Notebooks/Module_07_Partition_Labels.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/partition-labels/question?list=neetcode150">Partition Labels (LC 763)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Valid Parenthesis String</h2><p>* একটি opening, closing বা empty string হতে পারে। সব assignments enumerate না করে প্রতিটি prefix-এর possible open counts-এর minimum ও maximum রাখো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>lo ও hi feasible nonnegative unmatched opens-এর contiguous range। ( দুই bound বাড়ায়, ) দুইটি কমায়, আর * range দুই দিকে extend করে। hi&lt;0 হলে কোনো interpretation prefix-টিকে valid রাখতে পারে না। lo-কে 0-তে clamp করো। শেষে lo=0 হলে balanced interpretation আছে।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Parenthesis String dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read ( from (*)</th><td role="cell">lo=1, hi=1</td><td role="cell">One unmatched open</td></tr><tr role="row"><th scope="row" role="rowheader">Read *</th><td role="cell">lo=0, hi=2</td><td role="cell">Allow zero through two opens</td></tr><tr role="row"><th scope="row" role="rowheader">Read )</th><td role="cell">lo=0 after clamp, hi=1</td><td role="cell">Zero is reachable; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def check_valid_string(text):
+    low = high = 0
+    for ch in text:
+        if ch == &quot;(&quot;:
+            low += 1
+            high += 1
+        elif ch == &quot;)&quot;:
+            low -= 1
+            high -= 1
+        else:
+            low -= 1
+            high += 1
+        if high &lt; 0:
+            return False
+        low = max(0, low)
+    return low == 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert check_valid_string(&quot;(*)&quot;)
+assert check_valid_string(&quot;(*))&quot;)
+assert check_valid_string(&quot;**&quot;)
+assert check_valid_string(&quot;&quot;)
+assert not check_valid_string(&quot;)*(&quot;)
+assert not check_valid_string(&quot;(((*)&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>hi negative হলে পরের * দিয়ে ঠিক করা যায়?</summary><p>না। Prefix-এ already too many closes। পরের character ওই prefix-এর order বদলাবে না।</p></details>
+<h3>Enumerate short assignments to verify</h3>
+<p>ছোট input-এ প্রতিটি *-কে (, ) বা empty করে brute-force checker লেখো।</p>
+<details><summary>Expected result and hint</summary><p>(*))-এর জন্য * কে ( করলে valid। Prefix balance negative হলেই assignment reject করো।</p></details>
+<p><a href="Notebooks/Module_08_Valid_Parenthesis_String.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150">Valid Parenthesis String (LC 678)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Maximum Subarray</h2><details><summary>Ending sum negative হলে extend করার বদলে restart কেন?</summary><p>Negative prefix current sum কমায়। Current element থেকে শুরু করলে ending sum বেশি হবে।</p></details><details><summary>Return the winning boundaries</summary><p>Maximum sum-এর সঙ্গে inclusive start ও end দাও। [-2,1,-3,4,-1,2,1] → (6,3,6)। Restart-এর সময় candidate start বদলাও, best improve করলে endpoints save করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Jump Game</h2><details><summary>nums[i] = 0 দেখলেই fail?</summary><p>না। আগের কোনো index থেকে zero-কে overjump করা যেতে পারে। [2,0,0]-এ last index reachable।</p></details><details><summary>Return the reachable end</summary><p>Boolean-এর বদলে last reachable index ফেরাও। [3,2,1,0,4] → 3। Scan শেষ হওয়ার আগে farthest-কে len(nums)−1-এ cap করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Jump Game II</h2><details><summary>i=end হওয়ার আগে jump count বাড়ালে কী সমস্যা?</summary><p>Current layer-এর remaining indices থেকে আরও বেশি reach পাওয়া যেতে পারে। Range সম্পূর্ণ scan করলেই next frontier final।</p></details><details><summary>Cross-check with queue BFS</summary><p>প্রতিটি reachable index-কে node বানিয়ে ছোট input-এর জন্য shortest jump count বের করো। [2,3,1,1,4] → 2। Initial queue-তে (index 0, distance 0) রাখো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Gas Station</h2><details><summary>Total gas ≥ total cost হলে যে কোনো station থেকে শুরু করা যাবে?</summary><p>না। Total শুধু কোনো valid start-এর existence দেয়। Candidate-এর প্রতিটি prefix tank nonnegative থাকতে হবে।</p></details><details><summary>List every feasible starting station</summary><p>ছোট input-এর জন্য প্রতিটি starting station simulate করো। gas [2,2], cost [1,1] → [0,1]। Modulo দিয়ে wrap করো এবং n edges-এর মাঝখানে tank negative হলে reject করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Hand of Straights</h2><details><summary>Smallest card 2 দুইবার আছে। একটিকে 1 দিয়ে শুরু করা group-এ রাখতে পারি?</summary><p>না। Smallest remaining card 2 হলে আর 1 নেই। দুটি group-ই 2 দিয়ে শুরু করবে।</p></details><details><summary>Return the groups</summary><p>True হলে explicit groups ফেরাও, impossible হলে None। [1,2,2,3,3,4], group size 3 → [[1,2,3],[2,3,4]]। একটি forced batch complete হলে copies সংখ্যক group append করো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Triplets</h2><details><summary>Target-এর একটা coordinate match করলেও triplet reject হবে কখন?</summary><p>যদি অন্য coordinate target ছাড়ায়। Maximum merge overshoot ফিরিয়ে আনতে পারে না।</p></details><details><summary>Return witness indices</summary><p>False-এর বদলে None, possible হলে সর্বোচ্চ তিনটি distinct triplet indices দাও। [[2,5,3],[1,7,5]], target [2,7,5] → [0,1]। প্রতি coordinate প্রথম match করা compatible triplet-এর index save করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Partition Labels</h2><details><summary>Last occurrence map-এ e দেখার পর end=8। Index 8-এ cut নিশ্চিত?</summary><p>না। Current segment-এর c যদি index 9-এ আবার আসে, end 9 হয়ে যাবে।</p></details><details><summary>Return actual segments</summary><p>Lengths-এর বদলে substrings ফেরাও। abac → [aba,c]। i=end হলে text[start:end+1] append করো।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Parenthesis String</h2><details><summary>hi negative হলে পরের * দিয়ে ঠিক করা যায়?</summary><p>না। Prefix-এ already too many closes। পরের character ওই prefix-এর order বদলাবে না।</p></details><details><summary>Enumerate short assignments to verify</summary><p>ছোট input-এ প্রতিটি *-কে (, ) বা empty করে brute-force checker লেখো। (*))-এর জন্য * কে ( করলে valid। Prefix balance negative হলেই assignment reject করো।</p></details><p><a href="#module-8">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Kadane-তে best ending subarray আর global best আলাদা। Jump Game-এ reachable prefix, Jump Game II-তে layer boundary।</li><li>Gas Station-এ failed prefix বাদ দাও। Hand of Straights-এ smallest remaining card group start করতে বাধ্য।</li><li>Triplet overshoot reject করো। Partition Labels-এ maximum last occurrence পর্যন্ত extend করো। Flexible parentheses-এ feasible balance range রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Maximum Subarray</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Input nonempty।</td><td role="cell"><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150">Maximum Subarray (LC 53)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Jump Game</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। nums nonempty এবং nonnegative।</td><td role="cell"><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150">Jump Game (LC 55)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Jump Game II</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Problem শেষ index reachable ধরে নেয়। এই variant unreachable input-এ -1 ফেরায়।</td><td role="cell"><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150">Jump Game II (LC 45)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Gas Station</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Equal-length nonempty inputs।</td><td role="cell"><a href="https://neetcode.io/problems/gas-station/question?list=neetcode150">Gas Station (LC 134)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Hand of Straights</a></th><td role="cell">n cards ও u distinct values-এর জন্য expected O(n+u log(u+1)) সময় এবং O(u) space। Successful subtraction-এর প্রতিটি step অন্তত একটি card remove করে।</td><td role="cell"><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150">Hand of Straights (LC 846)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Merge Triplets</a></th><td role="cell">n triplets-এর জন্য O(n) সময় ও O(1) space। প্রতিটি triplet-এর length 3।</td><td role="cell"><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" aria-label="Merge Triplets to Form Target Triplet (LC 1899)">Merge Triplets (LC 1899)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Partition Labels</a></th><td role="cell">Expected O(n) সময় এবং O(u) auxiliary space, u distinct characters। Output list আলাদা।</td><td role="cell"><a href="https://neetcode.io/problems/partition-labels/question?list=neetcode150">Partition Labels (LC 763)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Valid Parenthesis String</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150">Valid Parenthesis String (LC 678)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

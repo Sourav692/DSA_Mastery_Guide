@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Palindrome</a>
+<a href="module-2.html">02 · Two Sum II</a>
+<a href="module-3.html">03 · 3Sum</a>
+<a href="module-4.html">04 · Max Water Container</a>
+<a href="module-5.html">05 · Trapping Rain Water</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Palindrome</a>
+<a href="module-2.html">02 · Two Sum II</a>
+<a href="module-3.html">03 · 3Sum</a>
+<a href="module-4.html">04 · Max Water Container</a>
+<a href="module-5.html">05 · Trapping Rain Water</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Palindrome-এ দুই end-এর relevant characters compare করো।</li><li>Sorted pair-এর sum কম হলে left বাড়াও, বেশি হলে right কমাও। 3Sum-এ আগে anchor fix করো।</li><li>Container-এ shorter wall discard করো। Rain Water-এ known maxima দিয়ে এক side-এর depth settle করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Valid Palindrome</a></th><td role="cell">ASCII problem input-এ O(n) সময় ও O(1) auxiliary space। Normalized copy বানালে O(n) extra space লাগত।</td><td role="cell"><a href="https://neetcode.io/problems/is-palindrome/question?list=neetcode150">Valid Palindrome (LC 125)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Two Sum II</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। নিচে pair না থাকলে [] return করে।</td><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150" aria-label="Two Sum II Input Array Is Sorted (LC 167)">Two Sum II (LC 167)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">3Sum</a></th><td role="cell">O(n²) সময়। নিচে sorted copy নেওয়ায় O(n) auxiliary space, output ছাড়া।</td><td role="cell"><a href="https://neetcode.io/problems/three-integer-sum/question?list=neetcode150">3Sum (LC 15)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Container With Most Water</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150">Container With Most Water (LC 11)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Trapping Rain Water</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। Heights nonnegative। Prefix/suffix maxima arrays দিয়েও O(n) সময়ে solve হয়, তবে O(n) space লাগে।</td><td role="cell"><a href="https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150">Trapping Rain Water (LC 42)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

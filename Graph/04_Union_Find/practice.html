@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Disjoint sets</a>
+<a href="module-2.html">02 · Graph Valid Tree</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Disjoint sets</a>
+<a href="module-2.html">02 · Graph Valid Tree</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Disjoint sets &amp; Redundant Connection</h2><details><summary>union(0, 1) দুবার করলে component count কতবার কমবে?</summary><p>একবার। দ্বিতীয় call-এ root সমান, তাই merge হয় না।</p></details><details><summary>DSU থেকে 0 আর 3-এর actual path বের করতে পারবে?</summary><p>DSU parent merge-এর internal structure রাখে। Actual path-এর জন্য original graph traverse করো।</p></details><details><summary>Online component counts</summary><p>প্রতিটি edge insert করার পরে components-এর value output list-এ append করো। n = 4, edges [(0,1), (1,2), (0,2), (2,3)] থেকে [3, 2, 2, 1]। DisjointSet.components union-এর মধ্যেই update হয়।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Graph Valid Tree</h2><details><summary>n−1 edges গুনেই কি tree বলা যায়?</summary><p>Connectivity-ও দরকার। একটি triangle আর একটি isolated vertex নিলে edge count ঠিক থাকে কিন্তু graph disconnected।</p></details><details><summary>DFS দিয়ে সরাসরি undirected cycle check করলে parent edge কেন skip করো?</summary><p>Adjacency list একই edge দুই দিকে রাখে। Child থেকে parent-কে দেখলেই আলাদা cycle হয় না। Parallel edges থাকলে parent vertex-এর বদলে parent edge ID skip করো।</p></details><details><summary>Validate with DSU</summary><p>Graph Valid Tree union-find দিয়ে আবার লেখো। Empty graph, singleton এবং triangle plus isolated vertex test করো। n = 4 এবং edges [(0,1), (1,2), (2,0)] হলে False। n−1 edges check করার পর কোনো union False দিলে reject করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

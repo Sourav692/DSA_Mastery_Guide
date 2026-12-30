@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · Trie + DFS | Trie Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Trie Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Trie Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5">05 · Word Search II</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5">05 · Word Search II</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-3">
+<header class="hero"><h1 tabindex="-1">Module 3 · Trie + DFS</h1><p>Autocomplete, subtree enumeration, top-k suggestions ও prefix pruning।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 275" role="img" aria-label="Trie with character edges and terminal nodes" style="width:100%;max-width:460px;display:block;margin:auto"><line x1="260" y1="133" x2="260" y2="190" stroke="#829c90" stroke-width="2"/><text x="269.0" y="158.5" font-size="12" fill="#385b4b">g</text><line x1="180" y1="22" x2="100" y2="77" stroke="#829c90" stroke-width="2"/><text x="149.0" y="46.5" font-size="12" fill="#385b4b">c</text><line x1="100" y1="133" x2="145" y2="190" stroke="#829c90" stroke-width="2"/><text x="131.5" y="158.5" font-size="12" fill="#385b4b">t</text><line x1="260" y1="77" x2="260" y2="133" stroke="#829c90" stroke-width="2"/><text x="269.0" y="102.0" font-size="12" fill="#385b4b">o</text><line x1="180" y1="22" x2="260" y2="77" stroke="#829c90" stroke-width="2"/><text x="229.0" y="46.5" font-size="12" fill="#385b4b">d</text><line x1="100" y1="133" x2="55" y2="190" stroke="#829c90" stroke-width="2"/><text x="86.5" y="158.5" font-size="12" fill="#385b4b">r</text><line x1="100" y1="77" x2="100" y2="133" stroke="#829c90" stroke-width="2"/><text x="109.0" y="102.0" font-size="12" fill="#385b4b">a</text><circle cx="180" cy="22" r="16" fill="#e6f5ed" stroke="#829c90" stroke-width="1.5"/><text x="180" y="26" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">root</text><circle cx="100" cy="77" r="16" fill="#e6f5ed" stroke="#829c90" stroke-width="1.5"/><text x="100" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">c</text><circle cx="260" cy="77" r="16" fill="#e6f5ed" stroke="#829c90" stroke-width="1.5"/><text x="260" y="81" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">d</text><circle cx="100" cy="133" r="16" fill="#e6f5ed" stroke="#829c90" stroke-width="1.5"/><text x="100" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">a</text><circle cx="260" cy="133" r="16" fill="#e6f5ed" stroke="#829c90" stroke-width="1.5"/><text x="260" y="137" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">o</text><circle cx="55" cy="190" r="16" fill="#bce7cb" stroke="#13644e" stroke-width="3"/><text x="55" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">r</text><text x="55" y="218" text-anchor="middle" font-size="11" fill="#13644e">car ✓</text><circle cx="145" cy="190" r="16" fill="#bce7cb" stroke="#13644e" stroke-width="3"/><text x="145" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">t</text><text x="145" y="218" text-anchor="middle" font-size="11" fill="#13644e">cat ✓</text><circle cx="260" cy="190" r="16" fill="#bce7cb" stroke="#13644e" stroke-width="3"/><text x="260" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="#173d31">g</text><text x="260" y="218" text-anchor="middle" font-size="11" fill="#13644e">dog ✓</text></svg><figcaption>Reference Trie · words car, cat, dog (green = terminal)</figcaption></figure><h2>1. DFS over a Trie</h2><p>Prefix search returns node, but autocomplete must return all words below that prefix. Find prefix node via _walk, then DFS descendants. When node.is_word emit current path; continue because terminal node may have children. Maintain path chars and append/pop on each edge.</p><figure class="snippet"><figcaption>Python · completions</figcaption><pre><code class="python">def completions(trie, prefix):
+    start = trie._walk(prefix)
+    if start is None:
+        return []
+    result = []
+    path = list(prefix)
+    def dfs(node):
+        if node.is_word:
+            result.append(&quot;&quot;.join(path))
+        for ch, child in node.children.items():
+            path.append(ch)
+            dfs(child)
+            path.pop()
+    dfs(start)
+    return result</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Action</th><th>Path</th><th>Output</th></tr></thead><tbody><tr><td>Start prefix ca</td><td>ca</td><td>[]</td></tr><tr><td>Visit t (if inserted first)</td><td>cat</td><td>[cat]</td></tr><tr><td>Undo t</td><td>ca</td><td>[cat]</td></tr><tr><td>Visit r</td><td>car</td><td>[cat,car]</td></tr><tr><td>Undo r</td><td>ca</td><td>[cat,car]</td></tr></tbody></table></div><p>Order follows insertion order of dict edges; not guaranteed lexicographic. Expected O(P+V+Sout) time: P prefix length, V visited trie nodes in matching subtree, Sout total output characters. Aux O(P+D) path + O(D) stack, where D=max additional depth; output O(Sout). Joining path only on terminal avoids repeated string building every frame.</p><h2>2. Follow-up: lexicographic first k suggestions</h2><figure class="snippet"><figcaption>Python · suggestions</figcaption><pre><code class="python">def suggestions(trie, prefix, k):
+    if k &lt;= 0:
+        return []
+    start = trie._walk(prefix)
+    if start is None:
+        return []
+    result, path = [], list(prefix)
+    def dfs(node):
+        if len(result) == k:
+            return
+        if node.is_word:
+            result.append(&quot;&quot;.join(path))
+        for ch in sorted(node.children):
+            if len(result) == k:
+                break
+            path.append(ch)
+            dfs(node.children[ch])
+            path.pop()
+    dfs(start)
+    return result</code></pre></figure><p>Terminal before children ensures shorter word precedes its extensions; sorted child labels ensure lexicographic order. For {cat,car,cart,dog}, prefix ca k=2 → [car,cart], not ranking by frequency. Complexity affected by nodes visited, output length and sorting children at visited nodes: sum d log d (bounded alphabet constant). Recursion O(D), path O(P+D), sorted lists retained along stack up to O(bD) for max branching b. Could cache top-k metadata per prefix if frequent queries and ranking fixed; inserts/deletes must maintain cache.</p><h2>3. Count words below prefix without building strings</h2><figure class="snippet"><figcaption>Python · count_prefix_words</figcaption><pre><code class="python">def count_prefix_words(trie, prefix):
+    node = trie._walk(prefix)
+    if node is None:
+        return 0
+    stack = [node]
+    total = 0
+    while stack:
+        curr = stack.pop()
+        total += int(curr.is_word)
+        stack.extend(curr.children.values())
+    return total</code></pre></figure><p>O(P+V) expected time; explicit stack O(V) worst for broad trie; no string output. If many count queries maintain subtree terminal count on insert/delete, O(P) query but updates must account for idempotent duplicate insertions.</p><article class="drill"><strong>Node car terminal with child t. DFS returns immediately after recording car?</strong><details><summary>Hint</summary><p>cart also valid.</p></details><details><summary>Answer and reasoning</summary><p>No, continue until children exhausted (or top-k limit reached).</p></details></article><article class="drill"><strong>Prefix ca does not exist. Should DFS inspect whole trie?</strong><details><summary>Hint</summary><p>Walk prefix first.</p></details><details><summary>Answer and reasoning</summary><p>No, return [] immediately; missing prefix eliminates all candidates.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I first navigate to the matching prefix, then enumerate only that subtree. I capture a word at terminal nodes and backtrack the path for sibling branches.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html" data-page="module-2">← 02 · Core operations</a><a href="module-4.html" data-page="module-4">04 · Wildcard →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

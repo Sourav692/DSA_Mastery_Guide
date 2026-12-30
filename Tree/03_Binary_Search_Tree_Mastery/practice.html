@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed BST Practice | Binary Search Tree Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Binary Search Tree Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Binary Search Tree Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed BST Practice</h1><p>নিজের invariant বা helper contract লিখে তারপর answer check করো।</p></header>
+<p>১৮টি original interactive drill; search, mutation, validation, ordered query ও mixed constraints.</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Global ordering</h2><p>Root 5, right child 8, left child of 8 is 4. Valid strict BST?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only if balanced</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Need more nodes</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>All keys in right subtree must exceed 5.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Invalid: 4 violates ancestor bound. Use range propagation.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Height</h2><p>A BST with n nodes inserted in increasing order has search worst-case?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>O(log n)</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>O(1)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>O(n)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>O(n log n)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>The tree may be a chain.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Height n; search O(h) worst O(n).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Search direction</h2><p>At 8 searching 10. Where to go?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Right</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Left</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Both</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Stop absent</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Compare target with current.</p></details>
+<details class="solution"><summary>Show solution</summary><p>10>8; only right subtree may contain target.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Insert base</h2><p>insert_bst(None,5) should return?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>False</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>None</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Original parent</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>New TreeNode(5)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Caller reattaches returned subtree.</p></details>
+<details class="solution"><summary>Show solution</summary><p>New node; parent assignment links it.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Delete leaf</h2><p>What does helper return when deleting leaf?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Its value</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>None</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Same node</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Parent</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Result is new subtree root.</p></details>
+<details class="solution"><summary>Show solution</summary><p>None removes child reference.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>One child</h2><p>Delete node 6 with only right child 7. Return?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>None</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>6</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>7 node</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Parent</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Preserve surviving subtree.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return child 7; parent replaces reference.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Two children</h2><p>After copying successor key, what next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Delete original successor from right subtree</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Delete left subtree</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Do nothing</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Return None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Now duplicate key exists temporarily.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Delete successor and reattach result; preserves BST.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Root mutation</h2><p>Why root=delete_bst(root,key)?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>For sorting</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>For complexity</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Because key can be negative</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Root reference may change</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Deleting root with one child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Use returned root, including None.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Sorted traversal</h2><p>Which traversal yields strictly increasing order on valid BST?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>BFS</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Inorder</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Preorder</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Postorder</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left, node, right.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Inorder; O(n), O(h) auxiliary.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Range pruning</h2><p>Current key&lt;=low, which subtree cannot contain any in-range values?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Right</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Both</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Left</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Neither</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>All left keys smaller than current.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Skip left; process current if equals low, then explore right if needed.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Bounds</h2><p>Node 8 has allowed interval (5,10). Left child bound?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>(5,8)</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>(-inf,8)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>(8,10)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>(5,10)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Retain inherited low.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Keep low=5, tighten high=8.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Duplicate validation</h2><p>For strict BST, inorder [2,4,4,8] is?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Valid</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Valid if balanced</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Cannot tell</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Invalid</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Strictly increasing requires no equals.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Duplicate means invalid strict BST.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Kth smallest</h2><p>Reference inorder [2,4,6,8,10,12,14]; k=3?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>4</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>6</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>8</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>10</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Count from 1.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Third visit is 6. Early stop after kth.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Kth with sizes</h2><p>Left size=3 and k=6, moving right. New k?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>6</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>4</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Skip left size plus current.</p></details>
+<details class="solution"><summary>Show solution</summary><p>6−(3+1)=2.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>LCA split</h2><p>p=2 q=14, current root 8. What now?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Return 8</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Go left</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Go right</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Return None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Targets on opposite sides.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Split means lowest common ancestor here if both exist.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>LCA existence</h2><p>If LCA targets may be absent, what must be added?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Nothing ever</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Sort tree</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>BFS level count</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Verify both targets present</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Split alone does not prove existence.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Check presence; still O(h) with BST search.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Successor</h2><p>Successor of maximum BST key?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Root</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>None</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Minimum key</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Previous key</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No value strictly greater.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return None if no candidate.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Mixed cue</h2><p>Many kth queries and frequent inserts/deletes: what extra state is useful?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only root value</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Queue length</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Subtree sizes maintained on update</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>All paths</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Rank can be found via count of left keys.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Maintain sizes; query O(h), update O(h) if correctly maintained. Unbalanced worst O(n).</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-8.html" data-page="module-8">← 08 · Successor/predecessor</a><a href="revision.html" data-page="revision">Revision card →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

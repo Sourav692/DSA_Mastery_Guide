@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sliding Window · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Sliding Window · All lessons in the Core Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Graph course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Buy and Sell Stock</a>
+<a href="#module-2">02 · Unique Substring</a>
+<a href="#module-3">03 · Replacement Window</a>
+<a href="#module-4">04 · Permutation in String</a>
+<a href="#module-5">05 · Minimum Window</a>
+<a href="#module-6">06 · Window Maximum</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Buy and Sell Stock</a>
+<a href="#module-2">02 · Unique Substring</a>
+<a href="#module-3">03 · Replacement Window</a>
+<a href="#module-4">04 · Permutation in String</a>
+<a href="#module-5">05 · Minimum Window</a>
+<a href="#module-6">06 · Window Maximum</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Sliding Window</h1><p>Window state থেকে add, shrink ও expire rules derive করো। Tracker-এর stock problem-এ minimum-price state দিয়েও একই scan বোঝো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Buy and Sell Stock</a></th><td role="cell"><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock (LC 121)">Buy and Sell Stock (LC 121)</a></td><td role="cell"><a href="Notebooks/Module_01_Buy_and_Sell_Stock.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Unique Substring</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" aria-label="Longest Substring Without Repeating Characters (LC 3)">Longest Unique Substring (LC 3)</a></td><td role="cell"><a href="Notebooks/Module_02_Longest_Unique_Substring.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Replacement Window</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" aria-label="Longest Repeating Character Replacement (LC 424)">Character Replacement (LC 424)</a></td><td role="cell"><a href="Notebooks/Module_03_Character_Replacement.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Permutation in String</a></th><td role="cell"><a href="https://neetcode.io/problems/permutation-string/question?list=neetcode150">Permutation in String (LC 567)</a></td><td role="cell"><a href="Notebooks/Module_04_Permutation_in_String.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Minimum Window</a></th><td role="cell"><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150">Minimum Window Substring (LC 76)</a></td><td role="cell"><a href="Notebooks/Module_05_Minimum_Window_Substring.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Window Maximum</a></th><td role="cell"><a href="https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150">Sliding Window Maximum (LC 239)</a></td><td role="cell"><a href="Notebooks/Module_06_Sliding_Window_Maximum.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../03-sliding-window.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Buy and Sell Stock</h2><p>প্রতিটি দিনকে sell day ধরে আগের দিনের সবচেয়ে কম price থেকে profit বের করো। যে দিন নতুন minimum আসে, সেটি পরের দিনের সম্ভাব্য buy day।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Day i-তে profit check-এর আগে min_price হলো days 0..i−1-এর minimum। আজকের price দিয়ে profit দেখে তারপর min_price update করো। সব opportunities loss হলে result 0 থাকে।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Buy and Sell Stock dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [7,1,5,3,6,4]</th><td role="cell">Buy candidate price 7</td><td role="cell">Profit 0</td></tr><tr role="row"><th scope="row" role="rowheader">Day 1, price 1</th><td role="cell">Profit against 7 is -6</td><td role="cell">Record minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Day 2, price 5</th><td role="cell">Profit 4</td><td role="cell">Best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Day 4, price 6</th><td role="cell">Profit 5 against minimum 1</td><td role="cell">Best 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_profit(prices):
+    cheapest = float(&quot;inf&quot;)
+    best = 0
+    for price in prices:
+        best = max(best, price - cheapest)
+        cheapest = min(cheapest, price)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_profit([7, 1, 5, 3, 6, 4]) == 5
+assert max_profit([7, 6, 4, 3, 1]) == 0
+assert max_profit([4]) == 0
+assert max_profit([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। একবার buy করে তার পরের যেকোনো দিনে একবার sell করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>Global min আর global max-এর difference দিলেই চলে?</summary><p>Max day আগে ঘটতে পারে। [9,1,5]-এর answer 4, global range 8।</p></details>
+<h3>Return buy and sell days</h3>
+<p>Positive profit পেলে earliest detected maximum pair-এর indices দাও, profit না হলে None।</p>
+<details><summary>Expected result and hint</summary><p>[7,1,5,3,6,4] → (1,4)। Minimum update করার সময় min_day-ও save করো।</p></details>
+<p><a href="Notebooks/Module_01_Buy_and_Sell_Stock.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock (LC 121)">Buy and Sell Stock (LC 121)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Longest Unique Substring</h2><p>Current unique window-এর ভেতরে একই character আবার এলে left pointer-কে আগের occurrence-এর পরের index-এ jump করাও।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>s[left:right+1]-এ characters unique। Last seen index window-এর বাইরে থাকলে left পিছাবে না। max(left, last_seen[ch]+1) দিয়ে দুই case handle করো।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Unique Substring dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read a then b in abba</th><td role="cell">Unique window ab</td><td role="cell">Best 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read second b at index 2</th><td role="cell">Previous b at 1</td><td role="cell">Move left to 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read final a at index 3</th><td role="cell">Previous a at 0 is outside window</td><td role="cell">Left stays 2; window ba</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def length_of_longest_substring(text):
+    last_seen = {}
+    left = best = 0
+    for right, ch in enumerate(text):
+        left = max(left, last_seen.get(ch, -1) + 1)
+        last_seen[ch] = right
+        best = max(best, right - left + 1)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert length_of_longest_substring(&quot;abba&quot;) == 2
+assert length_of_longest_substring(&quot;pwwkew&quot;) == 3
+assert length_of_longest_substring(&quot;au&quot;) == 2
+assert length_of_longest_substring(&quot;&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় এবং O(u) space, যেখানে u distinct input characters।</p>
+<h2>Practice</h2>
+<details><summary>abba-এর শেষ a-তে left = last_seen[a] + 1 করলে কী bug হয়?</summary><p>Left 2 থেকে 1-এ ফিরে যায়। Window bba-তে duplicate b থাকে।</p></details>
+<h3>Return a longest substring</h3>
+<p>Length-এর বদলে first maximum window ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>pwwkew → wke। Strict improvement-এ best_left আর best_length রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Longest_Unique_Substring.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" aria-label="Longest Substring Without Repeating Characters (LC 3)">Longest Unique Substring (LC 3)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Character Replacement</h2><p>একটি window-কে এক character-এ বদলাতে সবচেয়ে frequent character রেখে বাকিগুলো replace করো। Exact validity test হলো window length − actual max count ≤ k।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এই length-only version max_seen কমায় না। Window shrink করার test-এ এটি upper bound, তাই feasible window ভুল করে কাটে না। কোনো পুরনো window max_seen occurrence পেয়েছিল। পরে সেই count stale হলেও, recorded length ≤ max_seen + k হলে পুরনো witness window-কে দরকারমতো extend করে ওই length পাওয়া যায়। Current window নিজে তখন invalid হতে পারে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Character Replacement dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read AABA, k = 1</th><td role="cell">Length 4, max_seen 3</td><td role="cell">Can replace B; best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Append B</th><td role="cell">Length 5, max_seen 3</td><td role="cell">Shrink once; window ABAB</td></tr><tr role="row"><th scope="row" role="rowheader">Check current ABAB</th><td role="cell">Actual max 2, stale max_seen 3</td><td role="cell">Current window invalid; earlier AABA witnesses length 4</td></tr><tr role="row"><th scope="row" role="rowheader">Finish AABABBA</th><td role="cell">No window yields length 5 under the bound</td><td role="cell">Return 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def character_replacement(text, k):
+    counts = defaultdict(int)
+    left = best = max_seen = 0
+    for right, ch in enumerate(text):
+        counts[ch] += 1
+        max_seen = max(max_seen, counts[ch])
+        while right - left + 1 - max_seen &gt; k:
+            counts[text[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert character_replacement(&quot;AABABBA&quot;, 1) == 4
+assert character_replacement(&quot;ABAB&quot;, 2) == 4
+assert character_replacement(&quot;BAAA&quot;, 0) == 3
+assert character_replacement(&quot;&quot;, 2) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(u) space। Actual best substring ফেরাতে হলে stale count ধরে current endpoints save করা যথেষ্ট নয়।</p>
+<h2>Practice</h2>
+<details><summary>Current window valid কি না return করতে stale max_seen যথেষ্ট?</summary><p>না। ABAB-এর actual max 2। k=1 হলে length 4 invalid, stale max_seen 3 হলেও।</p></details>
+<h3>Return a valid witness window</h3>
+<p>Assume 26 uppercase letters। Actual max recompute করে একটি valid best substring ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>AABABBA, k=1 → AABA একটি valid result। প্রতি shrink check-এ max(counts.values()) ব্যবহার করো। Alphabet fixed থাকলে প্রতি check O(26)।</p></details>
+<p><a href="Notebooks/Module_03_Character_Replacement.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" aria-label="Longest Repeating Character Replacement (LC 424)">Character Replacement (LC 424)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Permutation in String</h2><p>Permutation-এর length fixed আর frequency একই। Pattern-এর length m ধরে text-এ m-length window slide করো। Window frequency থেকে pattern frequency বাদ দিলে সব counts zero হওয়া চাই।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>balance dict কেবল nonzero differences রাখে। New right character যোগ করো, width m ছাড়ালে leftmost character remove করো। Width m এবং empty balance মানে একটি permutation পাওয়া গেছে।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Permutation in String dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Pattern ab</th><td role="cell">Initial balance {a:-1,b:-1}</td><td role="cell">Window empty</td></tr><tr role="row"><th scope="row" role="rowheader">Scan ei</th><td role="cell">Balance also has e:1, i:1</td><td role="cell">Window ei cannot match</td></tr><tr role="row"><th scope="row" role="rowheader">Slide through d</th><td role="cell">Adjust entering and leaving counts</td><td role="cell">No match yet</td></tr><tr role="row"><th scope="row" role="rowheader">Reach ba in eidbaooo</th><td role="cell">Both differences cancel</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def check_inclusion(pattern, text):
+    width = len(pattern)
+    if width == 0:
+        return True
+    if width &gt; len(text):
+        return False
+    balance = {}
+
+    def adjust(ch, change):
+        count = balance.get(ch, 0) + change
+        if count == 0:
+            balance.pop(ch, None)
+        else:
+            balance[ch] = count
+
+    for ch in pattern:
+        adjust(ch, -1)
+    for right, ch in enumerate(text):
+        adjust(ch, 1)
+        if right &gt;= width:
+            adjust(text[right - width], -1)
+        if right + 1 &gt;= width and not balance:
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert check_inclusion(&quot;ab&quot;, &quot;eidbaooo&quot;)
+assert not check_inclusion(&quot;ab&quot;, &quot;eidboaoo&quot;)
+assert check_inclusion(&quot;aab&quot;, &quot;zzbaa&quot;)
+assert not check_inclusion(&quot;aaaa&quot;, &quot;aaa&quot;)
+assert check_inclusion(&quot;&quot;, &quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n+m) সময় ও O(u) space, যেখানে u pattern আর text-এর distinct characters-এর সংখ্যা upper bound। Empty pattern এই implementation-এ True।</p>
+<h2>Practice</h2>
+<details><summary>pattern aab, window abb। Set দুটির একই হলে কী check missing?</summary><p>a-এর count দুই হওয়া দরকার। Frequency difference nonzero থাকবে।</p></details>
+<h3>Return all matching starts</h3>
+<p>Boolean-এর বদলে সব matching window start indices return করো।</p>
+<details><summary>Expected result and hint</summary><p>ab in abab → [0,1,2]। Match পেলে right − width + 1 append করে scan চালাও।</p></details>
+<p><a href="Notebooks/Module_04_Permutation_in_String.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/permutation-string/question?list=neetcode150">Permutation in String (LC 567)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Minimum Window Substring</h2><p>Target-এর প্রতিটি character required multiplicity-সহ window-এ চাই। Right expand করে সব requirements পূরণ হলে left shrink করে দেখো কত ছোট valid window রাখা যায়।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>formed হলো যত distinct required character-এর current count threshold ছুঁয়েছে বা ছাড়িয়েছে। Add-এ equality cross করলে formed বাড়াও। Remove করার ঠিক আগে equality থাকলে formed কমাও। Valid থাকতেই best record করো।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum Window Substring dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Need A, B and C from ADOBECODEBANC</th><td role="cell">At first C, ADOBEC covers all</td><td role="cell">Best length 6</td></tr><tr role="row"><th scope="row" role="rowheader">Shrink left</th><td role="cell">Removing A breaks coverage</td><td role="cell">Wait for next A</td></tr><tr role="row"><th scope="row" role="rowheader">Later reach final C</th><td role="cell">Coverage restored</td><td role="cell">Shrink CODEBANC to BANC</td></tr><tr role="row"><th scope="row" role="rowheader">Record BANC</th><td role="cell">Removing B would break coverage</td><td role="cell">Best length 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter, defaultdict
+
+
+def min_window(text, target):
+    if not target:
+        return &quot;&quot;
+    required = Counter(target)
+    counts = defaultdict(int)
+    formed = left = best_start = 0
+    best_length = len(text) + 1
+    for right, ch in enumerate(text):
+        if ch in required:
+            counts[ch] += 1
+            if counts[ch] == required[ch]:
+                formed += 1
+        while formed == len(required):
+            length = right - left + 1
+            if length &lt; best_length:
+                best_start, best_length = left, length
+            removed = text[left]
+            if removed in required:
+                if counts[removed] == required[removed]:
+                    formed -= 1
+                counts[removed] -= 1
+            left += 1
+    if best_length &gt; len(text):
+        return &quot;&quot;
+    return text[best_start:best_start + best_length]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_window(&quot;ADOBECODEBANC&quot;, &quot;ABC&quot;) == &quot;BANC&quot;
+assert min_window(&quot;ABAAC&quot;, &quot;AAC&quot;) == &quot;AAC&quot;
+assert min_window(&quot;a&quot;, &quot;aa&quot;) == &quot;&quot;
+assert min_window(&quot;&quot;, &quot;&quot;) == &quot;&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n+m) সময় ও O(u) auxiliary space, u target-এর distinct characters। Answer slice একবার শেষে করা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>target AAB। Window-এ A-এর count 1 থেকে 2 হলে formed কত বাড়বে?</summary><p>এক। formed distinct requirement গোনে, মোট target length নয়।</p></details>
+<h3>Return the window bounds</h3>
+<p>Substring-এর বদলে half-open interval (start,end) দাও। Valid window না থাকলে None।</p>
+<details><summary>Expected result and hint</summary><p>ADOBECODEBANC, ABC → (9,13)। Best length থেকে end = start + length।</p></details>
+<p><a href="Notebooks/Module_05_Minimum_Window_Substring.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150">Minimum Window Substring (LC 76)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Sliding Window Maximum</h2><p>Deque-তে indices রাখো। Front-এ maximum candidate থাকে। New value পুরনো smaller বা equal value-কে dominate করে, কারণ new index আরও দেরিতে window ছাড়বে।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Deque indices increasing, আর তাদের values strictly decreasing। Front expiry check current right−k boundary দিয়ে করো। Back dominance removals-এর পরে new index append করো।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sliding Window Maximum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Window [1,3,-1], k = 3</th><td role="cell">Deque indices [1,2] with values [3,-1]</td><td role="cell">Emit 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read -3</th><td role="cell">Keep 3 at front; add -3</td><td role="cell">Emit 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read 5</th><td role="cell">Index 1 expires; 5 dominates -1 and -3</td><td role="cell">Deque [4]; emit 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+
+def max_sliding_window(nums, k):
+    if k &lt; 1 or k &gt; len(nums):
+        return []
+    candidates = deque()
+    result = []
+    for right, value in enumerate(nums):
+        while candidates and candidates[0] &lt;= right - k:
+            candidates.popleft()
+        while candidates and nums[candidates[-1]] &lt;= value:
+            candidates.pop()
+        candidates.append(right)
+        if right + 1 &gt;= k:
+            result.append(nums[candidates[0]])
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_sliding_window([1, 3, -1, -3, 5, 3, 6, 7], 3) == [3, 3, 5, 5, 6, 7]
+assert max_sliding_window([4, 4, 1], 2) == [4, 4]
+assert max_sliding_window([2, 1], 1) == [2, 1]
+assert max_sliding_window([2, 1], 2) == [2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(k) auxiliary space। প্রতিটি index একবার push হয় এবং সর্বোচ্চ একবার remove হয়। Valid k হলো 1..n।</p>
+<h2>Practice</h2>
+<details><summary>Deque-তে values-এর বদলে indices রাখার লাভ কী?</summary><p>Expired candidate-এর exact index জানা যায়। Equal values expiry-তেও ambiguity থাকে না।</p></details>
+<h3>Return minimum per window</h3>
+<p>Deque order উল্টে minimum return করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,3,-1,-3], k=2 → [1,-1,-3]। New smaller or equal value back থেকে পুরনো candidate সরাবে।</p></details>
+<p><a href="Notebooks/Module_06_Sliding_Window_Maximum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150">Sliding Window Maximum (LC 239)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Buy and Sell Stock</h2><details><summary>Global min আর global max-এর difference দিলেই চলে?</summary><p>Max day আগে ঘটতে পারে। [9,1,5]-এর answer 4, global range 8।</p></details><details><summary>Return buy and sell days</summary><p>Positive profit পেলে earliest detected maximum pair-এর indices দাও, profit না হলে None। [7,1,5,3,6,4] → (1,4)। Minimum update করার সময় min_day-ও save করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Unique Substring</h2><details><summary>abba-এর শেষ a-তে left = last_seen[a] + 1 করলে কী bug হয়?</summary><p>Left 2 থেকে 1-এ ফিরে যায়। Window bba-তে duplicate b থাকে।</p></details><details><summary>Return a longest substring</summary><p>Length-এর বদলে first maximum window ফেরাও। pwwkew → wke। Strict improvement-এ best_left আর best_length রাখো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Character Replacement</h2><details><summary>Current window valid কি না return করতে stale max_seen যথেষ্ট?</summary><p>না। ABAB-এর actual max 2। k=1 হলে length 4 invalid, stale max_seen 3 হলেও।</p></details><details><summary>Return a valid witness window</summary><p>Assume 26 uppercase letters। Actual max recompute করে একটি valid best substring ফেরাও। AABABBA, k=1 → AABA একটি valid result। প্রতি shrink check-এ max(counts.values()) ব্যবহার করো। Alphabet fixed থাকলে প্রতি check O(26)।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Permutation in String</h2><details><summary>pattern aab, window abb। Set দুটির একই হলে কী check missing?</summary><p>a-এর count দুই হওয়া দরকার। Frequency difference nonzero থাকবে।</p></details><details><summary>Return all matching starts</summary><p>Boolean-এর বদলে সব matching window start indices return করো। ab in abab → [0,1,2]। Match পেলে right − width + 1 append করে scan চালাও।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Minimum Window Substring</h2><details><summary>target AAB। Window-এ A-এর count 1 থেকে 2 হলে formed কত বাড়বে?</summary><p>এক। formed distinct requirement গোনে, মোট target length নয়।</p></details><details><summary>Return the window bounds</summary><p>Substring-এর বদলে half-open interval (start,end) দাও। Valid window না থাকলে None। ADOBECODEBANC, ABC → (9,13)। Best length থেকে end = start + length।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Sliding Window Maximum</h2><details><summary>Deque-তে values-এর বদলে indices রাখার লাভ কী?</summary><p>Expired candidate-এর exact index জানা যায়। Equal values expiry-তেও ambiguity থাকে না।</p></details><details><summary>Return minimum per window</summary><p>Deque order উল্টে minimum return করো। [1,3,-1,-3], k=2 → [1,-1,-3]। New smaller or equal value back থেকে পুরনো candidate সরাবে।</p></details><p><a href="#module-6">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Buy and Sell Stock-এ minimum earlier price রাখো। Unique substring-এ left কখনো পিছাবে না।</li><li>Permutation-এ fixed width। Minimum Window-এ coverage পাওয়ার পর shrink। Replacement-এ length − frequency হিসাব করো।</li><li>Window maximum-এ deque front থেকে expired index আর back থেকে dominated index সরাও।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Buy and Sell Stock</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। একবার buy করে তার পরের যেকোনো দিনে একবার sell করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock (LC 121)">Buy and Sell Stock (LC 121)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Longest Unique Substring</a></th><td role="cell">Expected O(n) সময় এবং O(u) space, যেখানে u distinct input characters।</td><td role="cell"><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" aria-label="Longest Substring Without Repeating Characters (LC 3)">Longest Unique Substring (LC 3)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Character Replacement</a></th><td role="cell">Expected O(n) সময় ও O(u) space। Actual best substring ফেরাতে হলে stale count ধরে current endpoints save করা যথেষ্ট নয়।</td><td role="cell"><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" aria-label="Longest Repeating Character Replacement (LC 424)">Character Replacement (LC 424)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Permutation in String</a></th><td role="cell">Expected O(n+m) সময় ও O(u) space, যেখানে u pattern আর text-এর distinct characters-এর সংখ্যা upper bound। Empty pattern এই implementation-এ True।</td><td role="cell"><a href="https://neetcode.io/problems/permutation-string/question?list=neetcode150">Permutation in String (LC 567)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Minimum Window Substring</a></th><td role="cell">Expected O(n+m) সময় ও O(u) auxiliary space, u target-এর distinct characters। Answer slice একবার শেষে করা হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150">Minimum Window Substring (LC 76)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Sliding Window Maximum</a></th><td role="cell">O(n) সময় ও O(k) auxiliary space। প্রতিটি index একবার push হয় এবং সর্বোচ্চ একবার remove হয়। Valid k হলো 1..n।</td><td role="cell"><a href="https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150">Sliding Window Maximum (LC 239)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

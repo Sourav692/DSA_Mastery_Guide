@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Course Schedule</a>
+<a href="module-2.html">02 · Alien Dictionary</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Course Schedule</a>
+<a href="module-2.html">02 · Alien Dictionary</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Course Schedule &amp; Kahn’s algorithm</h2><details><summary>[2, 0] আর [2, 1] থাকলে course 2 কখন ready?</summary><p>0 এবং 1 দুটোই output-এ গেলে। তার আগে indegree 1 বা 2।</p></details><details><summary>একটি valid order return করলে সব zero-indegree vertex sort করা লাগে?</summary><p>না। যেকোনো ready vertex নেওয়া যায়। Lexicographically smallest order চাইলে min-heap ব্যবহার করো।</p></details><details><summary>Smallest topological order</summary><p>Kahn-এর queue বদলে min-heap দিয়ে lexicographically smallest course order বের করো। n = 4, prerequisites [(3, 0)] হলে order [0, 1, 2, 3]। প্রতিবার ready set থেকে minimum ID নাও। Edge direction বদলাবে না।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Alien Dictionary</h2><details><summary>[&#x27;ab&#x27;, &#x27;ac&#x27;] থেকে কোন edge আসে? a কি output-এ থাকবে?</summary><p>b→c। a কোনো constraint-এ না থাকলেও output-এ থাকবে।</p></details><details><summary>[&#x27;abc&#x27;, &#x27;ab&#x27;]-এ mismatch নেই। তাহলে invalid কীভাবে?</summary><p>Shared prefix শেষ হওয়ার পর ছোট word আগে থাকার কথা। Character ordering বদলালেও এই pair ঠিক হবে না।</p></details><details><summary>Check an inferred alphabet</summary><p>Candidate alphabet সব input characters একবার করে রেখেছে কি না দেখো। তারপর ওই alphabet দিয়ে adjacent word pairs verify করো। [&#x27;ab&#x27;, &#x27;ac&#x27;]-এর জন্য &#x27;abc&#x27; valid, &#x27;acb&#x27; invalid। Rank dict বানিয়ে first mismatch compare করো। Mismatch না থাকলে lengths compare করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

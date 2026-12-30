@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays &amp; Hashing · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Arrays &amp; Hashing · All lessons in the Core Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Graph course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Contains Duplicate</a>
+<a href="#module-2">02 · Valid Anagram</a>
+<a href="#module-3">03 · Two Sum</a>
+<a href="#module-4">04 · Group Anagrams</a>
+<a href="#module-5">05 · Top K Frequent</a>
+<a href="#module-6">06 · String Codec</a>
+<a href="#module-7">07 · Product Except Self</a>
+<a href="#module-8">08 · Valid Sudoku</a>
+<a href="#module-9">09 · Consecutive Run</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Contains Duplicate</a>
+<a href="#module-2">02 · Valid Anagram</a>
+<a href="#module-3">03 · Two Sum</a>
+<a href="#module-4">04 · Group Anagrams</a>
+<a href="#module-5">05 · Top K Frequent</a>
+<a href="#module-6">06 · String Codec</a>
+<a href="#module-7">07 · Product Except Self</a>
+<a href="#module-8">08 · Valid Sudoku</a>
+<a href="#module-9">09 · Consecutive Run</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Arrays &amp; Hashing</h1><p>Set, frequency map, canonical key আর prefix/suffix state দিয়ে নয়টি array ও string problem solve করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Contains Duplicate</a></th><td role="cell"><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150">Contains Duplicate (LC 217)</a></td><td role="cell"><a href="Notebooks/Module_01_Contains_Duplicate.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Valid Anagram</a></th><td role="cell"><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150">Valid Anagram (LC 242)</a></td><td role="cell"><a href="Notebooks/Module_02_Valid_Anagram.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Two Sum</a></th><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150">Two Sum (LC 1)</a></td><td role="cell"><a href="Notebooks/Module_03_Two_Sum.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Group Anagrams</a></th><td role="cell"><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150">Group Anagrams (LC 49)</a></td><td role="cell"><a href="Notebooks/Module_04_Group_Anagrams.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Top K Frequent</a></th><td role="cell"><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150">Top K Frequent Elements (LC 347)</a></td><td role="cell"><a href="Notebooks/Module_05_Top_K_Frequent_Elements.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · String Codec</a></th><td role="cell"><a href="https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150" aria-label="Encode and Decode Strings (LC 271)">String Codec (LC 271)</a></td><td role="cell"><a href="Notebooks/Module_06_Encode_and_Decode_Strings.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Product Except Self</a></th><td role="cell"><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" aria-label="Product of Array Except Self (LC 238)">Product Except Self (LC 238)</a></td><td role="cell"><a href="Notebooks/Module_07_Product_Except_Self.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Valid Sudoku</a></th><td role="cell"><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150">Valid Sudoku (LC 36)</a></td><td role="cell"><a href="Notebooks/Module_08_Valid_Sudoku.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">09 · Consecutive Run</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" aria-label="Longest Consecutive Sequence (LC 128)">Consecutive Sequence (LC 128)</a></td><td role="cell"><a href="Notebooks/Module_09_Longest_Consecutive_Sequence.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../01-arrays-and-hashing.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Contains Duplicate</h2><p>প্রতি value-এর জন্য আগে দেখা elements scan করলে একই কাজ বারবার হয়। Set-এ আগে দেখা values রেখে current value-এর membership check করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Iteration i শুরুর আগে seen-এ nums[:i]-এর distinct values আছে। Current value সেখানে থাকলে দুই আলাদা index-এ একই value পাওয়া গেছে।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Contains Duplicate dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 3</th><td role="cell">seen is empty</td><td role="cell">Add 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read 1</th><td role="cell">seen = {3}</td><td role="cell">Add 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read 3</th><td role="cell">3 is already in seen</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def contains_duplicate(nums):
+    seen = set()
+    for value in nums:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert contains_duplicate([3, 1, 3])
+assert not contains_duplicate([3, 1, 2])
+assert not contains_duplicate([])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময়, O(n) space। Duplicate পেলেই scan শেষ হয়।</p>
+<h2>Practice</h2>
+<details><summary>Indices দরকার হলে set যথেষ্ট?</summary><p>না। value → first index map রাখলে matching pair-এর দুই index পাওয়া যায়।</p></details>
+<h3>Return the first repeated index</h3>
+<p>Left to right scan-এ প্রথম যে index-এ repeated value পাওয়া যায়, সেটি return করো। Duplicate না থাকলে -1।</p>
+<details><summary>Expected result and hint</summary><p>[4, 7, 4, 7] → 2। enumerate দিয়ে index রাখো।</p></details>
+<p><a href="Notebooks/Module_01_Contains_Duplicate.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150">Contains Duplicate (LC 217)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Valid Anagram</h2><p>একই letters একই সংখ্যায় থাকলে দুটি string anagram। Character order বাদ দিয়ে frequency compare করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম string count বাড়ায়। দ্বিতীয় string-এর প্রতিটি character তার available count থেকে একটি নেয়। Length একই থাকলে একটি count negative হওয়া মানেই impossible, আর পুরো scan pass করলে সব remaining count zero।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Anagram dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Count aab</th><td role="cell">a: 2, b: 1</td><td role="cell">Three letters available</td></tr><tr role="row"><th scope="row" role="rowheader">Read a then b</th><td role="cell">a: 1, b: 0</td><td role="cell">One a remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read b</th><td role="cell">b had zero remaining</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def is_anagram(first, second):
+    if len(first) != len(second):
+        return False
+    remaining = Counter(first)
+    for ch in second:
+        if remaining[ch] == 0:
+            return False
+        remaining[ch] -= 1
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_anagram(&quot;aab&quot;, &quot;aba&quot;)
+assert not is_anagram(&quot;aab&quot;, &quot;abb&quot;)
+assert not is_anagram(&quot;a&quot;, &quot;aa&quot;)
+assert is_anagram(&quot;&quot;, &quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n + m) সময় এবং O(u) auxiliary space, যেখানে u প্রথম string-এর distinct characters। Fixed alphabet হলে array counters ব্যবহার করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>দুই string-এর distinct character set সমান হলেই কি anagram?</summary><p>না। aab ও abb-এর set একই, কিন্তু a আর b-এর frequency আলাদা।</p></details>
+<h3>Compare 26 counters</h3>
+<p>শুধু a-z input ধরে Counter-এর বদলে fixed length array ব্যবহার করো।</p>
+<details><summary>Expected result and hint</summary><p>listen ও silent → True, aab ও abb → False। Index হিসেবে ord(ch) - ord(&#x27;a&#x27;) ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_02_Valid_Anagram.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150">Valid Anagram (LC 242)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Two Sum</h2><p>Current value x হলে target − x দরকার। Left-to-right scan-এ আগে দেখা value-এর index map-এ রাখো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Lookup আগে, insert পরে। তাহলে current index নিজের complement হিসেবে ধরা পড়বে না। একই value-এর দুটি আলাদা index থাকলে second occurrence প্রথমটিকে খুঁজে পাবে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Two Sum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read index 0</th><td role="cell">x = 3, target = 6, need 3</td><td role="cell">Map empty; save 3:0</td></tr><tr role="row"><th scope="row" role="rowheader">Read index 1</th><td role="cell">x = 4, need 2</td><td role="cell">Save 4:1</td></tr><tr role="row"><th scope="row" role="rowheader">Read index 2</th><td role="cell">x = 3, need 3</td><td role="cell">Return [0, 2]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def two_sum(nums, target):
+    index_by_value = {}
+    for index, value in enumerate(nums):
+        complement = target - value
+        if complement in index_by_value:
+            return [index_by_value[complement], index]
+        index_by_value[value] = index
+    return []</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert two_sum([3, 4, 3], 6) == [0, 2]
+assert two_sum([2, 7, 11, 15], 9) == [0, 1]
+assert two_sum([4], 8) == []
+assert two_sum([-3, 1, 5], 2) == [0, 2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। নিচের function pair না থাকলে [] দেয়।</p>
+<h2>Practice</h2>
+<details><summary>Complement 0 হলে truthiness দিয়ে map value check করা যায়?</summary><p>Index 0 falsy। complement in index_by_value দিয়ে key membership check করো।</p></details>
+<h3>Count two-sum index pairs</h3>
+<p>একটি pair ফেরানোর বদলে target যোগ হয় এমন i &lt; j pairs গুনো।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2,2], target 3 → 4। প্রতি x-এ আগের target − x-এর frequency answer-এ যোগ করো।</p></details>
+<p><a href="Notebooks/Module_03_Two_Sum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150">Two Sum (LC 1)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Group Anagrams</h2><p>প্রতিটি word group করার জন্য canonical key বানাও। Sorted characters anagram-এর জন্য একই key দেয়, duplicate letters-সহ।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একটি bucket-এর সব word-এর sorted string একই। Input duplicate word-ও list-এ আলাদা entry হিসেবে রাখো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Group Anagrams dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read eat</th><td role="cell">Key aet</td><td role="cell">aet: [eat]</td></tr><tr role="row"><th scope="row" role="rowheader">Read tea</th><td role="cell">Key aet</td><td role="cell">aet: [eat, tea]</td></tr><tr role="row"><th scope="row" role="rowheader">Read tan</th><td role="cell">Key ant</td><td role="cell">ant: [tan]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for word in words:
+        key = &quot;&quot;.join(sorted(word))
+        groups[key].append(word)
+    return list(groups.values())</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert group_anagrams([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;]) == [
+    [&quot;eat&quot;, &quot;tea&quot;, &quot;ate&quot;], [&quot;tan&quot;, &quot;nat&quot;], [&quot;bat&quot;]
+]
+assert group_anagrams([&quot;&quot;, &quot;&quot;, &quot;a&quot;]) == [[&quot;&quot;, &quot;&quot;], [&quot;a&quot;]]
+assert group_anagrams([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n strings-এর মোট length S এবং maximum length L হলে O(n + S log(L+1)) সময় এবং O(n + S) space, result-সহ। Empty strings-এর processing-ও n term-এ ধরা আছে।</p>
+<h2>Practice</h2>
+<details><summary>Frequency list সরাসরি dict key হিসেবে রাখা যাবে?</summary><p>Python list unhashable। Counts-এর tuple বানালে key হিসেবে রাখা যায়।</p></details>
+<h3>Group with count signatures</h3>
+<p>lowercase English words-এর জন্য 26 counts দিয়ে key বানাও।</p>
+<details><summary>Expected result and hint</summary><p>[eat, tea, tan] → [[eat, tea], [tan]]। প্রতিটি word-এর জন্য নতুন counts array, তারপর tuple(counts)।</p></details>
+<p><a href="Notebooks/Module_04_Group_Anagrams.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150">Group Anagrams (LC 49)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Top K Frequent Elements</h2><p>Frequency গুনে value-গুলোকে সেই frequency-এর bucket-এ রাখো। কোনো value-এর count n-এর বেশি হতে পারে না।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Descending bucket scan-এ current bucket-এর সব values remaining lower buckets-এর চেয়ে বেশি frequent। ঠিক k values output হলেই return করো। Tied values থেকে যেকোনো valid selection চলে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Top K Frequent Elements dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Count [1,1,1,2,2,3]</th><td role="cell">1:3, 2:2, 3:1</td><td role="cell">Place into buckets 3, 2 and 1</td></tr><tr role="row"><th scope="row" role="rowheader">Scan frequencies 6 to 4</th><td role="cell">All three buckets empty</td><td role="cell">Result []</td></tr><tr role="row"><th scope="row" role="rowheader">Read buckets 3 and 2</th><td role="cell">Values 1 and 2</td><td role="cell">Return [1,2] for k = 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def top_k_frequent(nums, k):
+    if k == 0:
+        return []
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for value, frequency in Counter(nums).items():
+        buckets[frequency].append(value)
+    result = []
+    for frequency in range(len(nums), 0, -1):
+        for value in buckets[frequency]:
+            result.append(value)
+            if len(result) == k:
+                return result
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
+assert set(top_k_frequent([4, 5, 4, 5, 1], 2)) == {4, 5}
+assert top_k_frequent([], 0) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। k-এর range 0 থেকে distinct count। ছোট k আর memory-sensitive input হলে frequency map-এর পরে size-k heap দিয়ে O(u log(k+1)) add-on কাজ করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>সংখ্যার maximum value 10⁹ হলেও কত bucket?</summary><p>n+1। Bucket index হলো frequency, input value নয়।</p></details>
+<h3>Break ties by numeric value</h3>
+<p>Equal frequency হলে ছোট value আগে দিয়ে result return করো।</p>
+<details><summary>Expected result and hint</summary><p>[3,3,2,2,1], k=2 → [2,3]। প্রয়োজনীয় bucket-গুলো sort করো এবং complexity আবার হিসাব করো।</p></details>
+<p><a href="Notebooks/Module_05_Top_K_Frequent_Elements.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150">Top K Frequent Elements (LC 347)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Encode and Decode Strings</h2><p>Delimiter input-এর ভেতরেও থাকতে পারে। প্রতিটি string-এর আগে তার length আর একটি # লিখলে decoder জানে payload ঠিক কোথায় শেষ হবে।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিবার index একটি length field-এর শুরুতে থাকে। # পর্যন্ত digits parse করো, তারপর ঠিক length সংখ্যক Python characters slice করো। Empty list empty encoded string হয়, আর একটি empty string 0# হয়।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Encode and Decode Strings dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Encode ab#c, empty string, and 7</th><td role="cell">4#ab#c + 0# + 1#7</td><td role="cell">4#ab#c0#1#7</td></tr><tr role="row"><th scope="row" role="rowheader">Read 4#</th><td role="cell">Take 4 characters</td><td role="cell">ab#c</td></tr><tr role="row"><th scope="row" role="rowheader">Read 0# then 1#</th><td role="cell">Take 0, then 1 character</td><td role="cell">ab#c, empty string, 7</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def encode(strings):
+    return &quot;&quot;.join(f&quot;{len(item)}#{item}&quot; for item in strings)
+
+
+def decode(encoded):
+    result = []
+    index = 0
+    while index &lt; len(encoded):
+        delimiter = encoded.index(&quot;#&quot;, index)
+        length = int(encoded[index:delimiter])
+        start = delimiter + 1
+        result.append(encoded[start:start + length])
+        index = start + length
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>for strings in ([], [&quot;&quot;], [&quot;&quot;, &quot;&quot;], [&quot;ab#c&quot;, &quot;&quot;, &quot;7&quot;], [&quot;বাংলা&quot;, &quot;🙂&quot;, &quot;12#4&quot;]):
+    assert decode(encode(strings)) == strings
+assert encode([]) != encode([&quot;&quot;])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Encoded length B হলে encode ও decode O(B) সময় ও O(B) output-সহ space। এই example valid encoded input ধরে এবং length Python characters-এ মাপে। Bytes protocol হলে দুদিকেই byte length মাপতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>Encoded input পুরোটা # দিয়ে split করা যায়?</summary><p>Payload-এ # থাকতেই পারে। Decoder কেবল প্রতিটি record-এর length field-এ # খোঁজে।</p></details>
+<h3>Reject a truncated record</h3>
+<p>Valid prefix কিন্তু incomplete payload এলে ValueError দাও।</p>
+<details><summary>Expected result and hint</summary><p>4#ab invalid। Slice করার আগে start + length &lt;= len(encoded) check করো।</p></details>
+<p><a href="Notebooks/Module_06_Encode_and_Decode_Strings.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150" aria-label="Encode and Decode Strings (LC 271)">String Codec (LC 271)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Product Except Self</h2><p>Index i বাদ দিলে product হলো তার বামে সব values-এর product × ডানে সব values-এর product। Prefix আর suffix দুইটি pass-এ build করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Forward pass-এ nums[i] দিয়ে prefix update করার আগে answer[i]-তে prefix লেখো। Reverse pass-এ nums[i] suffix-এ ঢোকার আগে answer[i]-তে suffix multiply করো। Zero থাকলেও division লাগে না।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Product Except Self dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [1,2,3,4]</th><td role="cell">Write exclusive prefixes</td><td role="cell">[1,1,2,6]</td></tr><tr role="row"><th scope="row" role="rowheader">Sweep from the right</th><td role="cell">Multiply by exclusive suffixes [24,12,4,1]</td><td role="cell">[24,12,8,6]</td></tr><tr role="row"><th scope="row" role="rowheader">Input [2,0,3]</th><td role="cell">Only the zero index excludes the zero</td><td role="cell">[0,6,0]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def product_except_self(nums):
+    result = [1] * len(nums)
+    prefix = 1
+    for i, value in enumerate(nums):
+        result[i] = prefix
+        prefix *= value
+
+    suffix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        result[i] *= suffix
+        suffix *= nums[i]
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]
+assert product_except_self([2, 0, 3]) == [0, 6, 0]
+assert product_except_self([0, 2, 0]) == [0, 0, 0]
+assert product_except_self([-1, 2]) == [2, -1]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং returned array বাদে O(1) auxiliary space। Integer multiplication unit-cost ধরে interview complexity বলা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>Exclusive prefix-এর initial value 0 হলে কী হবে?</summary><p>সব products 0 হয়ে যাবে। Empty product-এর identity 1।</p></details>
+<h3>Show both exclusive products</h3>
+<p>প্রতি index-এর জন্য (left product, right product) pair ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[2,3,4] → [(1,12),(2,4),(6,1)]। Output-এ pair রাখা যায়। Forward আর reverse pass আগের মতোই।</p></details>
+<p><a href="Notebooks/Module_07_Product_Except_Self.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" aria-label="Product of Array Except Self (LC 238)">Product Except Self (LC 238)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Valid Sudoku</h2><p>Filled cells-এর প্রতিটি digit তিনটি group-এ unique হতে হবে। Row r, column c এবং box (r // 3, c // 3) check করো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি set-এ সেই group-এর আগে scan করা filled digits রাখা আছে। Dot skip হয়। Filled cell-এর কোনো group-এ একই digit পেলে board invalid। Puzzle solvable কি না check করার দরকার নেই।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Sudoku dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read (0,0) = 5</th><td role="cell">Row 0, column 0, box (0,0)</td><td role="cell">Store 5 in all three groups</td></tr><tr role="row"><th scope="row" role="rowheader">Read (0,4) = .</th><td role="cell">Empty cell</td><td role="cell">Skip</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1,1) = 5</th><td role="cell">Different row and column; same box</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def is_valid_sudoku(board):
+    rows = defaultdict(set)
+    columns = defaultdict(set)
+    boxes = defaultdict(set)
+    for r, row in enumerate(board):
+        for c, value in enumerate(row):
+            if value == &quot;.&quot;:
+                continue
+            box = (r // 3, c // 3)
+            groups = (rows[r], columns[c], boxes[box])
+            if any(value in group for group in groups):
+                return False
+            for group in groups:
+                group.add(value)
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>board = [[&quot;.&quot;] * 9 for _ in range(9)]
+board[0][0] = board[4][4] = &quot;5&quot;
+assert is_valid_sudoku(board)
+board[1][1] = &quot;5&quot;
+assert not is_valid_sudoku(board)
+board[1][1] = &quot;.&quot;
+board[8][0] = &quot;5&quot;
+assert not is_valid_sudoku(board)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Standard 9×9 board-এ bounded constant কাজ ও storage। General N×N board-এ O(N²) সময় ও O(N²) space।</p>
+<h2>Practice</h2>
+<details><summary>Cells (2, 5) আর (0, 3) কি একই box?</summary><p>হ্যাঁ। দুইটির box index (0, 1)।</p></details>
+<h3>Report the first conflict</h3>
+<p>False-এর বদলে first conflicting cell এবং group name return করো।</p>
+<details><summary>Expected result and hint</summary><p>(0,0) ও (1,1)-এ 5 → (1,1,&#x27;box&#x27;)। যদি একাধিক group conflict করে, row, column, box order ঘোষণা করে রাখো।</p></details>
+<p><a href="Notebooks/Module_08_Valid_Sudoku.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150">Valid Sudoku (LC 36)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#module-9">Next lesson</a></nav>
+</section>
+<section id="module-9">
+<header class="hero"><h2>09 · Longest Consecutive Sequence</h2><p>Set থেকে run শুরু করো শুধু সেই value x-এ যার predecessor x−1 নেই। তারপর x+1, x+2 যতক্ষণ set-এ আছে গুনে যাও।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি maximal consecutive run-এর ঠিক একটি start আছে। Duplicates set-এ collapse হয়। Inner loop সব starts মিলিয়ে প্রতিটি distinct value বেশি হলে একবার traverse করে।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Consecutive Sequence dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Build set</th><td role="cell">[100,4,200,1,3,2,2]</td><td role="cell">{1,2,3,4,100,200}</td></tr><tr role="row"><th scope="row" role="rowheader">Check 3</th><td role="cell">2 exists</td><td role="cell">Skip; 3 cannot start a run</td></tr><tr role="row"><th scope="row" role="rowheader">Start 1</th><td role="cell">1,2,3,4 exist; 5 missing</td><td role="cell">Best length 4</td></tr><tr role="row"><th scope="row" role="rowheader">Start 100 and 200</th><td role="cell">Two length-1 runs</td><td role="cell">Best remains 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def longest_consecutive(nums):
+    values = set(nums)
+    best = 0
+    for value in values:
+        if value - 1 in values:
+            continue
+        end = value + 1
+        while end in values:
+            end += 1
+        best = max(best, end - value)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert longest_consecutive([100, 4, 200, 1, 3, 2, 2]) == 4
+assert longest_consecutive([-2, -1, 0, 2]) == 3
+assert longest_consecutive([7, 7]) == 1
+assert longest_consecutive([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। Input sort করতে হয় না।</p>
+<h2>Practice</h2>
+<details><summary>nums-এর প্রতিটি x থেকে x+1 scan করলে কী হয়?</summary><p>একই run-এর suffix বারবার গোনা হয়। [1,2,…,n]-এ মোট Θ(n²) lookups।</p></details>
+<h3>Return the winning interval</h3>
+<p>Length-এর বদলে inclusive start ও end return করো। Tie হলে ছোট start নাও।</p>
+<details><summary>Expected result and hint</summary><p>[9,10,1,2] → (1,2)। end loop থেকে বের হলে missing value, তাই actual endpoint end − 1।</p></details>
+<p><a href="Notebooks/Module_09_Longest_Consecutive_Sequence.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" aria-label="Longest Consecutive Sequence (LC 128)">Consecutive Sequence (LC 128)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-8">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Contains Duplicate</h2><details><summary>Indices দরকার হলে set যথেষ্ট?</summary><p>না। value → first index map রাখলে matching pair-এর দুই index পাওয়া যায়।</p></details><details><summary>Return the first repeated index</summary><p>Left to right scan-এ প্রথম যে index-এ repeated value পাওয়া যায়, সেটি return করো। Duplicate না থাকলে -1। [4, 7, 4, 7] → 2। enumerate দিয়ে index রাখো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Anagram</h2><details><summary>দুই string-এর distinct character set সমান হলেই কি anagram?</summary><p>না। aab ও abb-এর set একই, কিন্তু a আর b-এর frequency আলাদা।</p></details><details><summary>Compare 26 counters</summary><p>শুধু a-z input ধরে Counter-এর বদলে fixed length array ব্যবহার করো। listen ও silent → True, aab ও abb → False। Index হিসেবে ord(ch) - ord(&#x27;a&#x27;) ব্যবহার করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Two Sum</h2><details><summary>Complement 0 হলে truthiness দিয়ে map value check করা যায়?</summary><p>Index 0 falsy। complement in index_by_value দিয়ে key membership check করো।</p></details><details><summary>Count two-sum index pairs</summary><p>একটি pair ফেরানোর বদলে target যোগ হয় এমন i &lt; j pairs গুনো। [1,1,2,2], target 3 → 4। প্রতি x-এ আগের target − x-এর frequency answer-এ যোগ করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Group Anagrams</h2><details><summary>Frequency list সরাসরি dict key হিসেবে রাখা যাবে?</summary><p>Python list unhashable। Counts-এর tuple বানালে key হিসেবে রাখা যায়।</p></details><details><summary>Group with count signatures</summary><p>lowercase English words-এর জন্য 26 counts দিয়ে key বানাও। [eat, tea, tan] → [[eat, tea], [tan]]। প্রতিটি word-এর জন্য নতুন counts array, তারপর tuple(counts)।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Top K Frequent Elements</h2><details><summary>সংখ্যার maximum value 10⁹ হলেও কত bucket?</summary><p>n+1। Bucket index হলো frequency, input value নয়।</p></details><details><summary>Break ties by numeric value</summary><p>Equal frequency হলে ছোট value আগে দিয়ে result return করো। [3,3,2,2,1], k=2 → [2,3]। প্রয়োজনীয় bucket-গুলো sort করো এবং complexity আবার হিসাব করো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Encode and Decode Strings</h2><details><summary>Encoded input পুরোটা # দিয়ে split করা যায়?</summary><p>Payload-এ # থাকতেই পারে। Decoder কেবল প্রতিটি record-এর length field-এ # খোঁজে।</p></details><details><summary>Reject a truncated record</summary><p>Valid prefix কিন্তু incomplete payload এলে ValueError দাও। 4#ab invalid। Slice করার আগে start + length &lt;= len(encoded) check করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Product Except Self</h2><details><summary>Exclusive prefix-এর initial value 0 হলে কী হবে?</summary><p>সব products 0 হয়ে যাবে। Empty product-এর identity 1।</p></details><details><summary>Show both exclusive products</summary><p>প্রতি index-এর জন্য (left product, right product) pair ফেরাও। [2,3,4] → [(1,12),(2,4),(6,1)]। Output-এ pair রাখা যায়। Forward আর reverse pass আগের মতোই।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Valid Sudoku</h2><details><summary>Cells (2, 5) আর (0, 3) কি একই box?</summary><p>হ্যাঁ। দুইটির box index (0, 1)।</p></details><details><summary>Report the first conflict</summary><p>False-এর বদলে first conflicting cell এবং group name return করো। (0,0) ও (1,1)-এ 5 → (1,1,&#x27;box&#x27;)। যদি একাধিক group conflict করে, row, column, box order ঘোষণা করে রাখো।</p></details><p><a href="#module-8">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Consecutive Sequence</h2><details><summary>nums-এর প্রতিটি x থেকে x+1 scan করলে কী হয়?</summary><p>একই run-এর suffix বারবার গোনা হয়। [1,2,…,n]-এ মোট Θ(n²) lookups।</p></details><details><summary>Return the winning interval</summary><p>Length-এর বদলে inclusive start ও end return করো। Tie হলে ছোট start নাও। [9,10,1,2] → (1,2)। end loop থেকে বের হলে missing value, তাই actual endpoint end − 1।</p></details><p><a href="#module-9">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Membership দরকার হলে set। Count দরকার হলে frequency map। Index ফেরাতে value-to-index map।</li><li>Anagrams-এর জন্য canonical key। Arbitrary strings encode করতে length prefix রাখো।</li><li>Product Except Self-এ exclusive prefix ও suffix। Consecutive run শুরু করো শুধু predecessor না থাকলে।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Contains Duplicate</a></th><td role="cell">Expected O(n) সময়, O(n) space। Duplicate পেলেই scan শেষ হয়।</td><td role="cell"><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150">Contains Duplicate (LC 217)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Valid Anagram</a></th><td role="cell">Expected O(n + m) সময় এবং O(u) auxiliary space, যেখানে u প্রথম string-এর distinct characters। Fixed alphabet হলে array counters ব্যবহার করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150">Valid Anagram (LC 242)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Two Sum</a></th><td role="cell">Expected O(n) সময় ও O(n) space। নিচের function pair না থাকলে [] দেয়।</td><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150">Two Sum (LC 1)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Group Anagrams</a></th><td role="cell">n strings-এর মোট length S এবং maximum length L হলে O(n + S log(L+1)) সময় এবং O(n + S) space, result-সহ। Empty strings-এর processing-ও n term-এ ধরা আছে।</td><td role="cell"><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150">Group Anagrams (LC 49)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Top K Frequent Elements</a></th><td role="cell">Expected O(n) সময় ও O(n) space। k-এর range 0 থেকে distinct count। ছোট k আর memory-sensitive input হলে frequency map-এর পরে size-k heap দিয়ে O(u log(k+1)) add-on কাজ করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150">Top K Frequent Elements (LC 347)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Encode and Decode Strings</a></th><td role="cell">Encoded length B হলে encode ও decode O(B) সময় ও O(B) output-সহ space। এই example valid encoded input ধরে এবং length Python characters-এ মাপে। Bytes protocol হলে দুদিকেই byte length মাপতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150" aria-label="Encode and Decode Strings (LC 271)">String Codec (LC 271)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Product Except Self</a></th><td role="cell">O(n) সময় এবং returned array বাদে O(1) auxiliary space। Integer multiplication unit-cost ধরে interview complexity বলা হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" aria-label="Product of Array Except Self (LC 238)">Product Except Self (LC 238)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Valid Sudoku</a></th><td role="cell">Standard 9×9 board-এ bounded constant কাজ ও storage। General N×N board-এ O(N²) সময় ও O(N²) space।</td><td role="cell"><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150">Valid Sudoku (LC 36)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">Longest Consecutive Sequence</a></th><td role="cell">Expected O(n) সময় ও O(n) space। Input sort করতে হয় না।</td><td role="cell"><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" aria-label="Longest Consecutive Sequence (LC 128)">Consecutive Sequence (LC 128)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

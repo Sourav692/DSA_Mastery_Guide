@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Insert Interval</h2><details><summary>Merged end বদলালে next interval test-এ কোন end ব্যবহার করবে?</summary><p>Updated end। আগের overlap interval-কে ডানে বাড়ালে নতুন overlap পাওয়া যেতে পারে।</p></details><details><summary>Insert with half-open endpoints</summary><p>Nonempty [start,end) ranges-এর জন্য touching ranges disjoint রাখো। [[1,3],[5,7]]-এ [3,5] insert করলে তিনটি range থাকবে। Before phase-এ end &lt;= start এবং overlap phase-এ next start &lt; end।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Intervals</h2><details><summary>Pending [1,9]-এর মধ্যে [2,5] আছে। End সরাসরি 5 করলে কী bug?</summary><p>Pending union ছোট হয়ে যাবে। পরের [8,10] তখন ভুল করে disjoint ধরা হবে।</p></details><details><summary>Measure merged length</summary><p>Integer points inclusive ধরে merged union-এ কয়টি integer আছে গুনো। [1,4], [4,6], [9,9] → 7। Merge করে প্রতিটি [lo,hi]-এর hi−lo+1 যোগ করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Non-overlapping Intervals</h2><details><summary>Earliest start নিলে optimum miss করার example?</summary><p>[0,10], [1,2], [2,3]। Earliest start রাখলে একটি interval, earliest end রাখলে দুটি রাখা যায়।</p></details><details><summary>Return the saved schedule</summary><p>Removal count-এর বদলে রাখা intervals ফেরাও। [[1,3],[1,2],[2,3]] → [[1,2],[2,3]]। Compatible interval পেলে kept count-এর বদলে list append করো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Meeting Rooms</h2><details><summary>Previous end-এর বদলে previous start compare করলে কোন case miss হবে?</summary><p>[0,5] আর [4,6]। Starts sorted হলেও 4 previous end 5-এর আগে।</p></details><details><summary>Report a conflicting pair</summary><p>False-এর জায়গায় প্রথম pair-এর original indices ফেরাও, না থাকলে None। [[4,6],[0,5]] → (1,0)। Sort করার সময় enumerate-এর index সঙ্গে রাখো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Meeting Rooms II</h2><details><summary>Sweep line-এ একই timestamp-এ start আর end এলে কোনটা আগে process করবে?</summary><p>End আগে। Meeting শেষ হওয়ার timestamp-এই সেই room reuse করা যায়।</p></details><details><summary>Assign room IDs</summary><p>Minimum count-এর সঙ্গে original meeting order-এ room assignment ফেরাও। [[0,30],[5,10],[10,15]] → count 2; assignment [0,1,1] সম্ভব। Active heap-এ (end,room_id), free IDs আলাদা heap-এ রাখো।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Minimum Interval for Each Query</h2><details><summary>Query q=end হলে interval expired?</summary><p>না। End inclusive। Heap থেকে সরাবে কেবল end&lt;q হলে।</p></details><details><summary>Return the selected interval</summary><p>Size-এর বদলে shortest covering [start,end] দাও। No match হলে None। [1,4] আর [2,4], q=3 → [2,4]। Heap key-তে length-এর সঙ্গে endpoints রাখো। Equal length হলে কোন tie order চাও ঠিক করো।</p></details><p><a href="module-6.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

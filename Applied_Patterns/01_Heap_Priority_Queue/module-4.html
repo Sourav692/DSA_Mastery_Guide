@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kth Largest in an Array | DSA Mastery Guide</title>
+<meta name="description" content="Kth Largest in an Array in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html" aria-current="page">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html" aria-current="page">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Kth Largest in an Array</h1><p>One-time kth largest query-তে fixed-size min-heap predictable bound দেয়। Randomized Quickselect-এর লক্ষ্য sorted ascending index len(nums)−k। পুরো array sort না করে pivot-এর কোন পাশে target আছে দেখো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Quickselect partition-এ [lo, lt) pivot-এর ছোট, [lt, scan) সমান, (gt, hi] বড়। scan &gt; gt হলে equal band complete। Target band-এর মধ্যে হলে pivot-ই answer। Duplicate values-এর জন্য band কয়েকটি index একসঙ্গে cover করতে পারে।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kth Largest in an Array dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [3,2,1,5,6,4], k=2</th><td role="cell">Ascending target index 4</td><td role="cell">Choose pivot 4</td></tr><tr role="row"><th scope="row" role="rowheader">Partition around 4</th><td role="cell">Values smaller 3,2,1; equal 4; larger 5,6</td><td role="cell">Keep only the larger region</td></tr><tr role="row"><th scope="row" role="rowheader">Pivot 5 in remaining region</th><td role="cell">Equal band contains target index 4</td><td role="cell">Return 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heapify, heapreplace
+from random import randrange
+
+
+def kth_largest_heap(nums, k):
+    heap = nums[:k]
+    heapify(heap)
+    for i in range(k, len(nums)):
+        if nums[i] &gt; heap[0]:
+            heapreplace(heap, nums[i])
+    return heap[0]
+
+
+def kth_largest_quickselect(nums, k):
+    target = len(nums) - k
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        pivot = nums[randrange(lo, hi + 1)]
+        lt, scan, gt = lo, lo, hi
+        while scan &lt;= gt:
+            if nums[scan] &lt; pivot:
+                nums[lt], nums[scan] = nums[scan], nums[lt]
+                lt += 1
+                scan += 1
+            elif nums[scan] &gt; pivot:
+                nums[scan], nums[gt] = nums[gt], nums[scan]
+                gt -= 1
+            else:
+                scan += 1
+        if target &lt; lt:
+            hi = lt - 1
+        elif target &gt; gt:
+            lo = gt + 1
+        else:
+            return pivot</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>for select in (kth_largest_heap, kth_largest_quickselect):
+    assert select([3, 2, 1, 5, 6, 4], 2) == 5
+    assert select([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4
+    assert select([4, 4, 4], 2) == 4
+    assert select([-1], 1) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Heap O(n log(k+1)) সময় ও O(k) space। Randomized iterative Quickselect expected O(n) সময়, worst case O(n²), O(1) auxiliary space। Quickselect input array বদলায়।</p>
+<h2>Practice</h2>
+<details><summary>Pivot-এর চেয়ে বড় item-কে gt-তে swap করলে scan এগোবে?</summary><p>না। gt থেকে scan-এ আসা item এখনো classify করা হয়নি।</p></details>
+<h3>Return the kth smallest</h3>
+<p>Quickselect-এর target index বদলে kth smallest করো।</p>
+<details><summary>Expected result and hint</summary><p>[4,9,1,3], k=2 → 3। Ascending rank k-এর zero-based index k−1।</p></details>
+<p><a href="Notebooks/Module_04_Kth_Largest_in_an_Array.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" aria-label="Kth Largest Element in an Array (LC 215)">Kth Largest in an Array (LC 215)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

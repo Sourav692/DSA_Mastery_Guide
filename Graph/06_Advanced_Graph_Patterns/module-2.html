@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierholzer &amp; Reconstruct Itinerary | DSA Mastery Guide</title>
+<meta name="description" content="Hierholzer &amp; Reconstruct Itinerary in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dense Prim</a>
+<a href="module-2.html" aria-current="page">02 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dense Prim</a>
+<a href="module-2.html" aria-current="page">02 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Hierholzer &amp; Reconstruct Itinerary</h1><p>Ticket একটি directed edge। একই airport pair-এর duplicate ticket আলাদা edge হিসেবে রাখো। JFK থেকে সব tickets একবার করে ব্যবহার করে lexicographically smallest complete itinerary বানাতে Hierholzer-এর stack আর reverse-sorted outgoing lists ব্যবহার করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Outgoing ticket থাকলে smallest destination pop করে stack-এ যাও। শেষ হয়ে গেলে airport-কে reverse route-এ append করো। Dead end তখন suffix-এ যায়। Reverse করলে আগে cycle detour, শেষে terminal edge বসে। Problem অন্তত একটি valid itinerary থাকার guarantee দেয়।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hierholzer &amp; Reconstruct Itinerary dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start JFK</th><td role="cell">JFK→KUL, JFK→NRT, NRT→JFK</td><td role="cell">KUL is the smaller destination</td></tr><tr role="row"><th scope="row" role="rowheader">Follow KUL</th><td role="cell">No outgoing tickets</td><td role="cell">Append KUL to reverse route</td></tr><tr role="row"><th scope="row" role="rowheader">Resume JFK via NRT</th><td role="cell">NRT returns to JFK</td><td role="cell">Consume remaining two tickets</td></tr><tr role="row"><th scope="row" role="rowheader">Pop exhausted stack</th><td role="cell">Reverse route [KUL, JFK, NRT, JFK]</td><td role="cell">Final [JFK, NRT, JFK, KUL]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def find_itinerary(tickets):
+    # As in the problem, a valid route starting at JFK is guaranteed.
+    outgoing = defaultdict(list)
+    for origin, destination in tickets:
+        outgoing[origin].append(destination)
+    for destinations in outgoing.values():
+        destinations.sort(reverse=True)
+
+    stack = [&quot;JFK&quot;]
+    reverse_route = []
+    while stack:
+        airport = stack[-1]
+        if outgoing[airport]:
+            stack.append(outgoing[airport].pop())
+        else:
+            reverse_route.append(stack.pop())
+    return reverse_route[::-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_itinerary([(&quot;JFK&quot;, &quot;KUL&quot;), (&quot;JFK&quot;, &quot;NRT&quot;), (&quot;NRT&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;NRT&quot;, &quot;JFK&quot;, &quot;KUL&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;A&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;A&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;B&quot;), (&quot;B&quot;, &quot;JFK&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;B&quot;, &quot;JFK&quot;
+]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</p>
+<h2>Practice</h2>
+<details><summary>Airport visited set রাখলে কী হারাবে?</summary><p>একই airport-এ ফিরে unused ticket নেওয়া যাবে না। এখানে used state ticket-এর।</p></details><details><summary>Path-এ E+1 airports আছে। Arbitrary input-এ এটুকু কি valid route প্রমাণ করে?</summary><p>না। Valid itinerary guarantee না থাকলে adjacent airport pairs-এর multiset-এর সঙ্গে input tickets মিলিয়ে দেখো।</p></details>
+<h3>Check ticket consumption</h3>
+<p>Returned route-এর consecutive airports থেকে ticket multiset বানিয়ে input-এর সঙ্গে compare করো।</p>
+<details><summary>Expected result and hint</summary><p>[(&#x27;JFK&#x27;,&#x27;A&#x27;), (&#x27;A&#x27;,&#x27;JFK&#x27;), (&#x27;JFK&#x27;,&#x27;A&#x27;)] থেকে [&#x27;JFK&#x27;, &#x27;A&#x27;, &#x27;JFK&#x27;, &#x27;A&#x27;] valid। Counter(zip(route, route[1:])) duplicate tickets গুনতে পারে।</p></details>
+<p><a href="Notebooks/Module_02_Hierholzer_Reconstruct_Itinerary.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

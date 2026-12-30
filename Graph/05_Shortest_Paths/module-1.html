@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Ladder &amp; implicit BFS | DSA Mastery Guide</title>
+<meta name="description" content="Word Ladder &amp; implicit BFS in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Word Ladder &amp; implicit BFS</h1><p>এক অক্ষর বদলে dictionary-র আরেক word পেলে edge আছে। প্রতিটি edge এক step, তাই BFS। Word Ladder answer-এ শুরু ও শেষ word দুটোই count হয়।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Queue-তে word-এর সঙ্গে chain length রাখো, শুরুতে 1। Candidate প্রথম enqueue করার সময় remaining set থেকে remove করো। প্রতিটি word একবার expand হয়। এখানে সব word একই length-এর এবং lowercase English letters।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Word Ladder &amp; implicit BFS dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start hit</th><td role="cell">Queue [hit] at length 1</td><td role="cell">Remaining hot, dot, dog, lot, log, cog</td></tr><tr role="row"><th scope="row" role="rowheader">Expand hit</th><td role="cell">hot at length 2</td><td role="cell">Remove hot immediately</td></tr><tr role="row"><th scope="row" role="rowheader">Expand hot</th><td role="cell">dot and lot at length 3</td><td role="cell">Two shortest prefixes branch</td></tr><tr role="row"><th scope="row" role="rowheader">Next layer</th><td role="cell">dog and log at length 4</td><td role="cell">Both can reach cog</td></tr><tr role="row"><th scope="row" role="rowheader">Reach cog</th><td role="cell">Length 5</td><td role="cell">Return 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+from string import ascii_lowercase
+
+
+def ladder_length(begin, end, word_list):
+    if begin == end:
+        return 1
+    remaining = set(word_list)
+    if end not in remaining:
+        return 0
+    remaining.discard(begin)
+    queue = deque([(begin, 1)])
+    while queue:
+        word, length = queue.popleft()
+        if word == end:
+            return length
+        for i, original in enumerate(word):
+            for letter in ascii_lowercase:
+                if letter == original:
+                    continue
+                candidate = word[:i] + letter + word[i + 1:]
+                if candidate in remaining:
+                    remaining.remove(candidate)
+                    queue.append((candidate, length + 1))
+    return 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert ladder_length(&quot;hit&quot;, &quot;cog&quot;, [&quot;hot&quot;, &quot;dot&quot;, &quot;dog&quot;, &quot;lot&quot;, &quot;log&quot;, &quot;cog&quot;]) == 5
+assert ladder_length(&quot;hit&quot;, &quot;cog&quot;, [&quot;hot&quot;, &quot;cog&quot;]) == 0
+assert ladder_length(&quot;hit&quot;, &quot;hot&quot;, [&quot;hot&quot;]) == 2
+assert ladder_length(&quot;hit&quot;, &quot;cog&quot;, [&quot;hot&quot;, &quot;dot&quot;]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>N dictionary words, length L এবং alphabet size A। Python string বানানো ও hash করা O(L), তাই worst case O(N A L²) সময় (একটি extra start word-সহ)। Dictionary strings ধরলে O(NL) space, queue ও set-সহ।</p>
+<h2>Practice</h2>
+<details><summary>hit → hot → dot-এ answer 2, নাকি 3?</summary><p>তিনটি word। Edge count দুই হলেও problem chain length চায়।</p></details><details><summary>BFS-এর জন্য আগে সব word pair compare করতে হবে?</summary><p>না। একবারে একটি position বদলে hash set-এ candidate খোঁজো।</p></details>
+<h3>Return one shortest ladder</h3>
+<p>Length-এর সঙ্গে একটি valid shortest chain return করো।</p>
+<details><summary>Expected result and hint</summary><p>hit থেকে cog-এর জন্য [hit, hot, dot, dog, cog] একটি valid result। Candidate discovery-তে parent word save করো। BFS tie-তে একাধিক valid answer থাকতে পারে।</p></details>
+<p><a href="Notebooks/Module_01_Word_Ladder_implicit_BFS.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/word-ladder/question?list=neetcode150">Word Ladder (LC 127)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

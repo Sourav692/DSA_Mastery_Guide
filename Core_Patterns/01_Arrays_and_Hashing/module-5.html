@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Top K Frequent Elements | DSA Mastery Guide</title>
+<meta name="description" content="Top K Frequent Elements in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html" aria-current="page">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html" aria-current="page">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Top K Frequent Elements</h1><p>Frequency গুনে value-গুলোকে সেই frequency-এর bucket-এ রাখো। কোনো value-এর count n-এর বেশি হতে পারে না।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Descending bucket scan-এ current bucket-এর সব values remaining lower buckets-এর চেয়ে বেশি frequent। ঠিক k values output হলেই return করো। Tied values থেকে যেকোনো valid selection চলে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Top K Frequent Elements dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Count [1,1,1,2,2,3]</th><td role="cell">1:3, 2:2, 3:1</td><td role="cell">Place into buckets 3, 2 and 1</td></tr><tr role="row"><th scope="row" role="rowheader">Scan frequencies 6 to 4</th><td role="cell">All three buckets empty</td><td role="cell">Result []</td></tr><tr role="row"><th scope="row" role="rowheader">Read buckets 3 and 2</th><td role="cell">Values 1 and 2</td><td role="cell">Return [1,2] for k = 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def top_k_frequent(nums, k):
+    if k == 0:
+        return []
+    buckets = [[] for _ in range(len(nums) + 1)]
+    for value, frequency in Counter(nums).items():
+        buckets[frequency].append(value)
+    result = []
+    for frequency in range(len(nums), 0, -1):
+        for value in buckets[frequency]:
+            result.append(value)
+            if len(result) == k:
+                return result
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
+assert set(top_k_frequent([4, 5, 4, 5, 1], 2)) == {4, 5}
+assert top_k_frequent([], 0) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। k-এর range 0 থেকে distinct count। ছোট k আর memory-sensitive input হলে frequency map-এর পরে size-k heap দিয়ে O(u log(k+1)) add-on কাজ করা যায়।</p>
+<h2>Practice</h2>
+<details><summary>সংখ্যার maximum value 10⁹ হলেও কত bucket?</summary><p>n+1। Bucket index হলো frequency, input value নয়।</p></details>
+<h3>Break ties by numeric value</h3>
+<p>Equal frequency হলে ছোট value আগে দিয়ে result return করো।</p>
+<details><summary>Expected result and hint</summary><p>[3,3,2,2,1], k=2 → [2,3]। প্রয়োজনীয় bucket-গুলো sort করো এবং complexity আবার হিসাব করো।</p></details>
+<p><a href="Notebooks/Module_05_Top_K_Frequent_Elements.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150">Top K Frequent Elements (LC 347)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Graph Valid Tree | DSA Mastery Guide</title>
+<meta name="description" content="Graph Valid Tree in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Disjoint sets</a>
+<a href="module-2.html" aria-current="page">02 · Graph Valid Tree</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Disjoint sets</a>
+<a href="module-2.html" aria-current="page">02 · Graph Valid Tree</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Graph Valid Tree</h1><p>একটি nonempty undirected graph tree হলে connected এবং acyclic। n−1 edges থাকলে connectivity check একাই যথেষ্ট। কোনো component cycle ধরে রাখলে n−1 edges-এর মধ্যে সব vertex-কে connect করার জায়গা থাকবে না।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>নিচের check শুরুতেই edge count দেখে। তারপর 0 থেকে DFS করে seen count মাপে। বিকল্প DSU solution-এ একই n−1 check-এর পরে যেকোনো failed union reject করো। সব n−1 merge সফল হলে একটিমাত্র component থাকে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Graph Valid Tree dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Check n = 4</th><td role="cell">Edges (0,1), (1,2), (2,0)</td><td role="cell">Three edges pass n−1 check</td></tr><tr role="row"><th scope="row" role="rowheader">Start DFS at 0</th><td role="cell">0, 1, 2 discovered</td><td role="cell">Vertex 3 stays unseen</td></tr><tr role="row"><th scope="row" role="rowheader">Compare counts</th><td role="cell">3 reached out of 4</td><td role="cell">Return false</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def valid_tree(n, edges):
+    if n == 0 or len(edges) != n - 1:
+        return False
+    graph = [[] for _ in range(n)]
+    for u, v in edges:
+        graph[u].append(v)
+        graph[v].append(u)
+    seen = {0}
+    stack = [0]
+    while stack:
+        for neighbor in graph[stack.pop()]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return len(seen) == n</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert valid_tree(1, [])
+assert valid_tree(4, [(0, 1), (0, 2), (2, 3)])
+assert not valid_tree(4, [(0, 1), (1, 2), (2, 0)])
+assert not valid_tree(3, [(0, 1), (1, 2), (2, 0)])
+assert not valid_tree(2, [(0, 0)])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>DFS solution O(V + E) সময় ও O(V + E) space। Edge count test pass করলে E = V−1। Vertex labels 0 থেকে n−1 ধরে নেওয়া হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>n−1 edges গুনেই কি tree বলা যায়?</summary><p>Connectivity-ও দরকার। একটি triangle আর একটি isolated vertex নিলে edge count ঠিক থাকে কিন্তু graph disconnected।</p></details><details><summary>DFS দিয়ে সরাসরি undirected cycle check করলে parent edge কেন skip করো?</summary><p>Adjacency list একই edge দুই দিকে রাখে। Child থেকে parent-কে দেখলেই আলাদা cycle হয় না। Parallel edges থাকলে parent vertex-এর বদলে parent edge ID skip করো।</p></details>
+<h3>Validate with DSU</h3>
+<p>Graph Valid Tree union-find দিয়ে আবার লেখো। Empty graph, singleton এবং triangle plus isolated vertex test করো।</p>
+<details><summary>Expected result and hint</summary><p>n = 4 এবং edges [(0,1), (1,2), (2,0)] হলে False। n−1 edges check করার পর কোনো union False দিলে reject করো।</p></details>
+<p><a href="Notebooks/Module_02_Graph_Valid_Tree.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-tree/question?list=neetcode150">Graph Valid Tree (LC 261)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum Window Substring | DSA Mastery Guide</title>
+<meta name="description" content="Minimum Window Substring in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html" aria-current="page">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html" aria-current="page">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Minimum Window Substring</h1><p>Target-এর প্রতিটি character required multiplicity-সহ window-এ চাই। Right expand করে সব requirements পূরণ হলে left shrink করে দেখো কত ছোট valid window রাখা যায়।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>formed হলো যত distinct required character-এর current count threshold ছুঁয়েছে বা ছাড়িয়েছে। Add-এ equality cross করলে formed বাড়াও। Remove করার ঠিক আগে equality থাকলে formed কমাও। Valid থাকতেই best record করো।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum Window Substring dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Need A, B and C from ADOBECODEBANC</th><td role="cell">At first C, ADOBEC covers all</td><td role="cell">Best length 6</td></tr><tr role="row"><th scope="row" role="rowheader">Shrink left</th><td role="cell">Removing A breaks coverage</td><td role="cell">Wait for next A</td></tr><tr role="row"><th scope="row" role="rowheader">Later reach final C</th><td role="cell">Coverage restored</td><td role="cell">Shrink CODEBANC to BANC</td></tr><tr role="row"><th scope="row" role="rowheader">Record BANC</th><td role="cell">Removing B would break coverage</td><td role="cell">Best length 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter, defaultdict
+
+
+def min_window(text, target):
+    if not target:
+        return &quot;&quot;
+    required = Counter(target)
+    counts = defaultdict(int)
+    formed = left = best_start = 0
+    best_length = len(text) + 1
+    for right, ch in enumerate(text):
+        if ch in required:
+            counts[ch] += 1
+            if counts[ch] == required[ch]:
+                formed += 1
+        while formed == len(required):
+            length = right - left + 1
+            if length &lt; best_length:
+                best_start, best_length = left, length
+            removed = text[left]
+            if removed in required:
+                if counts[removed] == required[removed]:
+                    formed -= 1
+                counts[removed] -= 1
+            left += 1
+    if best_length &gt; len(text):
+        return &quot;&quot;
+    return text[best_start:best_start + best_length]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_window(&quot;ADOBECODEBANC&quot;, &quot;ABC&quot;) == &quot;BANC&quot;
+assert min_window(&quot;ABAAC&quot;, &quot;AAC&quot;) == &quot;AAC&quot;
+assert min_window(&quot;a&quot;, &quot;aa&quot;) == &quot;&quot;
+assert min_window(&quot;&quot;, &quot;&quot;) == &quot;&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n+m) সময় ও O(u) auxiliary space, u target-এর distinct characters। Answer slice একবার শেষে করা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>target AAB। Window-এ A-এর count 1 থেকে 2 হলে formed কত বাড়বে?</summary><p>এক। formed distinct requirement গোনে, মোট target length নয়।</p></details>
+<h3>Return the window bounds</h3>
+<p>Substring-এর বদলে half-open interval (start,end) দাও। Valid window না থাকলে None।</p>
+<details><summary>Expected result and hint</summary><p>ADOBECODEBANC, ABC → (9,13)। Best length থেকে end = start + length।</p></details>
+<p><a href="Notebooks/Module_05_Minimum_Window_Substring.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150">Minimum Window Substring (LC 76)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

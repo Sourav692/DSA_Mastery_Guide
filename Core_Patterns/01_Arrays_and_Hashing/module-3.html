@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two Sum | DSA Mastery Guide</title>
+<meta name="description" content="Two Sum in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html" aria-current="page">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html" aria-current="page">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Two Sum</h1><p>Current value x হলে target − x দরকার। Left-to-right scan-এ আগে দেখা value-এর index map-এ রাখো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Lookup আগে, insert পরে। তাহলে current index নিজের complement হিসেবে ধরা পড়বে না। একই value-এর দুটি আলাদা index থাকলে second occurrence প্রথমটিকে খুঁজে পাবে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Two Sum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read index 0</th><td role="cell">x = 3, target = 6, need 3</td><td role="cell">Map empty; save 3:0</td></tr><tr role="row"><th scope="row" role="rowheader">Read index 1</th><td role="cell">x = 4, need 2</td><td role="cell">Save 4:1</td></tr><tr role="row"><th scope="row" role="rowheader">Read index 2</th><td role="cell">x = 3, need 3</td><td role="cell">Return [0, 2]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def two_sum(nums, target):
+    index_by_value = {}
+    for index, value in enumerate(nums):
+        complement = target - value
+        if complement in index_by_value:
+            return [index_by_value[complement], index]
+        index_by_value[value] = index
+    return []</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert two_sum([3, 4, 3], 6) == [0, 2]
+assert two_sum([2, 7, 11, 15], 9) == [0, 1]
+assert two_sum([4], 8) == []
+assert two_sum([-3, 1, 5], 2) == [0, 2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(n) space। নিচের function pair না থাকলে [] দেয়।</p>
+<h2>Practice</h2>
+<details><summary>Complement 0 হলে truthiness দিয়ে map value check করা যায়?</summary><p>Index 0 falsy। complement in index_by_value দিয়ে key membership check করো।</p></details>
+<h3>Count two-sum index pairs</h3>
+<p>একটি pair ফেরানোর বদলে target যোগ হয় এমন i &lt; j pairs গুনো।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2,2], target 3 → 4। প্রতি x-এ আগের target − x-এর frequency answer-এ যোগ করো।</p></details>
+<p><a href="Notebooks/Module_03_Two_Sum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150">Two Sum (LC 1)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

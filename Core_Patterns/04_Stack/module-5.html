@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Fleet | DSA Mastery Guide</title>
+<meta name="description" content="Car Fleet in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html" aria-current="page">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html" aria-current="page">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Car Fleet</h1><p>Cars-কে target-এর সবচেয়ে কাছের position থেকে পিছনের দিকে scan করো। Behind car-এর solo arrival time ahead fleet-এর চেয়ে কম বা সমান হলে সেটি fleet-এ মিশবে।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Ahead fleet-এর সময় ইতিমধ্যে fixed। পরের car slower হলে নতুন fleet, নইলে ahead fleet-এর time অপরিবর্তিত। তাই stack-এর full history না রেখেও last fleet time track করা যায়। Exact fraction compare করতে positive speeds দিয়ে cross-multiply করো।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Car Fleet dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Target 12; position 10, speed 2</th><td role="cell">Solo time 1</td><td role="cell">Fleet count 1</td></tr><tr role="row"><th scope="row" role="rowheader">Position 8, speed 4</th><td role="cell">Solo time 1; meets at target</td><td role="cell">Still 1 fleet</td></tr><tr role="row"><th scope="row" role="rowheader">Position 5, speed 1</th><td role="cell">Solo time 7; cannot catch</td><td role="cell">Fleet count 2</td></tr><tr role="row"><th scope="row" role="rowheader">Position 3, speed 3</th><td role="cell">Solo time 3; catches fleet with time 7</td><td role="cell">Still 2 fleets</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def car_fleet(target, position, speed):
+    cars = sorted(zip(position, speed), reverse=True)
+    fleets = 0
+    fleet_distance, fleet_speed = 0, 1
+    for start, velocity in cars:
+        distance = target - start
+        if distance * fleet_speed &gt; fleet_distance * velocity:
+            fleets += 1
+            fleet_distance, fleet_speed = distance, velocity
+    return fleets</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert car_fleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]) == 3
+assert car_fleet(12, [10, 8], [2, 4]) == 1
+assert car_fleet(10, [8, 3], [2, 1]) == 2
+assert car_fleet(10, [], []) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n cars-এর জন্য sorting O(n log n) সময়, scan O(n) এবং sorted pairs-এর জন্য O(n) auxiliary space। Distinct starting positions, target-এর আগে cars, positive speeds।</p>
+<h2>Practice</h2>
+<details><summary>দুটি car target-এ ঠিক একই সময়ে meet করলে কত fleet?</summary><p>এক fleet। Equality-তে catch ধরা হয়। New fleet কেবল strictly larger solo time-এ।</p></details>
+<h3>Return fleet sizes</h3>
+<p>Fleet count-এর বদলে front-to-back প্রতিটি fleet-এ কয়টি car আছে ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>Target 12, positions [10,8,5,3], speeds [2,4,1,3] → [2,2]। New fleet হলে 1 append, catch হলে last count বাড়াও।</p></details>
+<p><a href="Notebooks/Module_05_Car_Fleet.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/car-fleet/question?list=neetcode150">Car Fleet (LC 853)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

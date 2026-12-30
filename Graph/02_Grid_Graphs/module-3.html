@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boundary &amp; reverse reachability | DSA Mastery Guide</title>
+<meta name="description" content="Boundary &amp; reverse reachability in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html" aria-current="page">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html" aria-current="page">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Boundary &amp; reverse reachability</h1><p>Surrounded Regions-এ border O থেকে পৌঁছানো যায় এমন O safe। Pacific Atlantic-এ প্রতিটি cell থেকে ocean খোঁজার বদলে দুই ocean-এর border থেকে আলাদা search করো। Reversed edge ধরে উঠতে গেলে neighbor height current height-এর সমান বা বেশি হতে হবে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Border search original puzzle-এর safe set বা reverse-reachable set বানায়। Pacific ও Atlantic search-এর intersection-ই answer। Surrounded Regions-এর capture step-এ safe set-এর বাইরের O flip করো।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Boundary &amp; reverse reachability dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Mark safe regions</th><td role="cell">XXXX / XOOX / XXOX / XOXX</td><td role="cell">Only border O at (3,1) is safe</td></tr><tr role="row"><th scope="row" role="rowheader">Flip remaining O</th><td role="cell">Three interior cells become X</td><td role="cell">XXXX / XXXX / XXXX / XOXX</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse an ocean edge</th><td role="cell">Height 2 can expand to 2 or 3</td><td role="cell">Height 1 cannot flow uphill to 2</td></tr><tr role="row"><th scope="row" role="rowheader">Combine ocean results</th><td role="cell">Keep cells seen in both searches</td><td role="cell">Keep the intersection</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def explore(grid, starts, can_step):
+    rows, cols = len(grid), len(grid[0])
+    seen = set(starts)
+    stack = list(seen)
+    while stack:
+        r, c = stack.pop()
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and (nr, nc) not in seen
+                    and can_step(grid[r][c], grid[nr][nc])):
+                seen.add((nr, nc))
+                stack.append((nr, nc))
+    return seen
+
+
+def solve_surrounded(board):
+    if not board or not board[0]:
+        return
+    rows, cols = len(board), len(board[0])
+    boundary = ([(r, c) for r in range(rows) for c in (0, cols - 1)] +
+                [(r, c) for c in range(cols) for r in (0, rows - 1)])
+    starts = [(r, c) for r, c in boundary if board[r][c] == &quot;O&quot;]
+    safe = explore(board, starts, lambda current, neighbor: neighbor == &quot;O&quot;)
+    for r in range(rows):
+        for c in range(cols):
+            if board[r][c] == &quot;O&quot; and (r, c) not in safe:
+                board[r][c] = &quot;X&quot;
+
+
+def pacific_atlantic(heights):
+    if not heights or not heights[0]:
+        return []
+    rows, cols = len(heights), len(heights[0])
+    pacific = [(r, 0) for r in range(rows)] + [(0, c) for c in range(cols)]
+    atlantic = ([(r, cols - 1) for r in range(rows)] +
+                [(rows - 1, c) for c in range(cols)])
+
+    def uphill(current, neighbor):
+        return neighbor &gt;= current
+
+    both = explore(heights, pacific, uphill) &amp; explore(heights, atlantic, uphill)
+    return [[r, c] for r, c in both]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>board = list(map(list, [&quot;XXXX&quot;, &quot;XOOX&quot;, &quot;XXOX&quot;, &quot;XOXX&quot;]))
+solve_surrounded(board)
+assert [&quot;&quot;.join(row) for row in board] == [&quot;XXXX&quot;, &quot;XXXX&quot;, &quot;XXXX&quot;, &quot;XOXX&quot;]
+row = [list(&quot;OXO&quot;)]
+solve_surrounded(row)
+assert row == [list(&quot;OXO&quot;)]
+assert {tuple(cell) for cell in pacific_atlantic([[1, 2], [4, 3]])} == {
+    (0, 1), (1, 0), (1, 1)
+}
+assert pacific_atlantic([[5]]) == [[0, 0]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>প্রতিটি solution O(RC) সময় ও O(RC) space নেয়। Surrounded Regions board in place বদলায়। Pacific Atlantic-এ grid অপরিবর্তিত থাকে।</p>
+<h2>Practice</h2>
+<details><summary>সমান height-এর দুই cell-এর মধ্যে reverse search যাবে?</summary><p>হ্যাঁ। Original water flow সমান height-এও যায়, তাই reverse condition &gt;=।</p></details><details><summary>Boundary O-তে পৌঁছাতে পারা interior O safe কেন?</summary><p>O adjacency undirected। Boundary থেকে interior পর্যন্ত একই path উল্টো দিকে হাঁটা যায়।</p></details>
+<h3>Return the safe set</h3>
+<p>Surrounded Regions board বদলানো ছাড়াই safe cell coordinates return করো।</p>
+<details><summary>Expected result and hint</summary><p>XXXX / XOOX / XXOX / XOXX থেকে {(3, 1)}। Border search শেষ হলেই safe set return করো।</p></details>
+<p><a href="Notebooks/Module_03_Boundary_reverse_reachability.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150">Surrounded Regions (LC 130)</a>, <a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150">Pacific Atlantic Water Flow (LC 417)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

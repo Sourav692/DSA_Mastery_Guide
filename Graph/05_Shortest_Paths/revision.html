@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Word Ladder</a>
+<a href="module-2.html">02 · Dijkstra</a>
+<a href="module-3.html">03 · Minimax Dijkstra</a>
+<a href="module-4.html">04 · Bounded relaxation</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Unit cost হলে BFS। Nonnegative additive cost হলে Dijkstra।</li><li>Path cost maximum হলে max দিয়ে relax করো।</li><li>K stops হলে K+1 edge rounds। প্রতিটি round-এ previous distances থেকে read করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Word Ladder &amp; implicit BFS</a></th><td role="cell">N dictionary words, length L এবং alphabet size A। Python string বানানো ও hash করা O(L), তাই worst case O(N A L²) সময় (একটি extra start word-সহ)। Dictionary strings ধরলে O(NL) space, queue ও set-সহ।</td><td role="cell"><a href="https://neetcode.io/problems/word-ladder/question?list=neetcode150">Word Ladder (LC 127)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Dijkstra &amp; Network Delay Time</a></th><td role="cell">Lazy heap implementation-এ O(V + E log(E + 1)) সময় ও O(V + E) space। Graph directed এবং labels 1 থেকে n। Negative weight-এ এই finalization যুক্তি চলে না।</td><td role="cell"><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150">Network Delay Time (LC 743)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Minimax Dijkstra</a></th><td role="cell">চার-neighbor R × C grid-এ O(RC log(RC + 1)) সময় ও O(RC) space। এটিকে threshold connectivity হিসেবেও দেখা যায়। Level T fix করে কেবল height ≤ T cell traverse করো।</td><td role="cell"><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150">Swim in Rising Water (LC 778)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Bounded Bellman-Ford</a></th><td role="cell">O((K + 1)(V + E)) সময় এবং O(V) auxiliary space। Flight list input হিসেবে ধরা হয়েছে। Dijkstra variant-এ state-এ flights used রাখতে হয়।</td><td role="cell"><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" aria-label="Cheapest Flights Within K Stops (LC 787)">Cheapest Flights (LC 787)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

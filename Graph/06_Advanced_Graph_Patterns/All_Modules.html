@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spanning Trees &amp; Eulerian Trails · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Spanning Trees &amp; Eulerian Trails · All lessons in the Graph Mastery study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Tree course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Dense Prim</a>
+<a href="#module-2">02 · Hierholzer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Dense Prim</a>
+<a href="#module-2">02 · Hierholzer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Spanning Trees &amp; Eulerian Trails</h1><p>সব vertex connect করার total edge cost আর প্রতিটি edge একবার ব্যবহার করার route আলাদা করে চিনতে শেখো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Dense Prim</a></th><td role="cell"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></td><td role="cell"><a href="Notebooks/Module_01_Minimum_spanning_tree_dense_Prim.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Hierholzer</a></th><td role="cell"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></td><td role="cell"><a href="Notebooks/Module_02_Hierholzer_Reconstruct_Itinerary.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../06-advanced-graph-patterns.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Minimum spanning tree &amp; dense Prim</h2><p>Point pair-এর Manhattan distance edge weight। সব points জুড়তে selected edges-এর total weight minimize করো। Complete graph-এর সব edges store না করে কোনো point নেওয়ার সময় তার distance অন্য points-এর জন্য হিসাব করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>best[v] হলো tree-এর ভেতর থেকে outside vertex v-তে সবচেয়ে সস্তা edge। সবচেয়ে ছোট best বাছলে tree/outside cut-এর lightest edge পাওয়া যায়। একটি MST-তে ওই edge রাখা যায়, কারণ cut পার হওয়া অন্য edge সরিয়ে তার জায়গায় এটি বসানোতে cost বাড়ে না।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum spanning tree &amp; dense Prim dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start at (0,0)</th><td role="cell">Other points (2,0), (2,3)</td><td role="cell">Best joining costs 2 and 5</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,0)</th><td role="cell">Take cost 2</td><td role="cell">Update best for (2,3) to 3</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,3)</th><td role="cell">Take cost 3</td><td role="cell">Total 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from math import inf
+
+
+def min_cost_connect_points(points):
+    n = len(points)
+    if not n:
+        return 0
+    used = [False] * n
+    best = [inf] * n
+    best[0] = 0
+    total = 0
+    for _ in range(n):
+        u = min((i for i in range(n) if not used[i]), key=best.__getitem__)
+        used[u] = True
+        total += best[u]
+        x, y = points[u]
+        for v, (vx, vy) in enumerate(points):
+            if not used[v]:
+                distance = abs(x - vx) + abs(y - vy)
+                best[v] = min(best[v], distance)
+    return total</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_cost_connect_points([(0, 0), (2, 0), (2, 3)]) == 5
+assert min_cost_connect_points([(0, 0), (2, 2), (3, 10), (5, 2), (7, 0)]) == 20
+assert min_cost_connect_points([(1, 1)]) == 0
+assert min_cost_connect_points([(0, 0), (0, 0)]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</p>
+<h2>Practice</h2>
+<details><summary>Prim heap key আর Dijkstra heap key-এর পার্থক্য কী?</summary><p>Prim-এ key একটি joining edge-এর weight। Dijkstra-তে key source থেকে পুরো path-এর distance।</p></details><details><summary>Complete point graph-এর adjacency list বানানো দরকার?</summary><p>না। নতুন point নেওয়ার পর Manhattan distance হিসাব করে O(N) array update করো।</p></details>
+<h3>Record MST edges</h3>
+<p>Prim cost-এর পাশাপাশি selected edge list return করো।</p>
+<details><summary>Expected result and hint</summary><p>Points (0,0), (2,0), (2,3) থেকে [(0, 1), (1, 2)] valid। best[v] update করলে v-এর parent-ও update করো। Start vertex-এর parent নেই।</p></details>
+<p><a href="Notebooks/Module_01_Minimum_spanning_tree_dense_Prim.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Hierholzer &amp; Reconstruct Itinerary</h2><p>Ticket একটি directed edge। একই airport pair-এর duplicate ticket আলাদা edge হিসেবে রাখো। JFK থেকে সব tickets একবার করে ব্যবহার করে lexicographically smallest complete itinerary বানাতে Hierholzer-এর stack আর reverse-sorted outgoing lists ব্যবহার করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Outgoing ticket থাকলে smallest destination pop করে stack-এ যাও। শেষ হয়ে গেলে airport-কে reverse route-এ append করো। Dead end তখন suffix-এ যায়। Reverse করলে আগে cycle detour, শেষে terminal edge বসে। Problem অন্তত একটি valid itinerary থাকার guarantee দেয়।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hierholzer &amp; Reconstruct Itinerary dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start JFK</th><td role="cell">JFK→KUL, JFK→NRT, NRT→JFK</td><td role="cell">KUL is the smaller destination</td></tr><tr role="row"><th scope="row" role="rowheader">Follow KUL</th><td role="cell">No outgoing tickets</td><td role="cell">Append KUL to reverse route</td></tr><tr role="row"><th scope="row" role="rowheader">Resume JFK via NRT</th><td role="cell">NRT returns to JFK</td><td role="cell">Consume remaining two tickets</td></tr><tr role="row"><th scope="row" role="rowheader">Pop exhausted stack</th><td role="cell">Reverse route [KUL, JFK, NRT, JFK]</td><td role="cell">Final [JFK, NRT, JFK, KUL]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def find_itinerary(tickets):
+    # As in the problem, a valid route starting at JFK is guaranteed.
+    outgoing = defaultdict(list)
+    for origin, destination in tickets:
+        outgoing[origin].append(destination)
+    for destinations in outgoing.values():
+        destinations.sort(reverse=True)
+
+    stack = [&quot;JFK&quot;]
+    reverse_route = []
+    while stack:
+        airport = stack[-1]
+        if outgoing[airport]:
+            stack.append(outgoing[airport].pop())
+        else:
+            reverse_route.append(stack.pop())
+    return reverse_route[::-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_itinerary([(&quot;JFK&quot;, &quot;KUL&quot;), (&quot;JFK&quot;, &quot;NRT&quot;), (&quot;NRT&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;NRT&quot;, &quot;JFK&quot;, &quot;KUL&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;A&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;A&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;B&quot;), (&quot;B&quot;, &quot;JFK&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;B&quot;, &quot;JFK&quot;
+]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</p>
+<h2>Practice</h2>
+<details><summary>Airport visited set রাখলে কী হারাবে?</summary><p>একই airport-এ ফিরে unused ticket নেওয়া যাবে না। এখানে used state ticket-এর।</p></details><details><summary>Path-এ E+1 airports আছে। Arbitrary input-এ এটুকু কি valid route প্রমাণ করে?</summary><p>না। Valid itinerary guarantee না থাকলে adjacent airport pairs-এর multiset-এর সঙ্গে input tickets মিলিয়ে দেখো।</p></details>
+<h3>Check ticket consumption</h3>
+<p>Returned route-এর consecutive airports থেকে ticket multiset বানিয়ে input-এর সঙ্গে compare করো।</p>
+<details><summary>Expected result and hint</summary><p>[(&#x27;JFK&#x27;,&#x27;A&#x27;), (&#x27;A&#x27;,&#x27;JFK&#x27;), (&#x27;JFK&#x27;,&#x27;A&#x27;)] থেকে [&#x27;JFK&#x27;, &#x27;A&#x27;, &#x27;JFK&#x27;, &#x27;A&#x27;] valid। Counter(zip(route, route[1:])) duplicate tickets গুনতে পারে।</p></details>
+<p><a href="Notebooks/Module_02_Hierholzer_Reconstruct_Itinerary.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Minimum spanning tree &amp; dense Prim</h2><details><summary>Prim heap key আর Dijkstra heap key-এর পার্থক্য কী?</summary><p>Prim-এ key একটি joining edge-এর weight। Dijkstra-তে key source থেকে পুরো path-এর distance।</p></details><details><summary>Complete point graph-এর adjacency list বানানো দরকার?</summary><p>না। নতুন point নেওয়ার পর Manhattan distance হিসাব করে O(N) array update করো।</p></details><details><summary>Record MST edges</summary><p>Prim cost-এর পাশাপাশি selected edge list return করো। Points (0,0), (2,0), (2,3) থেকে [(0, 1), (1, 2)] valid। best[v] update করলে v-এর parent-ও update করো। Start vertex-এর parent নেই।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Hierholzer &amp; Reconstruct Itinerary</h2><details><summary>Airport visited set রাখলে কী হারাবে?</summary><p>একই airport-এ ফিরে unused ticket নেওয়া যাবে না। এখানে used state ticket-এর।</p></details><details><summary>Path-এ E+1 airports আছে। Arbitrary input-এ এটুকু কি valid route প্রমাণ করে?</summary><p>না। Valid itinerary guarantee না থাকলে adjacent airport pairs-এর multiset-এর সঙ্গে input tickets মিলিয়ে দেখো।</p></details><details><summary>Check ticket consumption</summary><p>Returned route-এর consecutive airports থেকে ticket multiset বানিয়ে input-এর সঙ্গে compare করো। [(&#x27;JFK&#x27;,&#x27;A&#x27;), (&#x27;A&#x27;,&#x27;JFK&#x27;), (&#x27;JFK&#x27;,&#x27;A&#x27;)] থেকে [&#x27;JFK&#x27;, &#x27;A&#x27;, &#x27;JFK&#x27;, &#x27;A&#x27;] valid। Counter(zip(route, route[1:])) duplicate tickets গুনতে পারে।</p></details><p><a href="#module-2">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>সব points connect করার minimum total cost চাইলে MST। Dense complete graph-এ Prim array রাখো।</li><li>সব tickets একবার করে route-এ বসাতে চাইলে Hierholzer। Dead end থেকে reverse route তৈরি করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Minimum spanning tree &amp; dense Prim</a></th><td role="cell">N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</td><td role="cell"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Hierholzer &amp; Reconstruct Itinerary</a></th><td role="cell">E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</td><td role="cell"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

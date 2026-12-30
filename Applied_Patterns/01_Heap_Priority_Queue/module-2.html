@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Last Stone Weight | DSA Mastery Guide</title>
+<meta name="description" content="Last Stone Weight in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html" aria-current="page">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html" aria-current="page">02 · Last Stone Weight</a>
+<a href="module-3.html">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Last Stone Weight</h1><p>প্রতি round-এ সবচেয়ে ভারী দুই stone বের করো। Python min-heap-এ negative weights দিলে heappop সবচেয়ে ভারী stone নেয়।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap-এ current stones-এর negatives আছে। দুই weight সমান হলে দুটোই বাদ যায়। অসমান হলে শুধুই positive difference-এর negative আবার push করো।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Last Stone Weight dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [2,7,4,1,8,1]</th><td role="cell">Pop 8 and 7; add 1</td><td role="cell">Largest remaining 4</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 4 and 2</th><td role="cell">Add 2</td><td role="cell">Largest remaining 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 2 and 1</th><td role="cell">Add 1</td><td role="cell">Three 1s remain</td></tr><tr role="row"><th scope="row" role="rowheader">Pop two 1s</th><td role="cell">Both disappear</td><td role="cell">Return 1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heapify, heappop, heappush
+
+
+def last_stone_weight(stones):
+    heap = [-weight for weight in stones]
+    heapify(heap)
+    while len(heap) &gt; 1:
+        first = -heappop(heap)
+        second = -heappop(heap)
+        if first != second:
+            heappush(heap, -(first - second))
+    return -heap[0] if heap else 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert last_stone_weight([2, 7, 4, 1, 8, 1]) == 1
+assert last_stone_weight([4, 4]) == 0
+assert last_stone_weight([9]) == 9
+assert last_stone_weight([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n weights heapify করতে O(n) সময়। প্রতিটি round stone count কমায়, তাই মোট O(n log(n+1)) সময় ও O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Round শেষে difference 0 হলে push করবে?</summary><p>না। সমান হলে কোনো stone থাকে না। Zero push করলে state আর actual stones মিলবে না।</p></details>
+<h3>Record every smash</h3>
+<p>Final weight-এর সঙ্গে popped pair ও produced weight record করো।</p>
+<details><summary>Expected result and hint</summary><p>[5,3,2] → pairs (5,3), (2,2); final 0। Round শুরুতেই দুই popped weight copy করো, difference 0 হলেও history রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Last_Stone_Weight.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150">Last Stone Weight (LC 1046)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

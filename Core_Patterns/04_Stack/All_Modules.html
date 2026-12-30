@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Stack · All lessons in the Core Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Graph course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Valid Parentheses</a>
+<a href="#module-2">02 · Min Stack</a>
+<a href="#module-3">03 · Evaluate RPN</a>
+<a href="#module-4">04 · Daily Temperatures</a>
+<a href="#module-5">05 · Car Fleet</a>
+<a href="#module-6">06 · Histogram Rectangle</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Valid Parentheses</a>
+<a href="#module-2">02 · Min Stack</a>
+<a href="#module-3">03 · Evaluate RPN</a>
+<a href="#module-4">04 · Daily Temperatures</a>
+<a href="#module-5">05 · Car Fleet</a>
+<a href="#module-6">06 · Histogram Rectangle</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Stack</h1><p>LIFO দিয়ে matching, expression evaluation আর minimum tracking শেখো। তারপর monotonic state দিয়ে next greater, fleets ও histogram ধরো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Valid Parentheses</a></th><td role="cell"><a href="https://neetcode.io/problems/validate-parentheses/question?list=neetcode150">Valid Parentheses (LC 20)</a></td><td role="cell"><a href="Notebooks/Module_01_Valid_Parentheses.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Min Stack</a></th><td role="cell"><a href="https://neetcode.io/problems/minimum-stack/question?list=neetcode150">Min Stack (LC 155)</a></td><td role="cell"><a href="Notebooks/Module_02_Min_Stack.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Evaluate RPN</a></th><td role="cell"><a href="https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150" aria-label="Evaluate Reverse Polish Notation (LC 150)">Evaluate RPN (LC 150)</a></td><td role="cell"><a href="Notebooks/Module_03_Evaluate_Reverse_Polish_Notation.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Daily Temperatures</a></th><td role="cell"><a href="https://neetcode.io/problems/daily-temperatures/question?list=neetcode150">Daily Temperatures (LC 739)</a></td><td role="cell"><a href="Notebooks/Module_04_Daily_Temperatures.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Car Fleet</a></th><td role="cell"><a href="https://neetcode.io/problems/car-fleet/question?list=neetcode150">Car Fleet (LC 853)</a></td><td role="cell"><a href="Notebooks/Module_05_Car_Fleet.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Histogram Rectangle</a></th><td role="cell"><a href="https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150" aria-label="Largest Rectangle in Histogram (LC 84)">Histogram Rectangle (LC 84)</a></td><td role="cell"><a href="Notebooks/Module_06_Largest_Rectangle_in_Histogram.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../04-stack.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Valid Parentheses</h2><p>Closing token-কে সবচেয়ে সাম্প্রতিক unmatched opening token বন্ধ করতে হবে। Stack-এর top-এ সেই opening token থাকে।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি step-এর পর stack-এ এখনো close হয়নি এমন openings আছে, input order-এ। Closer এলে empty stack বা wrong type হলে invalid। Scan শেষে stack-ও empty চাই।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Parentheses dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read ([</th><td role="cell">Push ( then [</td><td role="cell">Two open brackets</td></tr><tr role="row"><th scope="row" role="rowheader">Read ]</th><td role="cell">Matches latest opening [</td><td role="cell">Only ( remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read )</th><td role="cell">Matches (</td><td role="cell">Stack empty; True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_valid_parentheses(text):
+    matching = {&quot;)&quot;: &quot;(&quot;, &quot;]&quot;: &quot;[&quot;, &quot;}&quot;: &quot;{&quot;}
+    stack = []
+    for ch in text:
+        if ch in matching:
+            if not stack or stack.pop() != matching[ch]:
+                return False
+        else:
+            stack.append(ch)
+    return not stack</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_valid_parentheses(&quot;([]{})&quot;)
+assert not is_valid_parentheses(&quot;([)]&quot;)
+assert not is_valid_parentheses(&quot;]&quot;)
+assert not is_valid_parentheses(&quot;((&quot;)
+assert is_valid_parentheses(&quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) worst-case stack space। Input-এ শুধু bracket characters ধরা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>([)]-এ সব bracket counts balanced। কোথায় fail?</summary><p>প্রথম )-তেই। Stack top [ কিন্তু )-এর জন্য ( দরকার।</p></details>
+<h3>Return the first bad index</h3>
+<p>Wrong closer বা empty stack-এ closer এলে তার index return করো। End-এ unmatched openings থাকলে earliest opening-এর index দাও।</p>
+<details><summary>Expected result and hint</summary><p>([)] → 2। Stack-এ (opening,index) pair রাখো।</p></details>
+<p><a href="Notebooks/Module_01_Valid_Parentheses.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/validate-parentheses/question?list=neetcode150">Valid Parentheses (LC 20)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Min Stack</h2><p>প্রতি push-এ value-এর সঙ্গে stack-এর তখনকার minimum save করো। Pop হলে snapshot-টিও যায়, আর আগের minimum next top-এ থাকে।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Top pair-এর second field সব current elements-এর minimum। Duplicate minimum দুইবার push হলে দুই snapshot থাকে, তাই একবার pop করলে অন্যটি minimum হিসেবেই থাকে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Min Stack dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Push 3</th><td role="cell">Store (3,3)</td><td role="cell">Minimum 3</td></tr><tr role="row"><th scope="row" role="rowheader">Push 1 twice</th><td role="cell">Store (1,1) twice</td><td role="cell">Minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Pop once</th><td role="cell">Another (1,1) stays</td><td role="cell">Minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Pop again</th><td role="cell">Reveal (3,3)</td><td role="cell">Minimum 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class MinStack:
+    def __init__(self):
+        self.entries = []
+
+    def push(self, value):
+        minimum = min(value, self.entries[-1][1]) if self.entries else value
+        self.entries.append((value, minimum))
+
+    def pop(self):
+        self.entries.pop()
+
+    def top(self):
+        return self.entries[-1][0]
+
+    def get_min(self):
+        return self.entries[-1][1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>stack = MinStack()
+stack.push(3)
+stack.push(1)
+stack.push(1)
+assert stack.get_min() == 1
+stack.pop()
+assert stack.top() == 1 and stack.get_min() == 1
+stack.pop()
+assert stack.top() == 3 and stack.get_min() == 3
+stack.push(-5)
+assert stack.get_min() == -5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>প্রতি push, pop, top এবং get_min O(1) amortized সময়। n elements-এ O(n) space। Problem pop, top, get_min-এর জন্য nonempty stack guarantee দেয়।</p>
+<h2>Practice</h2>
+<details><summary>Single minimum variable pop-এর পরে কেন যথেষ্ট নয়?</summary><p>Popped value minimum হলে next minimum জানতে বাকি stack scan করতে হয়। Snapshot আগের minimum ধরে রাখে।</p></details>
+<h3>Add get_max</h3>
+<p>Constant-time get_max যোগ করো।</p>
+<details><summary>Expected result and hint</summary><p>3,1,8 push করে 8 pop করলে get_max() → 3। প্রতিটি entry-তে value, minimum ও maximum রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Min_Stack.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/minimum-stack/question?list=neetcode150">Min Stack (LC 155)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Evaluate Reverse Polish Notation</h2><p>Number token stack-এ push করো। Binary operator পেলে দুইটি partial result pop করো, combine করে নতুন result push করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম pop right operand, দ্বিতীয় pop left operand। Subtraction আর division-এ order বদলালে result বদলায়। Division quotient zero-এর দিকে truncate করে। Python negative // floor করে, তাই magnitude divide করে sign বসাও।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evaluate Reverse Polish Notation dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 7 then -3</th><td role="cell">Push both operands</td><td role="cell">Stack [7,-3]</td></tr><tr role="row"><th scope="row" role="rowheader">Read /</th><td role="cell">Pop right -3, left 7</td><td role="cell">Push -2 after truncation</td></tr><tr role="row"><th scope="row" role="rowheader">Read 2 then -</th><td role="cell">Pop right 2, left -2</td><td role="cell">Push -4; final answer</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def eval_rpn(tokens):
+    stack = []
+    for token in tokens:
+        if token not in {&quot;+&quot;, &quot;-&quot;, &quot;*&quot;, &quot;/&quot;}:
+            stack.append(int(token))
+            continue
+        right = stack.pop()
+        left = stack.pop()
+        if token == &quot;+&quot;:
+            value = left + right
+        elif token == &quot;-&quot;:
+            value = left - right
+        elif token == &quot;*&quot;:
+            value = left * right
+        else:
+            magnitude = abs(left) // abs(right)
+            value = -magnitude if (left &lt; 0) != (right &lt; 0) else magnitude
+        stack.append(value)
+    return stack[-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert eval_rpn([&quot;7&quot;, &quot;-3&quot;, &quot;/&quot;, &quot;2&quot;, &quot;-&quot;]) == -4
+assert eval_rpn([&quot;2&quot;, &quot;1&quot;, &quot;+&quot;, &quot;3&quot;, &quot;*&quot;]) == 9
+assert eval_rpn([&quot;7&quot;, &quot;2&quot;, &quot;-&quot;]) == 5
+assert eval_rpn([&quot;1&quot;, &quot;-5&quot;, &quot;/&quot;]) == 0
+assert eval_rpn([str(10**30 + 9), &quot;3&quot;, &quot;/&quot;]) == (10**30 + 9) // 3</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Token count n ধরে O(n) arithmetic steps এবং O(n) stack space। Python arbitrary-size integers-এর arithmetic cost value size-এর ওপর নির্ভর করে। Input valid expression ও nonzero divisors ধরে নেওয়া হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>Tokens 2 7 - এ right operand কত?</summary><p>7। Stack থেকে 7 আগে pop হয়। Answer 2 − 7 = −5।</p></details>
+<h3>Build infix expression</h3>
+<p>Evaluate না করে fully parenthesized infix string বানাও।</p>
+<details><summary>Expected result and hint</summary><p>2 1 + 3 * → ((2 + 1) * 3)। Stack-এ numbers-এর বদলে expression strings রাখো।</p></details>
+<p><a href="Notebooks/Module_03_Evaluate_Reverse_Polish_Notation.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150" aria-label="Evaluate Reverse Polish Notation (LC 150)">Evaluate RPN (LC 150)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Daily Temperatures</h2><p>Stack-এ সেই day indices রাখো যাদের warmer day এখনো পাওয়া যায়নি। Current day warmer হলে stack top resolve করো, যতক্ষণ top-এর চেয়ে current temperature বেশি।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Unresolved indices-এর temperatures bottom থেকে top-এ nonincreasing। Equal temperature pop করবে না। Current day কোনো index pop করলে সেটিই তার প্রথম warmer day।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Daily Temperatures dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Day 0 at 73, day 1 at 73</th><td role="cell">Equal temperatures</td><td role="cell">Keep both unresolved</td></tr><tr role="row"><th scope="row" role="rowheader">Day 2 at 75</th><td role="cell">Pop days 1 and 0</td><td role="cell">Waits 1 and 2</td></tr><tr role="row"><th scope="row" role="rowheader">Day 3 at 72</th><td role="cell">No warmer day follows</td><td role="cell">Wait 0; result [2,1,0,0]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def daily_temperatures(temperatures):
+    waits = [0] * len(temperatures)
+    unresolved = []
+    for day, temperature in enumerate(temperatures):
+        while unresolved and temperatures[unresolved[-1]] &lt; temperature:
+            previous = unresolved.pop()
+            waits[previous] = day - previous
+        unresolved.append(day)
+    return waits</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert daily_temperatures([73, 73, 75, 72]) == [2, 1, 0, 0]
+assert daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+assert daily_temperatures([80, 70, 60]) == [0, 0, 0]
+assert daily_temperatures([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) auxiliary stack space। প্রতিটি index একবার push ও সর্বোচ্চ একবার pop হয়। Answer array আলাদা।</p>
+<h2>Practice</h2>
+<details><summary>শুধু temperatures stack-এ রেখে answer বের করা যাবে?</summary><p>Wait = current day − previous day। Day index রাখলে temperature এবং distance দুটোই পাওয়া যায়।</p></details>
+<h3>Next colder day</h3>
+<p>প্রতি day থেকে প্রথম strictly colder temperature পর্যন্ত wait বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[70,70,69] → [2,1,0]। Top temperature-এর চেয়ে current ছোট হলে pop করো।</p></details>
+<p><a href="Notebooks/Module_04_Daily_Temperatures.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/daily-temperatures/question?list=neetcode150">Daily Temperatures (LC 739)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Car Fleet</h2><p>Cars-কে target-এর সবচেয়ে কাছের position থেকে পিছনের দিকে scan করো। Behind car-এর solo arrival time ahead fleet-এর চেয়ে কম বা সমান হলে সেটি fleet-এ মিশবে।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Ahead fleet-এর সময় ইতিমধ্যে fixed। পরের car slower হলে নতুন fleet, নইলে ahead fleet-এর time অপরিবর্তিত। তাই stack-এর full history না রেখেও last fleet time track করা যায়। Exact fraction compare করতে positive speeds দিয়ে cross-multiply করো।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Car Fleet dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Target 12; position 10, speed 2</th><td role="cell">Solo time 1</td><td role="cell">Fleet count 1</td></tr><tr role="row"><th scope="row" role="rowheader">Position 8, speed 4</th><td role="cell">Solo time 1; meets at target</td><td role="cell">Still 1 fleet</td></tr><tr role="row"><th scope="row" role="rowheader">Position 5, speed 1</th><td role="cell">Solo time 7; cannot catch</td><td role="cell">Fleet count 2</td></tr><tr role="row"><th scope="row" role="rowheader">Position 3, speed 3</th><td role="cell">Solo time 3; catches fleet with time 7</td><td role="cell">Still 2 fleets</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def car_fleet(target, position, speed):
+    cars = sorted(zip(position, speed), reverse=True)
+    fleets = 0
+    fleet_distance, fleet_speed = 0, 1
+    for start, velocity in cars:
+        distance = target - start
+        if distance * fleet_speed &gt; fleet_distance * velocity:
+            fleets += 1
+            fleet_distance, fleet_speed = distance, velocity
+    return fleets</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert car_fleet(12, [10, 8, 0, 5, 3], [2, 4, 1, 1, 3]) == 3
+assert car_fleet(12, [10, 8], [2, 4]) == 1
+assert car_fleet(10, [8, 3], [2, 1]) == 2
+assert car_fleet(10, [], []) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n cars-এর জন্য sorting O(n log n) সময়, scan O(n) এবং sorted pairs-এর জন্য O(n) auxiliary space। Distinct starting positions, target-এর আগে cars, positive speeds।</p>
+<h2>Practice</h2>
+<details><summary>দুটি car target-এ ঠিক একই সময়ে meet করলে কত fleet?</summary><p>এক fleet। Equality-তে catch ধরা হয়। New fleet কেবল strictly larger solo time-এ।</p></details>
+<h3>Return fleet sizes</h3>
+<p>Fleet count-এর বদলে front-to-back প্রতিটি fleet-এ কয়টি car আছে ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>Target 12, positions [10,8,5,3], speeds [2,4,1,3] → [2,2]। New fleet হলে 1 append, catch হলে last count বাড়াও।</p></details>
+<p><a href="Notebooks/Module_05_Car_Fleet.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/car-fleet/question?list=neetcode150">Car Fleet (LC 853)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Largest Rectangle in Histogram</h2><p>Stack-এ height আর তার earliest possible start রাখো। ছোট bar এলে সব taller open rectangles-এর right edge current bar-এর আগে শেষ হয়। তাদের exact width তখন জানা যায়।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Stack heights strictly increasing। Taller height pop করলে area height × (right − start)। New smaller height popped bar-এর start পর্যন্ত extend করতে পারে। Equal height-এ earliest start already stored। Trailing 0 sentinel positive rectangles flush করে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Largest Rectangle in Histogram dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read [2,1,5,6,2,3]</th><td role="cell">At index 1, pop height 2 with width 1</td><td role="cell">Best 2</td></tr><tr role="row"><th scope="row" role="rowheader">At index 4, height 2</th><td role="cell">Pop 6 at start 3 and 5 at start 2</td><td role="cell">Areas 6 and 10; best 10</td></tr><tr role="row"><th scope="row" role="rowheader">Push height 2</th><td role="cell">It can start at index 2</td><td role="cell">Continue</td></tr><tr role="row"><th scope="row" role="rowheader">Read trailing sentinel 0</th><td role="cell">Close remaining positive heights</td><td role="cell">Return 10</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def largest_rectangle_area(heights):
+    stack = []
+    best = 0
+    for right in range(len(heights) + 1):
+        height = heights[right] if right &lt; len(heights) else 0
+        start = right
+        while stack and stack[-1][1] &gt; height:
+            previous_start, previous_height = stack.pop()
+            best = max(best, previous_height * (right - previous_start))
+            start = previous_start
+        if not stack or stack[-1][1] &lt; height:
+            stack.append((start, height))
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert largest_rectangle_area([2, 1, 5, 6, 2, 3]) == 10
+assert largest_rectangle_area([2, 2, 2]) == 6
+assert largest_rectangle_area([4, 3, 2, 1]) == 6
+assert largest_rectangle_area([0, 2, 0]) == 2
+assert largest_rectangle_area([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) stack space। প্রতিটি stored height entry একবার push এবং সর্বোচ্চ একবার pop হয়। Heights nonnegative।</p>
+<h2>Practice</h2>
+<details><summary>Equal heights-এ নতুন entry skip করলে পুরনো start হারাবে?</summary><p>না। পুরনো entry-তেই earliest start আছে। একই height দিয়ে পরের start রাখলে rectangle narrower হবে।</p></details>
+<h3>Return one rectangle</h3>
+<p>Best area-এর সঙ্গে start এবং inclusive end return করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,1,5,6,2,3] → (10,2,3)। Pop-এর সময় candidate end হলো right − 1।</p></details>
+<p><a href="Notebooks/Module_06_Largest_Rectangle_in_Histogram.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150" aria-label="Largest Rectangle in Histogram (LC 84)">Histogram Rectangle (LC 84)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Valid Parentheses</h2><details><summary>([)]-এ সব bracket counts balanced। কোথায় fail?</summary><p>প্রথম )-তেই। Stack top [ কিন্তু )-এর জন্য ( দরকার।</p></details><details><summary>Return the first bad index</summary><p>Wrong closer বা empty stack-এ closer এলে তার index return করো। End-এ unmatched openings থাকলে earliest opening-এর index দাও। ([)] → 2। Stack-এ (opening,index) pair রাখো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Min Stack</h2><details><summary>Single minimum variable pop-এর পরে কেন যথেষ্ট নয়?</summary><p>Popped value minimum হলে next minimum জানতে বাকি stack scan করতে হয়। Snapshot আগের minimum ধরে রাখে।</p></details><details><summary>Add get_max</summary><p>Constant-time get_max যোগ করো। 3,1,8 push করে 8 pop করলে get_max() → 3। প্রতিটি entry-তে value, minimum ও maximum রাখো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Evaluate Reverse Polish Notation</h2><details><summary>Tokens 2 7 - এ right operand কত?</summary><p>7। Stack থেকে 7 আগে pop হয়। Answer 2 − 7 = −5।</p></details><details><summary>Build infix expression</summary><p>Evaluate না করে fully parenthesized infix string বানাও। 2 1 + 3 * → ((2 + 1) * 3)। Stack-এ numbers-এর বদলে expression strings রাখো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Daily Temperatures</h2><details><summary>শুধু temperatures stack-এ রেখে answer বের করা যাবে?</summary><p>Wait = current day − previous day। Day index রাখলে temperature এবং distance দুটোই পাওয়া যায়।</p></details><details><summary>Next colder day</summary><p>প্রতি day থেকে প্রথম strictly colder temperature পর্যন্ত wait বের করো। [70,70,69] → [2,1,0]। Top temperature-এর চেয়ে current ছোট হলে pop করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Car Fleet</h2><details><summary>দুটি car target-এ ঠিক একই সময়ে meet করলে কত fleet?</summary><p>এক fleet। Equality-তে catch ধরা হয়। New fleet কেবল strictly larger solo time-এ।</p></details><details><summary>Return fleet sizes</summary><p>Fleet count-এর বদলে front-to-back প্রতিটি fleet-এ কয়টি car আছে ফেরাও। Target 12, positions [10,8,5,3], speeds [2,4,1,3] → [2,2]। New fleet হলে 1 append, catch হলে last count বাড়াও।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Largest Rectangle in Histogram</h2><details><summary>Equal heights-এ নতুন entry skip করলে পুরনো start হারাবে?</summary><p>না। পুরনো entry-তেই earliest start আছে। একই height দিয়ে পরের start রাখলে rectangle narrower হবে।</p></details><details><summary>Return one rectangle</summary><p>Best area-এর সঙ্গে start এবং inclusive end return করো। [2,1,5,6,2,3] → (10,2,3)। Pop-এর সময় candidate end হলো right − 1।</p></details><p><a href="#module-6">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Bracket matching-এ latest unmatched opening, RPN-এ right operand আগে pop।</li><li>Min Stack-এ প্রতিটি entry তার minimum snapshot রাখে। Daily Temperatures-এ strictly warmer হলে pop।</li><li>Car Fleet-এ front থেকে solo time compare। Histogram-এ ছোট bar taller rectangle-এর right boundary দেয়।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Valid Parentheses</a></th><td role="cell">O(n) সময় ও O(n) worst-case stack space। Input-এ শুধু bracket characters ধরা হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/validate-parentheses/question?list=neetcode150">Valid Parentheses (LC 20)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Min Stack</a></th><td role="cell">প্রতি push, pop, top এবং get_min O(1) amortized সময়। n elements-এ O(n) space। Problem pop, top, get_min-এর জন্য nonempty stack guarantee দেয়।</td><td role="cell"><a href="https://neetcode.io/problems/minimum-stack/question?list=neetcode150">Min Stack (LC 155)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Evaluate Reverse Polish Notation</a></th><td role="cell">Token count n ধরে O(n) arithmetic steps এবং O(n) stack space। Python arbitrary-size integers-এর arithmetic cost value size-এর ওপর নির্ভর করে। Input valid expression ও nonzero divisors ধরে নেওয়া হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150" aria-label="Evaluate Reverse Polish Notation (LC 150)">Evaluate RPN (LC 150)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Daily Temperatures</a></th><td role="cell">O(n) সময় ও O(n) auxiliary stack space। প্রতিটি index একবার push ও সর্বোচ্চ একবার pop হয়। Answer array আলাদা।</td><td role="cell"><a href="https://neetcode.io/problems/daily-temperatures/question?list=neetcode150">Daily Temperatures (LC 739)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Car Fleet</a></th><td role="cell">n cars-এর জন্য sorting O(n log n) সময়, scan O(n) এবং sorted pairs-এর জন্য O(n) auxiliary space। Distinct starting positions, target-এর আগে cars, positive speeds।</td><td role="cell"><a href="https://neetcode.io/problems/car-fleet/question?list=neetcode150">Car Fleet (LC 853)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Largest Rectangle in Histogram</a></th><td role="cell">O(n) সময় ও O(n) stack space। প্রতিটি stored height entry একবার push এবং সর্বোচ্চ একবার pop হয়। Heights nonnegative।</td><td role="cell"><a href="https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150" aria-label="Largest Rectangle in Histogram (LC 84)">Histogram Rectangle (LC 84)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

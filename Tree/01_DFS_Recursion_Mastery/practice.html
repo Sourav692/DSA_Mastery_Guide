@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed DFS Practice | Tree DFS Mastery · Modules 1–8 Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree DFS Mastery · Modules 1–8">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree DFS Mastery · Modules 1–8</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed DFS Practice</h1><p>১৫টি interactive drill। Pattern বেছে নেওয়ার আগে নিজের contract লিখো; Check approach চাপলে reasoning compare করতে পারবে।</p></header>
+<p>ভুল হলে hint দেখে আবার চেষ্টা করো। একই question-এর follow-up হলে state বা helper contract কীভাবে বদলাবে সেটাও বলবে।</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Call stack / resume</h2><p>Node 4 has returned 1. Which frame executes next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Root 1</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Node 2</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Node 3</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None root</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Child returns to its caller.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Node 2 stores left=1; calls node 5. Stack O(h), traversing all nodes O(n).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Choose traversal</h2><p>BST-এর sorted order দরকার।</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Preorder</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Postorder</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Inorder</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>BFS</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left values &lt; root &lt; right.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Inorder (L,N,R); arbitrary binary tree sorted নয়। O(n) time, O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Height base case</h2><p>Height is measured in edges. Leaf must return 0. Empty subtree returns?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>−1</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>1</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None only</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Leaf height = 1 + max(empty,empty).</p></details>
+<details class="solution"><summary>Show solution</summary><p>−1 for recursive height in edges. O(n) time, O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Balanced helper</h2><p>Which information must every balanced-tree helper communicate?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only leaf values</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only root depth</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Height and validity</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent checks difference between child heights.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return height and validity, or height with −1 failure sentinel. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Direction of state</h2><p>Current node good if its value ≥ all ancestors. What state travels?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Ancestor max downward</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Max of both subtrees upward only</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Global max across siblings</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Level count only</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Ancestor vs sibling difference.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Pass max_seen per path; return good-node count upward. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Path existence</h2><p>Root-to-leaf target sum; current remaining equals current value but current has children. What next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Return True immediately</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Keep searching leaf</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Stop permanently</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Count all sibling values</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Endpoint must be leaf.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Subtract current, recursively test child paths; cannot succeed at non-leaf. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Diameter</h2><p>What does helper return to its parent for any-to-any longest path?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Both branches joined</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Best sum of subtree values</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>One branch height</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>List of all paths</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent cannot extend a fork.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return single height, track best L+R locally. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Backtracking snapshots</h2><p>Stored paths become identical after traversal. Fix?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Append same path</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Never pop</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Use global count</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>append(path.copy())</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Mutable reference persists.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Snapshot path at valid endpoint, undo append once. O(n+S), O(h) auxiliary.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Path Sum III</h2><p>Frequency map update must be undone after children because?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Sibling prefix is not ancestor</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Python frees dictionary always</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Target cannot be negative</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Map must be sorted</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Allowed path starts on current ancestor chain.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Remove current prefix occurrence at exit. Expected O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Min depth</h2><p>Node has only right child (a leaf). Node-count min depth?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>1</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>3</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>None child not a leaf.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Use nonempty side, result 2. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>BST bounds</h2><p>5 root, 8 right, 4 left of 8. Valid?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes, sorted local pair</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No, 4 violates lower bound 5</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Yes if tree balanced</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Cannot tell without count</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>All descendants in right subtree must exceed 5.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Range constraint (5,8) fails for 4. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>LCA</h2><p>p=4, q=6 in reference tree. What if both branches return non-null?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Return left</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Return right</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Return current</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Return None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Targets split at current node.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return root 1 because both branches contain targets. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>All-negative max path</h2><p>Tree values −5, −2, −8. Answer?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>−15</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>−5</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>−2</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Path must contain at least one node.</p></details>
+<details class="solution"><summary>Show solution</summary><p>best starts at negative infinity, ignore negative child gains. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Build from traversals</h2><p>Preorder selects root. Which array determines the left/right split?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Inorder</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Level order</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Preorder only</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Sorted values regardless of tree</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left values appear before current root in inorder.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Index map gives split with unique values. O(n) expected, O(n) map + O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Mixed counterexample</h2><p>Return every path from any ancestor to any descendant whose sum is target; count-only prefix map no longer enough. What extra information would help?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only subtree count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Store prefix positions and current path</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only maximum depth</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only global max</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Need recover actual start and end indices.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Track prefix-to-ancestor-position lists and current path, capture matching slice per start; undo on exit. Expected time O(n+output size), auxiliary O(h), excluding output.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-8.html" data-page="module-8">← 08 · Interview problems</a><a href="revision.html" data-page="revision">Revision card →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump Game II | DSA Mastery Guide</title>
+<meta name="description" content="Jump Game II in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html" aria-current="page">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html" aria-current="page">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Jump Game II</h1><p>এবার minimum number of jumps চাই। BFS queue না বানিয়ে current jump count-এ reachable contiguous range-এর end রাখো। সেই range scan করে next jump-এর reach বের করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>end হলো বর্তমান jump count-এ reachable farthest index। i=end পর্যন্ত next_end update করলে ওই jump budget-এর সব choices consider হয়েছে। Boundary-তে এক jump count করে next_end-এ যাও।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Jump Game II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [2,3,1,1,4]</th><td role="cell">At i=0, end=0 and next_end=2</td><td role="cell">Commit jump 1; end 2</td></tr><tr role="row"><th scope="row" role="rowheader">Scan i=1</th><td role="cell">Reach becomes 4</td><td role="cell">Keep scanning current range</td></tr><tr role="row"><th scope="row" role="rowheader">Scan i=2</th><td role="cell">Current range complete</td><td role="cell">Commit jump 2; end 4</td></tr><tr role="row"><th scope="row" role="rowheader">Reach last index</th><td role="cell">Two BFS layers used</td><td role="cell">Return 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def jump(nums):
+    if not nums:
+        return -1
+    jumps = end = next_end = 0
+    for i in range(len(nums) - 1):
+        next_end = max(next_end, i + nums[i])
+        if i == end:
+            if next_end == end:
+                return -1
+            jumps += 1
+            end = next_end
+            if end &gt;= len(nums) - 1:
+                return jumps
+    return jumps</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert jump([2, 3, 1, 1, 4]) == 2
+assert jump([2, 1, 1, 1, 4]) == 3
+assert jump([1]) == 0
+assert jump([3, 2, 1, 0, 4]) == -1
+assert jump([0, 2]) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। Problem শেষ index reachable ধরে নেয়। এই variant unreachable input-এ -1 ফেরায়।</p>
+<h2>Practice</h2>
+<details><summary>i=end হওয়ার আগে jump count বাড়ালে কী সমস্যা?</summary><p>Current layer-এর remaining indices থেকে আরও বেশি reach পাওয়া যেতে পারে। Range সম্পূর্ণ scan করলেই next frontier final।</p></details>
+<h3>Cross-check with queue BFS</h3>
+<p>প্রতিটি reachable index-কে node বানিয়ে ছোট input-এর জন্য shortest jump count বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,3,1,1,4] → 2। Initial queue-তে (index 0, distance 0) রাখো।</p></details>
+<p><a href="Notebooks/Module_03_Jump_Game_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150">Jump Game II (LC 45)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

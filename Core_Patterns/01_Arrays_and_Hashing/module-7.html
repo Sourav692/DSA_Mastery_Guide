@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Except Self | DSA Mastery Guide</title>
+<meta name="description" content="Product Except Self in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html" aria-current="page">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html" aria-current="page">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-7">
+<header class="hero"><h1>07 · Product Except Self</h1><p>Index i বাদ দিলে product হলো তার বামে সব values-এর product × ডানে সব values-এর product। Prefix আর suffix দুইটি pass-এ build করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Forward pass-এ nums[i] দিয়ে prefix update করার আগে answer[i]-তে prefix লেখো। Reverse pass-এ nums[i] suffix-এ ঢোকার আগে answer[i]-তে suffix multiply করো। Zero থাকলেও division লাগে না।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Product Except Self dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [1,2,3,4]</th><td role="cell">Write exclusive prefixes</td><td role="cell">[1,1,2,6]</td></tr><tr role="row"><th scope="row" role="rowheader">Sweep from the right</th><td role="cell">Multiply by exclusive suffixes [24,12,4,1]</td><td role="cell">[24,12,8,6]</td></tr><tr role="row"><th scope="row" role="rowheader">Input [2,0,3]</th><td role="cell">Only the zero index excludes the zero</td><td role="cell">[0,6,0]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def product_except_self(nums):
+    result = [1] * len(nums)
+    prefix = 1
+    for i, value in enumerate(nums):
+        result[i] = prefix
+        prefix *= value
+
+    suffix = 1
+    for i in range(len(nums) - 1, -1, -1):
+        result[i] *= suffix
+        suffix *= nums[i]
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert product_except_self([1, 2, 3, 4]) == [24, 12, 8, 6]
+assert product_except_self([2, 0, 3]) == [0, 6, 0]
+assert product_except_self([0, 2, 0]) == [0, 0, 0]
+assert product_except_self([-1, 2]) == [2, -1]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং returned array বাদে O(1) auxiliary space। Integer multiplication unit-cost ধরে interview complexity বলা হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>Exclusive prefix-এর initial value 0 হলে কী হবে?</summary><p>সব products 0 হয়ে যাবে। Empty product-এর identity 1।</p></details>
+<h3>Show both exclusive products</h3>
+<p>প্রতি index-এর জন্য (left product, right product) pair ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[2,3,4] → [(1,12),(2,4),(6,1)]। Output-এ pair রাখা যায়। Forward আর reverse pass আগের মতোই।</p></details>
+<p><a href="Notebooks/Module_07_Product_Except_Self.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" aria-label="Product of Array Except Self (LC 238)">Product Except Self (LC 238)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html">Previous lesson</a><a href="module-8.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

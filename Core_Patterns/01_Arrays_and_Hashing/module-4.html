@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Anagrams | DSA Mastery Guide</title>
+<meta name="description" content="Group Anagrams in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html" aria-current="page">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html" aria-current="page">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Group Anagrams</h1><p>প্রতিটি word group করার জন্য canonical key বানাও। Sorted characters anagram-এর জন্য একই key দেয়, duplicate letters-সহ।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একটি bucket-এর সব word-এর sorted string একই। Input duplicate word-ও list-এ আলাদা entry হিসেবে রাখো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Group Anagrams dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read eat</th><td role="cell">Key aet</td><td role="cell">aet: [eat]</td></tr><tr role="row"><th scope="row" role="rowheader">Read tea</th><td role="cell">Key aet</td><td role="cell">aet: [eat, tea]</td></tr><tr role="row"><th scope="row" role="rowheader">Read tan</th><td role="cell">Key ant</td><td role="cell">ant: [tan]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def group_anagrams(words):
+    groups = defaultdict(list)
+    for word in words:
+        key = &quot;&quot;.join(sorted(word))
+        groups[key].append(word)
+    return list(groups.values())</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert group_anagrams([&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;, &quot;nat&quot;, &quot;bat&quot;]) == [
+    [&quot;eat&quot;, &quot;tea&quot;, &quot;ate&quot;], [&quot;tan&quot;, &quot;nat&quot;], [&quot;bat&quot;]
+]
+assert group_anagrams([&quot;&quot;, &quot;&quot;, &quot;a&quot;]) == [[&quot;&quot;, &quot;&quot;], [&quot;a&quot;]]
+assert group_anagrams([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n strings-এর মোট length S এবং maximum length L হলে O(n + S log(L+1)) সময় এবং O(n + S) space, result-সহ। Empty strings-এর processing-ও n term-এ ধরা আছে।</p>
+<h2>Practice</h2>
+<details><summary>Frequency list সরাসরি dict key হিসেবে রাখা যাবে?</summary><p>Python list unhashable। Counts-এর tuple বানালে key হিসেবে রাখা যায়।</p></details>
+<h3>Group with count signatures</h3>
+<p>lowercase English words-এর জন্য 26 counts দিয়ে key বানাও।</p>
+<details><summary>Expected result and hint</summary><p>[eat, tea, tan] → [[eat, tea], [tan]]। প্রতিটি word-এর জন্য নতুন counts array, তারপর tuple(counts)।</p></details>
+<p><a href="Notebooks/Module_04_Group_Anagrams.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150">Group Anagrams (LC 49)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

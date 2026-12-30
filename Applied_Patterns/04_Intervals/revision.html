@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Merge ও Insert-এ closed endpoints touch করলেও overlap। Meeting এবং Non-overlapping Intervals-এ end-এ next start allowed।</li><li>Compatible intervals maximize করতে earliest end। Concurrent room count জানতে active end times track করো।</li><li>Offline minimum interval query-তে query sorted order-এ process করো এবং heap key interval length রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Insert Interval</a></th><td role="cell">O(n) সময় ও O(1) auxiliary state, returned list ও copied interval pairs বাদে। Input বদলায় না।</td><td role="cell"><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150">Insert Interval (LC 57)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Merge Intervals</a></th><td role="cell">O(n log(n+1)) সময়, sorting-এর copy ও result-সহ O(n) space।</td><td role="cell"><a href="https://neetcode.io/problems/merge-intervals/question?list=neetcode150">Merge Intervals (LC 56)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Non-overlapping Intervals</a></th><td role="cell">O(n log(n+1)) সময় ও sorted copy-এর জন্য O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150" aria-label="Non Overlapping Intervals (LC 435)">Non-overlapping Intervals (LC 435)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Meeting Rooms</a></th><td role="cell">O(n log(n+1)) সময়, sorted copy-এর জন্য O(n) space। Meetings nonempty half-open ranges।</td><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150">Meeting Rooms (LC 252)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Meeting Rooms II</a></th><td role="cell">O(n log(n+1)) সময় ও O(n) auxiliary space, sorted copy ও heap-সহ।</td><td role="cell"><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150">Meeting Rooms II (LC 253)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Minimum Interval for Each Query</a></th><td role="cell">n intervals, q queries-এর জন্য O(n log(n+1) + q log(q+1) + q) সময় ও O(n+q) space। Closed interval length end−start+1।</td><td role="cell"><a href="https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150" aria-label="Minimum Interval to Include Each Query (LC 1851)">Minimum Interval Query (LC 1851)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

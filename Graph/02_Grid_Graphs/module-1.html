@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood fill &amp; island area | DSA Mastery Guide</title>
+<meta name="description" content="Flood fill &amp; island area in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Flood fill &amp; island area</h1><p>চার দিকের adjacent land cell নিয়ে একটি implicit undirected graph ভাবো। প্রতিটি unseen land থেকে flood fill শুরু করলে island count পাওয়া যায়। সেই fill-এ কয়টি cell pop করলে component-এর area পাওয়া যায়।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Push করার সময় seen mark করো। প্রতিটি land cell একবার pop হয়। Diagonal cell neighbor হিসেবে ধরা হয় না। নিচের implementation integer 0/1 grid নেয়। Number of Islands-এর string grid-এ &#x27;1&#x27; check করো অথবা input convert করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Flood fill &amp; island area dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Scan 110 / 010 / 001</th><td role="cell">Start (0,0)</td><td role="cell">Component count becomes 1</td></tr><tr role="row"><th scope="row" role="rowheader">Flood first island</th><td role="cell">(0,0), (0,1), (1,1)</td><td role="cell">Area 3</td></tr><tr role="row"><th scope="row" role="rowheader">Continue scan</th><td role="cell">Start (2,2)</td><td role="cell">Diagonal connection is excluded</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">Second area 1</td><td role="cell">Count 2, max area 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def island_stats(grid):
+    if not grid or not grid[0]:
+        return 0, 0
+    rows, cols = len(grid), len(grid[0])
+    moves = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    seen = set()
+    count = best = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] != 1 or (r, c) in seen:
+                continue
+            count += 1
+            area = 0
+            seen.add((r, c))
+            stack = [(r, c)]
+            while stack:
+                y, x = stack.pop()
+                area += 1
+                for dy, dx in moves:
+                    ny, nx = y + dy, x + dx
+                    if (0 &lt;= ny &lt; rows and 0 &lt;= nx &lt; cols
+                            and grid[ny][nx] == 1 and (ny, nx) not in seen):
+                        seen.add((ny, nx))
+                        stack.append((ny, nx))
+            best = max(best, area)
+    return count, best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert island_stats([[1, 1, 0], [0, 1, 0], [0, 0, 1]]) == (2, 3)
+assert island_stats([[0, 0]]) == (0, 0)
+assert island_stats([[1, 0, 1]]) == (2, 1)
+assert island_stats([]) == (0, 0)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>R × C grid-এ O(RC) সময় ও O(RC) worst-case space। Grid বদলানো চললে seen set-এর বদলে land-কে water mark করতে পারো। Stack-এর worst-case space তখনও O(RC)।</p>
+<h2>Practice</h2>
+<details><summary>[[1, 0], [0, 1]]-এ কয়টি island?</summary><p>দুটি। চার দিকের adjacency-তে diagonal edge নেই।</p></details><details><summary>একটি cell খুঁজে তার island-এর area দিলে outer loop লাগবে?</summary><p>না। সেই cell থেকেই একবার flood fill করো।</p></details>
+<h3>Eight-neighbor islands</h3>
+<p>Diagonal adjacency যোগ করে island_stats-এর একটি variant লিখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1, 0], [0, 1]] থেকে (1, 2) পাওয়া উচিত। চার diagonal offset যোগ করো। Bounds এবং seen check একই থাকবে।</p></details>
+<p><a href="Notebooks/Module_01_Flood_fill_island_area.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150">Number of Islands (LC 200)</a>, <a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150">Max Area of Island (LC 695)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

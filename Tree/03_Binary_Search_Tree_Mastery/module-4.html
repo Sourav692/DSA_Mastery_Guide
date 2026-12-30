@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4 · Inorder &amp; Sorted Property | Binary Search Tree Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Binary Search Tree Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Binary Search Tree Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4" aria-current="page">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4" aria-current="page">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-4">
+<header class="hero"><h1 tabindex="-1">Module 4 · Inorder &amp; Sorted Property</h1><p>Inorder recursion, explicit stack, streaming generator এবং range pruning।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 285" role="img" aria-label="Binary search tree diagram" style="width:100%;max-width:450px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="89" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="89" x2="51.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="94" y1="89" x2="137.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="94" cy="89" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="180" y1="25" x2="266" y2="89" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="89" x2="223.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="223.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="223.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">10</text><line x1="266" y1="89" x2="309.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">14</text><circle cx="266" cy="89" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">12</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">8</text></svg><figcaption>Reference BST: unique keys; all left descendants smaller, right descendants larger</figcaption></figure><h2>1. Ordered visits without sorting</h2><p>Inorder DFS sorted sequence দেয় because each subtree obeys strict ordering। Sorting all values O(n log n) wasteful; traversal O(n). Need streaming? use generator or explicit stack.</p><figure class="snippet"><figcaption>Python · inorder_iterative</figcaption><pre><code class="python">def inorder_iterative(root):
+    out, stack = [], []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        out.append(node.val)
+        node = node.right
+    return out</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Action</th><th>Stack bottom → top</th><th>Output</th></tr></thead><tbody><tr><td>Push left chain</td><td>[8,4,2]</td><td>[]</td></tr><tr><td>Pop 2</td><td>[8,4]</td><td>[2]</td></tr><tr><td>Pop 4; push right 6</td><td>[8,6]</td><td>[2,4]</td></tr><tr><td>Pop 6</td><td>[8]</td><td>[2,4,6]</td></tr><tr><td>Pop 8; push 12→10</td><td>[12,10]</td><td>[2,4,6,8]</td></tr><tr><td>Pop 10</td><td>[12]</td><td>[2,4,6,8,10]</td></tr><tr><td>Pop 12; push 14</td><td>[14]</td><td>[2,4,6,8,10,12]</td></tr><tr><td>Pop 14</td><td>[]</td><td>[2,4,6,8,10,12,14]</td></tr></tbody></table></div><p>Invariant: stack contains ancestors awaiting their visit after left subtree; top is next smallest on completed left descent. O(n) time, O(h) auxiliary, O(n) result. Traversal can early stop without creating full array।</p><h2>2. Lazy inorder generator</h2><figure class="snippet"><figcaption>Python · inorder_generator</figcaption><pre><code class="python">def inorder_generator(root):
+    stack = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        yield node.val
+        node = node.right</code></pre></figure><p>Caller consumes one value at a time; generator retains only stack and current node, O(h) auxiliary without full result. Do not mutate tree while traversing. Useful for iterator-style interviews.</p><h2>3. Follow-up: values inside range [5,12]</h2><figure class="snippet"><figcaption>Python · range_values</figcaption><pre><code class="python">def range_values(root, low, high):
+    out = []
+    def dfs(node):
+        if node is None:
+            return
+        if node.val &gt; low:
+            dfs(node.left)
+        if low &lt;= node.val &lt;= high:
+            out.append(node.val)
+        if node.val &lt; high:
+            dfs(node.right)
+    if low &lt;= high:
+        dfs(root)
+    return out</code></pre></figure><p>Result [6,8,10,12]. If current≤low, all left values are too small; if current≥high, all right values too large. Time O(h+k) for k returned keys (worst O(n)), stack O(h) and output O(k). Range pruning requires validated ordering.</p><h2>4. Try it</h2><article class="drill"><strong>Reverse inorder order?</strong><details><summary>Hint</summary><p>Swap child order.</p></details><details><summary>Answer and reasoning</summary><p>Right → node → left produces [14,12,10,8,6,4,2].</p></details></article><article class="drill"><strong>Can we simply use BFS for kth smallest?</strong><details><summary>Hint</summary><p>Level not value order.</p></details><details><summary>Answer and reasoning</summary><p>No; BFS would visit 8 before 2. Ordered inorder is required.</p></details></article><aside class="note"><strong>Interview line</strong><p>“Inorder is a sorted stream for a strict BST. I keep a stack of pending ancestors, and can stop early or prune branches by value bounds.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html" data-page="module-3">← 03 · Insert &amp; delete</a><a href="module-5.html" data-page="module-5">05 · Validation →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

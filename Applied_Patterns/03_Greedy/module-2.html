@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jump Game | DSA Mastery Guide</title>
+<meta name="description" content="Jump Game in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html" aria-current="page">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html" aria-current="page">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Jump Game</h1><p>Index i থেকে 1..nums[i] যেকোনো distance jump করা যায়। তাই reachable indices একটি prefix তৈরি করে। Scan-এর সময় এই prefix-এর farthest boundary রাখো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>i ≤ farthest হলেই i থেকে নতুন reach update করা valid। i &gt; farthest হলে scanned positions থেকে i পেরিয়ে আর কোনো জায়গাতেই পৌঁছানো যায় না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Jump Game dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [3,2,1,0,4]</th><td role="cell">Index 0 extends reach to 3</td><td role="cell">Farthest 3</td></tr><tr role="row"><th scope="row" role="rowheader">Scan indices 1 and 2</th><td role="cell">Neither extends reach past 3</td><td role="cell">Farthest 3</td></tr><tr role="row"><th scope="row" role="rowheader">Scan index 3</th><td role="cell">Jump length 0</td><td role="cell">Farthest stays 3</td></tr><tr role="row"><th scope="row" role="rowheader">Try index 4</th><td role="cell">Outside reachable prefix</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_jump(nums):
+    farthest = 0
+    for i, jump in enumerate(nums):
+        if i &gt; farthest:
+            return False
+        farthest = max(farthest, i + jump)
+        if farthest &gt;= len(nums) - 1:
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_jump([2, 3, 1, 1, 4])
+assert not can_jump([3, 2, 1, 0, 4])
+assert can_jump([0])
+assert not can_jump([0, 1])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space। nums nonempty এবং nonnegative।</p>
+<h2>Practice</h2>
+<details><summary>nums[i] = 0 দেখলেই fail?</summary><p>না। আগের কোনো index থেকে zero-কে overjump করা যেতে পারে। [2,0,0]-এ last index reachable।</p></details>
+<h3>Return the reachable end</h3>
+<p>Boolean-এর বদলে last reachable index ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,2,1,0,4] → 3। Scan শেষ হওয়ার আগে farthest-কে len(nums)−1-এ cap করো।</p></details>
+<p><a href="Notebooks/Module_02_Jump_Game.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150">Jump Game (LC 55)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

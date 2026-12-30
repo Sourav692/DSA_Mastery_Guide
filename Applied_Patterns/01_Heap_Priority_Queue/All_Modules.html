@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heap / Priority Queue · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Heap / Priority Queue · All lessons in the Applied Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Streaming Top K</a>
+<a href="#module-2">02 · Last Stone Weight</a>
+<a href="#module-3">03 · K Closest Points</a>
+<a href="#module-4">04 · Array Selection</a>
+<a href="#module-5">05 · Task Scheduler</a>
+<a href="#module-6">06 · Design Twitter</a>
+<a href="#module-7">07 · Streaming Median</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Streaming Top K</a>
+<a href="#module-2">02 · Last Stone Weight</a>
+<a href="#module-3">03 · K Closest Points</a>
+<a href="#module-4">04 · Array Selection</a>
+<a href="#module-5">05 · Task Scheduler</a>
+<a href="#module-6">06 · Design Twitter</a>
+<a href="#module-7">07 · Streaming Median</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Heap / Priority Queue</h1><p>Heap root-এ কোন item রাখা দরকার তা ঠিক করো। Fixed top-k, repeated maximum, feed merge আর streaming median solve করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Streaming Top K</a></th><td role="cell"><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" aria-label="Kth Largest Element in a Stream (LC 703)">Kth Largest in a Stream (LC 703)</a></td><td role="cell"><a href="Notebooks/Module_01_Kth_Largest_in_a_Stream.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Last Stone Weight</a></th><td role="cell"><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150">Last Stone Weight (LC 1046)</a></td><td role="cell"><a href="Notebooks/Module_02_Last_Stone_Weight.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · K Closest Points</a></th><td role="cell"><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" aria-label="K Closest Points to Origin (LC 973)">K Closest Points (LC 973)</a></td><td role="cell"><a href="Notebooks/Module_03_K_Closest_Points.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Array Selection</a></th><td role="cell"><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" aria-label="Kth Largest Element in an Array (LC 215)">Kth Largest in an Array (LC 215)</a></td><td role="cell"><a href="Notebooks/Module_04_Kth_Largest_in_an_Array.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Task Scheduler</a></th><td role="cell"><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150">Task Scheduler (LC 621)</a></td><td role="cell"><a href="Notebooks/Module_05_Task_Scheduler.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Design Twitter</a></th><td role="cell"><a href="https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150">Design Twitter (LC 355)</a></td><td role="cell"><a href="Notebooks/Module_06_Design_Twitter.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Streaming Median</a></th><td role="cell"><a href="https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150" aria-label="Find Median From Data Stream (LC 295)">Streaming Median (LC 295)</a></td><td role="cell"><a href="Notebooks/Module_07_Median_From_Data_Stream.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../01-heap-priority-queue.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Kth Largest in a Stream</h2><p>Stream-এ এখন পর্যন্ত সবচেয়ে বড় k values রাখো। Python min-heap-এর root এই k values-এর সবচেয়ে ছোট, তাই সেটিই current kth largest।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap full হলে root-এর সমান বা ছোট value top k বদলায় না। বড় value এলে root replace করো। Duplicates আলাদা occurrences হিসেবে count হয়। add-এর পরে অন্তত k observations থাকবে বলে problem ধরে নেয়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kth Largest in a Stream dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start with [4,5,8,2], k=3</th><td role="cell">Retain 4,5,8</td><td role="cell">Root 4</td></tr><tr role="row"><th scope="row" role="rowheader">Add 3</th><td role="cell">3 stays outside top k</td><td role="cell">Return 4</td></tr><tr role="row"><th scope="row" role="rowheader">Add 10</th><td role="cell">Replace 4 with 10</td><td role="cell">Retain 5,8,10; return 5</td></tr><tr role="row"><th scope="row" role="rowheader">Add 9</th><td role="cell">Replace 5 with 9</td><td role="cell">Retain 8,9,10; return 8</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappush, heapreplace
+
+
+class KthLargest:
+    def __init__(self, k, nums):
+        self.k = k
+        self.heap = []
+        for value in nums:
+            self._keep(value)
+
+    def _keep(self, value):
+        if len(self.heap) &lt; self.k:
+            heappush(self.heap, value)
+        elif value &gt; self.heap[0]:
+            heapreplace(self.heap, value)
+
+    def add(self, value):
+        self._keep(value)
+        return self.heap[0]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>stream = KthLargest(3, [4, 5, 8, 2])
+assert [stream.add(x) for x in [3, 5, 10, 9, 4]] == [4, 5, 5, 8, 8]
+stream = KthLargest(2, [5])
+assert stream.add(5) == 5
+assert stream.add(8) == 5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Initial stream-এর n items process করতে O(n log(k+1)) সময়। প্রতি add worst case O(log(k+1)) সময় এবং heap O(k) space।</p>
+<h2>Practice</h2>
+<details><summary>Kth largest রাখতে max-heap root কেন সুবিধা দেবে না?</summary><p>Root-এ সবচেয়ে বড় candidate থাকবে। বাদ দিতে হয় retained top k-এর সবচেয়ে ছোট value।</p></details>
+<h3>Track the kth smallest</h3>
+<p>একই streaming API দিয়ে kth smallest ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>k=2, initial [4,8], add 3 → 4। Negative values-এর min-heap দিয়ে retained bottom k-এর largest value বের করো।</p></details>
+<p><a href="Notebooks/Module_01_Kth_Largest_in_a_Stream.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" aria-label="Kth Largest Element in a Stream (LC 703)">Kth Largest in a Stream (LC 703)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Last Stone Weight</h2><p>প্রতি round-এ সবচেয়ে ভারী দুই stone বের করো। Python min-heap-এ negative weights দিলে heappop সবচেয়ে ভারী stone নেয়।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap-এ current stones-এর negatives আছে। দুই weight সমান হলে দুটোই বাদ যায়। অসমান হলে শুধুই positive difference-এর negative আবার push করো।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Last Stone Weight dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [2,7,4,1,8,1]</th><td role="cell">Pop 8 and 7; add 1</td><td role="cell">Largest remaining 4</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 4 and 2</th><td role="cell">Add 2</td><td role="cell">Largest remaining 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pop 2 and 1</th><td role="cell">Add 1</td><td role="cell">Three 1s remain</td></tr><tr role="row"><th scope="row" role="rowheader">Pop two 1s</th><td role="cell">Both disappear</td><td role="cell">Return 1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heapify, heappop, heappush
+
+
+def last_stone_weight(stones):
+    heap = [-weight for weight in stones]
+    heapify(heap)
+    while len(heap) &gt; 1:
+        first = -heappop(heap)
+        second = -heappop(heap)
+        if first != second:
+            heappush(heap, -(first - second))
+    return -heap[0] if heap else 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert last_stone_weight([2, 7, 4, 1, 8, 1]) == 1
+assert last_stone_weight([4, 4]) == 0
+assert last_stone_weight([9]) == 9
+assert last_stone_weight([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n weights heapify করতে O(n) সময়। প্রতিটি round stone count কমায়, তাই মোট O(n log(n+1)) সময় ও O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Round শেষে difference 0 হলে push করবে?</summary><p>না। সমান হলে কোনো stone থাকে না। Zero push করলে state আর actual stones মিলবে না।</p></details>
+<h3>Record every smash</h3>
+<p>Final weight-এর সঙ্গে popped pair ও produced weight record করো।</p>
+<details><summary>Expected result and hint</summary><p>[5,3,2] → pairs (5,3), (2,2); final 0। Round শুরুতেই দুই popped weight copy করো, difference 0 হলেও history রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Last_Stone_Weight.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150">Last Stone Weight (LC 1046)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · K Closest Points</h2><p>Origin থেকে distance compare করতে x²+y² যথেষ্ট। এখন পর্যন্ত nearest k points রাখো এবং root-এ তাদের farthest point রাখো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap full হলে নতুন point-এর squared distance root-এর চেয়ে ছোট হলেই replace করো। Negative distance root-কে farthest করে। Tied distance হলে যেকোনো valid k points গ্রহণযোগ্য।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="K Closest Points dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start k=2 with (3,3) and (1,1)</th><td role="cell">Distances squared 18 and 2</td><td role="cell">Root distance 18</td></tr><tr role="row"><th scope="row" role="rowheader">Read (-2,2)</th><td role="cell">Distance 8 replaces 18</td><td role="cell">Retain distances 2 and 8</td></tr><tr role="row"><th scope="row" role="rowheader">Read (0,4)</th><td role="cell">Distance 16 exceeds current root 8</td><td role="cell">Ignore point</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappush, heapreplace
+
+
+def k_closest(points, k):
+    if k == 0:
+        return []
+    heap = []
+    for x, y in points:
+        distance = x*x + y*y
+        entry = (-distance, x, y)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif distance &lt; -heap[0][0]:
+            heapreplace(heap, entry)
+    return [[x, y] for _, x, y in heap]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert {tuple(p) for p in k_closest([[3, 3], [1, 1], [-2, 2], [0, 4]], 2)} == {
+    (1, 1), (-2, 2)
+}
+assert k_closest([[2, 0]], 0) == []
+assert len(k_closest([[1, 1], [1, 1], [9, 9]], 2)) == 2
+assert k_closest([[0, 0], [1, 0]], 1) == [[0, 0]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n points-এর জন্য O(n log(k+1)) সময় ও O(k) heap space। Output-এর জন্য heap sort করতে হয় না।</p>
+<h2>Practice</h2>
+<details><summary>Distance-এ square root বাদ দিলে ordering বদলায়?</summary><p>না। Nonnegative values-এ square root strictly increasing।</p></details>
+<h3>Pick the nearest points to another center</h3>
+<p>Distance (x−cx)²+(y−cy)² করো।</p>
+<details><summary>Expected result and hint</summary><p>Center (2,2), points (0,0),(2,3), k=1 → (2,3)। Heap entry-তে original coordinates-ই রাখো।</p></details>
+<p><a href="Notebooks/Module_03_K_Closest_Points.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" aria-label="K Closest Points to Origin (LC 973)">K Closest Points (LC 973)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Kth Largest in an Array</h2><p>One-time kth largest query-তে fixed-size min-heap predictable bound দেয়। Randomized Quickselect-এর লক্ষ্য sorted ascending index len(nums)−k। পুরো array sort না করে pivot-এর কোন পাশে target আছে দেখো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Quickselect partition-এ [lo, lt) pivot-এর ছোট, [lt, scan) সমান, (gt, hi] বড়। scan &gt; gt হলে equal band complete। Target band-এর মধ্যে হলে pivot-ই answer। Duplicate values-এর জন্য band কয়েকটি index একসঙ্গে cover করতে পারে।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Kth Largest in an Array dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [3,2,1,5,6,4], k=2</th><td role="cell">Ascending target index 4</td><td role="cell">Choose pivot 4</td></tr><tr role="row"><th scope="row" role="rowheader">Partition around 4</th><td role="cell">Values smaller 3,2,1; equal 4; larger 5,6</td><td role="cell">Keep only the larger region</td></tr><tr role="row"><th scope="row" role="rowheader">Pivot 5 in remaining region</th><td role="cell">Equal band contains target index 4</td><td role="cell">Return 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heapify, heapreplace
+from random import randrange
+
+
+def kth_largest_heap(nums, k):
+    heap = nums[:k]
+    heapify(heap)
+    for i in range(k, len(nums)):
+        if nums[i] &gt; heap[0]:
+            heapreplace(heap, nums[i])
+    return heap[0]
+
+
+def kth_largest_quickselect(nums, k):
+    target = len(nums) - k
+    lo, hi = 0, len(nums) - 1
+    while lo &lt;= hi:
+        pivot = nums[randrange(lo, hi + 1)]
+        lt, scan, gt = lo, lo, hi
+        while scan &lt;= gt:
+            if nums[scan] &lt; pivot:
+                nums[lt], nums[scan] = nums[scan], nums[lt]
+                lt += 1
+                scan += 1
+            elif nums[scan] &gt; pivot:
+                nums[scan], nums[gt] = nums[gt], nums[scan]
+                gt -= 1
+            else:
+                scan += 1
+        if target &lt; lt:
+            hi = lt - 1
+        elif target &gt; gt:
+            lo = gt + 1
+        else:
+            return pivot</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>for select in (kth_largest_heap, kth_largest_quickselect):
+    assert select([3, 2, 1, 5, 6, 4], 2) == 5
+    assert select([3, 2, 3, 1, 2, 4, 5, 5, 6], 4) == 4
+    assert select([4, 4, 4], 2) == 4
+    assert select([-1], 1) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Heap O(n log(k+1)) সময় ও O(k) space। Randomized iterative Quickselect expected O(n) সময়, worst case O(n²), O(1) auxiliary space। Quickselect input array বদলায়।</p>
+<h2>Practice</h2>
+<details><summary>Pivot-এর চেয়ে বড় item-কে gt-তে swap করলে scan এগোবে?</summary><p>না। gt থেকে scan-এ আসা item এখনো classify করা হয়নি।</p></details>
+<h3>Return the kth smallest</h3>
+<p>Quickselect-এর target index বদলে kth smallest করো।</p>
+<details><summary>Expected result and hint</summary><p>[4,9,1,3], k=2 → 3। Ascending rank k-এর zero-based index k−1।</p></details>
+<p><a href="Notebooks/Module_04_Kth_Largest_in_an_Array.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" aria-label="Kth Largest Element in an Array (LC 215)">Kth Largest in an Array (LC 215)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Task Scheduler</h2><p>সব tasks unit time নেয়। একই label-এর দুই execution-এর মাঝখানে n slots gap চাই। Max frequency f এবং ওই frequency-তে tied label count m বের করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>শেষে যে max-frequency labels-এর শেষ copy গুলো আসে, তাদের earliest span ধরতে (f−1) groups of n+1 slots এবং শেষের m slots লাগে। অন্য labels দিয়ে gaps ভরতে পারলে total task count dominate করে। Global bound হলো max(task count, (f−1)(n+1)+m)। Fixed alphabet-এর জন্য এই count formula schedule না বানিয়েই length দেয়।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Task Scheduler dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Tasks [A,A,A,B,B,B], cooldown 2</th><td role="cell">f=3; m=2</td><td role="cell">Frame length (3−1)(2+1)+2 = 8</td></tr><tr role="row"><th scope="row" role="rowheader">Place repeated labels</th><td role="cell">A B idle / A B idle / A B</td><td role="cell">Two idle slots are required</td></tr><tr role="row"><th scope="row" role="rowheader">Add two C tasks</th><td role="cell">Use the idle slots for C</td><td role="cell">Eight tasks fit in eight slots</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def least_interval(tasks, cooldown):
+    if not tasks:
+        return 0
+    counts = Counter(tasks)
+    highest = max(counts.values())
+    tied = sum(count == highest for count in counts.values())
+    frame = (highest - 1) * (cooldown + 1) + tied
+    return max(len(tasks), frame)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert least_interval(list(&quot;AAABBB&quot;), 2) == 8
+assert least_interval(list(&quot;AAABBBCC&quot;), 2) == 8
+assert least_interval(list(&quot;ABCABC&quot;), 0) == 6
+assert least_interval(list(&quot;AAAA&quot;), 2) == 10
+assert least_interval([], 2) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>T tasks আর u distinct labels-এর জন্য expected O(T+u) সময় ও O(u) space। 26 uppercase labels হলে count storage constant।</p>
+<h2>Practice</h2>
+<details><summary>AAABBB cooldown 2-এ highest frequency 3। Tail-এ কয়টি slot লাগবে?</summary><p>দুটি। A আর B দুটো label-ই frequency 3-তে tied।</p></details>
+<h3>Build an actual schedule</h3>
+<p>Max heap of available labels আর cooldown queue দিয়ে execution order লেখো।</p>
+<details><summary>Expected result and hint</summary><p>AAABBB, n=2 → A B idle A B idle A B একটি valid answer। Time t-তে run করা label-এর next ready index t+n+1।</p></details>
+<p><a href="Notebooks/Module_05_Task_Scheduler.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150">Task Scheduler (LC 621)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Design Twitter</h2><p>প্রতি author-এর tweets chronological list-এ রাখো। Feed-এর জন্য self ও followees-এর latest tweet দিয়ে heap seed করো। Heap থেকে একটি tweet নিলে একই author-এর next older tweet যোগ করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি relevant nonempty timeline-এর newest unseen tweet heap-এ থাকে। Global sequence number unique, তাই recent tweet compare করতে heap key −time ব্যবহার করো। Feed থেকে 10 results বা heap খালি হলেই stop।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Design Twitter dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">User 1 posts 101, user 2 posts 201</th><td role="cell">User 1 follows user 2</td><td role="cell">Feed heap seeds both timelines</td></tr><tr role="row"><th scope="row" role="rowheader">User 1 posts 102</th><td role="cell">Newest-first candidates are 102 and 201</td><td role="cell">Pop 102; reveal 101</td></tr><tr role="row"><th scope="row" role="rowheader">Pop remaining candidates</th><td role="cell">201 is newer than 101</td><td role="cell">Feed [102,201,101]</td></tr><tr role="row"><th scope="row" role="rowheader">User 1 unfollows user 2</th><td role="cell">Seed only own timeline</td><td role="cell">Feed [102,101]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+from heapq import heapify, heappop, heappush
+
+
+class Twitter:
+    def __init__(self):
+        self.timelines = defaultdict(list)
+        self.following = defaultdict(set)
+        self.time = 0
+
+    def postTweet(self, userId, tweetId):
+        self.time += 1
+        self.timelines[userId].append((self.time, tweetId))
+
+    def getNewsFeed(self, userId):
+        authors = self.following.get(userId, set()) | {userId}
+        heap = []
+        for author in authors:
+            timeline = self.timelines.get(author)
+            if timeline:
+                time, tweet = timeline[-1]
+                heap.append((-time, tweet, author, len(timeline) - 1))
+        heapify(heap)
+        feed = []
+        while heap and len(feed) &lt; 10:
+            _, tweet, author, index = heappop(heap)
+            feed.append(tweet)
+            index -= 1
+            if index &gt;= 0:
+                time, older = self.timelines[author][index]
+                heappush(heap, (-time, older, author, index))
+        return feed
+
+    def follow(self, followerId, followeeId):
+        if followerId != followeeId:
+            self.following[followerId].add(followeeId)
+
+    def unfollow(self, followerId, followeeId):
+        if followerId in self.following:
+            self.following[followerId].discard(followeeId)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>twitter = Twitter()
+assert twitter.getNewsFeed(1) == []
+twitter.postTweet(1, 101)
+twitter.postTweet(2, 201)
+twitter.follow(1, 2)
+twitter.postTweet(1, 102)
+assert twitter.getNewsFeed(1) == [102, 201, 101]
+twitter.unfollow(1, 2)
+assert twitter.getNewsFeed(1) == [102, 101]
+for tweet in range(300, 315):
+    twitter.postTweet(1, tweet)
+twitter.follow(1, 1)
+assert twitter.getNewsFeed(1) == list(range(314, 304, -1))</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Post, follow ও unfollow expected O(1)। F eligible users হলে feed seed ও heapify O(F), পরে সর্বোচ্চ 10 pop এবং push O(10 log(F+1))। Feed auxiliary O(F); service storage মোট tweets ও follows-এর সমান।</p>
+<h2>Practice</h2>
+<details><summary>সব followee tweets একসঙ্গে heap-এ ঢোকানো দরকার?</summary><p>না। প্রতিটি sorted timeline থেকে latest unseen tweet seed করলেই merge করা যায়।</p></details>
+<h3>Bound the per-user timeline</h3>
+<p>প্রতি author-এ সর্বোচ্চ 10 recent tweets রাখার variant লেখো।</p>
+<details><summary>Expected result and hint</summary><p>একজন 15টি post করলে feed শুধু latest 10 পাবে। একই author-এর 10 newer tweets থাকলে তার 11তম tweet কোনো top-10 feed-এ ঢুকতে পারে না।</p></details>
+<p><a href="Notebooks/Module_06_Design_Twitter.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150">Design Twitter (LC 355)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Median From Data Stream</h2><p>ছোট অর্ধেকের maximum আর বড় অর্ধেকের minimum জানা থাকলে median বের হয়। Lower half-এর জন্য negative values-এর min-heap, upper half-এর জন্য normal min-heap রাখো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Lower-এর সব values ≤ upper-এর সব values। Lower size upper-এর সমান অথবা ঠিক এক বেশি। Insert lower-এ করে greatest lower value upper-এ move করো। Upper বড় হয়ে গেলে তার smallest value lower-এ ফেরাও।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Median From Data Stream dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add 1</th><td role="cell">Lower [1], upper empty</td><td role="cell">Median 1</td></tr><tr role="row"><th scope="row" role="rowheader">Add 3</th><td role="cell">Lower [1], upper [3]</td><td role="cell">Median 2</td></tr><tr role="row"><th scope="row" role="rowheader">Add 2</th><td role="cell">Lower contains 1,2; upper [3]</td><td role="cell">Median 2</td></tr><tr role="row"><th scope="row" role="rowheader">Add 8</th><td role="cell">Lower contains 1,2; upper contains 3,8</td><td role="cell">Median 2.5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush, heappushpop
+
+
+class MedianFinder:
+    def __init__(self):
+        self.lower = []
+        self.upper = []
+
+    def addNum(self, num):
+        largest_lower = -heappushpop(self.lower, -num)
+        heappush(self.upper, largest_lower)
+        if len(self.upper) &gt; len(self.lower):
+            heappush(self.lower, -heappop(self.upper))
+
+    def findMedian(self):
+        if len(self.lower) &gt; len(self.upper):
+            return -self.lower[0]
+        return (-self.lower[0] + self.upper[0]) / 2</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>finder = MedianFinder()
+for value, median in [(1, 1), (3, 2), (2, 2), (8, 2.5), (-4, 2), (2, 2)]:
+    finder.addNum(value)
+    assert finder.findMedian() == median
+    assert len(finder.lower) - len(finder.upper) in (0, 1)
+    if finder.upper:
+        assert -finder.lower[0] &lt;= finder.upper[0]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>প্রতি add O(log(n+1)) সময়, median O(1) এবং heaps O(n) space। Median call-এর আগে অন্তত একটি value থাকতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>Even number of observations-এ দুই root যোগ করার আগে lower sign কী হবে?</summary><p>Lower heap negative values রাখে। -lower[0] দিয়ে আসল lower maximum ফেরত আনো।</p></details>
+<h3>Read the lower median</h3>
+<p>Even count-এ middle two-এর average-এর বদলে ছোট middle value দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,3,2,8] → 2। Lower half-এর root decode করলেই যথেষ্ট।</p></details>
+<p><a href="Notebooks/Module_07_Median_From_Data_Stream.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150" aria-label="Find Median From Data Stream (LC 295)">Streaming Median (LC 295)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Kth Largest in a Stream</h2><details><summary>Kth largest রাখতে max-heap root কেন সুবিধা দেবে না?</summary><p>Root-এ সবচেয়ে বড় candidate থাকবে। বাদ দিতে হয় retained top k-এর সবচেয়ে ছোট value।</p></details><details><summary>Track the kth smallest</summary><p>একই streaming API দিয়ে kth smallest ফেরাও। k=2, initial [4,8], add 3 → 4। Negative values-এর min-heap দিয়ে retained bottom k-এর largest value বের করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Last Stone Weight</h2><details><summary>Round শেষে difference 0 হলে push করবে?</summary><p>না। সমান হলে কোনো stone থাকে না। Zero push করলে state আর actual stones মিলবে না।</p></details><details><summary>Record every smash</summary><p>Final weight-এর সঙ্গে popped pair ও produced weight record করো। [5,3,2] → pairs (5,3), (2,2); final 0। Round শুরুতেই দুই popped weight copy করো, difference 0 হলেও history রাখো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>K Closest Points</h2><details><summary>Distance-এ square root বাদ দিলে ordering বদলায়?</summary><p>না। Nonnegative values-এ square root strictly increasing।</p></details><details><summary>Pick the nearest points to another center</summary><p>Distance (x−cx)²+(y−cy)² করো। Center (2,2), points (0,0),(2,3), k=1 → (2,3)। Heap entry-তে original coordinates-ই রাখো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Kth Largest in an Array</h2><details><summary>Pivot-এর চেয়ে বড় item-কে gt-তে swap করলে scan এগোবে?</summary><p>না। gt থেকে scan-এ আসা item এখনো classify করা হয়নি।</p></details><details><summary>Return the kth smallest</summary><p>Quickselect-এর target index বদলে kth smallest করো। [4,9,1,3], k=2 → 3। Ascending rank k-এর zero-based index k−1।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Task Scheduler</h2><details><summary>AAABBB cooldown 2-এ highest frequency 3। Tail-এ কয়টি slot লাগবে?</summary><p>দুটি। A আর B দুটো label-ই frequency 3-তে tied।</p></details><details><summary>Build an actual schedule</summary><p>Max heap of available labels আর cooldown queue দিয়ে execution order লেখো। AAABBB, n=2 → A B idle A B idle A B একটি valid answer। Time t-তে run করা label-এর next ready index t+n+1।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Design Twitter</h2><details><summary>সব followee tweets একসঙ্গে heap-এ ঢোকানো দরকার?</summary><p>না। প্রতিটি sorted timeline থেকে latest unseen tweet seed করলেই merge করা যায়।</p></details><details><summary>Bound the per-user timeline</summary><p>প্রতি author-এ সর্বোচ্চ 10 recent tweets রাখার variant লেখো। একজন 15টি post করলে feed শুধু latest 10 পাবে। একই author-এর 10 newer tweets থাকলে তার 11তম tweet কোনো top-10 feed-এ ঢুকতে পারে না।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Median From Data Stream</h2><details><summary>Even number of observations-এ দুই root যোগ করার আগে lower sign কী হবে?</summary><p>Lower heap negative values রাখে। -lower[0] দিয়ে আসল lower maximum ফেরত আনো।</p></details><details><summary>Read the lower median</summary><p>Even count-এ middle two-এর average-এর বদলে ছোট middle value দাও। [1,3,2,8] → 2। Lower half-এর root decode করলেই যথেষ্ট।</p></details><p><a href="#module-7">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Top k largest রাখতে retained values-এর smallest root দরকার। Nearest k points রাখতে retained values-এর farthest root।</li><li>Repeated largest extraction-এ max-heap-এর মতো negative keys রাখো। Sorted timelines merge করতে প্রতি author-এর next tweet heap-এ রাখো।</li><li>Median-এ দুই half ordered ও balanced রাখো। Cooldown length-এ largest frequency আর tie count দেখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Kth Largest in a Stream</a></th><td role="cell">Initial stream-এর n items process করতে O(n log(k+1)) সময়। প্রতি add worst case O(log(k+1)) সময় এবং heap O(k) space।</td><td role="cell"><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" aria-label="Kth Largest Element in a Stream (LC 703)">Kth Largest in a Stream (LC 703)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Last Stone Weight</a></th><td role="cell">n weights heapify করতে O(n) সময়। প্রতিটি round stone count কমায়, তাই মোট O(n log(n+1)) সময় ও O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150">Last Stone Weight (LC 1046)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">K Closest Points</a></th><td role="cell">n points-এর জন্য O(n log(k+1)) সময় ও O(k) heap space। Output-এর জন্য heap sort করতে হয় না।</td><td role="cell"><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" aria-label="K Closest Points to Origin (LC 973)">K Closest Points (LC 973)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Kth Largest in an Array</a></th><td role="cell">Heap O(n log(k+1)) সময় ও O(k) space। Randomized iterative Quickselect expected O(n) সময়, worst case O(n²), O(1) auxiliary space। Quickselect input array বদলায়।</td><td role="cell"><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" aria-label="Kth Largest Element in an Array (LC 215)">Kth Largest in an Array (LC 215)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Task Scheduler</a></th><td role="cell">T tasks আর u distinct labels-এর জন্য expected O(T+u) সময় ও O(u) space। 26 uppercase labels হলে count storage constant।</td><td role="cell"><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150">Task Scheduler (LC 621)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Design Twitter</a></th><td role="cell">Post, follow ও unfollow expected O(1)। F eligible users হলে feed seed ও heapify O(F), পরে সর্বোচ্চ 10 pop এবং push O(10 log(F+1))। Feed auxiliary O(F); service storage মোট tweets ও follows-এর সমান।</td><td role="cell"><a href="https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150">Design Twitter (LC 355)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Median From Data Stream</a></th><td role="cell">প্রতি add O(log(n+1)) সময়, median O(1) এবং heaps O(n) space। Median call-এর আগে অন্তত একটি value থাকতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150" aria-label="Find Median From Data Stream (LC 295)">Streaming Median (LC 295)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Tree as Graph &amp; Parent Mapping | Advanced Tree Patterns &amp; Tree DP Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Advanced Tree Patterns &amp; Tree DP">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Advanced Tree Patterns &amp; Tree DP</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Tree as Graph &amp; Parent Mapping</h1><p>Arbitrary-target distance, upward edges এবং visited identity।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree · 6 nodes</figcaption></figure><h2>1. Convert rooted tree to undirected graph</h2><p>Distance from arbitrary target includes parent, left, right. Child pointers alone only reach descendants. Build parent map keyed by node object (identity), then BFS from target with visited. A tree has no undirected cycles, but edge can be traversed back immediately; visited avoids repeatedly going back.</p><figure class="snippet"><figcaption>Python · parent_map</figcaption><pre><code class="python">def parent_map(root):
+    if root is None:
+        return {}
+    parent = {root: None}
+    stack = [root]
+    while stack:
+        node = stack.pop()
+        for child in (node.left,node.right):
+            if child is not None:
+                parent[child] = node
+                stack.append(child)
+    return parent</code></pre></figure><p>Invariant: every node key maps to unique parent, root→None. O(n) time, O(n) map + O(h) stack. Duplicate values safe using node object identity. Assumes genuine tree; cyclic graph input not supported by this builder.</p><h2>2. All nodes at distance K</h2><div class="tree adv-viewer" data-viewer="graph"><div data-tree><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#f8d28a" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg></div><div class="adv-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p></div><div class="actions adv-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="5" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · distance_k</figcaption><pre><code class="python">from collections import deque
+def distance_k(root, target, k):
+    if k &lt; 0:
+        return []
+    parent = parent_map(root)
+    if target not in parent:
+        return []
+    q = deque([target])
+    visited = {target}
+    for _ in range(k):
+        if not q:
+            return []
+        for _ in range(len(q)):
+            node = q.popleft()
+            for nxt in (node.left,node.right,parent[node]):
+                if nxt is not None and nxt not in visited:
+                    visited.add(nxt)
+                    q.append(nxt)
+    return [node.val for node in q]</code></pre></figure><p>Target node 2, k=0 → [2]; k=1 → [4,5,1]; k=2 → [3]; k=3 → [6]. At start of each BFS level queue is exactly nodes at that distance, all shorter distances visited. O(n) time, O(n) auxiliary map/visited/queue, output O(n) upper bound. Node values may repeat in output if distinct nodes share a value.</p><h2>3. Follow-up: minimum time to spread through tree</h2><figure class="snippet"><figcaption>Python · spread_time</figcaption><pre><code class="python">from collections import deque
+def spread_time(root, start):
+    parent = parent_map(root)
+    if start not in parent:
+        return None
+    q = deque([(start,0)])
+    seen = {start}
+    last = 0
+    while q:
+        node,dist = q.popleft()
+        last = dist
+        for nxt in (node.left,node.right,parent[node]):
+            if nxt is not None and nxt not in seen:
+                seen.add(nxt)
+                q.append((nxt,dist+1))
+    return last</code></pre></figure><p>From 2 farthest node 6 at distance 3 → time 3 if each edge takes one unit. FIFO traverses distances nondecreasing, last distance maximum. O(n), O(n). If multiple start nodes, enqueue all with distance 0; visited initialized with all starts.</p><h2>4. When graph conversion not required</h2><p>Root-to-descendant paths, return height or LCA can use existing children directly. Adding parent map O(n) unnecessary unless need upward traversal or repeated arbitrary-target queries. Weighted edges require different algorithm if seeking cost rather than edge count.</p><article class="drill"><strong>Target value same as another node. Use value in visited?</strong><details><summary>Hint</summary><p>Distinct objects can have same value.</p></details><details><summary>Answer and reasoning</summary><p>Use node identity; value set would wrongly merge nodes.</p></details></article><article class="drill"><strong>Why BFS in Distance K?</strong><details><summary>Hint</summary><p>Question is unweighted distance layers.</p></details><details><summary>Answer and reasoning</summary><p>Fixed-size BFS batches directly represent exactly distance K; DFS with previous node + depth also possible on tree.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I add parent references to expose all three possible neighbors, then run BFS from the target and mark nodes by identity at enqueue.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · Mutation</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

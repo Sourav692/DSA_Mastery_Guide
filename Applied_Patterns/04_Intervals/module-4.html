@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Rooms | DSA Mastery Guide</title>
+<meta name="description" content="Meeting Rooms in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html" aria-current="page">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html" aria-current="page">04 · Meeting Rooms</a>
+<a href="module-5.html">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Meeting Rooms</h1><p>একজন সব meeting attend করতে পারবে কি না জানতে start দিয়ে sort করে adjacent intervals compare করো। Next meeting ঠিক previous end-এ শুরু হলে conflict নেই।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Already checked meetings sorted order-এ যদি overlap না করে, তাহলে previous meeting ছাড়া অন্য কোনো earlier meeting current start-এর পরে শেষ হতে পারে না। তাই current start &lt; previous end দেখলেই fail।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meeting Rooms dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sort [7,10], [0,5], [5,7]</th><td role="cell">[0,5], [5,7], [7,10]</td><td role="cell">Scan in this order</td></tr><tr role="row"><th scope="row" role="rowheader">Compare starts 5 and 7</th><td role="cell">Equal to preceding end each time</td><td role="cell">No conflict</td></tr><tr role="row"><th scope="row" role="rowheader">Try [0,5] and [4,6]</th><td role="cell">4 &lt; 5</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_attend_meetings(intervals):
+    ordered = sorted(intervals, key=lambda interval: interval[0])
+    for i in range(1, len(ordered)):
+        if ordered[i][0] &lt; ordered[i - 1][1]:
+            return False
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_attend_meetings([[7, 10], [0, 5], [5, 7]])
+assert not can_attend_meetings([[0, 5], [4, 6]])
+assert not can_attend_meetings([[1, 10], [2, 3], [4, 5]])
+assert can_attend_meetings([])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময়, sorted copy-এর জন্য O(n) space। Meetings nonempty half-open ranges।</p>
+<h2>Practice</h2>
+<details><summary>Previous end-এর বদলে previous start compare করলে কোন case miss হবে?</summary><p>[0,5] আর [4,6]। Starts sorted হলেও 4 previous end 5-এর আগে।</p></details>
+<h3>Report a conflicting pair</h3>
+<p>False-এর জায়গায় প্রথম pair-এর original indices ফেরাও, না থাকলে None।</p>
+<details><summary>Expected result and hint</summary><p>[[4,6],[0,5]] → (1,0)। Sort করার সময় enumerate-এর index সঙ্গে রাখো।</p></details>
+<p><a href="Notebooks/Module_04_Meeting_Rooms.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150">Meeting Rooms (LC 252)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

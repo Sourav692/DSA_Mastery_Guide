@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree DFS Mastery · Modules 1–8 | Tree DFS Mastery · Modules 1–8 Interview Prep</title><style>
+:root{color-scheme:light;--ink:#182c29;--muted:#4f6560;--green:#13644e;--accent:#087153;--line:#d7e5de;--bg:#f3f8f5;--card:#fff;--wash:#e6f5ed;--code:#132923;--soft-shadow:0 16px 46px #193c2510}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:.22em}
+a:hover{color:#023224}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #a36000;outline-offset:3px}
+.skip{position:absolute;left:.75rem;top:-5rem;z-index:10;padding:.5rem 1rem;background:white}
+.skip:focus{top:.5rem}
+.top{background:#102e26;color:#fff;position:sticky;top:0;z-index:2}
+.top-inner{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.82rem clamp(.85rem,4vw,2.5rem)}
+.brand{color:white;font-weight:790;text-decoration:none;letter-spacing:.025em}
+.brand:hover,.top a:hover{color:#c9f8dd}
+.top a{color:#ecfff4}
+.top nav{display:flex;gap:clamp(.55rem,2vw,1.4rem);font-size:.88rem}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1260px;gap:clamp(1rem,4vw,3rem);margin:auto;padding:clamp(1.4rem,4vw,3rem) clamp(.85rem,4vw,2.5rem) 4rem}
+.sidebar{position:sticky;top:5.2rem;align-self:start}
+.sidebar strong{display:block;margin:.25rem 0 .7rem .65rem;color:var(--muted)}
+.sidebar a{display:block;text-decoration:none;padding:.52rem .7rem;color:var(--ink);border-radius:.55rem;margin:.12rem 0;line-height:1.35}
+.sidebar a:hover,.sidebar a[aria-current=page]{background:var(--wash);color:var(--green)}
+.sidebar a[aria-current=page]{font-weight:750;box-shadow:inset 3px 0 var(--accent)}
+.mobile-menu{display:none}
+main{min-width:0}
+.lesson{max-width:880px}
+.hero{padding:clamp(1.2rem,4vw,2.75rem);border:1px solid var(--line);background:radial-gradient(ellipse at top right,#d8f0df,transparent 72%),linear-gradient(120deg,#fff,#ebf6ee);border-radius:1.25rem;box-shadow:var(--soft-shadow);margin-bottom:1rem}
+.hero p{max-width:64ch;margin:.75rem 0 0;color:#34544a;font-size:clamp(1.02rem,2vw,1.2rem)}
+h1,h2,h3{line-height:1.18;letter-spacing:-.028em}
+h1{font-size:clamp(2rem,5.5vw,3.6rem);margin:0;max-width:18ch}
+h2{font-size:clamp(1.35rem,3.3vw,2.05rem);margin:1.65rem 0 .7rem}
+p,li{max-width:77ch}
+li+li{margin-top:.32rem}
+.steps li{margin-bottom:.55rem}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:.85rem;margin:1rem 0 1.3rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.59rem .85rem;vertical-align:top}
+th{background:var(--wash);font-size:.92rem}
+td{border-top:1px solid var(--line)}
+table td:first-child{font-weight:650}
+.snippet{margin:1.15rem 0;background:var(--code);color:#e2faed;border-radius:.85rem;overflow:hidden}
+.snippet figcaption{color:#bce8d3;padding:.45rem 1rem;border-bottom:1px solid #47645a;font-size:.84rem}
+pre{margin:0;padding:.95rem 1rem;overflow:auto;line-height:1.58;tab-size:4}
+code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{background:#e4efe8;color:#194835;padding:.08em .28em;border-radius:.22em;overflow-wrap:anywhere}
+.note,.tree{border:1px solid var(--line);border-radius:.85rem;background:var(--card);margin:1rem 0;padding:1rem 1.15rem}
+.note{border-left:4px solid var(--accent)}
+.note p{margin:.25rem 0 0}
+.tree{text-align:center}
+.tree-root,.tree-children span{display:table;padding:.25rem .8rem;border:1px solid #89baa5;border-radius:.5rem;background:var(--wash);font-weight:750;margin:auto}
+.tree-children{position:relative;display:flex;justify-content:space-between;max-width:280px;margin:0 auto;padding-top:1.1rem}
+.tree-children:before{content:"";position:absolute;top:0;left:50%;height:.6rem;border-left:1px solid var(--green)}
+.tree-children:after{content:"";position:absolute;left:24%;right:24%;top:.6rem;height:.52rem;border:1px solid var(--green);border-bottom:0}
+.tree figcaption{color:var(--muted);margin-top:.7rem}
+.drill,.drill-nav{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3vw,1.45rem);margin:.9rem 0}
+.drill h2{margin:.1rem 0 .65rem}
+.drill-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.drill-status{font-weight:750}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.reason{font-weight:750}
+.choice{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .65rem;border:1px solid var(--line);border-radius:.55rem;margin:.44rem 0;cursor:pointer}
+.choice input{accent-color:var(--green);flex:none}
+.choice:has(input:checked){border-color:var(--green);background:var(--wash)}
+.reason{display:block;margin:.85rem 0}
+textarea{width:100%;margin-top:.3rem;border:1px solid #8ba99d;border-radius:.5rem;padding:.55rem .7rem;resize:vertical}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap}
+button{background:var(--green);color:#fff;border:0;border-radius:.55rem;padding:.42rem .73rem;cursor:pointer}
+button:hover{background:#084536}
+button:disabled{background:#e4ece8;color:#4e645c;cursor:default}
+.feedback{font-weight:650;color:var(--green);margin:.45rem 0}
+details{margin-top:.6rem}
+summary{cursor:pointer;color:var(--green);font-weight:730}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.pager a{background:white;border:1px solid var(--line);padding:.45rem .75rem;border-radius:.5rem}
+.print-actions{margin:1rem 0}
+@media(max-width:760px){
+ .layout{display:block;padding-top:.75rem}
+ .sidebar{display:none}
+ .mobile-menu{display:block;margin:0 0 .8rem;background:white;border-radius:.65rem;border:1px solid var(--line);padding:.55rem .75rem}
+ .mobile-menu a{display:inline-block;margin:.22rem .7rem .22rem 0}
+ th,td{padding:.48rem .57rem}
+}
+@media(max-width:370px){.top nav{font-size:.77rem}.brand{font-size:.89rem}}
+@media print{
+ @page{margin:10mm}
+ body{background:white;color:#000;font-size:9pt;line-height:1.35}
+ .top,.sidebar,.mobile-menu,.pager,.skip,.coverage,.print-actions{display:none!important}
+ .layout{display:block;max-width:none;padding:0}
+ .hero{background:white;border:0;margin:0;padding:0;box-shadow:none}
+ .hero h1{font-size:22pt}
+ .hero p,h2{margin:.5rem 0}
+ .table-wrap{border:0;overflow:visible}
+ th,td{padding:.22rem .4rem}
+ tr{break-inside:avoid}
+}
+
+.trace-controls{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.6rem 0}
+.trace-controls .trace-status{font-weight:700;color:var(--green)}
+.trace-row-active td{background:#e0f3e7;box-shadow:inset 0 1px #78aa92,inset 0 -1px #78aa92}
+.trace-row-active td:first-child{border-left:3px solid var(--green)}
+@media print{.trace-controls{display:none}}
+</style><style>.trace-legend{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.trace-panel{background:var(--bg);text-align:left;border-radius:.7rem;padding:1rem;margin:1rem 0}.trace-panel h3{margin:.25rem 0}.trace-panel p{margin:.4rem 0 1rem}.stack-row{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0;min-height:2.5rem}.stack-row span{background:#fff;border:1px solid var(--line);border-radius:.4rem;padding:.25rem .55rem;font-family:monospace}.stack-row span:last-child{background:#f8d28a;border-color:#c68b20}.trace-controls{justify-content:center;margin-bottom:.65rem}.trace-note{font-size:.85rem;color:var(--muted);margin:.4rem auto}</style></head>
+<body data-single="true" data-course="Tree DFS Mastery · Modules 1–8">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree DFS Mastery · Modules 1–8</span><nav aria-label="Quick links"><a href="#practice" data-page="practice">Practice</a><a href="#revision" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="#index" data-page="index" aria-current="page">Course map</a><a href="#module-1" data-page="module-1">01 · Recursive thinking</a><a href="#module-2" data-page="module-2">02 · Call stack</a><a href="#module-3" data-page="module-3">03 · Traversal</a><a href="#module-4" data-page="module-4">04 · Function contract</a><a href="#module-5" data-page="module-5">05 · State direction</a><a href="#module-6" data-page="module-6">06 · Backtracking</a><a href="#module-7" data-page="module-7">07 · Pattern recognition</a><a href="#module-8" data-page="module-8">08 · Interview problems</a><a href="#practice" data-page="practice">Practice · 15 drills</a><a href="#revision" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="#index" data-page="index" aria-current="page">Course map</a><a href="#module-1" data-page="module-1">01 · Recursive thinking</a><a href="#module-2" data-page="module-2">02 · Call stack</a><a href="#module-3" data-page="module-3">03 · Traversal</a><a href="#module-4" data-page="module-4">04 · Function contract</a><a href="#module-5" data-page="module-5">05 · State direction</a><a href="#module-6" data-page="module-6">06 · Backtracking</a><a href="#module-7" data-page="module-7">07 · Pattern recognition</a><a href="#module-8" data-page="module-8">08 · Interview problems</a><a href="#practice" data-page="practice">Practice · 15 drills</a><a href="#revision" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="index">
+<header class="hero"><h1 tabindex="-1">Tree DFS Mastery · Modules 1–8</h1><p>Recursion-এর foundation থেকে interview-level DFS reasoning পর্যন্ত। Module 1-এর ৬-node tree-ই আমাদের reference।</p></header>
+<h2>Learning path</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Module</th><th>Core skill</th><th>Outcome</th></tr></thead><tbody><tr><td>1</td><td><a href="#module-1" data-page="module-1">Recursive thinking</a></td><td>Define base case, trust child results, combine</td></tr><tr><td>2</td><td><a href="#module-2" data-page="module-2">Call stack &amp; unwinding</a></td><td>Predict every call and return</td></tr><tr><td>3</td><td><a href="#module-3" data-page="module-3">Traversal orders</a></td><td>Choose visit timing</td></tr><tr><td>4</td><td><a href="#module-4" data-page="module-4">Function contract</a></td><td>Derive base, return, combine</td></tr><tr><td>5</td><td><a href="#module-5" data-page="module-5">Top-down / bottom-up</a></td><td>Choose state direction</td></tr><tr><td>6</td><td><a href="#module-6" data-page="module-6">Backtracking</a></td><td>Track and undo path state</td></tr><tr><td>7</td><td><a href="#module-7" data-page="module-7">Pattern recognition</a></td><td>Classify unfamiliar problems</td></tr><tr><td>8</td><td><a href="#module-8" data-page="module-8">Interview variations</a></td><td>Solve multi-stage problems</td></tr></tbody></table></div><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><figure class="snippet"><figcaption>Python · Reusable TreeNode</figcaption><pre><code class="python">class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+root = TreeNode(1,
+    TreeNode(2, TreeNode(4), TreeNode(5)),
+    TreeNode(3, None, TreeNode(6)))</code></pre></figure><aside class="note"><strong>How to study</strong><p>প্রথমে code না দেখে contract লিখবে। তারপর trace হাতে করবে, code চালাবে এবং শেষে practice-এ নিজের reasoning যাচাই করবে। সব code snippet Python 3; TreeNode উপরের সংজ্ঞা ব্যবহার করে।</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1" data-page="module-1">01 · Recursive thinking →</a></nav>
+</section>
+<section class="lesson" id="module-1">
+<header class="hero"><h1 tabindex="-1">Module 1: Recursive Thinking</h1><p>একবারে পুরো tree নিয়ে ভাববে না। শুধু current node এবং তার দুই child-এর contract নিয়ে ভাববে।</p></header>
+<h2>Problem: মোট কতগুলো node আছে?</h2><figure class="tree"><svg viewBox="0 0 320 200" role="img" aria-label="Binary tree: root 1, children 2 and 3, node 2 has children 4 and 5, node 3 has right child 6" style="width:100%;max-width:440px;margin:auto;display:block"><line x1="160" y1="29" x2="85" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="160" y1="29" x2="235" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="40" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="125" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="235" y1="96" x2="275" y2="166" stroke="#94aaa0" stroke-width="2"/><g data-static-node="1"><circle cx="160" cy="29" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="160" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">1</text><text data-static-result="1" x="183" y="17" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="2"><circle cx="85" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="85" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">2</text><text data-static-result="2" x="108" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="3"><circle cx="235" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="235" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">3</text><text data-static-result="3" x="258" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="4"><circle cx="40" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="40" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">4</text><text data-static-result="4" x="63" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="5"><circle cx="125" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="125" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">5</text><text data-static-result="5" x="148" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-static-node="6"><circle cx="275" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="275" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">6</text><text data-static-result="6" x="298" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g></svg><figcaption>একই ৬-node tree পুরো lesson-এ ব্যবহার করব।</figcaption></figure><ol><li>Left subtree-তে কতগুলো node আছে?</li><li>Right subtree-তে কতগুলো node আছে?</li><li>Current node-এর contribution কত?</li></ol><h2>Recursive contract</h2><p><code>dfs(node)</code> যতগুলো node আছে ওই subtree-তে, সেই সংখ্যা return করে। Empty subtree-এর count 0। Current node-এর জন্য 1 যোগ করব।</p><figure class="snippet"><figcaption>Python</figcaption><pre><code class="python">def dfs(node):
+    if node is None:
+        return 0
+
+    left = dfs(node.left)
+    right = dfs(node.right)
+
+    return 1 + left + right</code></pre></figure><aside class="note"><strong>Recursive Leap of Faith</strong><p><code>dfs(node.left)</code> কীভাবে internally কাজ করছে, সেটা প্রতিবার চিন্তা করার প্রয়োজন নেই। ছোট subtree-তে function-টি নিজের contract মেনে সঠিক result return করবে। Base case recursion থামায়।</p></aside><h2>Interactive DFS execution</h2><div class="tree" id="dfs-visual"><svg viewBox="0 0 320 200" role="img" aria-label="Binary tree: root 1, children 2 and 3, node 2 has children 4 and 5, node 3 has right child 6" style="width:100%;max-width:440px;margin:auto;display:block"><line x1="160" y1="29" x2="85" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="160" y1="29" x2="235" y2="96" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="40" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="85" y1="96" x2="125" y2="166" stroke="#94aaa0" stroke-width="2"/><line x1="235" y1="96" x2="275" y2="166" stroke="#94aaa0" stroke-width="2"/><g data-tree-node="1"><circle cx="160" cy="29" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="160" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">1</text><text data-result="1" x="183" y="17" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="2"><circle cx="85" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="85" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">2</text><text data-result="2" x="108" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="3"><circle cx="235" cy="96" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="235" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">3</text><text data-result="3" x="258" y="84" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="4"><circle cx="40" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="40" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">4</text><text data-result="4" x="63" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="5"><circle cx="125" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="125" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">5</text><text data-result="5" x="148" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g><g data-tree-node="6"><circle cx="275" cy="166" r="20" fill="#e5e7eb" stroke="#94aaa0"/><text x="275" y="171" text-anchor="middle" font-size="15" font-weight="700" fill="#243244">6</text><text data-result="6" x="298" y="154" font-size="12" fill="#13644e" font-weight="700"></text></g></svg><div class="trace-legend"><span>🟡 Active call</span><span>🟢 Returned subtree count</span><span>⚪ Not visited</span></div>
+<div class="trace-panel" aria-live="polite"><small id="trace-step">Step 1</small><h3 id="trace-title">dfs(1)</h3><p id="trace-desc">Root থেকে শুরু</p><strong>Call stack (bottom → top)</strong><div id="trace-stack" class="stack-row"></div></div>
+<div class="actions trace-controls"><button id="trace-prev">Previous</button><button id="trace-next">Next</button><button id="trace-reset">Reset</button><button id="trace-play">Play</button></div><label for="trace-range">Jump to step</label><input id="trace-range" type="range" min="0" max="38" value="0" style="width:100%;accent-color:#13644e"><p class="trace-note">এখানে None call-ও দেখানো হয়েছে। Green node-এর পাশে তার subtree-এর node count দেখাবে।</p></div><h2>Why it works</h2><p>Node 2 returns 3, node 3 returns 2, root returns 1 + 3 + 2 = 6। প্রতিটি node একবার visit হয়: time O(n), auxiliary stack O(h), যেখানে h হলো সর্বোচ্চ root-to-leaf path-এর node count। Skewed tree-তে O(n), balanced tree-তে O(log n)।</p><h3>Edge cases</h3><ul><li>Empty tree → 0</li><li>Single node → 1</li><li>Only one child → অন্য child থেকে 0</li></ul>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index" data-page="index">← Course map</a><a href="#module-2" data-page="module-2">02 · Call stack →</a></nav>
+</section>
+<section class="lesson" id="module-2">
+<header class="hero"><h1 tabindex="-1">Module 2 · Call Stack &amp; Unwinding</h1><p>কোড run করার আগে execution এবং return order predict করতে শেখো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Call stack কী রাখে?</h2><p>প্রতিটি recursive call-এর নিজের local variables, parameters এবং return address থাকে। Parent call child-এর result না আসা পর্যন্ত অপেক্ষা করে। নতুন call পুরনো call-কে মুছে দেয় না।</p><figure class="snippet"><figcaption>Python · count_nodes</figcaption><pre><code class="python">def count_nodes(node):
+    if node is None:
+        return 0
+    left = count_nodes(node.left)
+    right = count_nodes(node.right)
+    return 1 + left + right</code></pre></figure><h3>একটি frame-এর anatomy</h3><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Frame</th><th>node</th><th>left</th><th>right</th><th>Waiting for</th></tr></thead><tbody><tr><td>count(1)</td><td>1</td><td>—</td><td>—</td><td>count(2)</td></tr><tr><td>count(2)</td><td>2</td><td>—</td><td>—</td><td>count(4)</td></tr><tr><td>count(4)</td><td>4</td><td>—</td><td>—</td><td>count(None)</td></tr><tr><td>count(None)</td><td>None</td><td>—</td><td>—</td><td>Base case → 0</td></tr></tbody></table></div><p>Stack-এর top frame আগে execute করে (LIFO)। Child return করলে parent ঠিক সেই line-এর পর থেকে আবার চলতে শুরু করে।</p><h2>2. পূর্ণ call ও return trace</h2><p>প্রথমে None calls সহ full trace বুঝে নাও। Enter মানে push; return মানে pop। Parent-এর partial result আলাদা frame-এ থাকে।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Step</th><th>Event</th><th>Call stack (bottom → top)</th><th>State</th></tr></thead><tbody><tr><td>1</td><td>Enter 1</td><td>1</td><td>নতুন frame</td></tr><tr><td>2</td><td>Enter 2</td><td>1 → 2</td><td>নতুন frame</td></tr><tr><td>3</td><td>Enter 4</td><td>1 → 2 → 4</td><td>নতুন frame</td></tr><tr><td>4</td><td>Enter None</td><td>1 → 2 → 4 → None</td><td>নতুন frame</td></tr><tr><td>5</td><td>Return 0</td><td>1 → 2 → 4</td><td>Empty subtree</td></tr><tr><td>6</td><td>Resume 4</td><td>1 → 2 → 4</td><td>left = 0</td></tr><tr><td>7</td><td>Enter None</td><td>1 → 2 → 4 → None</td><td>নতুন frame</td></tr><tr><td>8</td><td>Return 0</td><td>1 → 2 → 4</td><td>Empty subtree</td></tr><tr><td>9</td><td>Resume 4</td><td>1 → 2 → 4</td><td>right = 0</td></tr><tr><td>10</td><td>Return 1</td><td>1 → 2</td><td>node 4: 1 + 0 + 0</td></tr><tr><td>11</td><td>Resume 2</td><td>1 → 2</td><td>left = 1</td></tr><tr><td>12</td><td>Enter 5</td><td>1 → 2 → 5</td><td>নতুন frame</td></tr><tr><td>13</td><td>Enter None</td><td>1 → 2 → 5 → None</td><td>নতুন frame</td></tr><tr><td>14</td><td>Return 0</td><td>1 → 2 → 5</td><td>Empty subtree</td></tr><tr><td>15</td><td>Resume 5</td><td>1 → 2 → 5</td><td>left = 0</td></tr><tr><td>16</td><td>Enter None</td><td>1 → 2 → 5 → None</td><td>নতুন frame</td></tr><tr><td>17</td><td>Return 0</td><td>1 → 2 → 5</td><td>Empty subtree</td></tr><tr><td>18</td><td>Resume 5</td><td>1 → 2 → 5</td><td>right = 0</td></tr><tr><td>19</td><td>Return 1</td><td>1 → 2</td><td>node 5: 1 + 0 + 0</td></tr><tr><td>20</td><td>Resume 2</td><td>1 → 2</td><td>right = 1</td></tr><tr><td>21</td><td>Return 3</td><td>1</td><td>node 2: 1 + 1 + 1</td></tr><tr><td>22</td><td>Resume 1</td><td>1</td><td>left = 3</td></tr><tr><td>23</td><td>Enter 3</td><td>1 → 3</td><td>নতুন frame</td></tr><tr><td>24</td><td>Enter None</td><td>1 → 3 → None</td><td>নতুন frame</td></tr><tr><td>25</td><td>Return 0</td><td>1 → 3</td><td>Empty subtree</td></tr><tr><td>26</td><td>Resume 3</td><td>1 → 3</td><td>left = 0</td></tr><tr><td>27</td><td>Enter 6</td><td>1 → 3 → 6</td><td>নতুন frame</td></tr><tr><td>28</td><td>Enter None</td><td>1 → 3 → 6 → None</td><td>নতুন frame</td></tr><tr><td>29</td><td>Return 0</td><td>1 → 3 → 6</td><td>Empty subtree</td></tr><tr><td>30</td><td>Resume 6</td><td>1 → 3 → 6</td><td>left = 0</td></tr><tr><td>31</td><td>Enter None</td><td>1 → 3 → 6 → None</td><td>নতুন frame</td></tr><tr><td>32</td><td>Return 0</td><td>1 → 3 → 6</td><td>Empty subtree</td></tr><tr><td>33</td><td>Resume 6</td><td>1 → 3 → 6</td><td>right = 0</td></tr><tr><td>34</td><td>Return 1</td><td>1 → 3</td><td>node 6: 1 + 0 + 0</td></tr><tr><td>35</td><td>Resume 3</td><td>1 → 3</td><td>right = 1</td></tr><tr><td>36</td><td>Return 2</td><td>1</td><td>node 3: 1 + 0 + 1</td></tr><tr><td>37</td><td>Resume 1</td><td>1</td><td>right = 2</td></tr><tr><td>38</td><td>Return 6</td><td>Empty</td><td>node 1: 1 + 3 + 2</td></tr></tbody></table></div><aside class="note"><strong>Important</strong><p>Return order হলো 4, 5, 2, 6, 3, 1 — postorder of real nodes. Enter order হলো 1, 2, 4, 5, 3, 6 — preorder। None calls বাদ দিলে।</p></aside><h2>3. Stack depth vs total calls</h2><p>৬টি real node ও ৭টি None child → ১৩টি function invocation। কিন্তু সব frame একই সময় active নয়। Reference tree-তে deepest real path-এ ৩টি node; None frame ধরলে peak ৪। Time O(n), auxiliary stack O(h), যেখানে h হলো longest path-এর real node count। Skewed tree-তে stack O(n)।</p><figure class="snippet"><figcaption>Python · iterative_count</figcaption><pre><code class="python">def iterative_count(root):
+    if root is None:
+        return 0
+    stack = [root]
+    count = 0
+    while stack:
+        node = stack.pop()
+        count += 1
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)
+    return count</code></pre></figure><p>Follow-up: খুব deep tree হলে Python recursion limit হতে পারে। Explicit stack ব্যবহার করো। এখানে count করার জন্য postorder return values দরকার নেই; stack-এ প্রতিটি visited node যোগ করাই যথেষ্ট। Worst-case O(n) time, O(h) stack for binary DFS; skewed one-child tree-তে explicit stack O(1)।</p><h2>4. Check yourself</h2><article class="drill"><strong>Node 4 return করার পর node 1 কি সঙ্গে সঙ্গে resume হবে?</strong><details><summary>Hint</summary><p>Parent কে?</p></details><details><summary>Answer ও reasoning</summary><p>না। Node 2 resume হবে, left=1 store করবে এবং node 5 call করবে। Node 1 অপেক্ষা করছে।</p></details></article><article class="drill"><strong>Empty tree-তে কত invocation?</strong><details><summary>Hint</summary><p>Root-ই None।</p></details><details><summary>Answer ও reasoning</summary><p>১টি call; return 0; stack size 1।</p></details></article><aside class="note"><strong>Interview line</strong><p>“Each recursive invocation has its own frame. The parent waits for the left and right results before combining them; maximum simultaneous frames are proportional to tree height.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1" data-page="module-1">← 01 · Recursive thinking</a><a href="#module-3" data-page="module-3">03 · Traversal →</a></nav>
+</section>
+<section class="lesson" id="module-3">
+<header class="hero"><h1 tabindex="-1">Module 3 · Traversal Orders</h1><p>Preorder, Inorder এবং Postorder মুখস্থ না করে visit timing থেকে derive করো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Three orders, one skeleton</h2><p>DFS সবসময় যতদূর সম্ভব একটি branch ধরে যায়। পার্থক্য শুধু <strong>কখন current node-এর কাজটি করছ</strong> — children-এর আগে, মাঝে, না পরে।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Order</th><th>Timing</th><th>Reference output</th><th>Use</th></tr></thead><tbody><tr><td>Preorder</td><td>Node, Left, Right</td><td>1, 2, 4, 5, 3, 6</td><td>Parent-first processing</td></tr><tr><td>Inorder</td><td>Left, Node, Right</td><td>4, 2, 5, 1, 3, 6</td><td>Sorted traversal in a BST</td></tr><tr><td>Postorder</td><td>Left, Right, Node</td><td>4, 5, 2, 6, 3, 1</td><td>Child results before parent</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · traverse</figcaption><pre><code class="python">def traverse(root, order):
+    result = []
+    def dfs(node):
+        if node is None:
+            return
+        if order == &quot;pre&quot;:
+            result.append(node.val)
+        dfs(node.left)
+        if order == &quot;in&quot;:
+            result.append(node.val)
+        dfs(node.right)
+        if order == &quot;post&quot;:
+            result.append(node.val)
+    dfs(root)
+    return result</code></pre></figure><p>Contract: dfs(node) তার subtree-এর values নির্দিষ্ট order-এ result list-এ append করে; return value নেই। None-এ কিছু করে না। Time O(n), stack O(h), output O(n)।</p><h2>2. Predict the visit timing</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node 2-এর frame</th><th>Preorder</th><th>Inorder</th><th>Postorder</th></tr></thead><tbody><tr><td>Enter 2</td><td>append 2</td><td>wait</td><td>wait</td></tr><tr><td>Visit left (4)</td><td>append 4</td><td>append 4</td><td>append 4</td></tr><tr><td>Left done</td><td>—</td><td>append 2</td><td>wait</td></tr><tr><td>Visit right (5)</td><td>append 5</td><td>append 5</td><td>append 5</td></tr><tr><td>Right done</td><td>—</td><td>—</td><td>append 2</td></tr><tr><td>Local order</td><td>2, 4, 5</td><td>4, 2, 5</td><td>4, 5, 2</td></tr></tbody></table></div><aside class="note"><strong>Trap</strong><p>Inorder traversal arbitrary binary tree-তে sorted হওয়ার কথা নয়; কেবল valid BST-তে sorted।</p></aside><h2>3. Inorder without recursion</h2><figure class="snippet"><figcaption>Python · inorder_iterative</figcaption><pre><code class="python">def inorder_iterative(root):
+    stack = []
+    output = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        output.append(node.val)
+        node = node.right
+    return output</code></pre></figure><p>Invariant: stack-এ এমন ancestors থাকে যাদের left traversal শুরু হয়েছে, কিন্তু visit এখনও বাকি। Leftmost None এ পৌঁছে pop করে current visit, তারপর right subtree। O(n) time, O(h) auxiliary space + O(n) output।</p><h2>4. Follow-up: kth smallest BST</h2><p>Sorted sequence তৈরি না করে kth visit-এ stop করো। Tree-টি BST হতে হবে; k valid হলে answer নিশ্চিত।</p><figure class="snippet"><figcaption>Python · kth_smallest</figcaption><pre><code class="python">def kth_smallest(root, k):
+    if k &lt; 1:
+        raise ValueError(&quot;k must be positive&quot;)
+    stack = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right
+    raise ValueError(&quot;k exceeds node count&quot;)</code></pre></figure><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="BST variant (same shape)" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">7</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">9</text></svg><figcaption>BST variant (same shape)</figcaption></figure><p>BST variant-এর inorder: 2, 3, 4, 5, 7, 9; k=3 → 4। Time O(h+k), worst O(n), space O(h)।</p><h2>5. Check yourself</h2><article class="drill"><strong>Subtree size দরকার: কোন order?</strong><details><summary>Hint</summary><p>Children আগে জানতে হবে।</p></details><details><summary>Answer ও reasoning</summary><p>Postorder logic, কারণ দুই child-এর size পেয়ে current size calculate করবে।</p></details></article><article class="drill"><strong>BST kth largest চাইলে কী বদলাবে?</strong><details><summary>Hint</summary><p>বড় values কোন দিকে?</p></details><details><summary>Answer ও reasoning</summary><p>Reverse inorder: right → node → left. kth visit-এ stop। Complexity একই।</p></details></article><aside class="note"><strong>Interview line</strong><p>“Traversal order depends on when the node must be processed relative to its children.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2" data-page="module-2">← 02 · Call stack</a><a href="#module-4" data-page="module-4">04 · Function contract →</a></nav>
+</section>
+<section class="lesson" id="module-4">
+<header class="hero"><h1 tabindex="-1">Module 4 · Recursive Function Contract</h1><p>Return value-ই DFS problem-এর backbone: int, bool, tuple বা node reference।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Contract লিখে শুরু করো</h2><p>Recursive helper-এর magic হচ্ছে: একটি subtree-এর জন্য function কী guarantee দিচ্ছে? আগে output type ও meaning লিখবে; তারপর smaller subproblem-এর result বিশ্বাস করবে।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question</th><th>Count</th><th>Maximum depth</th><th>Same tree</th></tr></thead><tbody><tr><td>Input</td><td>node</td><td>node</td><td>a,b</td></tr><tr><td>Return</td><td>subtree count</td><td>longest path in nodes</td><td>structurally identical?</td></tr><tr><td>Base</td><td>None → 0</td><td>None → 0</td><td>both None → True</td></tr><tr><td>Combine</td><td>1 + L + R</td><td>1 + max(L,R)</td><td>value equal AND L AND R</td></tr></tbody></table></div><h3>1A. Recursive guarantee — function-এর promise</h3>
+<p>যেকোনো node-কে function-এ দিলে, সেই node-কে root ধরে সম্পূর্ণ subtree সম্পর্কে <strong>ঠিক কী return করবে?</strong> এই promise-ই Recursive Contract। শুধু main root নয়, প্রতিটি recursive call-এর meaning একই হতে হবে।</p>
+<p>ধরো <code>count(node)</code> মানে subtree-তে মোট real node-এর সংখ্যা। Reference tree-তে:</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Call</th><th>Returned value</th><th>Meaning</th></tr></thead><tbody><tr><td>count(1)</td><td>6</td><td>Entire tree</td></tr><tr><td>count(2)</td><td>3</td><td>Nodes 2, 4, 5</td></tr><tr><td>count(3)</td><td>2</td><td>Nodes 3, 6</td></tr><tr><td>count(4)</td><td>1</td><td>Only leaf 4</td></tr><tr><td>count(None)</td><td>0</td><td>Empty subtree</td></tr></tbody></table></div>
+<aside class="note"><strong>Recursive Leap of Faith</strong><p><code>L = count(node.left)</code> লেখার সময় পুরো nested recursion মাথায় execute করার দরকার নেই। ধরে নাও smaller subtree-এর জন্য একই contract সঠিকভাবে পূরণ হবে। Base case সঠিক এবং প্রতিটি call ছোট subproblem-এ যাচ্ছে কিনা নিশ্চিত করো। Parent-এর কাজ শুধু children-এর answers combine করা।</p></aside>
+<h3>1B. Count Total Nodes — return type: int</h3><figure class="diagram"><svg viewBox="0 0 340 232" role="img" aria-label="Tree with left count 3 and right count 2" style="width:100%;max-width:430px;height:auto;display:block;margin:auto"><rect x="13" y="76" width="153" height="148" rx="10" fill="#e2f4e8" stroke="#15803d" stroke-dasharray="5 4"/><rect x="181" y="76" width="146" height="148" rx="10" fill="#e8f0ff" stroke="#2563eb" stroke-dasharray="5 4"/><line x1="170" y1="30" x2="90" y2="105" stroke="#879e96" stroke-width="2"/><line x1="170" y1="30" x2="250" y2="105" stroke="#879e96" stroke-width="2"/><line x1="90" y1="105" x2="48" y2="175" stroke="#879e96" stroke-width="2"/><line x1="90" y1="105" x2="132" y2="175" stroke="#879e96" stroke-width="2"/><line x1="250" y1="105" x2="292" y2="175" stroke="#879e96" stroke-width="2"/><circle cx="170" cy="30" r="18" fill="#64748b"/><text x="170" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="white">1</text><circle cx="90" cy="105" r="18" fill="#15803d"/><text x="90" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="white">2</text><circle cx="250" cy="105" r="18" fill="#2563eb"/><text x="250" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text><circle cx="48" cy="175" r="18" fill="#15803d"/><text x="48" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">4</text><circle cx="132" cy="175" r="18" fill="#15803d"/><text x="132" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">5</text><circle cx="292" cy="175" r="18" fill="#2563eb"/><text x="292" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">6</text><text x="90" y="215" text-anchor="middle" font-weight="700" fill="#166534">L = 3</text><text x="253" y="215" text-anchor="middle" font-weight="700" fill="#1d4ed8">R = 2</text></svg><figcaption>Current node + left count + right count = 1 + 3 + 2 = 6</figcaption></figure><figure class="snippet"><figcaption>Python · count</figcaption><pre><code class="python">def count(node):
+    if node is None:
+        return 0
+    L = count(node.left)
+    R = count(node.right)
+    return 1 + L + R</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Component</th><th>Meaning</th></tr></thead><tbody><tr><td>Input</td><td>Subtree root node</td></tr><tr><td>Return</td><td>Number of nodes in subtree</td></tr><tr><td>Base case</td><td>None → 0</td></tr><tr><td>L</td><td>Left subtree node count</td></tr><tr><td>R</td><td>Right subtree node count</td></tr><tr><td>Combine</td><td>1 + L + R</td></tr></tbody></table></div>
+<p>Node 1-এর নিজের contribution 1। Left result 3 এবং right result 2। তাই 1 + 3 + 2 = 6। Time O(n), auxiliary stack O(h)।</p>
+<h3>1C. Maximum Depth — return type: int</h3>
+<p>এবার contract: <code>max_depth(node)</code> returns the number of nodes on the longest downward path from that node to a leaf। একই input, একই base case, কিন্তু return-এর meaning আলাদা। একটি downward path একই সঙ্গে left এবং right subtree-তে যেতে পারে না, তাই sum নয়, max নিতে হবে।</p><figure class="diagram"><svg viewBox="0 0 340 232" role="img" aria-label="Longest downward path 1 to 2 to 4" style="width:100%;max-width:430px;height:auto;display:block;margin:auto"><line x1="170" y1="30" x2="90" y2="105" stroke="#15803d" stroke-width="4"/><line x1="170" y1="30" x2="250" y2="105" stroke="#879e96" stroke-width="2"/><line x1="90" y1="105" x2="48" y2="175" stroke="#15803d" stroke-width="4"/><line x1="90" y1="105" x2="132" y2="175" stroke="#879e96" stroke-width="2"/><line x1="250" y1="105" x2="292" y2="175" stroke="#879e96" stroke-width="2"/><circle cx="170" cy="30" r="18" fill="#15803d"/><text x="170" y="35" text-anchor="middle" font-size="15" font-weight="700" fill="white">1</text><circle cx="90" cy="105" r="18" fill="#15803d"/><text x="90" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="white">2</text><circle cx="250" cy="105" r="18" fill="#64748b"/><text x="250" y="110" text-anchor="middle" font-size="15" font-weight="700" fill="white">3</text><circle cx="48" cy="175" r="18" fill="#15803d"/><text x="48" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">4</text><circle cx="132" cy="175" r="18" fill="#64748b"/><text x="132" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">5</text><circle cx="292" cy="175" r="18" fill="#64748b"/><text x="292" y="180" text-anchor="middle" font-size="15" font-weight="700" fill="white">6</text><text x="170" y="215" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">1 → 2 → 4 : 3 nodes</text></svg><figcaption>Maximum depth = 1 + max(2, 2) = 3 nodes</figcaption></figure><figure class="snippet"><figcaption>Python · max_depth</figcaption><pre><code class="python">def max_depth(node):
+    if node is None:
+        return 0
+    left = max_depth(node.left)
+    right = max_depth(node.right)
+    return 1 + max(left, right)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Return from</th><th>L</th><th>R</th><th>Depth in nodes</th></tr></thead><tbody><tr><td>4</td><td>0</td><td>0</td><td>1</td></tr><tr><td>5</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>2</td></tr><tr><td>6</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>0</td><td>1</td><td>2</td></tr><tr><td>1</td><td>2</td><td>2</td><td>3</td></tr></tbody></table></div><aside class="note"><strong>Height vs depth</strong><p>এখানে max_depth node-count convention। Edges convention চাইলে empty subtree height −1; leaf height 0। Node 2-এর depth from root 1 edge, height toward deepest leaf 1 edge। দুটো আলাদা concept।</p></aside><p>O(n) time, O(h) stack। কেন max? Path একসাথে left এবং right-এ যেতে পারে না যখন একদিকে root-to-leaf যাচ্ছি।</p><h2>2. Boolean contract: Same Tree</h2><p>Contract: <code>same_tree(a, b)</code> returns whether the two subtrees have identical structure <strong>and</strong> identical node values। তিনটি condition একসঙ্গে সত্য হতে হবে: current values equal, left subtrees equal, right subtrees equal।</p><figure class="diagram"><svg viewBox="0 0 340 166" role="img" aria-label="Compare two trees" style="width:100%;max-width:430px;height:auto;display:block;margin:auto"><text x="80" y="15" text-anchor="middle" font-size="12" fill="#183c31">Tree A</text><line x1="80" y1="48" x2="35" y2="108" stroke="#879e96" stroke-width="2"/><line x1="80" y1="48" x2="125" y2="108" stroke="#879e96" stroke-width="2"/><circle cx="80" cy="48" r="17" fill="#15803d"/><text x="80" y="53" text-anchor="middle" font-size="14" fill="white">1</text><circle cx="35" cy="108" r="17" fill="#15803d"/><text x="35" y="113" text-anchor="middle" font-size="14" fill="white">2</text><circle cx="125" cy="108" r="17" fill="#15803d"/><text x="125" y="113" text-anchor="middle" font-size="14" fill="white">3</text><text x="260" y="15" text-anchor="middle" font-size="12" fill="#183c31">Tree B</text><line x1="260" y1="48" x2="215" y2="108" stroke="#879e96" stroke-width="2"/><line x1="260" y1="48" x2="305" y2="108" stroke="#879e96" stroke-width="2"/><circle cx="260" cy="48" r="17" fill="#15803d"/><text x="260" y="53" text-anchor="middle" font-size="14" fill="white">1</text><circle cx="215" cy="108" r="17" fill="#15803d"/><text x="215" y="113" text-anchor="middle" font-size="14" fill="white">2</text><circle cx="305" cy="108" r="17" fill="#15803d"/><text x="305" y="113" text-anchor="middle" font-size="14" fill="white">3</text><text x="170" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#183c31">L=True, R=True → True</text></svg><figcaption>Same values and same structure</figcaption></figure><details><summary>Compare a different tree (right value 3 → 9)</summary><figure class="diagram"><svg viewBox="0 0 340 166" role="img" aria-label="Compare two trees" style="width:100%;max-width:430px;height:auto;display:block;margin:auto"><text x="80" y="15" text-anchor="middle" font-size="12" fill="#183c31">Tree A</text><line x1="80" y1="48" x2="35" y2="108" stroke="#879e96" stroke-width="2"/><line x1="80" y1="48" x2="125" y2="108" stroke="#879e96" stroke-width="2"/><circle cx="80" cy="48" r="17" fill="#15803d"/><text x="80" y="53" text-anchor="middle" font-size="14" fill="white">1</text><circle cx="35" cy="108" r="17" fill="#15803d"/><text x="35" y="113" text-anchor="middle" font-size="14" fill="white">2</text><circle cx="125" cy="108" r="17" fill="#15803d"/><text x="125" y="113" text-anchor="middle" font-size="14" fill="white">3</text><text x="260" y="15" text-anchor="middle" font-size="12" fill="#183c31">Tree B</text><line x1="260" y1="48" x2="215" y2="108" stroke="#879e96" stroke-width="2"/><line x1="260" y1="48" x2="305" y2="108" stroke="#879e96" stroke-width="2"/><circle cx="260" cy="48" r="17" fill="#15803d"/><text x="260" y="53" text-anchor="middle" font-size="14" fill="white">1</text><circle cx="215" cy="108" r="17" fill="#15803d"/><text x="215" y="113" text-anchor="middle" font-size="14" fill="white">2</text><circle cx="305" cy="108" r="17" fill="#b91c1c"/><text x="305" y="113" text-anchor="middle" font-size="14" fill="white">9</text><text x="170" y="153" text-anchor="middle" font-size="12" font-weight="700" fill="#183c31">L=True, R=False → False</text></svg><figcaption>Different value at matching right child</figcaption></figure><p>Left result True হলেও right result False, তাই parent False return করবে। একই values কিন্তু আলাদা structure হলেও False।</p></details><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Situation</th><th>Return</th></tr></thead><tbody><tr><td>Both None</td><td>True</td></tr><tr><td>Only one None</td><td>False</td></tr><tr><td>Current values differ</td><td>False</td></tr><tr><td>Values match and L and R are True</td><td>True</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · same_tree</figcaption><pre><code class="python">def same_tree(a, b):
+    if a is None and b is None:
+        return True
+    if a is None or b is None:
+        return False
+    return (a.val == b.val
+            and same_tree(a.left, b.left)
+            and same_tree(a.right, b.right))</code></pre></figure><p>Contract: দুটো subtree structure এবং values-এ identical কি না। উভয় empty হলে True; মাত্র একটি empty হলে False। Reference tree vs copy → True; 6-কে left child করলে False even if values same। O(n) worst for equal-sized trees; O(h) stack। Short-circuit mismatch হলে আর visit করে না।</p><h2>3. Multiple information: Balanced Tree</h2><p>প্রতিটি node-এ left/right heights-এর difference ≤ 1 হতে হবে, শুধু root-এ নয়। Naive approach প্রতিটি node-এ height আবার হিসাব করলে skewed tree-এ O(n²)। এক DFS-এ height অথবা failure sentinel return করো।</p><figure class="snippet"><figcaption>Python · is_balanced</figcaption><pre><code class="python">def is_balanced(root):
+    def height(node):
+        if node is None:
+            return 0
+        left = height(node.left)
+        if left == -1:
+            return -1
+        right = height(node.right)
+        if right == -1 or abs(left - right) &gt; 1:
+            return -1
+        return 1 + max(left, right)
+    return height(root) != -1</code></pre></figure><p>Contract: balanced subtree হলে height (nodes), unbalanced হলে −1। Sentinel safe কারণ valid heights কখনো negative নয়। Reference tree-তে node 3-এর height 2 (L=0,R=1), root-এর height 3 → True। Skewed 3-node chain → False। O(n) time, O(h) stack।</p><h3>Follow-up: Return both height and validity</h3><figure class="snippet"><figcaption>Python · balanced_tuple</figcaption><pre><code class="python">def balanced_tuple(node):
+    if node is None:
+        return 0, True
+    lh, lb = balanced_tuple(node.left)
+    rh, rb = balanced_tuple(node.right)
+    return 1 + max(lh, rh), lb and rb and abs(lh-rh) &lt;= 1</code></pre></figure><p>Tuple return ব্যবহার করলে sentinel collision নেই; সব children visit হয়। Complexity একই।</p><h3>3A. Universal bottom-up DFS design framework</h3>
+<ol><li><strong>Input কী?</strong> কোন node বা state helper গ্রহণ করবে?</li><li><strong>Return value কী?</strong> Subtree সম্পর্কে কী information return করবে?</li><li><strong>Base case কী?</strong> Empty subtree কী return করবে?</li><li><strong>Children কী return করবে?</strong> L ও R-এর meaning লেখো।</li><li><strong>Combine কীভাবে করব?</strong> Current node এবং children-এর answers ব্যবহার করো।</li></ol><figure class="snippet"><figcaption>Python · generic template (pseudocode)</figcaption><pre><code class="python">def dfs(node):
+    if node is None:
+        return BASE_VALUE
+    L = dfs(node.left)
+    R = dfs(node.right)
+    return COMBINE(node, L, R)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Problem</th><th>Return meaning</th><th>Base / special case</th><th>Combine</th></tr></thead><tbody><tr><td>Count nodes</td><td>Total nodes</td><td>None → 0</td><td>1 + L + R</td></tr><tr><td>Sum of nodes</td><td>Subtree sum</td><td>None → 0</td><td>node.val + L + R</td></tr><tr><td>Maximum depth</td><td>Longest downward path in nodes</td><td>None → 0</td><td>1 + max(L, R)</td></tr><tr><td>Count leaf nodes</td><td>Number of leaves</td><td>None → 0; leaf → 1</td><td>L + R for non-leaf</td></tr><tr><td>Max node value</td><td>Largest numeric value</td><td>None → -∞ (or handle empty separately)</td><td>max(node.val, L, R)</td></tr><tr><td>Same tree</td><td>Identical structure and values?</td><td>Both None → True; one None → False</td><td>value_equal and L and R</td></tr></tbody></table></div>
+<aside class="note"><strong>Golden rule</strong><p>Code মুখস্থ করো না। প্রথমে return-এর meaning ঠিক করো, তারপর child results কীভাবে combine করবে সেটা derive করো। এই template bottom-up DFS-এর জন্য; top-down state ও backtracking-এর ক্ষেত্রে অন্য contract লাগতে পারে।</p></aside>
+<h3>3B. Check your understanding — Sum of nodes</h3>
+<p>Contract: <code>dfs(node)</code> subtree-এর সব node value-এর sum return করবে। কোন combine logic ঠিক?</p>
+<details><summary>A. 1 + L + R</summary><p>Incorrect: এখানে node-এর value নয়, প্রতিটি node-এর জন্য 1 যোগ হচ্ছে — এটি count।</p></details>
+<details><summary>B. node.val + L + R</summary><p><strong>Correct!</strong> Current value এবং দুটো subtree-এর sum যোগ করতে হবে। Reference tree-এর sum = 21। Empty subtree returns 0।</p><figure class="snippet"><figcaption>Python · sum_nodes</figcaption><pre><code class="python">def sum_nodes(node):
+    if node is None:
+        return 0
+    L = sum_nodes(node.left)
+    R = sum_nodes(node.right)
+    return node.val + L + R</code></pre></figure><p>Time O(n), auxiliary stack O(h)।</p></details>
+<details><summary>C. node.val + max(L, R)</summary><p>Incorrect: একটি child-এর result বাদ পড়ছে; এটি সব node-এর total নয়।</p></details>
+<details><summary>D. L + R</summary><p>Incorrect: current node-এর value বাদ পড়েছে।</p></details><h2>4. Check yourself</h2><article class="drill"><strong>Min depth-এ 1 + min(L,R) সবসময় চলবে?</strong><details><summary>Hint</summary><p>Node 3-এর left None, right 6।</p></details><details><summary>Answer ও reasoning</summary><p>না। None-এর depth 0 shortest leaf path নয়। একটি child missing হলে existing child-এর depth নিতে হবে।</p></details></article><article class="drill"><strong>Child থেকে শুধু True/False নিলে balanced check হবে?</strong><details><summary>Hint</summary><p>Parent কি height জানবে?</p></details><details><summary>Answer ও reasoning</summary><p>না; height-ও দরকার। Sentinel বা tuple return ব্যবহার করো।</p></details></article><aside class="note"><strong>Interview line</strong><p>“I will define what my helper returns for any subtree, choose a base case consistent with that definition, and combine the child results once.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3" data-page="module-3">← 03 · Traversal</a><a href="#module-5" data-page="module-5">05 · State direction →</a></nav>
+</section>
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · Top-down vs Bottom-up</h1><p>Direction চিনতে পারলে state ও return value প্রায় নিজে থেকেই বের হয়ে আসে।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. State কোন দিকে যায়?</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question</th><th>Top-down</th><th>Bottom-up</th></tr></thead><tbody><tr><td>Information source</td><td>Ancestor / current path</td><td>Descendant subtrees</td></tr><tr><td>Mechanism</td><td>Parameter pass down</td><td>Return value bubble up</td></tr><tr><td>Example</td><td>Good Nodes, Path Sum</td><td>Height, Balance</td></tr><tr><td>Typical order</td><td>Process before child</td><td>Combine after child</td></tr></tbody></table></div><aside class="note"><strong>Not mutually exclusive</strong><p>একই DFS-এ downward state ও upward return থাকতে পারে। Top-down মানেই global variable নয়, bottom-up মানেই কোনো parameter নেই — এভাবে ভাববে না।</p></aside><h2>2. Top-down: Root-to-leaf Path Sum</h2><p>Target 10। Root 1 → right 3 → right 6 = 10। Contract: dfs(node, remaining) এমন leaf পর্যন্ত path আছে কি না যার values-এর sum remaining।</p><figure class="snippet"><figcaption>Python · has_path_sum</figcaption><pre><code class="python">def has_path_sum(root, target):
+    if root is None:
+        return False
+    if root.left is None and root.right is None:
+        return root.val == target
+    remaining = target - root.val
+    return (has_path_sum(root.left, remaining)
+            or has_path_sum(root.right, remaining))</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node</th><th>Remaining before current</th><th>After subtract</th><th>Outcome</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>9</td><td>send down</td></tr><tr><td>2</td><td>9</td><td>7</td><td>try 4 then 5</td></tr><tr><td>4</td><td>7</td><td>—</td><td>4 != 7</td></tr><tr><td>5</td><td>7</td><td>—</td><td>5 != 7</td></tr><tr><td>3</td><td>9</td><td>6</td><td>send down</td></tr><tr><td>6</td><td>6</td><td>—</td><td>True</td></tr></tbody></table></div><p>Leaf test অত্যন্ত জরুরি: target 3 হলে 1+2=3, কিন্তু 2 leaf নয় → False। Negative values সম্ভব, তাই remaining negative হলেই prune করা যাবে না। Time O(n), stack O(h)।</p><h2>3. Top-down: Count Good Nodes</h2><p>Good node = root থেকে current node পর্যন্ত path-এ কোনো ancestor-এর value current value-এর চেয়ে বড় নয়। Parameter max_seen শুধু ancestor maximum, sibling-এর value নয়।</p><figure class="snippet"><figcaption>Python · good_nodes</figcaption><pre><code class="python">def good_nodes(root):
+    def dfs(node, max_seen):
+        if node is None:
+            return 0
+        good = int(node.val &gt;= max_seen)
+        next_max = max(max_seen, node.val)
+        return (good + dfs(node.left, next_max)
+                     + dfs(node.right, next_max))
+    return dfs(root, float(&quot;-inf&quot;))</code></pre></figure><p>Reference tree-এর values প্রতিটি path-এ বাড়ছে → 6 good nodes। Variant [3,1,4,3,2,5] (same shape) → root 3, left-left 3, right 4, right-right 5 → 4। Use −∞ for negative-valued root. O(n) time, O(h) space।</p><h2>4. Bottom-up: Height vs Diameter</h2><p>Diameter = যেকোনো দুই node-এর মধ্যে longest path, edge count। Path root দিয়ে যেতেই হবে এমন নয়। helper returns height in nodes; at each node left_height + right_height gives path through node in edges।</p><figure class="snippet"><figcaption>Python · diameter</figcaption><pre><code class="python">def diameter(root):
+    best = 0
+    def height(node):
+        nonlocal best
+        if node is None:
+            return 0
+        left = height(node.left)
+        right = height(node.right)
+        best = max(best, left + right)
+        return 1 + max(left, right)
+    height(root)
+    return best</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node</th><th>Left height</th><th>Right height</th><th>Path through node (edges)</th><th>Returned height</th></tr></thead><tbody><tr><td>4</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>5</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>1</td><td>2</td><td>2</td></tr><tr><td>6</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>3</td><td>0</td><td>1</td><td>1</td><td>2</td></tr><tr><td>1</td><td>2</td><td>2</td><td>4</td><td>3</td></tr></tbody></table></div><p>Result 4 (4→2→1→3→6)। <strong>Return height, track diameter.</strong> Parent-এ path extend করতে এক branch-ই ব্যবহার করা যায়, কিন্তু local best দুই branch নিতে পারে। O(n) time, O(h) stack।</p><h2>5. Follow-up: No nonlocal state</h2><figure class="snippet"><figcaption>Python · diameter_pair</figcaption><pre><code class="python">def diameter_pair(node):
+    if node is None:
+        return 0, 0
+    lh, ld = diameter_pair(node.left)
+    rh, rd = diameter_pair(node.right)
+    return 1 + max(lh, rh), max(ld, rd, lh + rh)</code></pre></figure><p>Tuple means (height in nodes, best diameter in edges). Root call returns (3,4)। Empty → (0,0)। Same complexity।</p><h2>6. Check yourself</h2><article class="drill"><strong>Target is root-to-any-node, not root-to-leaf. What changes?</strong><details><summary>Hint</summary><p>When is success allowed?</p></details><details><summary>Answer ও reasoning</summary><p>Current node value equals remaining হলে return True, leaf হওয়া বাধ্যতামূলক নয়। Ancestor state একই।</p></details></article><article class="drill"><strong>Root থেকে leaf-এর longest path চাই, any-to-any নয়।</strong><details><summary>Hint</summary><p>Two branches allowed?</p></details><details><summary>Answer ও reasoning</summary><p>Only 1 + max(L,R) needed; diameter best irrelevant।</p></details></article><aside class="note"><strong>Interview line</strong><p>“Ancestor-dependent information travels down as parameters, and subtree summaries travel up as return values. If the requested global answer differs from the extensible branch, I track it separately.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4" data-page="module-4">← 04 · Function contract</a><a href="#module-6" data-page="module-6">06 · Backtracking →</a></nav>
+</section>
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Path Tracking &amp; Backtracking</h1><p>Shared mutable state কখন update, copy এবং undo করতে হবে সেটা master করো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Backtracking = choose → explore → undo</h2><p>একটি root-to-leaf path build করতে node value append করো। Child traversal শেষ হলে pop করে parent-এর path restore করো; sibling যেন আগের branch-এর node না পায়।</p><figure class="snippet"><figcaption>Python · all_paths</figcaption><pre><code class="python">def all_paths(root):
+    result = []
+    path = []
+    def dfs(node):
+        if node is None:
+            return
+        path.append(node.val)
+        if node.left is None and node.right is None:
+            result.append(path.copy())
+        else:
+            dfs(node.left)
+            dfs(node.right)
+        path.pop()
+    dfs(root)
+    return result</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Event</th><th>path after event</th><th>result so far</th></tr></thead><tbody><tr><td>append 1</td><td>[1]</td><td>[]</td></tr><tr><td>append 2</td><td>[1,2]</td><td>[]</td></tr><tr><td>append 4</td><td>[1,2,4]</td><td>[[1,2,4]]</td></tr><tr><td>pop 4</td><td>[1,2]</td><td>unchanged</td></tr><tr><td>append 5</td><td>[1,2,5]</td><td>two paths</td></tr><tr><td>pop 5; pop 2</td><td>[1]</td><td>two paths</td></tr><tr><td>append 3; append 6</td><td>[1,3,6]</td><td>three paths</td></tr><tr><td>pop 6; pop 3; pop 1</td><td>[]</td><td>[[1,2,4],[1,2,5],[1,3,6]]</td></tr></tbody></table></div><aside class="note"><strong>Invariant</strong><p>dfs(node) enter করার আগে path contains ancestors only. Append current; after returning, path ঠিক আগের অবস্থায় ফিরবে।</p></aside><p>Time O(n+S), S = total number of values copied into all output paths; auxiliary O(h), output O(S)। Worst-case S can be O(n²) in a comb-shaped tree।</p><h2>2. Two classic bugs</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Bug</th><th>Why</th><th>Fix</th></tr></thead><tbody><tr><td>result.append(path)</td><td>সব entries একই mutable list reference</td><td>append(path.copy())</td></tr><tr><td>No path.pop()</td><td>Sibling receives previous branch data</td><td>Undo once after each append</td></tr><tr><td>Return at leaf before pop</td><td>Leaf corrupts next sibling path</td><td>Pop before return or avoid early return</td></tr></tbody></table></div><h3>Alternative: immutable branch copy</h3><figure class="snippet"><figcaption>Python · all_paths_copy</figcaption><pre><code class="python">def all_paths_copy(root):
+    result = []
+    def dfs(node, path):
+        if node is None:
+            return
+        current = path + [node.val]
+        if node.left is None and node.right is None:
+            result.append(current)
+        else:
+            dfs(node.left, current)
+            dfs(node.right, current)
+    dfs(root, [])
+    return result</code></pre></figure><p>এখানে shared mutable state নেই; undo দরকার নেই। কিন্তু প্রতিটি step path copy করে: time O(sum of visited node depths + n), worst O(nh); active copies can total O(h²), output O(S)। Append/pop অধিক memory-efficient।</p><h2>3. Path Sum II: Return all matching paths</h2><figure class="snippet"><figcaption>Python · matching_paths</figcaption><pre><code class="python">def matching_paths(root, target):
+    paths, current = [], []
+    def dfs(node, remaining):
+        if node is None:
+            return
+        current.append(node.val)
+        remaining -= node.val
+        if node.left is None and node.right is None:
+            if remaining == 0:
+                paths.append(current.copy())
+        else:
+            dfs(node.left, remaining)
+            dfs(node.right, remaining)
+        current.pop()
+    dfs(root, target)
+    return paths</code></pre></figure><p>Target 8 → [[1,2,5]], target 10 → [[1,3,6]]। Boolean version short-circuit পারে, all paths version পারে না। O(n+S) time, O(h) auxiliary, O(S) result।</p><h2>4. Follow-up: Start anywhere, end at any descendant</h2><p>Root-to-leaf constraint সরিয়ে যেকোনো downward path চাই। Current root-to-node prefix sums count করে prefix difference target কি না বের করা যায়। Backtracking এখানে শুধু list নয়; frequency map-ও undo করতে হয়।</p><figure class="snippet"><figcaption>Python · path_sum_count</figcaption><pre><code class="python">def path_sum_count(root, target):
+    frequencies = {0: 1}
+    def dfs(node, running):
+        if node is None:
+            return 0
+        running += node.val
+        count = frequencies.get(running - target, 0)
+        frequencies[running] = frequencies.get(running, 0) + 1
+        count += dfs(node.left, running)
+        count += dfs(node.right, running)
+        frequencies[running] -= 1
+        if frequencies[running] == 0:
+            del frequencies[running]
+        return count
+    return dfs(root, 0)</code></pre></figure><p>Reference tree target=5 → [5] একমাত্র valid path। [2,3] sibling nodes, তাই path নয়। Target=7 → paths [1,2,4] and [2,5] → 2। Map শুধু current ancestors-এর prefix ধরে, siblings-এর নয়। Expected O(n) time with hash map, O(h) auxiliary।</p><h2>5. Check yourself</h2><article class="drill"><strong>result-এ তিনটি empty list কেন দেখা যাচ্ছে?</strong><details><summary>Hint</summary><p>Same reference?</p></details><details><summary>Answer ও reasoning</summary><p>path.copy() না করে path append করেছ; শেষে shared path empty হয়েছে।</p></details></article><article class="drill"><strong>Prefix map থেকে count undo না করলে কী হবে?</strong><details><summary>Hint</summary><p>Sibling কি ancestor?</p></details><details><summary>Answer ও reasoning</summary><p>না। Previous branch-এর prefix ভুল করে current path-এর valid prefix হিসেবে গণ্য হবে।</p></details></article><aside class="note"><strong>Interview line</strong><p>“My state represents the current root-to-node path. I add the current choice before recursion, capture a copy at valid endpoints, and undo the choice before returning.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5" data-page="module-5">← 05 · State direction</a><a href="#module-7" data-page="module-7">07 · Pattern recognition →</a></nav>
+</section>
+<section class="lesson" id="module-7">
+<header class="hero"><h1 tabindex="-1">Module 7 · DFS Pattern Recognition</h1><p>Question-এর wording থেকে solution family narrow down করো।</p></header>
+<h2>1. Pattern decision map</h2><p>Question পড়ে DFS বললেই শুরু করবে না। Determine answer scope: current subtree, root-to-node path, root-to-leaf path, or anywhere in tree. তারপর output contract নির্ধারণ করো।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question cue</th><th>Pattern</th><th>What to track</th><th>Counterexample</th></tr></thead><tbody><tr><td>Count, height, sum</td><td>Bottom-up aggregate</td><td>child result + own contribution</td><td>Min depth needs existing child</td></tr><tr><td>Validate all nodes</td><td>Recursive boolean / richer summary</td><td>validity, height, boundaries</td><td>BST needs ancestor range</td></tr><tr><td>Ancestors constrain node</td><td>Top-down</td><td>max_seen, remaining, bounds</td><td>Global max would include siblings</td></tr><tr><td>Return all root-to-leaf paths</td><td>Backtracking</td><td>current path + snapshots</td><td>Existence only uses boolean</td></tr><tr><td>Longest path anywhere</td><td>Return branch + global best</td><td>height/gain, local two-branch candidate</td><td>Root-to-leaf only uses one branch</td></tr><tr><td>Find common ancestor</td><td>Node reference combine</td><td>target hits from both children</td><td>BST permits value-guided search</td></tr><tr><td>kth ordered value</td><td>Inorder BST</td><td>visit count</td><td>Arbitrary tree not sorted</td></tr><tr><td>Shortest unweighted distance</td><td>BFS initially</td><td>queue by levels</td><td>DFS possible but may explore all</td></tr></tbody></table></div><h2>2. A decision procedure</h2><p>Interview-এ ৩০–৬০ seconds ব্যবহার করো:</p><ol><li>Output type কী? int, bool, list, node reference?</li><li>Answer কি subtree-এর মধ্যে confined? হলে bottom-up.</li><li>Answer কি ancestor/path-এর উপর নির্ভরশীল? State downward.</li><li>একাধিক path store করতে হবে? Backtrack or immutable copies.</li><li>Parent-এ যে value useful, সেটাই কি final objective? না হলে separate best/tuple.</li><li>BST ordering আছে? exploit it; shortest level চাইলে BFS consider করো।</li></ol><h2>3. Contrast: Maximum Depth vs Minimum Depth</h2><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><figure class="snippet"><figcaption>Python · min_depth</figcaption><pre><code class="python">def min_depth(root):
+    if root is None:
+        return 0
+    if root.left is None:
+        return 1 + min_depth(root.right)
+    if root.right is None:
+        return 1 + min_depth(root.left)
+    return 1 + min(min_depth(root.left), min_depth(root.right))</code></pre></figure><p>Node 3 has only right child 6. min_depth(3) = 2, not 1। Root result 3। Follow-up: First actual leaf at minimum level can be found with BFS, especially if a shallow leaf exists; worst O(n) time, O(w) queue where w is maximum level width. DFS O(h) stack।</p><h2>4. Contrast: Local parent check vs ancestor constraint</h2><p>Valid BST মানে প্রতিটি node-এর left subtree-এর সব value ছোট, right-এর সব value বড়। শুধু immediate child compare করলে root 5 → right 8 → left 4 invalid হলেও pass করতে পারে।</p><figure class="snippet"><figcaption>Python · validate_bst</figcaption><pre><code class="python">def validate_bst(root):
+    def dfs(node, low, high):
+        if node is None:
+            return True
+        if not low &lt; node.val &lt; high:
+            return False
+        return (dfs(node.left, low, node.val)
+                and dfs(node.right, node.val, high))
+    return dfs(root, float(&quot;-inf&quot;), float(&quot;inf&quot;))</code></pre></figure><p>Contract: subtree-এর প্রতিটি node exclusive (low,high) bounds মেনে চলে। 8-এর left node 4 range (5,8)-এ নেই → False। BST variant [5,3,7,2,4,9] → True। No duplicates assumption; duplicates policy clarify। O(n) time, O(h) space।</p><h2>5. Contrast: Invert tree vs compute value</h2><p>Structure পরিবর্তন করতে helper returns new root reference (possibly same node)। Children recursively invert করে swap করা যায়।</p><figure class="snippet"><figcaption>Python · invert_tree</figcaption><pre><code class="python">def invert_tree(node):
+    if node is None:
+        return None
+    left = invert_tree(node.left)
+    right = invert_tree(node.right)
+    node.left, node.right = right, left
+    return node</code></pre></figure><p>Reference tree root remains 1, left becomes 3 (left child 6), right becomes 2 (left child 5, right child 4)। O(n) time, O(h) stack; input mutated। Follow-up immutable: return TreeNode(node.val, invert_copy(node.right), invert_copy(node.left)) and allocate O(n) new nodes।</p><h2>6. Check yourself</h2><article class="drill"><strong>Each node-এর subtree sum 10 কিনা count করতে হবে।</strong><details><summary>Hint</summary><p>Root-to-leaf sum?</p></details><details><summary>Answer ও reasoning</summary><p>না। Sum of all descendants + node, bottom-up; count qualifying nodes separately।</p></details></article><article class="drill"><strong>Level 4-এর first node চাই।</strong><details><summary>Hint</summary><p>DFS vs BFS?</p></details><details><summary>Answer ও reasoning</summary><p>BFS naturally level by level; DFS depth state দিয়েও leftmost matching node পাওয়া যায়, but may traverse deeper branches without pruning।</p></details></article><aside class="note"><strong>Interview line</strong><p>“The constraint tells me which information is missing at the current node. If it depends on ancestors I pass state down; if it depends on descendants I return a summary.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6" data-page="module-6">← 06 · Backtracking</a><a href="#module-8" data-page="module-8">08 · Interview problems →</a></nav>
+</section>
+<section class="lesson" id="module-8">
+<header class="hero"><h1 tabindex="-1">Module 8 · Advanced Interview Problems</h1><p>Different answer scopes, return contracts, and follow-ups — one reasoning framework।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Lowest Common Ancestor (arbitrary binary tree)</h2><p>Given two existing node references p and q. Lowest common ancestor means deepest node whose subtree contains both (a node can be its own ancestor)। Contract: dfs(node) returns None if no target found, a target if exactly one found, or LCA when both are found।</p><figure class="snippet"><figcaption>Python · lca</figcaption><pre><code class="python">def lca(root, p, q):
+    if root is None or root is p or root is q:
+        return root
+    left = lca(root.left, p, q)
+    right = lca(root.right, p, q)
+    if left is not None and right is not None:
+        return root
+    return left if left is not None else right</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Case</th><th>Node 2 returns</th><th>Node 3 returns</th><th>Root returns</th></tr></thead><tbody><tr><td>p=4, q=5</td><td>2</td><td>None</td><td>2</td></tr><tr><td>p=4, q=6</td><td>4</td><td>6</td><td>1</td></tr><tr><td>p=2, q=4</td><td>2 (early stop)</td><td>None</td><td>2</td></tr></tbody></table></div><p>If one target might be absent, this contract alone can return the other. Validate both exist first or return a found-mask. Identity compare using is avoids duplicates confusion. Time O(n), stack O(h)।</p><h3>BST follow-up</h3><figure class="snippet"><figcaption>Python · lca_bst</figcaption><pre><code class="python">def lca_bst(root, p, q):
+    low, high = sorted((p.val, q.val))
+    while root is not None:
+        if root.val &lt; low:
+            root = root.right
+        elif root.val &gt; high:
+            root = root.left
+        else:
+            return root
+    return None</code></pre></figure><p>Unique values and both nodes present assumed. Both targets on same side → descend. Split or equals → LCA. O(h) time, O(1) space।</p><h2>2. Binary Tree Maximum Path Sum</h2><p>Any nonempty path: no repeated node; endpoints anywhere. Negative values possible. Return maximum downward gain through current node; candidate may use both branches locally. Do not send both branches to parent because that makes a fork।</p><figure class="snippet"><figcaption>Python · max_path_sum</figcaption><pre><code class="python">def max_path_sum(root):
+    if root is None:
+        raise ValueError(&quot;nonempty tree required&quot;)
+    best = float(&quot;-inf&quot;)
+    def gain(node):
+        nonlocal best
+        if node is None:
+            return 0
+        left = max(0, gain(node.left))
+        right = max(0, gain(node.right))
+        best = max(best, node.val + left + right)
+        return node.val + max(left, right)
+    gain(root)
+    return best</code></pre></figure><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Negative-value variant" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">-10</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">9</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">20</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">-2</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">-3</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">7</text></svg><figcaption>Negative-value variant</figcaption></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node</th><th>Usable L</th><th>Usable R</th><th>Candidate</th><th>Return gain</th></tr></thead><tbody><tr><td>-2</td><td>0</td><td>0</td><td>-2</td><td>-2</td></tr><tr><td>-3</td><td>0</td><td>0</td><td>-3</td><td>-3</td></tr><tr><td>9</td><td>0</td><td>0</td><td>9</td><td>9</td></tr><tr><td>7</td><td>0</td><td>0</td><td>7</td><td>7</td></tr><tr><td>20</td><td>0</td><td>7</td><td>27</td><td>27</td></tr><tr><td>-10</td><td>9</td><td>27</td><td>26</td><td>17</td></tr></tbody></table></div><p>Answer 27 (20→7), not 26 through root। All-negative case e.g. −5,−2,−8 gives −2; initializing best=0 would incorrectly allow empty path। O(n) time, O(h) stack।</p><h2>3. Subtree of Another Tree</h2><p>Pattern: scan candidate roots, then use Same Tree to check exact match. Empty sub-tree is considered a subtree here; clarify convention।</p><figure class="snippet"><figcaption>Python · is_subtree</figcaption><pre><code class="python">def is_subtree(root, sub):
+    if sub is None:
+        return True
+    if root is None:
+        return False
+    return (same_tree(root, sub)
+            or is_subtree(root.left, sub)
+            or is_subtree(root.right, sub))</code></pre></figure><p>sub=2(left=4,right=5) → True; sub=2(left=4 only) → False। O(nm) worst time for n main-tree and m pattern nodes; nested call stacks O(h_root+h_sub) upper bound। Follow-up large repetitive trees: serialize with explicit null markers, use a linear-time sequence matching algorithm (e.g. KMP over tokens) to target O(n+m) time and O(n+m) space।</p><h2>4. Build Tree from Preorder + Inorder</h2><p>Assume unique values, valid corresponding arrays. Preorder tells first root each subtree; inorder splits left and right. Instead of slicing arrays, pass index bounds and maintain next preorder cursor।</p><figure class="snippet"><figcaption>Python · build_tree</figcaption><pre><code class="python">def build_tree(preorder, inorder):
+    positions = {value: i for i, value in enumerate(inorder)}
+    cursor = 0
+    def build(lo, hi):
+        nonlocal cursor
+        if lo &gt; hi:
+            return None
+        value = preorder[cursor]
+        cursor += 1
+        mid = positions[value]
+        node = TreeNode(value)
+        node.left = build(lo, mid - 1)
+        node.right = build(mid + 1, hi)
+        return node
+    return build(0, len(inorder) - 1)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Call (inorder inclusive)</th><th>Next pre value</th><th>left interval</th><th>right interval</th></tr></thead><tbody><tr><td>0..5</td><td>1</td><td>0..2</td><td>4..5</td></tr><tr><td>0..2</td><td>2</td><td>0..0</td><td>2..2</td></tr><tr><td>0..0</td><td>4</td><td>empty</td><td>empty</td></tr><tr><td>2..2</td><td>5</td><td>empty</td><td>empty</td></tr><tr><td>4..5</td><td>3</td><td>empty</td><td>5..5</td></tr><tr><td>5..5</td><td>6</td><td>empty</td><td>empty</td></tr></tbody></table></div><p>preorder [1,2,4,5,3,6], inorder [4,2,5,1,3,6] → reference tree। Contract returns root of exactly given inorder interval. O(n) expected time using index map; O(n) map + O(h) recursion, O(n) output nodes। Duplicates remove unique index assumption; may not uniquely reconstruct tree।</p><h2>5. Interview simulation: explain before coding</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Stage</th><th>Example: diameter</th><th>What interviewer checks</th></tr></thead><tbody><tr><td>Clarify</td><td>Edges or nodes? any two nodes? empty?</td><td>Requirement accuracy</td></tr><tr><td>Derive</td><td>At node, path can use both child heights</td><td>Local recurrence</td></tr><tr><td>Contract</td><td>height returns nodes; best tracks edges</td><td>Correct return meaning</td></tr><tr><td>Implement</td><td>One DFS, combine once</td><td>No repeated height work</td></tr><tr><td>Dry run</td><td>4→2→1→3→6 gives 4</td><td>Correctness</td></tr><tr><td>Complexity</td><td>O(n) time, O(h) stack</td><td>Skewed tree handling</td></tr></tbody></table></div><h2>6. Advanced variations</h2><article class="drill"><strong>LCA when p or q may not be present?</strong><details><summary>Hint</summary><p>What does existing LCA contract forget?</p></details><details><summary>Answer ও reasoning</summary><p>Track a target-found count/mask or pre-check both identities. Only return candidate when both confirmed.</p></details></article><article class="drill"><strong>Maximum path must include root?</strong><details><summary>Hint</summary><p>Global best still needed?</p></details><details><summary>Answer ও reasoning</summary><p>Compute max(0,gain(left)) + root.val + max(0,gain(right)); no global candidate search needed for root-constrained result, but gain still recurses.</p></details></article><article class="drill"><strong>Preorder + postorder can always uniquely reconstruct?</strong><details><summary>Hint</summary><p>Single child position?</p></details><details><summary>Answer ও reasoning</summary><p>No. A one-child node can place that child left or right without changing either traversal. Full binary tree constraint can resolve ambiguity.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I separate the local subtree contract from the global objective, verify the null and negative cases, then walk a small example to check my recurrence.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7" data-page="module-7">← 07 · Pattern recognition</a><a href="#practice" data-page="practice">Practice · 15 drills →</a></nav>
+</section>
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed DFS Practice</h1><p>১৫টি interactive drill। Pattern বেছে নেওয়ার আগে নিজের contract লিখো; Check approach চাপলে reasoning compare করতে পারবে।</p></header>
+<p>ভুল হলে hint দেখে আবার চেষ্টা করো। একই question-এর follow-up হলে state বা helper contract কীভাবে বদলাবে সেটাও বলবে।</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Call stack / resume</h2><p>Node 4 has returned 1. Which frame executes next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Root 1</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Node 2</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Node 3</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None root</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Child returns to its caller.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Node 2 stores left=1; calls node 5. Stack O(h), traversing all nodes O(n).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Choose traversal</h2><p>BST-এর sorted order দরকার।</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Preorder</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Postorder</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Inorder</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>BFS</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left values &lt; root &lt; right.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Inorder (L,N,R); arbitrary binary tree sorted নয়। O(n) time, O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Height base case</h2><p>Height is measured in edges. Leaf must return 0. Empty subtree returns?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>−1</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>1</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None only</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Leaf height = 1 + max(empty,empty).</p></details>
+<details class="solution"><summary>Show solution</summary><p>−1 for recursive height in edges. O(n) time, O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Balanced helper</h2><p>Which information must every balanced-tree helper communicate?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only leaf values</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only root depth</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Height and validity</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent checks difference between child heights.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return height and validity, or height with −1 failure sentinel. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Direction of state</h2><p>Current node good if its value ≥ all ancestors. What state travels?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Ancestor max downward</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Max of both subtrees upward only</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Global max across siblings</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Level count only</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Ancestor vs sibling difference.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Pass max_seen per path; return good-node count upward. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Path existence</h2><p>Root-to-leaf target sum; current remaining equals current value but current has children. What next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Return True immediately</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Keep searching leaf</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Stop permanently</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Count all sibling values</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Endpoint must be leaf.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Subtract current, recursively test child paths; cannot succeed at non-leaf. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Diameter</h2><p>What does helper return to its parent for any-to-any longest path?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Both branches joined</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Best sum of subtree values</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>One branch height</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>List of all paths</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent cannot extend a fork.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return single height, track best L+R locally. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Backtracking snapshots</h2><p>Stored paths become identical after traversal. Fix?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Append same path</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Never pop</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Use global count</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>append(path.copy())</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Mutable reference persists.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Snapshot path at valid endpoint, undo append once. O(n+S), O(h) auxiliary.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Path Sum III</h2><p>Frequency map update must be undone after children because?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Sibling prefix is not ancestor</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Python frees dictionary always</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Target cannot be negative</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Map must be sorted</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Allowed path starts on current ancestor chain.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Remove current prefix occurrence at exit. Expected O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Min depth</h2><p>Node has only right child (a leaf). Node-count min depth?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>1</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>3</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>None child not a leaf.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Use nonempty side, result 2. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>BST bounds</h2><p>5 root, 8 right, 4 left of 8. Valid?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes, sorted local pair</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No, 4 violates lower bound 5</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Yes if tree balanced</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Cannot tell without count</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>All descendants in right subtree must exceed 5.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Range constraint (5,8) fails for 4. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>LCA</h2><p>p=4, q=6 in reference tree. What if both branches return non-null?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Return left</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Return right</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Return current</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Return None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Targets split at current node.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Return root 1 because both branches contain targets. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>All-negative max path</h2><p>Tree values −5, −2, −8. Answer?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>0</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>−15</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>−5</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>−2</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Path must contain at least one node.</p></details>
+<details class="solution"><summary>Show solution</summary><p>best starts at negative infinity, ignore negative child gains. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Build from traversals</h2><p>Preorder selects root. Which array determines the left/right split?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Inorder</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Level order</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Preorder only</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Sorted values regardless of tree</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left values appear before current root in inorder.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Index map gives split with unique values. O(n) expected, O(n) map + O(h) stack.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Mixed counterexample</h2><p>Return every path from any ancestor to any descendant whose sum is target; count-only prefix map no longer enough. What extra information would help?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only subtree count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Store prefix positions and current path</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only maximum depth</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only global max</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Need recover actual start and end indices.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Track prefix-to-ancestor-position lists and current path, capture matching slice per start; undo on exit. Expected time O(n+output size), auxiliary O(h), excluding output.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-8" data-page="module-8">← 08 · Interview problems</a><a href="#revision" data-page="revision">Revision card →</a></nav>
+</section>
+<section class="lesson" id="revision">
+<header class="hero"><h1 tabindex="-1">DFS Revision Card</h1><p>Interview-এর আগে ১-page recall; Print revision card button থেকে print করো।</p></header>
+<div class="print-actions"><button type="button" data-print>Print revision card</button></div><h2>Decision cues</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Cue</th><th>Approach</th><th>Contract</th></tr></thead><tbody><tr><td>Count, sum, max depth</td><td>Bottom-up</td><td>Subtree result</td></tr><tr><td>All valid</td><td>Boolean + metadata</td><td>Validity / height / bound</td></tr><tr><td>Ancestor-dependent</td><td>Top-down</td><td>Pass path state</td></tr><tr><td>All paths</td><td>Backtrack</td><td>Append, snapshot, pop</td></tr><tr><td>Any-to-any optimum</td><td>Branch + best</td><td>Return one branch</td></tr><tr><td>Common ancestor</td><td>LCA</td><td>Return target/candidate</td></tr><tr><td>Sorted BST</td><td>Inorder</td><td>Process visit index</td></tr><tr><td>Shortest level</td><td>BFS often</td><td>Queue by level</td></tr></tbody></table></div><h2>Before coding</h2><p>Clarify input, target scope, output, base case, state direction, return contract, combine rule. Trace a single node, a missing child and a skewed tree.</p><h2>Common traps</h2><ul><li>Node-based height vs edge-based height.</li><li>None is not a leaf; minimum depth must use existing child.</li><li>Sibling state must not leak; copy result paths.</li><li>BST constraints travel from all ancestors.</li><li>Global best is not always the return value.</li><li>All-negative path sums must be nonempty.</li></ul><p><strong>Complexity:</strong> one visit per node O(n); call stack O(h), h real-node height. Some output enumeration costs more. Skewed O(n) stack; balanced O(log n).</p><p><strong>Interview template:</strong> “My helper returns [specific meaning]. For empty input it returns [base]. I solve the children, then [combine/update]. Ancestor-dependent state is passed as [parameter]. A path that cannot be extended is tracked separately.”</p><div class="coverage"><h2>Practice index (selected standard Tree DFS topics)</h2><p>Count, height, traversal, Same Tree, Balanced Tree, Path Sum, Good Nodes, Diameter, Kth Smallest, all paths, Path Sum II/III, Min Depth, Validate BST, Invert, LCA, Subtree, Maximum Path Sum, Build Tree.</p><p>এটি DFS-oriented selected coverage; সম্পূর্ণ NeetCode 150 বা Blind 75 catalogue claim নয়।</p></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice" data-page="practice">← Practice · 15 drills</a></nav>
+</section></main></div></div><script>
+(() => {
+  const lessons = [...document.querySelectorAll(".lesson")];
+  if (document.body.dataset.single === "true") {
+    const route = () => {
+      const requested = location.hash.slice(1);
+      if (requested === "main" && document.querySelector(".lesson[hidden]")) return;
+      const target = document.getElementById(requested);
+      const active = target?.closest(".lesson") || lessons[0];
+      lessons.forEach(lesson => { lesson.hidden = lesson !== active; });
+      document.querySelectorAll("[data-page]").forEach(link => {
+        if (link.dataset.page === active.id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = active.querySelector("h1").textContent + " | " + document.body.dataset.course + " Interview Prep";
+    };
+    window.addEventListener("hashchange", () => {
+      route();
+      if (lessons.some(lesson => "#" + lesson.id === location.hash)) {
+        window.scrollTo(0, 0);
+        document.querySelector(".lesson:not([hidden]) h1").focus({preventScroll:true});
+      } else {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+      const menu = document.querySelector(".mobile-menu");
+      if (menu) menu.open = false;
+    });
+    route();
+  }
+
+  document.querySelectorAll("[data-print]").forEach(button => {
+    button.addEventListener("click", () => window.print());
+  });
+
+  const practice = document.querySelector("#practice");
+  if (!practice) return;
+  const drills = [...practice.querySelectorAll(".drill")];
+  const navigation = practice.querySelector(".drill-nav");
+  const status = navigation.querySelector(".drill-status");
+  const previous = navigation.querySelector('[data-shift="-1"]');
+  const next = navigation.querySelector('[data-shift="1"]');
+  let position = 0;
+
+  function showDrill(index) {
+    position = index;
+    drills.forEach((drill, current) => { drill.hidden = current !== index; });
+    previous.disabled = index === 0;
+    next.disabled = index === drills.length - 1;
+    status.textContent = "Drill " + (index + 1) + " of " + drills.length;
+  }
+
+  navigation.hidden = false;
+  navigation.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      showDrill(position + Number(button.dataset.shift));
+      drills[position].querySelector("h2").focus();
+    });
+  });
+
+  drills.forEach(drill => {
+    drill.querySelector("h2").tabIndex = -1;
+    const solution = drill.querySelector(".solution");
+    solution.hidden = true;
+    drill.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = drill.querySelector("input:checked");
+      if (!selected) return;
+      const correct = Number(selected.value) === Number(drill.dataset.answer);
+      drill.querySelector(".feedback").textContent = correct
+        ? "Correct approach. Compare your helper contract with the solution."
+        : "Try again with the hint, or compare your choice with the solution.";
+      solution.hidden = false;
+    });
+  });
+  showDrill(0);
+})();
+
+(() => {
+  document.querySelectorAll(".table-wrap").forEach(wrap => {
+    const headers=[...wrap.querySelectorAll("thead th")].map(n=>n.textContent);
+    const patterns=[["Step","Event"],["Node 2-এর frame","Preorder"],["Node","Remaining before current"],["Node","Left height"],["Event","path after event"],["Node","Usable L"],["Call (inorder inclusive)","Next pre value"]];
+    if(!patterns.some(pair=>pair.every((s,i)=>s===headers[i])))return;
+    const rows=[...wrap.querySelectorAll("tbody tr")];if(!rows.length)return;
+    const controls=document.createElement("div");controls.className="trace-controls";
+    const status=document.createElement("span");status.className="trace-status";status.setAttribute("aria-live","polite");
+    function btn(text,fn){const b=document.createElement("button");b.type="button";b.textContent=text;b.addEventListener("click",fn);return b}
+    let pos=0;
+    const prev=btn("Previous step",()=>show(pos-1,true)), next=btn("Next step",()=>show(pos+1,true)), reset=btn("Reset",()=>show(0,true));
+    controls.append(prev,next,reset,status);wrap.before(controls);
+    function show(i,move){pos=Math.max(0,Math.min(i,rows.length-1));rows.forEach((r,j)=>{r.classList.toggle("trace-row-active",j===pos);if(j===pos)r.setAttribute("aria-current","step");else r.removeAttribute("aria-current")});status.textContent="Step "+(pos+1)+" / "+rows.length;prev.disabled=pos===0;next.disabled=pos===rows.length-1;if(move)rows[pos].scrollIntoView({block:"nearest",inline:"nearest"});}
+    show(0,false);
+  });
+})();
+</script><script>(()=>{const states=[{"title": "dfs(1)", "desc": "Root থেকে শুরু", "line": 1, "stack": ["1"], "done": {}}, {"title": "dfs(2)", "desc": "Node 1: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2"], "done": {}}, {"title": "dfs(4)", "desc": "Node 2: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4"], "done": {}}, {"title": "dfs(None)", "desc": "Node 4: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "left = 0", "desc": "Node 4 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2", "4"], "done": {}}, {"title": "dfs(None)", "desc": "Node 4: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "4", "None"], "done": {}}, {"title": "right = 0", "desc": "Node 4 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2", "4"], "done": {}}, {"title": "return 1", "desc": "Node 4: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "2", "4"], "done": {"4": 1}}, {"title": "left = 1", "desc": "Node 2 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2"], "done": {"4": 1}}, {"title": "dfs(5)", "desc": "Node 2: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "dfs(None)", "desc": "Node 5: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "left = 0", "desc": "Node 5 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "dfs(None)", "desc": "Node 5: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "2", "5", "None"], "done": {"4": 1}}, {"title": "right = 0", "desc": "Node 5 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2", "5"], "done": {"4": 1}}, {"title": "return 1", "desc": "Node 5: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "2", "5"], "done": {"4": 1, "5": 1}}, {"title": "right = 1", "desc": "Node 2 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "2"], "done": {"4": 1, "5": 1}}, {"title": "return 3", "desc": "Node 2: 1 + 1 + 1 = 3", "line": 7, "stack": ["1", "2"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 3", "desc": "Node 1 তার left subtree-এর result পেল।", "line": 4, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(3)", "desc": "Node 1: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 3: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 0", "desc": "Node 3 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(6)", "desc": "Node 3: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 6: left child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "left = 0", "desc": "Node 6 তার left subtree-এর result পেল।", "line": 4, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "dfs(None)", "desc": "Node 6: right child-এর call; parent অপেক্ষা করছে।", "line": 1, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 0", "desc": "Base case: খালি subtree-তে node নেই।", "line": 2, "stack": ["1", "3", "6", "None"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "right = 0", "desc": "Node 6 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3}}, {"title": "return 1", "desc": "Node 6: 1 + 0 + 0 = 1", "line": 7, "stack": ["1", "3", "6"], "done": {"4": 1, "5": 1, "2": 3, "6": 1}}, {"title": "right = 1", "desc": "Node 3 তার right subtree-এর result পেল।", "line": 5, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3, "6": 1}}, {"title": "return 2", "desc": "Node 3: 1 + 0 + 1 = 2", "line": 7, "stack": ["1", "3"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2}}, {"title": "right = 2", "desc": "Node 1 তার right subtree-এর result পেল।", "line": 5, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2}}, {"title": "return 6", "desc": "Node 1: 1 + 3 + 2 = 6", "line": 7, "stack": ["1"], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2, "1": 6}}, {"title": "Final result = 6", "desc": "সব call শেষ। Root 6 return করেছে।", "line": 0, "stack": [], "done": {"4": 1, "5": 1, "2": 3, "6": 1, "3": 2, "1": 6}}],root=document.querySelector('#dfs-visual');let pos=0,timer=null;const by=id=>document.getElementById(id);function stop(){if(timer!==null){clearInterval(timer);timer=null;}by('trace-play').textContent='Play';}function show(i){pos=Math.min(states.length-1,Math.max(0,i));const s=states[pos];by('trace-step').textContent='Step '+(pos+1)+' / '+states.length;by('trace-title').textContent=s.title;by('trace-desc').textContent=s.desc;by('trace-range').value=pos;by('trace-stack').replaceChildren(...s.stack.map(n=>{const span=document.createElement('span');span.textContent='dfs('+n+')';return span;}));if(!s.stack.length)by('trace-stack').textContent='Empty';root.querySelectorAll('[data-tree-node]').forEach(g=>{let n=g.dataset.treeNode,finished=Object.hasOwn(s.done,n),active=s.stack.includes(n);g.querySelector('circle').setAttribute('fill',finished?'#bce7cb':active?'#f8d28a':'#e5e7eb');g.querySelector('[data-result]').textContent=finished?s.done[n]:'';});by('trace-prev').disabled=pos===0;by('trace-next').disabled=pos===states.length-1;if(pos===states.length-1)stop();}by('trace-prev').onclick=()=>{stop();show(pos-1)};by('trace-next').onclick=()=>{stop();show(pos+1)};by('trace-reset').onclick=()=>{stop();show(0)};by('trace-range').oninput=e=>{stop();show(+e.target.value)};by('trace-play').onclick=()=>{if(timer!==null){stop();return;}if(pos===states.length-1)show(0);by('trace-play').textContent='Pause';timer=setInterval(()=>show(pos+1),900)};window.addEventListener('hashchange',stop);show(0);})();</script></body></html>

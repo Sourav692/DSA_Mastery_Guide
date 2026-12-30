@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3 · Traversal Orders | Tree DFS Mastery · Modules 1–8 Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree DFS Mastery · Modules 1–8">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree DFS Mastery · Modules 1–8</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Course map</a><a href="module-1.html" data-page="module-1">01 · Recursive thinking</a><a href="module-2.html" data-page="module-2">02 · Call stack</a><a href="module-3.html" data-page="module-3" aria-current="page">03 · Traversal</a><a href="module-4.html" data-page="module-4">04 · Function contract</a><a href="module-5.html" data-page="module-5">05 · State direction</a><a href="module-6.html" data-page="module-6">06 · Backtracking</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="module-8.html" data-page="module-8">08 · Interview problems</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-3">
+<header class="hero"><h1 tabindex="-1">Module 3 · Traversal Orders</h1><p>Preorder, Inorder এবং Postorder মুখস্থ না করে visit timing থেকে derive করো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Reference tree" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree</figcaption></figure><h2>1. Three orders, one skeleton</h2><p>DFS সবসময় যতদূর সম্ভব একটি branch ধরে যায়। পার্থক্য শুধু <strong>কখন current node-এর কাজটি করছ</strong> — children-এর আগে, মাঝে, না পরে।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Order</th><th>Timing</th><th>Reference output</th><th>Use</th></tr></thead><tbody><tr><td>Preorder</td><td>Node, Left, Right</td><td>1, 2, 4, 5, 3, 6</td><td>Parent-first processing</td></tr><tr><td>Inorder</td><td>Left, Node, Right</td><td>4, 2, 5, 1, 3, 6</td><td>Sorted traversal in a BST</td></tr><tr><td>Postorder</td><td>Left, Right, Node</td><td>4, 5, 2, 6, 3, 1</td><td>Child results before parent</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · traverse</figcaption><pre><code class="python">def traverse(root, order):
+    result = []
+    def dfs(node):
+        if node is None:
+            return
+        if order == &quot;pre&quot;:
+            result.append(node.val)
+        dfs(node.left)
+        if order == &quot;in&quot;:
+            result.append(node.val)
+        dfs(node.right)
+        if order == &quot;post&quot;:
+            result.append(node.val)
+    dfs(root)
+    return result</code></pre></figure><p>Contract: dfs(node) তার subtree-এর values নির্দিষ্ট order-এ result list-এ append করে; return value নেই। None-এ কিছু করে না। Time O(n), stack O(h), output O(n)।</p><h2>2. Predict the visit timing</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node 2-এর frame</th><th>Preorder</th><th>Inorder</th><th>Postorder</th></tr></thead><tbody><tr><td>Enter 2</td><td>append 2</td><td>wait</td><td>wait</td></tr><tr><td>Visit left (4)</td><td>append 4</td><td>append 4</td><td>append 4</td></tr><tr><td>Left done</td><td>—</td><td>append 2</td><td>wait</td></tr><tr><td>Visit right (5)</td><td>append 5</td><td>append 5</td><td>append 5</td></tr><tr><td>Right done</td><td>—</td><td>—</td><td>append 2</td></tr><tr><td>Local order</td><td>2, 4, 5</td><td>4, 2, 5</td><td>4, 5, 2</td></tr></tbody></table></div><aside class="note"><strong>Trap</strong><p>Inorder traversal arbitrary binary tree-তে sorted হওয়ার কথা নয়; কেবল valid BST-তে sorted।</p></aside><h2>3. Inorder without recursion</h2><figure class="snippet"><figcaption>Python · inorder_iterative</figcaption><pre><code class="python">def inorder_iterative(root):
+    stack = []
+    output = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        output.append(node.val)
+        node = node.right
+    return output</code></pre></figure><p>Invariant: stack-এ এমন ancestors থাকে যাদের left traversal শুরু হয়েছে, কিন্তু visit এখনও বাকি। Leftmost None এ পৌঁছে pop করে current visit, তারপর right subtree। O(n) time, O(h) auxiliary space + O(n) output।</p><h2>4. Follow-up: kth smallest BST</h2><p>Sorted sequence তৈরি না করে kth visit-এ stop করো। Tree-টি BST হতে হবে; k valid হলে answer নিশ্চিত।</p><figure class="snippet"><figcaption>Python · kth_smallest</figcaption><pre><code class="python">def kth_smallest(root, k):
+    if k &lt; 1:
+        raise ValueError(&quot;k must be positive&quot;)
+    stack = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right
+    raise ValueError(&quot;k exceeds node count&quot;)</code></pre></figure><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="BST variant (same shape)" style="width:100%;max-width:420px;display:block;margin:auto"><line x1="160" y1="28" x2="83" y2="96" stroke="#809b90" stroke-width="2"/><line x1="160" y1="28" x2="237" y2="96" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="39" y2="165" stroke="#809b90" stroke-width="2"/><line x1="83" y1="96" x2="124" y2="165" stroke="#809b90" stroke-width="2"/><line x1="237" y1="96" x2="280" y2="165" stroke="#809b90" stroke-width="2"/><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text><circle cx="83" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="83" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text><circle cx="237" cy="96" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="237" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">7</text><circle cx="39" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="39" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text><circle cx="124" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="124" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text><circle cx="280" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="280" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">9</text></svg><figcaption>BST variant (same shape)</figcaption></figure><p>BST variant-এর inorder: 2, 3, 4, 5, 7, 9; k=3 → 4। Time O(h+k), worst O(n), space O(h)।</p><h2>5. Check yourself</h2><article class="drill"><strong>Subtree size দরকার: কোন order?</strong><details><summary>Hint</summary><p>Children আগে জানতে হবে।</p></details><details><summary>Answer ও reasoning</summary><p>Postorder logic, কারণ দুই child-এর size পেয়ে current size calculate করবে।</p></details></article><article class="drill"><strong>BST kth largest চাইলে কী বদলাবে?</strong><details><summary>Hint</summary><p>বড় values কোন দিকে?</p></details><details><summary>Answer ও reasoning</summary><p>Reverse inorder: right → node → left. kth visit-এ stop। Complexity একই।</p></details></article><aside class="note"><strong>Interview line</strong><p>“Traversal order depends on when the node must be processed relative to its children.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html" data-page="module-2">← 02 · Call stack</a><a href="module-4.html" data-page="module-4">04 · Function contract →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

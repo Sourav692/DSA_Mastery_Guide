@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Rooms II | DSA Mastery Guide</title>
+<meta name="description" content="Meeting Rooms II in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html" aria-current="page">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Insert Interval</a>
+<a href="module-2.html">02 · Merge Intervals</a>
+<a href="module-3.html">03 · Earliest Finish</a>
+<a href="module-4.html">04 · Meeting Rooms</a>
+<a href="module-5.html" aria-current="page">05 · Meeting Rooms II</a>
+<a href="module-6.html">06 · Offline Queries</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Meeting Rooms II</h1><p>একাধিক rooms থাকলে maximum simultaneous meetings গুনতে হবে। Start দিয়ে sort করো, আর active meetings-এর end times min-heap-এ রাখো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Current start-এর সময় যেসব end ≤ start তাদের rooms free। Heap থেকে সব expired ends pop করার পর current end push করো। Heap size তখন current active count। Peak count-ই প্রয়োজনীয় minimum rooms।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Meeting Rooms II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Meetings [0,30], [5,10], [10,15]</th><td role="cell">Start at 0</td><td role="cell">Active ends [30]; peak 1</td></tr><tr role="row"><th scope="row" role="rowheader">Start at 5</th><td role="cell">30 has not expired</td><td role="cell">Active ends 10,30; peak 2</td></tr><tr role="row"><th scope="row" role="rowheader">Start at 10</th><td role="cell">Pop end 10 before adding end 15</td><td role="cell">Active ends 15,30; peak 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+
+
+def min_meeting_rooms(intervals):
+    active = []
+    peak = 0
+    for start, end in sorted(intervals, key=lambda interval: interval[0]):
+        while active and active[0] &lt;= start:
+            heappop(active)
+        heappush(active, end)
+        peak = max(peak, len(active))
+    return peak</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_meeting_rooms([[0, 30], [5, 10], [10, 15]]) == 2
+assert min_meeting_rooms([[7, 10], [2, 4]]) == 1
+assert min_meeting_rooms([[1, 4], [1, 5], [1, 6], [7, 8]]) == 3
+assert min_meeting_rooms([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময় ও O(n) auxiliary space, sorted copy ও heap-সহ।</p>
+<h2>Practice</h2>
+<details><summary>Sweep line-এ একই timestamp-এ start আর end এলে কোনটা আগে process করবে?</summary><p>End আগে। Meeting শেষ হওয়ার timestamp-এই সেই room reuse করা যায়।</p></details>
+<h3>Assign room IDs</h3>
+<p>Minimum count-এর সঙ্গে original meeting order-এ room assignment ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[[0,30],[5,10],[10,15]] → count 2; assignment [0,1,1] সম্ভব। Active heap-এ (end,room_id), free IDs আলাদা heap-এ রাখো।</p></details>
+<p><a href="Notebooks/Module_05_Meeting_Rooms_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150">Meeting Rooms II (LC 253)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contains Duplicate | DSA Mastery Guide</title>
+<meta name="description" content="Contains Duplicate in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Contains Duplicate</h1><p>প্রতি value-এর জন্য আগে দেখা elements scan করলে একই কাজ বারবার হয়। Set-এ আগে দেখা values রেখে current value-এর membership check করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Iteration i শুরুর আগে seen-এ nums[:i]-এর distinct values আছে। Current value সেখানে থাকলে দুই আলাদা index-এ একই value পাওয়া গেছে।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Contains Duplicate dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 3</th><td role="cell">seen is empty</td><td role="cell">Add 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read 1</th><td role="cell">seen = {3}</td><td role="cell">Add 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read 3</th><td role="cell">3 is already in seen</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def contains_duplicate(nums):
+    seen = set()
+    for value in nums:
+        if value in seen:
+            return True
+        seen.add(value)
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert contains_duplicate([3, 1, 3])
+assert not contains_duplicate([3, 1, 2])
+assert not contains_duplicate([])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময়, O(n) space। Duplicate পেলেই scan শেষ হয়।</p>
+<h2>Practice</h2>
+<details><summary>Indices দরকার হলে set যথেষ্ট?</summary><p>না। value → first index map রাখলে matching pair-এর দুই index পাওয়া যায়।</p></details>
+<h3>Return the first repeated index</h3>
+<p>Left to right scan-এ প্রথম যে index-এ repeated value পাওয়া যায়, সেটি return করো। Duplicate না থাকলে -1।</p>
+<details><summary>Expected result and hint</summary><p>[4, 7, 4, 7] → 2। enumerate দিয়ে index রাখো।</p></details>
+<p><a href="Notebooks/Module_01_Contains_Duplicate.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150">Contains Duplicate (LC 217)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

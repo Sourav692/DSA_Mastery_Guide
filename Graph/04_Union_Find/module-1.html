@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Disjoint sets &amp; Redundant Connection | DSA Mastery Guide</title>
+<meta name="description" content="Disjoint sets &amp; Redundant Connection in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Disjoint sets</a>
+<a href="module-2.html">02 · Graph Valid Tree</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Disjoint sets</a>
+<a href="module-2.html">02 · Graph Valid Tree</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Disjoint sets &amp; Redundant Connection</h1><p>প্রতিটি vertex singleton set দিয়ে শুরু করে। find root দেয়, union দুই root আলাদা হলে merge করে। Redundant Connection-এ tree-এর সঙ্গে একটি extra undirected edge আছে। Input order-এ যে cycle edge দুই connected vertex-কে আবার জুড়তে চায়, সেটি return করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একই root মানে processed edges দিয়ে দুই vertex-এর মধ্যে path আছে। আরেকটি edge দিলে ওই path বন্ধ হয়ে cycle হয়। Union by size ছোট tree-কে বড় tree-র root-এর নিচে জুড়ে দেয়। Path halving find চলাকালীন parent-কে grandparent-এ সরায়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Disjoint sets &amp; Redundant Connection dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start with 1, 2, 3</th><td role="cell">Three singleton roots</td><td role="cell">Components 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1, 2)</th><td role="cell">Merge 1 and 2</td><td role="cell">Components 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read (2, 3)</th><td role="cell">Merge their root with 3</td><td role="cell">Components 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1, 3)</th><td role="cell">Roots already equal</td><td role="cell">Return [1, 3]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class DisjointSet:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.components = n
+
+    def find(self, vertex):
+        while vertex != self.parent[vertex]:
+            self.parent[vertex] = self.parent[self.parent[vertex]]
+            vertex = self.parent[vertex]
+        return vertex
+
+    def union(self, u, v):
+        a, b = self.find(u), self.find(v)
+        if a == b:
+            return False
+        if self.size[a] &lt; self.size[b]:
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.components -= 1
+        return True
+
+
+def find_redundant_connection(edges):
+    # Problem labels are 1 through len(edges).
+    sets = DisjointSet(len(edges))
+    for u, v in edges:
+        if not sets.union(u - 1, v - 1):
+            return [u, v]
+    return []</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_redundant_connection([(1, 2), (2, 3), (1, 3)]) == [1, 3]
+assert find_redundant_connection([(1, 2), (2, 3), (3, 4), (1, 4), (1, 5)]) == [1, 4]
+sets = DisjointSet(4)
+assert sets.union(0, 1) and sets.union(2, 3)
+assert not sets.union(1, 0) and sets.components == 2
+assert sets.union(1, 2) and sets.components == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>V vertex-এর জন্য O(V) space এবং initialization time। E union ও তাদের find মিলে O(E α(V)) amortized সময়, যেখানে α inverse Ackermann function।</p>
+<h2>Practice</h2>
+<details><summary>union(0, 1) দুবার করলে component count কতবার কমবে?</summary><p>একবার। দ্বিতীয় call-এ root সমান, তাই merge হয় না।</p></details><details><summary>DSU থেকে 0 আর 3-এর actual path বের করতে পারবে?</summary><p>DSU parent merge-এর internal structure রাখে। Actual path-এর জন্য original graph traverse করো।</p></details>
+<h3>Online component counts</h3>
+<p>প্রতিটি edge insert করার পরে components-এর value output list-এ append করো।</p>
+<details><summary>Expected result and hint</summary><p>n = 4, edges [(0,1), (1,2), (0,2), (2,3)] থেকে [3, 2, 2, 1]। DisjointSet.components union-এর মধ্যেই update হয়।</p></details>
+<p><a href="Notebooks/Module_01_Disjoint_sets_Redundant_Connection.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/redundant-connection/question?list=neetcode150">Redundant Connection (LC 684)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

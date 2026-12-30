@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5 · Tree Mutation &amp; Node References | Advanced Tree Patterns &amp; Tree DP Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Advanced Tree Patterns &amp; Tree DP">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Advanced Tree Patterns &amp; Tree DP</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5" aria-current="page">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · Tree Mutation &amp; Node References</h1><p>In-place vs immutable transform, flattening ও pointer safety।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree · 6 nodes</figcaption></figure><h2>1. Value vs reference vs structural update</h2><p>Python variable holds reference to node object. node = node.left শুধু local reference পরিবর্তন করে; node.left = new_child object-এর actual edge update করে। Recursive transformation returns new root of subtree when parent needs reattachment. Pure function allocates new nodes; mutation changes existing graph.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Operation</th><th>Effect</th></tr></thead><tbody><tr><td>node = node.left</td><td>Local variable reassignment</td></tr><tr><td>node.left = node.right</td><td>Rewire edge; old left may be lost</td></tr><tr><td>node.val = x</td><td>Modify existing node value</td></tr><tr><td>node.left = transform(node.left)</td><td>Reattach returned subtree root</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · invert_in_place</figcaption><pre><code class="python">def invert_in_place(root):
+    if root is None:
+        return None
+    left = invert_in_place(root.left)
+    right = invert_in_place(root.right)
+    root.left, root.right = right, left
+    return root</code></pre></figure><p>Reference root still 1; children become 3 and 2; 3.left=6; 2.left=5 and 2.right=4. Time O(n), O(h) stack, same node objects. Do not overwrite one pointer before saving other.</p><figure class="snippet"><figcaption>Python · invert_copy</figcaption><pre><code class="python">def invert_copy(root):
+    if root is None:
+        return None
+    return TreeNode(root.val, invert_copy(root.right),
+                    invert_copy(root.left))</code></pre></figure><p>Same transformed shape, original untouched. O(n) time, O(h) auxiliary excluding O(n) newly allocated output. Identity no longer same.</p><h2>2. Flatten binary tree to linked list</h2><p>Flatten in preorder into right-only chain; all left pointers None. Reference sequence 1→2→4→5→3→6. Need preserve original right subtree before overwriting. Reverse preorder (right,left,node) builds from tail toward head; prev is head of already flattened suffix.</p><figure class="snippet"><figcaption>Python · flatten</figcaption><pre><code class="python">def flatten(root):
+    prev = None
+    def dfs(node):
+        nonlocal prev
+        if node is None:
+            return
+        dfs(node.right)
+        dfs(node.left)
+        node.right = prev
+        node.left = None
+        prev = node
+    dfs(root)
+    return root</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Reverse processing</th><th>prev before</th><th>Rewire current.right</th><th>prev after</th></tr></thead><tbody><tr><td>6</td><td>None</td><td>6.right=None</td><td>6</td></tr><tr><td>3</td><td>6</td><td>3.right=6</td><td>3</td></tr><tr><td>5</td><td>3</td><td>5.right=3</td><td>5</td></tr><tr><td>4</td><td>5</td><td>4.right=5</td><td>4</td></tr><tr><td>2</td><td>4</td><td>2.right=4</td><td>2</td></tr><tr><td>1</td><td>2</td><td>1.right=2</td><td>1</td></tr></tbody></table></div><p>Reverse preorder order [6,3,5,4,2,1]; resulting chain preorder. O(n), O(h) stack. Asks in-place, reuse objects. No extra list. For deep tree use iterative explicit stack.</p><h2>3. Iterative flatten</h2><figure class="snippet"><figcaption>Python · flatten_iterative</figcaption><pre><code class="python">def flatten_iterative(root):
+    if root is None:
+        return None
+    stack = [root]
+    prev = None
+    while stack:
+        node = stack.pop()
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)
+        if prev is not None:
+            prev.left = None
+            prev.right = node
+        prev = node
+    prev.left = None
+    prev.right = None
+    return root</code></pre></figure><p>Push original children before rewiring. prev points to last flattened node; node is next preorder visit. O(n), O(h). Explicit final tail cleanup. Avoid cycles by keeping genuine tree input.</p><h2>4. Mutation tests</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Requirement</th><th>Check</th></tr></thead><tbody><tr><td>In-place</td><td>Same object identity set</td></tr><tr><td>Pure transform</td><td>Original tree unchanged</td></tr><tr><td>Flatten</td><td>All left None; right chain in preorder</td></tr><tr><td>BST deletion</td><td>Returned root reattached, invariant holds</td></tr><tr><td>No links lost</td><td>Node count preserved except specified deletion</td></tr></tbody></table></div><article class="drill"><strong>Why not set node.right=node.left immediately?</strong><details><summary>Hint</summary><p>Original right subtree may be lost.</p></details><details><summary>Answer and reasoning</summary><p>Save or traverse original children before overwriting links.</p></details></article><article class="drill"><strong>Need original tree unchanged?</strong><details><summary>Hint</summary><p>Reusing original nodes mutates structure.</p></details><details><summary>Answer and reasoning</summary><p>Allocate clone or pure transform, O(n) new output nodes.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I separate object identity from child-pointer assignment. Before rewiring I preserve every subtree that must survive, and I explicitly return or attach the updated root.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html" data-page="module-4">← 04 · Local vs global</a><a href="module-6.html" data-page="module-6">06 · Tree as graph →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

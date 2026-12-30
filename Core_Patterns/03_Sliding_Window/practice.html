@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Buy and Sell Stock</h2><details><summary>Global min আর global max-এর difference দিলেই চলে?</summary><p>Max day আগে ঘটতে পারে। [9,1,5]-এর answer 4, global range 8।</p></details><details><summary>Return buy and sell days</summary><p>Positive profit পেলে earliest detected maximum pair-এর indices দাও, profit না হলে None। [7,1,5,3,6,4] → (1,4)। Minimum update করার সময় min_day-ও save করো।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Unique Substring</h2><details><summary>abba-এর শেষ a-তে left = last_seen[a] + 1 করলে কী bug হয়?</summary><p>Left 2 থেকে 1-এ ফিরে যায়। Window bba-তে duplicate b থাকে।</p></details><details><summary>Return a longest substring</summary><p>Length-এর বদলে first maximum window ফেরাও। pwwkew → wke। Strict improvement-এ best_left আর best_length রাখো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Character Replacement</h2><details><summary>Current window valid কি না return করতে stale max_seen যথেষ্ট?</summary><p>না। ABAB-এর actual max 2। k=1 হলে length 4 invalid, stale max_seen 3 হলেও।</p></details><details><summary>Return a valid witness window</summary><p>Assume 26 uppercase letters। Actual max recompute করে একটি valid best substring ফেরাও। AABABBA, k=1 → AABA একটি valid result। প্রতি shrink check-এ max(counts.values()) ব্যবহার করো। Alphabet fixed থাকলে প্রতি check O(26)।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Permutation in String</h2><details><summary>pattern aab, window abb। Set দুটির একই হলে কী check missing?</summary><p>a-এর count দুই হওয়া দরকার। Frequency difference nonzero থাকবে।</p></details><details><summary>Return all matching starts</summary><p>Boolean-এর বদলে সব matching window start indices return করো। ab in abab → [0,1,2]। Match পেলে right − width + 1 append করে scan চালাও।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Minimum Window Substring</h2><details><summary>target AAB। Window-এ A-এর count 1 থেকে 2 হলে formed কত বাড়বে?</summary><p>এক। formed distinct requirement গোনে, মোট target length নয়।</p></details><details><summary>Return the window bounds</summary><p>Substring-এর বদলে half-open interval (start,end) দাও। Valid window না থাকলে None। ADOBECODEBANC, ABC → (9,13)। Best length থেকে end = start + length।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Sliding Window Maximum</h2><details><summary>Deque-তে values-এর বদলে indices রাখার লাভ কী?</summary><p>Expired candidate-এর exact index জানা যায়। Equal values expiry-তেও ambiguity থাকে না।</p></details><details><summary>Return minimum per window</summary><p>Deque order উল্টে minimum return করো। [1,3,-1,-3], k=2 → [1,-1,-3]। New smaller or equal value back থেকে পুরনো candidate সরাবে।</p></details><p><a href="module-6.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

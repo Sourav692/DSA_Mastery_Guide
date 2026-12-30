@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7 · Tree + HashMap &amp; N-ary Generalization | Advanced Tree Patterns &amp; Tree DP Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Advanced Tree Patterns &amp; Tree DP">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Advanced Tree Patterns &amp; Tree DP</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7" aria-current="page">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7" aria-current="page">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-7">
+<header class="hero"><h1 tabindex="-1">Module 7 · Tree + HashMap &amp; N-ary Generalization</h1><p>Prefix scope, repeated sums, backtracking এবং arbitrary child lists।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree · 6 nodes</figcaption></figure><h2>1. Path Sum III: prefix state scoped to current path</h2><p>Question: count downward paths ending at any descendant, starting anywhere on same root-to-node chain. Running sum S from root to current node. A path with target k exists if an earlier prefix P=S−k. Frequency map counts all eligible prior prefixes, including virtual prefix 0. Query before adding current prefix to avoid empty path.</p><div class="tree adv-viewer" data-viewer="prefix"><div data-tree><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#f8d28a" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg></div><div class="adv-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p></div><div class="actions adv-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="11" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · path_sum_count</figcaption><pre><code class="python">def path_sum_count(root, target):
+    freq = {0: 1}
+    def dfs(node, running):
+        if node is None:
+            return 0
+        running += node.val
+        count = freq.get(running-target, 0)
+        freq[running] = freq.get(running,0)+1
+        count += dfs(node.left,running)
+        count += dfs(node.right,running)
+        freq[running] -= 1
+        if freq[running] == 0:
+            del freq[running]
+        return count
+    return dfs(root,0)</code></pre></figure><p>Reference target 7 → two paths [1,2,4] and [2,5]. Prefix at node 4 sum 7: query 0 → 1. Prefix at 5 sum 8: query 1 → 1. Undo prefix after both children; otherwise sibling may look like ancestor. Expected O(n) hash work, O(h) recursive stack + O(h) current-prefix frequency map. Negative and zero values permitted; use counts, not set.</p><h2>2. Naive baseline for verification</h2><figure class="snippet"><figcaption>Python · path_sum_naive</figcaption><pre><code class="python">def path_sum_naive(root, target):
+    def starts(node, remaining):
+        if node is None:
+            return 0
+        return (int(node.val == remaining)
+            + starts(node.left, remaining-node.val)
+            + starts(node.right, remaining-node.val))
+    if root is None:
+        return 0
+    return (starts(root,target)
+            + path_sum_naive(root.left,target)
+            + path_sum_naive(root.right,target))</code></pre></figure><p>Try every starting node, then descendants. O(nh) worst O(n²), O(h) combined recursion upper bound. Useful oracle for small tests. Prefix map converts repeated work to one DFS.</p><h2>3. Follow-up: frequency map vs prefix positions</h2><p>Counting returns number of matching starts; listing paths needs positions. Maintain prefix→stack of ancestor indices plus path array. For every index matching S−target, copy path slice; then append current prefix index, recurse, undo. Expected O(n+Soutput) and O(h) auxiliary excluding output. Cannot get actual paths from counts alone.</p><h2>4. N-ary tree generalization</h2><p>Binary left/right combine can become loop over children. Height = 1+max child height; count = 1+sum child counts; BFS same level snapshot. If no children, max default 0.</p><figure class="snippet"><figcaption>Python · NAryNode</figcaption><pre><code class="python">class NAryNode:
+    def __init__(self,val,children=None):
+        self.val = val
+        self.children = list(children) if children else []</code></pre></figure><figure class="snippet"><figcaption>Python · nary_stats</figcaption><pre><code class="python">def nary_stats(root):
+    if root is None:
+        return 0,0
+    count,height = 1,1
+    for child in root.children:
+        c,h = nary_stats(child)
+        count += c
+        height = max(height,1+h)
+    return count,height</code></pre></figure><figure class="snippet"><figcaption>Python · nary_level_order</figcaption><pre><code class="python">from collections import deque
+def nary_level_order(root):
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    while q:
+        row = []
+        for _ in range(len(q)):
+            node = q.popleft()
+            row.append(node.val)
+            q.extend(node.children)
+        out.append(row)
+    return out</code></pre></figure><p>Assume children are actual node objects. Example root 1 children [2,3,4], 3 child 5 → stats (5,3), BFS [[1],[2,3,4],[5]]. O(n) time, O(h) recursion for stats; O(w) queue for BFS. N-ary explicit DFS push-all-children can require O(n) space in wide star, unlike binary bound O(h).</p><article class="drill"><strong>Why frequency counts instead of set?</strong><details><summary>Hint</summary><p>Zero-valued paths can repeat prefix.</p></details><details><summary>Answer and reasoning</summary><p>Multiple ancestors can share prefix; each forms distinct start, count every occurrence.</p></details></article><article class="drill"><strong>When decrement freq[running]?</strong><details><summary>Hint</summary><p>Scope should cover current descendants, not siblings.</p></details><details><summary>Answer and reasoning</summary><p>On exit after both children. Delete zero frequency key.</p></details></article><aside class="note"><strong>Interview line</strong><p>“My prefix map contains only ancestor-prefix frequencies along the active branch. I query before inserting current prefix and undo the insertion on exit.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html" data-page="module-6">← 06 · Tree as graph</a><a href="module-8.html" data-page="module-8">08 · Mixed mock →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

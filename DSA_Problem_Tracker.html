@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSA Mastery · Problem Tracker</title>
+<style>
+:root{color-scheme:light;--bg:#f7f8f5;--surface:#fff;--ink:#16312a;--muted:#5c7068;--line:#dbe5de;--accent:#167454;--pale:#e5f2e9;--radius:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1250px;margin:auto;padding:30px clamp(15px,3vw,42px) 44px}header{border-bottom:1px solid var(--line);padding:0 0 22px;margin-bottom:22px;display:flex;gap:20px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}h1{font-size:clamp(27px,4vw,40px);line-height:1.15;letter-spacing:-.045em;margin:2px 0 8px}.sub{color:var(--muted);margin:0;font-size:14px}.eyebrow{font-size:11px;color:var(--accent);text-transform:uppercase;letter-spacing:.13em;font-weight:750;margin:0 0 8px}.header-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,.import-label{background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:9px 13px;border-radius:9px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}button:hover,.import-label:hover{background:var(--pale)}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.import-label:focus-within{outline:3px solid #74ae99;outline-offset:2px}
+.stats{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin:0 0 24px}.metric{background:var(--surface);padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);min-width:0}.metric-label{color:var(--muted);font-size:12px;font-weight:650}.metric strong{font-size:32px;line-height:1.3;letter-spacing:-.035em;display:block;font-variant-numeric:tabular-nums}.metric small{display:block;color:var(--muted);font-size:12px}.bar{height:8px;border-radius:10px;background:var(--pale);margin:8px 0;overflow:hidden}.bar span{display:block;background:var(--accent);height:100%;width:0%;transition:width .2s}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}h2{font-size:25px;letter-spacing:-.025em;margin:0}.section-head p{margin:1px 0;color:var(--muted);font-size:13px}
+.filters{display:grid;grid-template-columns:minmax(170px,2fr) repeat(4,minmax(120px,1fr));gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;padding:14px}.filters label{display:block;font-size:11px;font-weight:750;color:var(--muted);margin-bottom:4px}.filters input,.filters select,.progress-select{width:100%;min-height:37px;padding:7px 10px;border:1px solid #cbd9cf;border-radius:8px;color:var(--ink);background:white;font:inherit;font-size:13px}
+.table-shell{border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);background:var(--surface);overflow:hidden}table{border-collapse:collapse;width:100%;text-align:left}thead{background:#edf3ee}th{font-size:11px;text-transform:uppercase;letter-spacing:.055em;color:#43584e;padding:12px 13px;white-space:nowrap}td{padding:14px 13px;border-top:1px solid var(--line);vertical-align:middle}tr:hover{background:#f7fbf8}.problem{width:36%}.problem a{color:#13583f;font-size:14px;font-weight:730;text-decoration:none;line-height:1.3;display:inline-block}.problem a:hover{text-decoration:underline}.problem small{display:block;font-size:12px;color:var(--muted);margin-top:5px}.pattern-cell{font-size:13px;min-width:170px;width:26%}.difficulty{font-size:12px;font-weight:700}.easy{color:#167454}.medium{color:#925b0d}.hard{color:#ba3a38}.list-tag{display:inline-block;background:#e8eef3;color:#3e5770;padding:3px 7px;border-radius:5px;font-size:10px;font-weight:750;margin:2px 0;white-space:nowrap}.list-tag.blind{background:#eee7f9;color:#5f4295}.progress-select{min-width:130px;font-weight:650}.progress-select[data-state="solved"]{background:#e4f5e9;color:#116541;border-color:#b7d9c2}.progress-select[data-state="revision"]{background:#fff1d7;color:#82550b;border-color:#e5c78e}.progress-select[data-state="in-progress"]{background:#e7f0fb;color:#345b92;border-color:#bccfee}tr[hidden]{display:none}.empty{padding:25px;text-align:center;color:var(--muted);margin:0}.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:13px;font-size:12px;color:var(--muted)}.bottom a{color:var(--accent)}.sr-only{width:1px;height:1px;overflow:hidden;position:absolute;clip:rect(0,0,0,0)}#save-status{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.table-shell{overflow-x:auto}table{min-width:810px}}
+@media(max-width:490px){main{padding:18px 12px}.metric{padding:12px}.metric strong{font-size:26px}.stats{gap:8px}.filters{gap:8px;padding:10px}.section-head{align-items:start}table{min-width:0;display:block}thead{display:none}tbody{display:block}tr{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px;border-top:1px solid var(--line)}td{border:0;padding:0;width:auto!important;min-width:0!important;display:block}.problem,.pattern-cell{grid-column:1/-1}.pattern-cell:before{content:"Pattern: ";color:var(--muted)}td:last-child{grid-column:1/-1}.progress-select{min-width:0}.problem a{font-size:15px}.table-shell{overflow:visible}}
+.category-section{margin:0 0 27px}.category-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.category-card{display:block;text-align:left;min-width:0;padding:10px 12px;line-height:1.35}.category-card strong{display:block;font-size:12px;min-height:2.7em;font-weight:700}.category-card .cat-count{display:block;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.category-card .bar{margin:6px 0 0;height:5px}.category-card[aria-pressed="true"]{background:var(--pale);border-color:var(--accent)}.topic-tag{display:block;font-size:10px;color:var(--muted);font-weight:650;margin-bottom:4px;letter-spacing:.01em}@media(max-width:1000px){.category-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.filters{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:650px){.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.graph-materials,.core-pattern-materials,.applied-pattern-materials{margin:0 0 22px;padding:12px 16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}.graph-materials h2,.core-pattern-materials h2,.applied-pattern-materials h2{font-size:1rem;margin:0}.graph-materials p,.core-pattern-materials p,.applied-pattern-materials p{margin:.2rem 0 0;color:var(--muted)}.graph-materials a,.core-pattern-materials a,.problem .graph-study-link a,.problem .core-study-link a,.problem .applied-study-link a{color:var(--accent);text-decoration:underline;text-underline-offset:.18em}.graph-materials a:focus-visible,.core-pattern-materials a:focus-visible,.problem .graph-study-link a:focus-visible,.problem .core-study-link a:focus-visible,.problem .applied-study-link a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style></head>
+<body><main>
+<header><div><p class="eyebrow">DSA Mastery Guide</p><h1>Problem tracker</h1><p class="sub">NeetCode 150 + Blind 75 · Full problem collection</p></div>
+<div><div class="header-actions"><button id="export" type="button">Export progress</button><label class="import-label">Import progress <input class="sr-only" id="import" type="file" accept=".json,application/json"></label></div><div id="save-status" role="status">Progress saves in this browser.</div></div></header>
+<section class="graph-materials" aria-labelledby="graph-materials"><h2 id="graph-materials">Graph study materials</h2>
+<p><a href="Graph/DSA_Graph_Mastery_Plan.html">Open the Graph Mastery study plan</a> for lessons, Python notebooks, and practice covering Graphs and Advanced Graphs.</p></section>
+<section class="core-pattern-materials" aria-labelledby="core-pattern-materials"><h2 id="core-pattern-materials">Array, window, and stack study materials</h2>
+<p><a href="Core_Patterns/DSA_Core_Patterns_Mastery_Plan.html">Open the Core Patterns study plan</a> for Arrays &amp; Hashing, Two Pointers, Sliding Window, and Stack.</p></section>
+<section class="applied-pattern-materials" aria-labelledby="applied-pattern-materials"><h2 id="applied-pattern-materials">Heap, advanced graph, greedy, and interval study materials</h2>
+<p><a href="Applied_Patterns/DSA_Applied_Patterns_Mastery_Plan.html">Open the Applied Patterns study plan</a> for lessons, notebooks, and practice.</p></section>
+<section class="stats" aria-label="Progress summary">
+<div class="metric"><div class="metric-label">NeetCode 150 completed</div><strong id="total">0 / 150</strong><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="150" aria-valuenow="0" aria-label="NeetCode 150 completed"><span id="bar"></span></div><small id="percent">0% solved</small></div>
+<div class="metric"><div class="metric-label">Blind 75</div><strong id="blind-total">0 / 75</strong><small>Included in NeetCode 150</small></div>
+<div class="metric"><div class="metric-label">In progress</div><strong id="working">0</strong><small>Currently practicing</small></div>
+<div class="metric"><div class="metric-label">Needs revision</div><strong id="review">0</strong><small>Revisit later</small></div>
+</section>
+<section class="category-section" aria-labelledby="cat-heading"><div class="section-head"><div><h2 id="cat-heading">Category progress</h2><p>Select a category to focus your practice.</p></div><button id="all-cats" type="button">Show all</button></div><div class="category-grid" id="category-grid"></div></section>
+<div class="section-head" id="problems"><div><h2 id="problem-heading">All problems</h2><p id="problem-summary">150 unique problems · 75 shared with Blind 75</p></div><p id="visible-count" aria-live="polite">150 shown</p></div>
+<div class="filters">
+<div><label for="search">Search title or pattern</label><input id="search" placeholder="e.g. DFS, height, BST" type="search"></div>
+<div><label for="category">Category</label><select id="category"><option value="all">All categories</option><option>Arrays &amp; Hashing</option><option>Two Pointers</option><option>Sliding Window</option><option>Binary Search</option><option>Linked List</option><option>Stack</option><option>Trees</option><option>Tries</option><option>Backtracking</option><option>Heap / Priority Queue</option><option>Graphs</option><option>Advanced Graphs</option><option>1-D Dynamic Programming</option><option>2-D Dynamic Programming</option><option>Greedy</option><option>Intervals</option><option>Bit Manipulation</option><option>Math &amp; Geometry</option></select></div><div><label for="list">Problem list</label><select id="list"><option value="all">All problems</option><option value="blind">Blind 75</option><option value="extra">NeetCode only</option></select></div>
+<div><label for="difficulty">Difficulty</label><select id="difficulty"><option value="all">Any difficulty</option><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+<div><label for="status-filter">Progress</label><select id="status-filter"><option value="all">All statuses</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></div>
+</div>
+<div class="table-shell"><table><thead><tr><th>Problem &amp; one-liner</th><th>DSA pattern</th><th>Difficulty</th><th>List</th><th>Progress</th></tr></thead><tbody><tr data-id="217" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Contains Duplicate <span aria-hidden="true">↗</span></a><small>LC 217 · Detect whether any value occurs more than once.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-1.html" aria-label="Study lesson for Contains Duplicate">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Hash set</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Contains Duplicate"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="242" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Valid Anagram <span aria-hidden="true">↗</span></a><small>LC 242 · Check whether two strings contain the same multiset of letters.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-2.html" aria-label="Study lesson for Valid Anagram">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Frequency map</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Valid Anagram"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Two Sum <span aria-hidden="true">↗</span></a><small>LC 1 · Find two indices whose values add to the target.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-3.html" aria-label="Study lesson for Two Sum">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Hash map · Complement lookup</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Two Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="49" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Group Anagrams <span aria-hidden="true">↗</span></a><small>LC 49 · Group words with identical character counts.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-4.html" aria-label="Study lesson for Group Anagrams">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Hash map · Canonical key</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Group Anagrams"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="347" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Top K Frequent Elements <span aria-hidden="true">↗</span></a><small>LC 347 · Return the k values occurring most often.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-5.html" aria-label="Study lesson for Top K Frequent Elements">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Frequency map · Bucket sort / Heap</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Top K Frequent Elements"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="271" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Encode and Decode Strings <span aria-hidden="true">↗</span></a><small>LC 271 · Encode a list of strings and recover it unambiguously.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-6.html" aria-label="Study lesson for Encode and Decode Strings">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>String framing · Length prefix</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Encode and Decode Strings"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="238" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Product of Array Except Self <span aria-hidden="true">↗</span></a><small>LC 238 · Compute each product while excluding the element at that position.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-7.html" aria-label="Study lesson for Product of Array Except Self">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Prefix and suffix products</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Product of Array Except Self"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="36" data-topic="Arrays &amp; Hashing" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Valid Sudoku <span aria-hidden="true">↗</span></a><small>LC 36 · Check that every Sudoku row, column and box has no duplicate digits.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-8.html" aria-label="Study lesson for Valid Sudoku">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Hash sets · Grid constraints</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Valid Sudoku"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="128" data-topic="Arrays &amp; Hashing" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Consecutive Sequence <span aria-hidden="true">↗</span></a><small>LC 128 · Find the longest run of consecutive integer values.</small><small class="core-study-link"><a href="Core_Patterns/01_Arrays_and_Hashing/module-9.html" aria-label="Study lesson for Longest Consecutive Sequence">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Arrays &amp; Hashing</small>Hash set · Sequence starts</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Consecutive Sequence"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="125" data-topic="Two Pointers" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/is-palindrome/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Valid Palindrome <span aria-hidden="true">↗</span></a><small>LC 125 · Test whether the alphanumeric text reads the same in reverse.</small><small class="core-study-link"><a href="Core_Patterns/02_Two_Pointers/module-1.html" aria-label="Study lesson for Valid Palindrome">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Two Pointers</small>Two pointers · Character normalization</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Valid Palindrome"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="167" data-topic="Two Pointers" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/two-integer-sum-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Two Sum II Input Array Is Sorted <span aria-hidden="true">↗</span></a><small>LC 167 · Locate two values in sorted order that add to the target.</small><small class="core-study-link"><a href="Core_Patterns/02_Two_Pointers/module-2.html" aria-label="Study lesson for Two Sum II Input Array Is Sorted">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Two Pointers</small>Two pointers · Sorted array</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Two Sum II Input Array Is Sorted"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="15" data-topic="Two Pointers" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/three-integer-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">3Sum <span aria-hidden="true">↗</span></a><small>LC 15 · Find distinct triplets that sum to zero.</small><small class="core-study-link"><a href="Core_Patterns/02_Two_Pointers/module-3.html" aria-label="Study lesson for 3Sum">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Two Pointers</small>Sorting · Two pointers</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for 3Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="11" data-topic="Two Pointers" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Container With Most Water <span aria-hidden="true">↗</span></a><small>LC 11 · Choose two vertical lines that hold the most water.</small><small class="core-study-link"><a href="Core_Patterns/02_Two_Pointers/module-4.html" aria-label="Study lesson for Container With Most Water">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Two Pointers</small>Two pointers · Greedy</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Container With Most Water"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="42" data-topic="Two Pointers" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/trapping-rain-water/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Trapping Rain Water <span aria-hidden="true">↗</span></a><small>LC 42 · Calculate the total water retained between bars.</small><small class="core-study-link"><a href="Core_Patterns/02_Two_Pointers/module-5.html" aria-label="Study lesson for Trapping Rain Water">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Two Pointers</small>Two pointers · Prefix/suffix maxima</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Trapping Rain Water"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="121" data-topic="Sliding Window" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Best Time to Buy and Sell Stock <span aria-hidden="true">↗</span></a><small>LC 121 · Find the largest profit from one buy followed by one sale.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-1.html" aria-label="Study lesson for Best Time to Buy and Sell Stock">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Sliding window · Running minimum</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Best Time to Buy and Sell Stock"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="3" data-topic="Sliding Window" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Substring Without Repeating Characters <span aria-hidden="true">↗</span></a><small>LC 3 · Find the longest substring without repeated characters.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-2.html" aria-label="Study lesson for Longest Substring Without Repeating Characters">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Variable sliding window · Hash set</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Substring Without Repeating Characters"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="424" data-topic="Sliding Window" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Repeating Character Replacement <span aria-hidden="true">↗</span></a><small>LC 424 · Maximize a uniform-letter substring with at most k replacements.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-3.html" aria-label="Study lesson for Longest Repeating Character Replacement">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Sliding window · Frequency map</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Repeating Character Replacement"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="567" data-topic="Sliding Window" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/permutation-string/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Permutation in String <span aria-hidden="true">↗</span></a><small>LC 567 · Detect whether a permutation of one string appears in another.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-4.html" aria-label="Study lesson for Permutation in String">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Fixed sliding window · Frequency map</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Permutation in String"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="76" data-topic="Sliding Window" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Minimum Window Substring <span aria-hidden="true">↗</span></a><small>LC 76 · Find the shortest substring covering a required multiset of characters.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-5.html" aria-label="Study lesson for Minimum Window Substring">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Variable sliding window · Counts</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Minimum Window Substring"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="239" data-topic="Sliding Window" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Sliding Window Maximum <span aria-hidden="true">↗</span></a><small>LC 239 · Return the maximum value for each contiguous window of size k.</small><small class="core-study-link"><a href="Core_Patterns/03_Sliding_Window/module-6.html" aria-label="Study lesson for Sliding Window Maximum">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Sliding Window</small>Monotonic deque · Sliding window</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Sliding Window Maximum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="704" data-topic="Binary Search" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/binary-search/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Binary Search <span aria-hidden="true">↗</span></a><small>LC 704 · Find a target&#x27;s index in sorted values.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search · Sorted array</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Binary Search"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="74" data-topic="Binary Search" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Search a 2D Matrix <span aria-hidden="true">↗</span></a><small>LC 74 · Locate a target in a matrix ordered like one sorted array.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search · Flattened matrix</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Search a 2D Matrix"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="875" data-topic="Binary Search" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/eating-bananas/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Koko Eating Bananas <span aria-hidden="true">↗</span></a><small>LC 875 · Find the smallest feasible eating speed within the time limit.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search on answer</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Koko Eating Bananas"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="153" data-topic="Binary Search" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Find Minimum in Rotated Sorted Array <span aria-hidden="true">↗</span></a><small>LC 153 · Locate the minimum value after a sorted array is rotated.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search · Rotated array</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Find Minimum in Rotated Sorted Array"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="33" data-topic="Binary Search" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Search in Rotated Sorted Array <span aria-hidden="true">↗</span></a><small>LC 33 · Search for a target in a rotated sorted array.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search · Sorted half</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Search in Rotated Sorted Array"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="981" data-topic="Binary Search" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Time Based Key Value Store <span aria-hidden="true">↗</span></a><small>LC 981 · Retrieve the latest stored value at or before a timestamp.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Hash map · Binary search timestamps</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Time Based Key Value Store"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="4" data-topic="Binary Search" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Median of Two Sorted Arrays <span aria-hidden="true">↗</span></a><small>LC 4 · Find the median across two sorted arrays without merging them.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Binary Search</small>Binary search · Partition</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Median of Two Sorted Arrays"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="206" data-topic="Linked List" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reverse Linked List <span aria-hidden="true">↗</span></a><small>LC 206 · Reverse the direction of a singly linked list.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Linked list · Pointer reversal</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Reverse Linked List"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="21" data-topic="Linked List" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Merge Two Sorted Lists <span aria-hidden="true">↗</span></a><small>LC 21 · Combine two sorted lists into one sorted list.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Linked list · Merge pointers</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Merge Two Sorted Lists"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="141" data-topic="Linked List" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Linked List Cycle <span aria-hidden="true">↗</span></a><small>LC 141 · Detect a cycle in a linked list.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Fast and slow pointers</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Linked List Cycle"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="143" data-topic="Linked List" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reorder List <span aria-hidden="true">↗</span></a><small>LC 143 · Alternate nodes from the front and back of a list.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Fast/slow pointers · Reverse + merge</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Reorder List"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="19" data-topic="Linked List" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Remove Nth Node From End of List <span aria-hidden="true">↗</span></a><small>LC 19 · Remove the nth node counted from the list&#x27;s end.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Two pointers · Dummy node</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Remove Nth Node From End of List"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="138" data-topic="Linked List" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Copy List With Random Pointer <span aria-hidden="true">↗</span></a><small>LC 138 · Clone a linked list with arbitrary random pointers.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Hash map · Deep copy</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Copy List With Random Pointer"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="2" data-topic="Linked List" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Add Two Numbers <span aria-hidden="true">↗</span></a><small>LC 2 · Add two integers stored as reversed digit lists.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Linked list · Carry arithmetic</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Add Two Numbers"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="287" data-topic="Linked List" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Find the Duplicate Number <span aria-hidden="true">↗</span></a><small>LC 287 · Find the repeated integer without modifying the array.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Floyd cycle detection · Array indices</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Find the Duplicate Number"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="146" data-topic="Linked List" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/lru-cache/question?list=neetcode150" target="_blank" rel="noopener noreferrer">LRU Cache <span aria-hidden="true">↗</span></a><small>LC 146 · Implement constant-time access and least-recently-used eviction.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Hash map · Doubly linked list</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for LRU Cache"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="23" data-topic="Linked List" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Merge K Sorted Lists <span aria-hidden="true">↗</span></a><small>LC 23 · Merge k sorted linked lists into one sorted list.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Min heap / Divide and conquer</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Merge K Sorted Lists"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="25" data-topic="Linked List" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reverse Nodes in K Group <span aria-hidden="true">↗</span></a><small>LC 25 · Reverse complete consecutive groups of k nodes.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Linked List</small>Linked list · Group reversal</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Reverse Nodes in K Group"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="20" data-topic="Stack" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/validate-parentheses/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Valid Parentheses <span aria-hidden="true">↗</span></a><small>LC 20 · Check that brackets are correctly matched and nested.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-1.html" aria-label="Study lesson for Valid Parentheses">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Stack · Matching pairs</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Valid Parentheses"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="155" data-topic="Stack" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/minimum-stack/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Min Stack <span aria-hidden="true">↗</span></a><small>LC 155 · Implement stack operations including constant-time minimum lookup.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-2.html" aria-label="Study lesson for Min Stack">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Stack · Auxiliary minimum</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Min Stack"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="150" data-topic="Stack" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/evaluate-reverse-polish-notation/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Evaluate Reverse Polish Notation <span aria-hidden="true">↗</span></a><small>LC 150 · Evaluate an arithmetic expression in postfix notation.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-3.html" aria-label="Study lesson for Evaluate Reverse Polish Notation">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Stack · Expression evaluation</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Evaluate Reverse Polish Notation"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="739" data-topic="Stack" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/daily-temperatures/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Daily Temperatures <span aria-hidden="true">↗</span></a><small>LC 739 · Find how many days until a warmer temperature.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-4.html" aria-label="Study lesson for Daily Temperatures">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Monotonic decreasing stack</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Daily Temperatures"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="853" data-topic="Stack" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/car-fleet/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Car Fleet <span aria-hidden="true">↗</span></a><small>LC 853 · Count groups of cars that reach a destination together.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-5.html" aria-label="Study lesson for Car Fleet">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Sorting · Monotonic stack</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Car Fleet"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="84" data-topic="Stack" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Largest Rectangle in Histogram <span aria-hidden="true">↗</span></a><small>LC 84 · Find the largest rectangle supported by histogram bars.</small><small class="core-study-link"><a href="Core_Patterns/04_Stack/module-6.html" aria-label="Study lesson for Largest Rectangle in Histogram">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Stack</small>Monotonic increasing stack</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Largest Rectangle in Histogram"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="226" data-topic="Trees" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/invert-a-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Invert Binary Tree <span aria-hidden="true">↗</span></a><small>LC 226 · Swap each node’s left and right children.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Tree mutation</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Invert Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="104" data-topic="Trees" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/depth-of-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Maximum Depth of Binary Tree <span aria-hidden="true">↗</span></a><small>LC 104 · Find the longest root-to-leaf depth in nodes.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Bottom-up height</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Maximum Depth of Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="543" data-topic="Trees" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/binary-tree-diameter/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Diameter of Binary Tree <span aria-hidden="true">↗</span></a><small>LC 543 · Find the longest path between any two nodes in edges.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Bottom-up height + global best</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Diameter of Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="110" data-topic="Trees" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/balanced-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Balanced Binary Tree <span aria-hidden="true">↗</span></a><small>LC 110 · Check whether every node’s child heights differ by at most one.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Postorder height + sentinel</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Balanced Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="100" data-topic="Trees" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/same-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Same Tree <span aria-hidden="true">↗</span></a><small>LC 100 · Check whether two trees have identical structure and values.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Structural comparison</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Same Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="572" data-topic="Trees" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/subtree-of-a-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Subtree of Another Tree <span aria-hidden="true">↗</span></a><small>LC 572 · Determine whether one tree occurs as an exact subtree of another.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Subtree matching</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Subtree of Another Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="235" data-topic="Trees" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/lowest-common-ancestor-in-binary-search-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Lowest Common Ancestor of a BST <span aria-hidden="true">↗</span></a><small>LC 235 · Find the lowest shared ancestor of two nodes using BST ordering.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>BST · Ordered search</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Lowest Common Ancestor of a BST"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="102" data-topic="Trees" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/level-order-traversal-of-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Binary Tree Level Order Traversal <span aria-hidden="true">↗</span></a><small>LC 102 · Return node values grouped by depth from top to bottom.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>BFS · Queue</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Binary Tree Level Order Traversal"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="199" data-topic="Trees" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/binary-tree-right-side-view/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Binary Tree Right Side View <span aria-hidden="true">↗</span></a><small>LC 199 · Return the rightmost visible node at each depth.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>BFS · Queue / Right-first DFS</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Binary Tree Right Side View"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1448" data-topic="Trees" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/count-good-nodes-in-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Count Good Nodes in Binary Tree <span aria-hidden="true">↗</span></a><small>LC 1448 · Count nodes whose values are at least every ancestor’s value.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Top-down path maximum</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Count Good Nodes in Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="98" data-topic="Trees" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/valid-binary-search-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Validate Binary Search Tree <span aria-hidden="true">↗</span></a><small>LC 98 · Check that all nodes satisfy the strict BST ordering rules.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Ancestor bounds</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Validate Binary Search Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="230" data-topic="Trees" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/kth-smallest-integer-in-bst/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Kth Smallest Element in a BST <span aria-hidden="true">↗</span></a><small>LC 230 · Find the kth smallest value using sorted inorder traversal.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>BST · Inorder DFS / Stack</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Kth Smallest Element in a BST"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="105" data-topic="Trees" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/binary-tree-from-preorder-and-inorder-traversal/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Construct Binary Tree from Preorder and Inorder Traversal <span aria-hidden="true">↗</span></a><small>LC 105 · Rebuild a tree from its preorder and inorder sequences.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Divide &amp; conquer + Hash map</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Construct Binary Tree from Preorder and Inorder Traversal"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="124" data-topic="Trees" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/binary-tree-maximum-path-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Binary Tree Maximum Path Sum <span aria-hidden="true">↗</span></a><small>LC 124 · Find the maximum sum of any nonempty connected simple path.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Bottom-up gain + global best</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Binary Tree Maximum Path Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="297" data-topic="Trees" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/serialize-and-deserialize-binary-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Serialize and Deserialize Binary Tree <span aria-hidden="true">↗</span></a><small>LC 297 · Encode a tree and reconstruct its original shape and values.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Trees</small>DFS · Preorder + Null markers / BFS</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Serialize and Deserialize Binary Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="208" data-topic="Tries" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/implement-prefix-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Implement Trie Prefix Tree <span aria-hidden="true">↗</span></a><small>LC 208 · Build insert, exact search and prefix search for words.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Tries</small>Trie · Prefix traversal</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Implement Trie Prefix Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="211" data-topic="Tries" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/design-word-search-data-structure/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Design Add and Search Words Data Structure <span aria-hidden="true">↗</span></a><small>LC 211 · Support word storage and searches with single-character wildcards.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Tries</small>Trie · DFS wildcard branching</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Design Add and Search Words Data Structure"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="212" data-topic="Tries" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/search-for-word-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Word Search II <span aria-hidden="true">↗</span></a><small>LC 212 · Find all dictionary words formed by adjacent grid letters.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Tries</small>Trie · Grid backtracking</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Word Search II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="78" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/subsets/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Subsets <span aria-hidden="true">↗</span></a><small>LC 78 · Generate every subset of distinct input elements.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Include/exclude</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Subsets"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="39" data-topic="Backtracking" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/combination-target-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Combination Sum <span aria-hidden="true">↗</span></a><small>LC 39 · Find combinations that sum to a target with reusable choices.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Reuse candidates</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Combination Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="40" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Combination Sum II <span aria-hidden="true">↗</span></a><small>LC 40 · Find unique target-sum combinations using each occurrence at most once.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Sort + skip duplicates</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Combination Sum II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="46" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/permutations/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Permutations <span aria-hidden="true">↗</span></a><small>LC 46 · Generate all orderings of distinct input elements.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Used set</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Permutations"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="90" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/subsets-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Subsets II <span aria-hidden="true">↗</span></a><small>LC 90 · Generate unique subsets when the input contains duplicates.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Sort + skip duplicates</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Subsets II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="22" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/generate-parentheses/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Generate Parentheses <span aria-hidden="true">↗</span></a><small>LC 22 · Generate all valid strings of n bracket pairs.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Valid-prefix constraints</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Generate Parentheses"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="79" data-topic="Backtracking" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/search-for-word/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Word Search <span aria-hidden="true">↗</span></a><small>LC 79 · Determine whether a word can be traced through neighboring cells.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Grid DFS · Backtracking</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Word Search"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="131" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Palindrome Partitioning <span aria-hidden="true">↗</span></a><small>LC 131 · List every partition of a string into palindromic pieces.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Palindrome checks</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Palindrome Partitioning"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="17" data-topic="Backtracking" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Letter Combinations of a Phone Number <span aria-hidden="true">↗</span></a><small>LC 17 · Generate letter combinations from phone keypad digits.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Cartesian product</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Letter Combinations of a Phone Number"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="51" data-topic="Backtracking" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/n-queens/question?list=neetcode150" target="_blank" rel="noopener noreferrer">N Queens <span aria-hidden="true">↗</span></a><small>LC 51 · Place n queens on a board without mutual attacks.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Backtracking</small>Backtracking · Column/diagonal sets</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for N Queens"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="703" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/kth-largest-integer-in-a-stream/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Kth Largest Element in a Stream <span aria-hidden="true">↗</span></a><small>LC 703 · Maintain the kth largest value as new numbers arrive.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-1.html" aria-label="Study lesson for Kth Largest Element in a Stream">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Min heap · Fixed top-k</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Kth Largest Element in a Stream"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1046" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/last-stone-weight/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Last Stone Weight <span aria-hidden="true">↗</span></a><small>LC 1046 · Repeatedly combine the two heaviest stones to find the remainder.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-2.html" aria-label="Study lesson for Last Stone Weight">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Max heap · Simulation</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Last Stone Weight"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="973" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" target="_blank" rel="noopener noreferrer">K Closest Points to Origin <span aria-hidden="true">↗</span></a><small>LC 973 · Find the k points nearest the origin.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-3.html" aria-label="Study lesson for K Closest Points to Origin">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Heap · Distance ordering</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for K Closest Points to Origin"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="215" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/kth-largest-element-in-an-array/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Kth Largest Element in an Array <span aria-hidden="true">↗</span></a><small>LC 215 · Find the kth largest array value without fully sorting it.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-4.html" aria-label="Study lesson for Kth Largest Element in an Array">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Quickselect / Min heap</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Kth Largest Element in an Array"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="621" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/task-scheduling/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Task Scheduler <span aria-hidden="true">↗</span></a><small>LC 621 · Minimize time slots with a cooldown between equal tasks.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-5.html" aria-label="Study lesson for Task Scheduler">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Greedy · Frequency counts / Heap</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Task Scheduler"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="355" data-topic="Heap / Priority Queue" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/design-twitter-feed/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Design Twitter <span aria-hidden="true">↗</span></a><small>LC 355 · Build a social feed with posts, following and recent news.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-6.html" aria-label="Study lesson for Design Twitter">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Hash map · Heap merge</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Design Twitter"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="295" data-topic="Heap / Priority Queue" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/find-median-in-a-data-stream/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Find Median From Data Stream <span aria-hidden="true">↗</span></a><small>LC 295 · Maintain the median while values are continuously inserted.</small><small class="applied-study-link"><a href="Applied_Patterns/01_Heap_Priority_Queue/module-7.html" aria-label="Study lesson for Find Median From Data Stream">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Heap / Priority Queue</small>Two heaps · Balanced halves</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Find Median From Data Stream"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="200" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Number of Islands <span aria-hidden="true">↗</span></a><small>LC 200 · Count separate connected groups of land.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-1.html" aria-label="Graph lesson for Number of Islands">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Grid DFS/BFS · Components</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Number of Islands"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="695" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Max Area of Island <span aria-hidden="true">↗</span></a><small>LC 695 · Find the largest connected land region.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-1.html" aria-label="Graph lesson for Max Area of Island">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Grid DFS/BFS · Component size</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Max Area of Island"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="133" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/clone-graph/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Clone Graph <span aria-hidden="true">↗</span></a><small>LC 133 · Clone a graph while preserving all its connections.</small><small class="graph-study-link"><a href="Graph/01_Graph_Traversal/module-3.html" aria-label="Graph lesson for Clone Graph">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Graph DFS/BFS · Hash map</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Clone Graph"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="286" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Walls and Gates <span aria-hidden="true">↗</span></a><small>LC 286 · Fill each reachable room with its distance to the nearest gate.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-2.html" aria-label="Graph lesson for Walls and Gates">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Multi-source BFS</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Walls and Gates"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="994" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Rotting Oranges <span aria-hidden="true">↗</span></a><small>LC 994 · Find the time required for rot to spread to all fresh cells.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-2.html" aria-label="Graph lesson for Rotting Oranges">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Multi-source BFS · Time layers</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Rotting Oranges"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="417" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Pacific Atlantic Water Flow <span aria-hidden="true">↗</span></a><small>LC 417 · Find cells whose water can flow to both oceans.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-3.html" aria-label="Graph lesson for Pacific Atlantic Water Flow">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Reverse DFS/BFS · Reachability</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Pacific Atlantic Water Flow"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="130" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Surrounded Regions <span aria-hidden="true">↗</span></a><small>LC 130 · Capture regions not connected to the outer border.</small><small class="graph-study-link"><a href="Graph/02_Grid_Graphs/module-3.html" aria-label="Graph lesson for Surrounded Regions">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Boundary DFS/BFS</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Surrounded Regions"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="207" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/course-schedule/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Course Schedule <span aria-hidden="true">↗</span></a><small>LC 207 · Check whether all courses can be completed given prerequisites.</small><small class="graph-study-link"><a href="Graph/03_Dependencies/module-1.html" aria-label="Graph lesson for Course Schedule">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Topological sort · Cycle detection</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Course Schedule"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="210" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/course-schedule-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Course Schedule II <span aria-hidden="true">↗</span></a><small>LC 210 · Return a valid order satisfying all course prerequisites.</small><small class="graph-study-link"><a href="Graph/03_Dependencies/module-1.html" aria-label="Graph lesson for Course Schedule II">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Topological sort · Kahn/DFS</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Course Schedule II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="261" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/valid-tree/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Graph Valid Tree <span aria-hidden="true">↗</span></a><small>LC 261 · Check whether undirected edges form a single acyclic tree.</small><small class="graph-study-link"><a href="Graph/04_Union_Find/module-2.html" aria-label="Graph lesson for Graph Valid Tree">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Union-find / DFS · Connectivity</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Graph Valid Tree"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="323" data-topic="Graphs" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/count-connected-components/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Number of Connected Components in an Undirected Graph <span aria-hidden="true">↗</span></a><small>LC 323 · Count connected components in an undirected graph.</small><small class="graph-study-link"><a href="Graph/01_Graph_Traversal/module-2.html" aria-label="Graph lesson for Number of Connected Components in an Undirected Graph">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Union-find / DFS · Components</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Number of Connected Components in an Undirected Graph"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="684" data-topic="Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/redundant-connection/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Redundant Connection <span aria-hidden="true">↗</span></a><small>LC 684 · Identify the extra edge creating an undirected cycle.</small><small class="graph-study-link"><a href="Graph/04_Union_Find/module-1.html" aria-label="Graph lesson for Redundant Connection">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>Union-find · Cycle detection</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Redundant Connection"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="127" data-topic="Graphs" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/word-ladder/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Word Ladder <span aria-hidden="true">↗</span></a><small>LC 127 · Find the shortest transformation chain between two words.</small><small class="graph-study-link"><a href="Graph/05_Shortest_Paths/module-1.html" aria-label="Graph lesson for Word Ladder">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Graphs</small>BFS · Word graph</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Word Ladder"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="743" data-topic="Advanced Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Network Delay Time <span aria-hidden="true">↗</span></a><small>LC 743 · Compute how long a signal needs to reach every node.</small><small class="graph-study-link"><a href="Graph/05_Shortest_Paths/module-2.html" aria-label="Graph lesson for Network Delay Time">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Dijkstra · Min heap</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Network Delay Time"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="332" data-topic="Advanced Graphs" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reconstruct Itinerary <span aria-hidden="true">↗</span></a><small>LC 332 · Reconstruct the lexicographically smallest flight route using all tickets.</small><small class="graph-study-link"><a href="Graph/06_Advanced_Graph_Patterns/module-2.html" aria-label="Graph lesson for Reconstruct Itinerary">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Eulerian path · Hierholzer DFS</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Reconstruct Itinerary"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1584" data-topic="Advanced Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Min Cost to Connect All Points <span aria-hidden="true">↗</span></a><small>LC 1584 · Connect all points at minimum Manhattan-distance cost.</small><small class="graph-study-link"><a href="Graph/06_Advanced_Graph_Patterns/module-1.html" aria-label="Graph lesson for Min Cost to Connect All Points">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Minimum spanning tree · Prim</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Min Cost to Connect All Points"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="778" data-topic="Advanced Graphs" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Swim in Rising Water <span aria-hidden="true">↗</span></a><small>LC 778 · Find the earliest water level allowing travel across the grid.</small><small class="graph-study-link"><a href="Graph/05_Shortest_Paths/module-3.html" aria-label="Graph lesson for Swim in Rising Water">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Dijkstra · Minimax path</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Swim in Rising Water"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="269" data-topic="Advanced Graphs" data-blind="1" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Alien Dictionary <span aria-hidden="true">↗</span></a><small>LC 269 · Infer a valid alphabet order from sorted foreign words.</small><small class="graph-study-link"><a href="Graph/03_Dependencies/module-2.html" aria-label="Graph lesson for Alien Dictionary">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Topological sort · Character graph</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Alien Dictionary"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="787" data-topic="Advanced Graphs" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Cheapest Flights Within K Stops <span aria-hidden="true">↗</span></a><small>LC 787 · Find the cheapest flight route with at most k stops.</small><small class="graph-study-link"><a href="Graph/05_Shortest_Paths/module-4.html" aria-label="Graph lesson for Cheapest Flights Within K Stops">Graph lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Advanced Graphs</small>Bellman-Ford · Limited relaxations</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Cheapest Flights Within K Stops"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="70" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/climbing-stairs/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Climbing Stairs <span aria-hidden="true">↗</span></a><small>LC 70 · Count ways to climb stairs with one- or two-step moves.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Fibonacci recurrence</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Climbing Stairs"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="746" data-topic="1-D Dynamic Programming" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Min Cost Climbing Stairs <span aria-hidden="true">↗</span></a><small>LC 746 · Find the cheapest sequence of stair moves to the top.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Minimum cost</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Min Cost Climbing Stairs"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="198" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150" target="_blank" rel="noopener noreferrer">House Robber <span aria-hidden="true">↗</span></a><small>LC 198 · Maximize the sum of nonadjacent house values.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Take/skip</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for House Robber"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="213" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">House Robber II <span aria-hidden="true">↗</span></a><small>LC 213 · Maximize nonadjacent house values arranged in a circle.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Circular take/skip</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for House Robber II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="5" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Palindromic Substring <span aria-hidden="true">↗</span></a><small>LC 5 · Find the longest contiguous palindromic substring.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>Expand around center / DP</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Palindromic Substring"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="647" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Palindromic Substrings <span aria-hidden="true">↗</span></a><small>LC 647 · Count all palindromic substrings.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>Expand around center / DP</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Palindromic Substrings"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="91" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/decode-ways/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Decode Ways <span aria-hidden="true">↗</span></a><small>LC 91 · Count valid letter decodings of a digit string.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Prefix decoding</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Decode Ways"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="322" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/coin-change/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Coin Change <span aria-hidden="true">↗</span></a><small>LC 322 · Find the fewest coins needed to reach an amount.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Unbounded knapsack</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Coin Change"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="152" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Maximum Product Subarray <span aria-hidden="true">↗</span></a><small>LC 152 · Find the contiguous subarray with the greatest product.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>DP · Running max and min</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Maximum Product Subarray"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="139" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/word-break/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Word Break <span aria-hidden="true">↗</span></a><small>LC 139 · Check whether a string can be split into dictionary words.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>1-D DP · Prefix segmentation</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Word Break"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="300" data-topic="1-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Increasing Subsequence <span aria-hidden="true">↗</span></a><small>LC 300 · Find the length of the longest strictly increasing subsequence.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>DP / Binary search · Tails</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Increasing Subsequence"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="416" data-topic="1-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Partition Equal Subset Sum <span aria-hidden="true">↗</span></a><small>LC 416 · Check whether values can be split into two equal-sum groups.</small></td>
+<td class="pattern-cell"><small class="topic-tag">1-D Dynamic Programming</small>0/1 knapsack · Subset sum</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Partition Equal Subset Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="62" data-topic="2-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/count-paths/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Unique Paths <span aria-hidden="true">↗</span></a><small>LC 62 · Count paths through a grid with right and down moves.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Grid paths</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Unique Paths"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1143" data-topic="2-D Dynamic Programming" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/longest-common-subsequence/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Common Subsequence <span aria-hidden="true">↗</span></a><small>LC 1143 · Find the longest subsequence shared by two strings.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Sequence alignment</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Common Subsequence"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="309" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Best Time to Buy and Sell Stock with Cooldown <span aria-hidden="true">↗</span></a><small>LC 309 · Maximize trading profit with a rest day after selling.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>State machine DP · Cooldown</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Best Time to Buy and Sell Stock with Cooldown"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="518" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/coin-change-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Coin Change II <span aria-hidden="true">↗</span></a><small>LC 518 · Count unordered coin combinations that produce an amount.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>Unbounded knapsack · Count combinations</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Coin Change II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="494" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/target-sum/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Target Sum <span aria-hidden="true">↗</span></a><small>LC 494 · Count ways to assign signs that reach a target sum.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>DP · Signed sums / Subset sum</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Target Sum"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="97" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/interleaving-string/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Interleaving String <span aria-hidden="true">↗</span></a><small>LC 97 · Check whether two strings can interleave into a third.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Prefix interleaving</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Interleaving String"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="329" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Longest Increasing Path in a Matrix <span aria-hidden="true">↗</span></a><small>LC 329 · Find the longest strictly increasing path through a matrix.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>Memoized DFS · DAG</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Longest Increasing Path in a Matrix"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="115" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/count-subsequences/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Distinct Subsequences <span aria-hidden="true">↗</span></a><small>LC 115 · Count subsequences of one string that equal another.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Match/skip</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Distinct Subsequences"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="72" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/edit-distance/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Edit Distance <span aria-hidden="true">↗</span></a><small>LC 72 · Find the fewest insertions, deletions and replacements between strings.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Edit operations</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Edit Distance"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="312" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/burst-balloons/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Burst Balloons <span aria-hidden="true">↗</span></a><small>LC 312 · Maximize coins by choosing the order of balloon bursts.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>Interval DP · Last action</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Burst Balloons"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="10" data-topic="2-D Dynamic Programming" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/regular-expression-matching/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Regular Expression Matching <span aria-hidden="true">↗</span></a><small>LC 10 · Match an entire string against dot and star pattern rules.</small></td>
+<td class="pattern-cell"><small class="topic-tag">2-D Dynamic Programming</small>2-D DP · Pattern matching</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Regular Expression Matching"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="53" data-topic="Greedy" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/maximum-subarray/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Maximum Subarray <span aria-hidden="true">↗</span></a><small>LC 53 · Find the contiguous subarray with the greatest sum.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-1.html" aria-label="Study lesson for Maximum Subarray">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Kadane · Greedy/DP</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Maximum Subarray"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="55" data-topic="Greedy" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/jump-game/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Jump Game <span aria-hidden="true">↗</span></a><small>LC 55 · Determine whether jumps can reach the final index.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-2.html" aria-label="Study lesson for Jump Game">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Farthest reachable index</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Jump Game"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="45" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/jump-game-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Jump Game II <span aria-hidden="true">↗</span></a><small>LC 45 · Find the fewest jumps needed to reach the last index.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-3.html" aria-label="Study lesson for Jump Game II">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · BFS-style ranges</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Jump Game II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="134" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/gas-station/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Gas Station <span aria-hidden="true">↗</span></a><small>LC 134 · Find a starting station for a feasible circular gas route.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-4.html" aria-label="Study lesson for Gas Station">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Running balance</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Gas Station"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="846" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Hand of Straights <span aria-hidden="true">↗</span></a><small>LC 846 · Divide cards into equal-length groups of consecutive values.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-5.html" aria-label="Study lesson for Hand of Straights">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Ordered frequency map</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Hand of Straights"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1899" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/merge-triplets-to-form-target/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Merge Triplets to Form Target Triplet <span aria-hidden="true">↗</span></a><small>LC 1899 · Determine whether selectable triplets can merge into the target.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-6.html" aria-label="Study lesson for Merge Triplets to Form Target Triplet">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Coordinate maxima</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Merge Triplets to Form Target Triplet"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="763" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/partition-labels/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Partition Labels <span aria-hidden="true">↗</span></a><small>LC 763 · Split a string into as many parts as possible without sharing letters.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-7.html" aria-label="Study lesson for Partition Labels">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Last occurrence</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Partition Labels"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="678" data-topic="Greedy" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/valid-parenthesis-string/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Valid Parenthesis String <span aria-hidden="true">↗</span></a><small>LC 678 · Check whether wildcard parentheses can be interpreted validly.</small><small class="applied-study-link"><a href="Applied_Patterns/03_Greedy/module-8.html" aria-label="Study lesson for Valid Parenthesis String">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Greedy</small>Greedy · Balance range</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Valid Parenthesis String"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="57" data-topic="Intervals" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/insert-new-interval/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Insert Interval <span aria-hidden="true">↗</span></a><small>LC 57 · Insert a new interval and merge any overlaps.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-1.html" aria-label="Study lesson for Insert Interval">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Intervals · Linear merge</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Insert Interval"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="56" data-topic="Intervals" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/merge-intervals/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Merge Intervals <span aria-hidden="true">↗</span></a><small>LC 56 · Combine overlapping intervals into disjoint ranges.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-2.html" aria-label="Study lesson for Merge Intervals">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Sorting · Interval merge</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Merge Intervals"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="435" data-topic="Intervals" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/non-overlapping-intervals/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Non Overlapping Intervals <span aria-hidden="true">↗</span></a><small>LC 435 · Find the fewest intervals to remove to avoid overlaps.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-3.html" aria-label="Study lesson for Non Overlapping Intervals">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Greedy · Earliest finish</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Non Overlapping Intervals"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="252" data-topic="Intervals" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/meeting-schedule/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Meeting Rooms <span aria-hidden="true">↗</span></a><small>LC 252 · Determine whether one person can attend all meetings.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-4.html" aria-label="Study lesson for Meeting Rooms">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Sorting · Adjacent overlap</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Meeting Rooms"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="253" data-topic="Intervals" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/meeting-schedule-ii/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Meeting Rooms II <span aria-hidden="true">↗</span></a><small>LC 253 · Find the minimum simultaneous meeting rooms needed.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-5.html" aria-label="Study lesson for Meeting Rooms II">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Min heap / Sweep line</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Meeting Rooms II"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="1851" data-topic="Intervals" data-blind="0" data-difficulty="Hard">
+<td class="problem"><a href="https://neetcode.io/problems/minimum-interval-including-query/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Minimum Interval to Include Each Query <span aria-hidden="true">↗</span></a><small>LC 1851 · For every query, find the smallest interval containing it.</small><small class="applied-study-link"><a href="Applied_Patterns/04_Intervals/module-6.html" aria-label="Study lesson for Minimum Interval to Include Each Query">Study lesson</a></small></td>
+<td class="pattern-cell"><small class="topic-tag">Intervals</small>Offline sorting · Min heap</td><td><span class="difficulty hard">Hard</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Minimum Interval to Include Each Query"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="136" data-topic="Bit Manipulation" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/single-number/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Single Number <span aria-hidden="true">↗</span></a><small>LC 136 · Find the lone value when all other values occur twice.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Bit manipulation · XOR</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Single Number"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="191" data-topic="Bit Manipulation" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Number of 1 Bits <span aria-hidden="true">↗</span></a><small>LC 191 · Count one bits in an integer.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Bit manipulation · Clear lowest set bit</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Number of 1 Bits"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="338" data-topic="Bit Manipulation" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/counting-bits/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Counting Bits <span aria-hidden="true">↗</span></a><small>LC 338 · Compute set-bit counts for every integer up to n.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Bit DP · Shift recurrence</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Counting Bits"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="190" data-topic="Bit Manipulation" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/reverse-bits/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reverse Bits <span aria-hidden="true">↗</span></a><small>LC 190 · Reverse the order of bits in a fixed-width integer.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Bit manipulation · Shift and mask</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Reverse Bits"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="268" data-topic="Bit Manipulation" data-blind="1" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/missing-number/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Missing Number <span aria-hidden="true">↗</span></a><small>LC 268 · Find the missing integer from the range zero through n.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>XOR / Arithmetic sum</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Missing Number"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="371" data-topic="Bit Manipulation" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Sum of Two Integers <span aria-hidden="true">↗</span></a><small>LC 371 · Add two integers without using arithmetic addition.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Bit manipulation · XOR + carry</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Sum of Two Integers"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="7" data-topic="Bit Manipulation" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/reverse-integer/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Reverse Integer <span aria-hidden="true">↗</span></a><small>LC 7 · Reverse decimal digits while respecting signed 32-bit limits.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Bit Manipulation</small>Digit arithmetic · Overflow checks</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Reverse Integer"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="48" data-topic="Math &amp; Geometry" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/rotate-matrix/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Rotate Image <span aria-hidden="true">↗</span></a><small>LC 48 · Rotate a square matrix clockwise in place.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Matrix · Transpose + reverse</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Rotate Image"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="54" data-topic="Math &amp; Geometry" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/spiral-matrix/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Spiral Matrix <span aria-hidden="true">↗</span></a><small>LC 54 · Read matrix entries in clockwise spiral order.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Matrix · Boundary simulation</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Spiral Matrix"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="73" data-topic="Math &amp; Geometry" data-blind="1" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Set Matrix Zeroes <span aria-hidden="true">↗</span></a><small>LC 73 · Zero every row and column containing an original zero.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Matrix · In-place markers</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span> <span class="list-tag blind">B75</span></td>
+<td><select class="progress-select" aria-label="Progress for Set Matrix Zeroes"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="202" data-topic="Math &amp; Geometry" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Happy Number <span aria-hidden="true">↗</span></a><small>LC 202 · Test whether repeated digit-square sums eventually reach one.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Digit arithmetic · Cycle detection</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Happy Number"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="66" data-topic="Math &amp; Geometry" data-blind="0" data-difficulty="Easy">
+<td class="problem"><a href="https://neetcode.io/problems/plus-one/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Plus One <span aria-hidden="true">↗</span></a><small>LC 66 · Increment a number represented by decimal digits.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Array · Carry propagation</td><td><span class="difficulty easy">Easy</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Plus One"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="50" data-topic="Math &amp; Geometry" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/pow-x-n/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Pow(x, n) <span aria-hidden="true">↗</span></a><small>LC 50 · Compute a power efficiently, including negative exponents.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Fast exponentiation · Divide and conquer</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Pow(x, n)"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="43" data-topic="Math &amp; Geometry" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/multiply-strings/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Multiply Strings <span aria-hidden="true">↗</span></a><small>LC 43 · Multiply two nonnegative integer strings without numeric conversion.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Digit arithmetic · Multiplication</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Multiply Strings"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr>
+<tr data-id="2013" data-topic="Math &amp; Geometry" data-blind="0" data-difficulty="Medium">
+<td class="problem"><a href="https://neetcode.io/problems/count-squares/question?list=neetcode150" target="_blank" rel="noopener noreferrer">Detect Squares <span aria-hidden="true">↗</span></a><small>LC 2013 · Store points and count axis-aligned squares with a query corner.</small></td>
+<td class="pattern-cell"><small class="topic-tag">Math &amp; Geometry</small>Hash map · Geometric counting</td><td><span class="difficulty medium">Medium</span></td>
+<td><span class="list-tag">NC 150</span></td>
+<td><select class="progress-select" aria-label="Progress for Detect Squares"><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="solved">Solved</option><option value="revision">Needs revision</option></select></td>
+</tr></tbody></table><p id="empty" class="empty" hidden>No matching problems.</p></div>
+<div class="bottom"><span>Sources: <a href="https://neetcode.io/practice/practice/neetcode150" target="_blank" rel="noopener">NeetCode 150</a> · <a href="https://neetcode.io/practice/practice/blind75" target="_blank" rel="noopener">Blind 75</a></span><span>Same problem = one progress record. Export to transfer progress to another browser/device.</span></div>
+<noscript><p>Enable JavaScript for interactive progress and filters.</p></noscript>
+</main><script>
+"use strict";
+const KEY="dsa-mastery-tracker-progress-v1";
+const valid=new Set(["not-started","in-progress","solved","revision"]);
+const rows=[...document.querySelectorAll("tbody tr")], $=id=>document.getElementById(id);
+let progress={}, storageOK=true;
+function sanitize(obj){const result={};if(!obj||typeof obj!=="object"||Array.isArray(obj))throw new Error("Invalid progress file");for(const [k,v] of Object.entries(obj)){if(/^\d+$/.test(k)&&valid.has(v))result[k]=v;}return result;}
+try{const raw=localStorage.getItem(KEY);if(raw)progress=sanitize(JSON.parse(raw));}catch(e){storageOK=false;$("save-status").textContent="Browser storage unavailable or unreadable. Export to preserve progress.";}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(progress));storageOK=true;$("save-status").textContent="Progress saved in this browser.";}catch(e){storageOK=false;$("save-status").textContent="Unable to save in browser. Export your progress.";}}
+const categories=[...new Set(rows.map(r=>r.dataset.topic))];
+const cards=new Map();
+for(const cat of categories){
+ const button=document.createElement("button");button.type="button";button.className="category-card";button.setAttribute("aria-pressed","false");
+ const title=document.createElement("strong");title.textContent=cat;
+ const count=document.createElement("span");count.className="cat-count";
+ const bar=document.createElement("div");bar.className="bar";const fill=document.createElement("span");bar.append(fill);button.append(title,count,bar);
+ $("category-grid").append(button);cards.set(cat,{button,count,fill});
+ button.addEventListener("click",()=>{$("category").value=cat;render();$("problems").scrollIntoView({behavior:"smooth",block:"start"});});
+}
+$("all-cats").addEventListener("click",()=>{$("category").value="all";render();});
+function render(){let solved=0,blind=0,working=0,review=0,shown=0;const search=$("search").value.toLowerCase().trim(),list=$("list").value,difficulty=$("difficulty").value,status=$("status-filter").value,category=$("category").value;
+for(const row of rows){const state=progress[row.dataset.id]||"not-started",select=row.querySelector("select");select.value=state;select.dataset.state=state;if(state==="solved"){solved++;if(row.dataset.blind==="1")blind++;}if(state==="in-progress")working++;if(state==="revision")review++;
+const match=(!search||row.textContent.toLowerCase().includes(search))&&(category==="all"||row.dataset.topic===category)&&(list==="all"||(list==="blind"?row.dataset.blind==="1":row.dataset.blind==="0"))&&(difficulty==="all"||difficulty===row.dataset.difficulty)&&(status==="all"||status===state);row.hidden=!match;if(match)shown++;}
+$("total").textContent=solved+" / "+rows.length;$("blind-total").textContent=blind+" / "+rows.filter(r=>r.dataset.blind==="1").length;$("working").textContent=working;$("review").textContent=review;const pct=Math.round(100*solved/rows.length);$("percent").textContent=pct+"% solved";$("bar").style.width=pct+"%";$("bar").parentElement.setAttribute("aria-valuenow",solved);$("visible-count").textContent=shown+" shown";$("empty").hidden=shown>0;
+for(const [cat,c] of cards){const group=rows.filter(r=>r.dataset.topic===cat),done=group.filter(r=>progress[r.dataset.id]==="solved").length;c.count.textContent=done+" / "+group.length+" solved";c.fill.style.width=(100*done/group.length)+"%";c.button.setAttribute("aria-pressed",String(category===cat));}
+const selected=category==="all"?rows:rows.filter(r=>r.dataset.topic===category);$("problem-heading").textContent=category==="all"?"All problems":category;$("problem-summary").textContent=selected.length+" unique problems · "+selected.filter(r=>r.dataset.blind==="1").length+" shared with Blind 75";}
+for(const row of rows)row.querySelector("select").addEventListener("change",e=>{if(valid.has(e.target.value)){progress[row.dataset.id]=e.target.value;persist();render();}});
+for(const id of ["search","category","list","difficulty","status-filter"])$(id).addEventListener(id==="search"?"input":"change",render);
+$("export").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({version:1,progress},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="DSA_Mastery_Progress.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("import").addEventListener("change",async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text());if(parsed.version!==1)throw new Error("Unsupported backup");const incoming=sanitize(parsed.progress);if(!confirm("Import progress? Matching problems will use the imported status."))return;progress={...progress,...incoming};persist();render();}catch(err){alert("Could not import this progress file.");}finally{e.target.value="";}});
+render();
+</script></body></html>

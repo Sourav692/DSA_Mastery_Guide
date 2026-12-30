@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Graphs · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Advanced Graphs · All lessons in the Applied Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Dijkstra</a>
+<a href="#module-2">02 · Minimax Dijkstra</a>
+<a href="#module-3">03 · Bounded Relaxation</a>
+<a href="#module-4">04 · Alien Dictionary</a>
+<a href="#module-5">05 · Dense Prim</a>
+<a href="#module-6">06 · Hierholzer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Dijkstra</a>
+<a href="#module-2">02 · Minimax Dijkstra</a>
+<a href="#module-3">03 · Bounded Relaxation</a>
+<a href="#module-4">04 · Alien Dictionary</a>
+<a href="#module-5">05 · Dense Prim</a>
+<a href="#module-6">06 · Hierholzer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Advanced Graphs</h1><p>Tracker-এর ছয়টি Advanced Graphs problem একসঙ্গে পড়ো। Weighted paths, ordering, spanning tree আর ticket traversal-এর state তুলনা করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Dijkstra</a></th><td role="cell"><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150">Network Delay Time (LC 743)</a></td><td role="cell"><a href="Notebooks/Module_01_Dijkstra_Network_Delay_Time.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Minimax Dijkstra</a></th><td role="cell"><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150">Swim in Rising Water (LC 778)</a></td><td role="cell"><a href="Notebooks/Module_02_Minimax_Dijkstra.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Bounded Relaxation</a></th><td role="cell"><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" aria-label="Cheapest Flights Within K Stops (LC 787)">Cheapest Flights (LC 787)</a></td><td role="cell"><a href="Notebooks/Module_03_Bounded_Bellman_Ford.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Alien Dictionary</a></th><td role="cell"><a href="https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150">Alien Dictionary (LC 269)</a></td><td role="cell"><a href="Notebooks/Module_04_Alien_Dictionary.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Dense Prim</a></th><td role="cell"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></td><td role="cell"><a href="Notebooks/Module_05_Minimum_spanning_tree_dense_Prim.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Hierholzer</a></th><td role="cell"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></td><td role="cell"><a href="Notebooks/Module_06_Hierholzer_Reconstruct_Itinerary.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../02-advanced-graphs.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Dijkstra &amp; Network Delay Time</h2><p>Edge weights nonnegative হলে min-heap থেকে সবচেয়ে ছোট tentative distance pop করো। Network Delay Time source থেকে shortest distances-এর maximum চায়। কোনো vertex unreachable হলে −1।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap থেকে current best pop হলে ওই distance final। এখনো pending route ছোট distance দিতে পারত হলে তার prefix-টি আগে pop হতো। Relax করলে পুরনো heap entry থাকতে পারে। Popped distance current best-এর সঙ্গে না মিললে skip করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Dijkstra &amp; Network Delay Time dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 1</th><td role="cell">1→2 cost 8, 1→3 cost 2, 3→2 cost 1</td><td role="cell">Heap [(2,3), (8,2)]</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (2,3)</th><td role="cell">Relax 3→2</td><td role="cell">New distance 3 for vertex 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (3,2)</th><td role="cell">Finalize vertex 2</td><td role="cell">All vertices now reachable</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (8,2)</th><td role="cell">Stale entry</td><td role="cell">Network delay 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+from math import inf
+
+
+def network_delay(times, n, source):
+    graph = [[] for _ in range(n + 1)]
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    distance = [inf] * (n + 1)
+    distance[source] = 0
+    heap = [(0, source)]
+    while heap:
+        cost, u = heappop(heap)
+        if cost != distance[u]:
+            continue
+        for v, weight in graph[u]:
+            candidate = cost + weight
+            if candidate &lt; distance[v]:
+                distance[v] = candidate
+                heappush(heap, (candidate, v))
+    latest = max(distance[1:])
+    return -1 if latest == inf else latest</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert network_delay([(1, 2, 8), (1, 3, 2), (3, 2, 1)], 3, 1) == 3
+assert network_delay([(1, 2, 1)], 2, 2) == -1
+assert network_delay([], 1, 1) == 0
+assert network_delay([(1, 2, 0), (2, 3, 0)], 3, 1) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Lazy heap implementation-এ O(V + E log(E + 1)) সময় ও O(V + E) space। Graph directed এবং labels 1 থেকে n। Negative weight-এ এই finalization যুক্তি চলে না।</p>
+<h2>Practice</h2>
+<details><summary>Vertex প্রথম heap-এ ঢুকলেই visited final কেন লেখা যাবে না?</summary><p>1→2 cost 8 আগে পাওয়া গেলেও 1→3→2 cost 3 পরে বের হয়। Best heap entry pop হওয়া পর্যন্ত অপেক্ষা করো।</p></details><details><summary>Answer shortest distances-এর sum হবে?</summary><p>না। Signal সব edge ধরে ছড়াতে পারে। শেষ vertex যে সময়ে পায়, সেটিই maximum shortest distance।</p></details>
+<h3>Extract one weighted route</h3>
+<p>Dijkstra-তে source থেকে given target পর্যন্ত একটি cheapest route return করো।</p>
+<details><summary>Expected result and hint</summary><p>1→2 cost 8, 1→3 cost 2, 3→2 cost 1 হলে target 2-এর route [1, 3, 2]। Successful relaxation-এ predecessor বদলাও। Target final pop হলে predecessor chain follow করো।</p></details>
+<p><a href="Notebooks/Module_01_Dijkstra_Network_Delay_Time.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150">Network Delay Time (LC 743)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Minimax Dijkstra</h2><p>একটি path swim করা যায় যখন water level path-এর সব cell height-এর সমান বা বেশি। তাই path cost হলো সর্বোচ্চ cell height। নিচু maximum-এর পথ বাছো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Relaxation-এ cost যোগ না করে max(current level, neighbor height) নাও। Extend করলে cost কমে না, তাই heap-এর current-best pop final। Destination pop হলেই stop করো। Start cell-এর height initial cost।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimax Dijkstra dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [[0, 5], [2, 3]]</th><td role="cell">Initial level 0</td><td role="cell">Heap [(0,0,0)]</td></tr><tr role="row"><th scope="row" role="rowheader">Expand (0,0)</th><td role="cell">Levels 2 and 5</td><td role="cell">Bottom-left comes first</td></tr><tr role="row"><th scope="row" role="rowheader">Expand (1,0)</th><td role="cell">Destination candidate max(2,3) = 3</td><td role="cell">Heap has levels 3 and 5</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (1,1)</th><td role="cell">Level 3</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+from math import inf
+
+
+def swim_in_water(grid):
+    rows, cols = len(grid), len(grid[0])
+    best = [[inf] * cols for _ in range(rows)]
+    best[0][0] = grid[0][0]
+    heap = [(best[0][0], 0, 0)]
+    while heap:
+        level, r, c = heappop(heap)
+        if level != best[r][c]:
+            continue
+        if (r, c) == (rows - 1, cols - 1):
+            return level
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+                candidate = max(level, grid[nr][nc])
+                if candidate &lt; best[nr][nc]:
+                    best[nr][nc] = candidate
+                    heappush(heap, (candidate, nr, nc))</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert swim_in_water([[0, 5], [2, 3]]) == 3
+assert swim_in_water([[7]]) == 7
+assert swim_in_water([[8, 1], [2, 3]]) == 8
+assert swim_in_water([[0, 4, 9], [1, 3, 2]]) == 3</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>চার-neighbor R × C grid-এ O(RC log(RC + 1)) সময় ও O(RC) space। এটিকে threshold connectivity হিসেবেও দেখা যায়। Level T fix করে কেবল height ≤ T cell traverse করো।</p>
+<h2>Practice</h2>
+<details><summary>Path heights 0, 6, 2, 3। Minimum water level কত?</summary><p>6। Path-এ height 6 পার হতে হবে।</p></details><details><summary>Threshold 6-এ reachable হলে threshold 7-এ কী হবে?</summary><p>Reachable থাকবে। Height limit বাড়লে কোনো আগের cell বাদ যায় না।</p></details>
+<h3>Search for the water threshold</h3>
+<p>Binary search plus reachability দিয়ে minimum water level বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[[0, 5], [2, 3]] থেকে 3। Lower bound দুই endpoint-এর maximum। Upper bound grid-এর maximum।</p></details>
+<p><a href="Notebooks/Module_02_Minimax_Dijkstra.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150">Swim in Rising Water (LC 778)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Bounded Bellman-Ford</h2><p>K stops মানে সর্বোচ্চ K+1 flights। Round i-এর array-তে সর্বোচ্চ i flights নিয়ে পৌঁছানোর cheapest cost রাখো। প্রতিটি round আগের array থেকে read করে copy-তে write করে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Round i-তে নতুন candidate-এর prefix সর্বোচ্চ i−1 flights ব্যবহার করে। একই round-এর result আবার read করলে একটি pass-এ একাধিক edge chain হয়ে flight limit ভাঙে। আগের array copy করলে fewer-flight route-ও থাকে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Bounded Bellman-Ford dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start at 0</th><td role="cell">0→1 costs 3, 1→2 costs 3, 0→2 costs 10</td><td role="cell">[0, ∞, ∞]</td></tr><tr role="row"><th scope="row" role="rowheader">After 1 flight</th><td role="cell">Read from initial array</td><td role="cell">[0, 3, 10]</td></tr><tr role="row"><th scope="row" role="rowheader">After 2 flights</th><td role="cell">Read [0, 3, 10]</td><td role="cell">[0, 3, 6]</td></tr><tr role="row"><th scope="row" role="rowheader">Check stop budget</th><td role="cell">K = 0 permits 1 flight; K = 1 permits 2</td><td role="cell">Answers 10 and 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from math import inf
+
+
+def cheapest_price(n, flights, source, destination, k):
+    previous = [inf] * n
+    previous[source] = 0
+    for _ in range(k + 1):
+        current = previous.copy()
+        for u, v, price in flights:
+            current[v] = min(current[v], previous[u] + price)
+        if current == previous:
+            break
+        previous = current
+    return -1 if previous[destination] == inf else previous[destination]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>flights = [(0, 1, 3), (1, 2, 3), (0, 2, 10)]
+assert cheapest_price(3, flights, 0, 2, 0) == 10
+assert cheapest_price(3, flights, 0, 2, 1) == 6
+assert cheapest_price(3, list(reversed(flights)), 0, 2, 1) == 6
+assert cheapest_price(3, [(0, 1, 3)], 0, 2, 4) == -1
+assert cheapest_price(3, [], 0, 0, 0) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O((K + 1)(V + E)) সময় এবং O(V) auxiliary space। Flight list input হিসেবে ধরা হয়েছে। Dijkstra variant-এ state-এ flights used রাখতে হয়।</p>
+<h2>Practice</h2>
+<details><summary>K = 2 হলে কত relaxation round চালাবে?</summary><p>তিনটি। দুটি intermediate stop-এর flight sequence-এ তিনটি edge থাকে।</p></details><details><summary>City X-এ cheap route বেশি flights নিয়ে এসেছে। Costlier arrival বাদ দেওয়া যাবে?</summary><p>সবসময় নয়। Costlier route-এর হাতে বেশি flights বাকি থাকলে সেটিই destination-এ পৌঁছাতে পারে।</p></details>
+<h3>Trace all flight budgets</h3>
+<p>প্রতিটি relaxation round-এর পর destination cost return list-এ রাখো।</p>
+<details><summary>Expected result and hint</summary><p>0→1 cost 3, 1→2 cost 3, 0→2 cost 10-এর প্রথম দুই round [10, 6]। Round count ধরে result চাইলে early break সরিয়ে দাও অথবা remaining entries একই cost দিয়ে পূরণ করো।</p></details>
+<p><a href="Notebooks/Module_03_Bounded_Bellman_Ford.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" aria-label="Cheapest Flights Within K Stops (LC 787)">Cheapest Flights (LC 787)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Alien Dictionary</h2><p>Alphabet-এর সব unique character vertex। পাশাপাশি দুই word compare করে first mismatch থেকে একটিমাত্র directed edge নাও। আগের word যদি পরের word-এর strict extension হয়, sorted order অসম্ভব।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম unequal character-ই ওই pair-এর order ঠিক করে। পরের characters থেকে constraint যোগ কোরো না। একই edge বারবার এলে indegree একবারই বাড়ে। Kahn-এর output-এ সব character থাকা চাই।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Alien Dictionary dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Compare wrt / wrf</th><td role="cell">First mismatch t / f</td><td role="cell">t→f</td></tr><tr role="row"><th scope="row" role="rowheader">Compare wrf / er</th><td role="cell">First mismatch w / e</td><td role="cell">w→e</td></tr><tr role="row"><th scope="row" role="rowheader">Compare er / ett</th><td role="cell">First mismatch r / t</td><td role="cell">r→t</td></tr><tr role="row"><th scope="row" role="rowheader">Compare ett / rftt</th><td role="cell">First mismatch e / r</td><td role="cell">e→r; result wertf</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+
+def alien_order(words):
+    outgoing = {ch: set() for word in words for ch in word}
+    indegree = dict.fromkeys(outgoing, 0)
+    for first, second in zip(words, words[1:]):
+        for a, b in zip(first, second):
+            if a != b:
+                if b not in outgoing[a]:
+                    outgoing[a].add(b)
+                    indegree[b] += 1
+                break
+        else:
+            if len(first) &gt; len(second):
+                return &quot;&quot;
+
+    queue = deque(ch for ch, degree in indegree.items() if degree == 0)
+    order = []
+    while queue:
+        ch = queue.popleft()
+        order.append(ch)
+        for neighbor in outgoing[ch]:
+            indegree[neighbor] -= 1
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+    return &quot;&quot;.join(order) if len(order) == len(indegree) else &quot;&quot;</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert alien_order([&quot;wrt&quot;, &quot;wrf&quot;, &quot;er&quot;, &quot;ett&quot;, &quot;rftt&quot;]) == &quot;wertf&quot;
+assert alien_order([&quot;abc&quot;, &quot;ab&quot;]) == &quot;&quot;
+assert alien_order([&quot;z&quot;, &quot;x&quot;, &quot;z&quot;]) == &quot;&quot;
+assert alien_order([&quot;aa&quot;, &quot;ab&quot;, &quot;ba&quot;, &quot;bb&quot;]) == &quot;ab&quot;
+assert set(alien_order([&quot;xyz&quot;])) == set(&quot;xyz&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>C হলো সব word-এর মোট length। U unique character এবং E unique constraint হলে সময় O(C + U + E), auxiliary space O(U + E)।</p>
+<h2>Practice</h2>
+<details><summary>[&#x27;ab&#x27;, &#x27;ac&#x27;] থেকে কোন edge আসে? a কি output-এ থাকবে?</summary><p>b→c। a কোনো constraint-এ না থাকলেও output-এ থাকবে।</p></details><details><summary>[&#x27;abc&#x27;, &#x27;ab&#x27;]-এ mismatch নেই। তাহলে invalid কীভাবে?</summary><p>Shared prefix শেষ হওয়ার পর ছোট word আগে থাকার কথা। Character ordering বদলালেও এই pair ঠিক হবে না।</p></details>
+<h3>Check an inferred alphabet</h3>
+<p>Candidate alphabet সব input characters একবার করে রেখেছে কি না দেখো। তারপর ওই alphabet দিয়ে adjacent word pairs verify করো।</p>
+<details><summary>Expected result and hint</summary><p>[&#x27;ab&#x27;, &#x27;ac&#x27;]-এর জন্য &#x27;abc&#x27; valid, &#x27;acb&#x27; invalid। Rank dict বানিয়ে first mismatch compare করো। Mismatch না থাকলে lengths compare করো।</p></details>
+<p><a href="Notebooks/Module_04_Alien_Dictionary.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150">Alien Dictionary (LC 269)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Minimum spanning tree &amp; dense Prim</h2><p>Point pair-এর Manhattan distance edge weight। সব points জুড়তে selected edges-এর total weight minimize করো। Complete graph-এর সব edges store না করে কোনো point নেওয়ার সময় তার distance অন্য points-এর জন্য হিসাব করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>best[v] হলো tree-এর ভেতর থেকে outside vertex v-তে সবচেয়ে সস্তা edge। সবচেয়ে ছোট best বাছলে tree/outside cut-এর lightest edge পাওয়া যায়। একটি MST-তে ওই edge রাখা যায়, কারণ cut পার হওয়া অন্য edge সরিয়ে তার জায়গায় এটি বসানোতে cost বাড়ে না।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum spanning tree &amp; dense Prim dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start at (0,0)</th><td role="cell">Other points (2,0), (2,3)</td><td role="cell">Best joining costs 2 and 5</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,0)</th><td role="cell">Take cost 2</td><td role="cell">Update best for (2,3) to 3</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,3)</th><td role="cell">Take cost 3</td><td role="cell">Total 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from math import inf
+
+
+def min_cost_connect_points(points):
+    n = len(points)
+    if not n:
+        return 0
+    used = [False] * n
+    best = [inf] * n
+    best[0] = 0
+    total = 0
+    for _ in range(n):
+        u = min((i for i in range(n) if not used[i]), key=best.__getitem__)
+        used[u] = True
+        total += best[u]
+        x, y = points[u]
+        for v, (vx, vy) in enumerate(points):
+            if not used[v]:
+                distance = abs(x - vx) + abs(y - vy)
+                best[v] = min(best[v], distance)
+    return total</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_cost_connect_points([(0, 0), (2, 0), (2, 3)]) == 5
+assert min_cost_connect_points([(0, 0), (2, 2), (3, 10), (5, 2), (7, 0)]) == 20
+assert min_cost_connect_points([(1, 1)]) == 0
+assert min_cost_connect_points([(0, 0), (0, 0)]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</p>
+<h2>Practice</h2>
+<details><summary>Prim heap key আর Dijkstra heap key-এর পার্থক্য কী?</summary><p>Prim-এ key একটি joining edge-এর weight। Dijkstra-তে key source থেকে পুরো path-এর distance।</p></details><details><summary>Complete point graph-এর adjacency list বানানো দরকার?</summary><p>না। নতুন point নেওয়ার পর Manhattan distance হিসাব করে O(N) array update করো।</p></details>
+<h3>Record MST edges</h3>
+<p>Prim cost-এর পাশাপাশি selected edge list return করো।</p>
+<details><summary>Expected result and hint</summary><p>Points (0,0), (2,0), (2,3) থেকে [(0, 1), (1, 2)] valid। best[v] update করলে v-এর parent-ও update করো। Start vertex-এর parent নেই।</p></details>
+<p><a href="Notebooks/Module_05_Minimum_spanning_tree_dense_Prim.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Hierholzer &amp; Reconstruct Itinerary</h2><p>Ticket একটি directed edge। একই airport pair-এর duplicate ticket আলাদা edge হিসেবে রাখো। JFK থেকে সব tickets একবার করে ব্যবহার করে lexicographically smallest complete itinerary বানাতে Hierholzer-এর stack আর reverse-sorted outgoing lists ব্যবহার করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Outgoing ticket থাকলে smallest destination pop করে stack-এ যাও। শেষ হয়ে গেলে airport-কে reverse route-এ append করো। Dead end তখন suffix-এ যায়। Reverse করলে আগে cycle detour, শেষে terminal edge বসে। Problem অন্তত একটি valid itinerary থাকার guarantee দেয়।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hierholzer &amp; Reconstruct Itinerary dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start JFK</th><td role="cell">JFK→KUL, JFK→NRT, NRT→JFK</td><td role="cell">KUL is the smaller destination</td></tr><tr role="row"><th scope="row" role="rowheader">Follow KUL</th><td role="cell">No outgoing tickets</td><td role="cell">Append KUL to reverse route</td></tr><tr role="row"><th scope="row" role="rowheader">Resume JFK via NRT</th><td role="cell">NRT returns to JFK</td><td role="cell">Consume remaining two tickets</td></tr><tr role="row"><th scope="row" role="rowheader">Pop exhausted stack</th><td role="cell">Reverse route [KUL, JFK, NRT, JFK]</td><td role="cell">Final [JFK, NRT, JFK, KUL]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def find_itinerary(tickets):
+    # As in the problem, a valid route starting at JFK is guaranteed.
+    outgoing = defaultdict(list)
+    for origin, destination in tickets:
+        outgoing[origin].append(destination)
+    for destinations in outgoing.values():
+        destinations.sort(reverse=True)
+
+    stack = [&quot;JFK&quot;]
+    reverse_route = []
+    while stack:
+        airport = stack[-1]
+        if outgoing[airport]:
+            stack.append(outgoing[airport].pop())
+        else:
+            reverse_route.append(stack.pop())
+    return reverse_route[::-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_itinerary([(&quot;JFK&quot;, &quot;KUL&quot;), (&quot;JFK&quot;, &quot;NRT&quot;), (&quot;NRT&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;NRT&quot;, &quot;JFK&quot;, &quot;KUL&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;A&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;A&quot;
+]
+assert find_itinerary([(&quot;JFK&quot;, &quot;B&quot;), (&quot;B&quot;, &quot;JFK&quot;), (&quot;JFK&quot;, &quot;A&quot;), (&quot;A&quot;, &quot;JFK&quot;)]) == [
+    &quot;JFK&quot;, &quot;A&quot;, &quot;JFK&quot;, &quot;B&quot;, &quot;JFK&quot;
+]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</p>
+<h2>Practice</h2>
+<details><summary>Airport visited set রাখলে কী হারাবে?</summary><p>একই airport-এ ফিরে unused ticket নেওয়া যাবে না। এখানে used state ticket-এর।</p></details><details><summary>Path-এ E+1 airports আছে। Arbitrary input-এ এটুকু কি valid route প্রমাণ করে?</summary><p>না। Valid itinerary guarantee না থাকলে adjacent airport pairs-এর multiset-এর সঙ্গে input tickets মিলিয়ে দেখো।</p></details>
+<h3>Check ticket consumption</h3>
+<p>Returned route-এর consecutive airports থেকে ticket multiset বানিয়ে input-এর সঙ্গে compare করো।</p>
+<details><summary>Expected result and hint</summary><p>[(&#x27;JFK&#x27;,&#x27;A&#x27;), (&#x27;A&#x27;,&#x27;JFK&#x27;), (&#x27;JFK&#x27;,&#x27;A&#x27;)] থেকে [&#x27;JFK&#x27;, &#x27;A&#x27;, &#x27;JFK&#x27;, &#x27;A&#x27;] valid। Counter(zip(route, route[1:])) duplicate tickets গুনতে পারে।</p></details>
+<p><a href="Notebooks/Module_06_Hierholzer_Reconstruct_Itinerary.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Dijkstra &amp; Network Delay Time</h2><details><summary>Vertex প্রথম heap-এ ঢুকলেই visited final কেন লেখা যাবে না?</summary><p>1→2 cost 8 আগে পাওয়া গেলেও 1→3→2 cost 3 পরে বের হয়। Best heap entry pop হওয়া পর্যন্ত অপেক্ষা করো।</p></details><details><summary>Answer shortest distances-এর sum হবে?</summary><p>না। Signal সব edge ধরে ছড়াতে পারে। শেষ vertex যে সময়ে পায়, সেটিই maximum shortest distance।</p></details><details><summary>Extract one weighted route</summary><p>Dijkstra-তে source থেকে given target পর্যন্ত একটি cheapest route return করো। 1→2 cost 8, 1→3 cost 2, 3→2 cost 1 হলে target 2-এর route [1, 3, 2]। Successful relaxation-এ predecessor বদলাও। Target final pop হলে predecessor chain follow করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Minimax Dijkstra</h2><details><summary>Path heights 0, 6, 2, 3। Minimum water level কত?</summary><p>6। Path-এ height 6 পার হতে হবে।</p></details><details><summary>Threshold 6-এ reachable হলে threshold 7-এ কী হবে?</summary><p>Reachable থাকবে। Height limit বাড়লে কোনো আগের cell বাদ যায় না।</p></details><details><summary>Search for the water threshold</summary><p>Binary search plus reachability দিয়ে minimum water level বের করো। [[0, 5], [2, 3]] থেকে 3। Lower bound দুই endpoint-এর maximum। Upper bound grid-এর maximum।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Bounded Bellman-Ford</h2><details><summary>K = 2 হলে কত relaxation round চালাবে?</summary><p>তিনটি। দুটি intermediate stop-এর flight sequence-এ তিনটি edge থাকে।</p></details><details><summary>City X-এ cheap route বেশি flights নিয়ে এসেছে। Costlier arrival বাদ দেওয়া যাবে?</summary><p>সবসময় নয়। Costlier route-এর হাতে বেশি flights বাকি থাকলে সেটিই destination-এ পৌঁছাতে পারে।</p></details><details><summary>Trace all flight budgets</summary><p>প্রতিটি relaxation round-এর পর destination cost return list-এ রাখো। 0→1 cost 3, 1→2 cost 3, 0→2 cost 10-এর প্রথম দুই round [10, 6]। Round count ধরে result চাইলে early break সরিয়ে দাও অথবা remaining entries একই cost দিয়ে পূরণ করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Alien Dictionary</h2><details><summary>[&#x27;ab&#x27;, &#x27;ac&#x27;] থেকে কোন edge আসে? a কি output-এ থাকবে?</summary><p>b→c। a কোনো constraint-এ না থাকলেও output-এ থাকবে।</p></details><details><summary>[&#x27;abc&#x27;, &#x27;ab&#x27;]-এ mismatch নেই। তাহলে invalid কীভাবে?</summary><p>Shared prefix শেষ হওয়ার পর ছোট word আগে থাকার কথা। Character ordering বদলালেও এই pair ঠিক হবে না।</p></details><details><summary>Check an inferred alphabet</summary><p>Candidate alphabet সব input characters একবার করে রেখেছে কি না দেখো। তারপর ওই alphabet দিয়ে adjacent word pairs verify করো। [&#x27;ab&#x27;, &#x27;ac&#x27;]-এর জন্য &#x27;abc&#x27; valid, &#x27;acb&#x27; invalid। Rank dict বানিয়ে first mismatch compare করো। Mismatch না থাকলে lengths compare করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Minimum spanning tree &amp; dense Prim</h2><details><summary>Prim heap key আর Dijkstra heap key-এর পার্থক্য কী?</summary><p>Prim-এ key একটি joining edge-এর weight। Dijkstra-তে key source থেকে পুরো path-এর distance।</p></details><details><summary>Complete point graph-এর adjacency list বানানো দরকার?</summary><p>না। নতুন point নেওয়ার পর Manhattan distance হিসাব করে O(N) array update করো।</p></details><details><summary>Record MST edges</summary><p>Prim cost-এর পাশাপাশি selected edge list return করো। Points (0,0), (2,0), (2,3) থেকে [(0, 1), (1, 2)] valid। best[v] update করলে v-এর parent-ও update করো। Start vertex-এর parent নেই।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Hierholzer &amp; Reconstruct Itinerary</h2><details><summary>Airport visited set রাখলে কী হারাবে?</summary><p>একই airport-এ ফিরে unused ticket নেওয়া যাবে না। এখানে used state ticket-এর।</p></details><details><summary>Path-এ E+1 airports আছে। Arbitrary input-এ এটুকু কি valid route প্রমাণ করে?</summary><p>না। Valid itinerary guarantee না থাকলে adjacent airport pairs-এর multiset-এর সঙ্গে input tickets মিলিয়ে দেখো।</p></details><details><summary>Check ticket consumption</summary><p>Returned route-এর consecutive airports থেকে ticket multiset বানিয়ে input-এর সঙ্গে compare করো। [(&#x27;JFK&#x27;,&#x27;A&#x27;), (&#x27;A&#x27;,&#x27;JFK&#x27;), (&#x27;JFK&#x27;,&#x27;A&#x27;)] থেকে [&#x27;JFK&#x27;, &#x27;A&#x27;, &#x27;JFK&#x27;, &#x27;A&#x27;] valid। Counter(zip(route, route[1:])) duplicate tickets গুনতে পারে।</p></details><p><a href="#module-6">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Additive nonnegative cost-এ Dijkstra। Path cost সর্বোচ্চ height হলে max দিয়ে relax করো।</li><li>K stops-এর জন্য K+1 edge rounds, আগের round থেকে read। Alphabet constraints-এর জন্য topological order আর invalid prefix check।</li><li>Minimum total connection cost-এর জন্য MST। সব tickets একবার ব্যবহার করে route চাইলে Hierholzer।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Dijkstra &amp; Network Delay Time</a></th><td role="cell">Lazy heap implementation-এ O(V + E log(E + 1)) সময় ও O(V + E) space। Graph directed এবং labels 1 থেকে n। Negative weight-এ এই finalization যুক্তি চলে না।</td><td role="cell"><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150">Network Delay Time (LC 743)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Minimax Dijkstra</a></th><td role="cell">চার-neighbor R × C grid-এ O(RC log(RC + 1)) সময় ও O(RC) space। এটিকে threshold connectivity হিসেবেও দেখা যায়। Level T fix করে কেবল height ≤ T cell traverse করো।</td><td role="cell"><a href="https://neetcode.io/problems/swim-in-rising-water/question?list=neetcode150">Swim in Rising Water (LC 778)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Bounded Bellman-Ford</a></th><td role="cell">O((K + 1)(V + E)) সময় এবং O(V) auxiliary space। Flight list input হিসেবে ধরা হয়েছে। Dijkstra variant-এ state-এ flights used রাখতে হয়।</td><td role="cell"><a href="https://neetcode.io/problems/cheapest-flight-path/question?list=neetcode150" aria-label="Cheapest Flights Within K Stops (LC 787)">Cheapest Flights (LC 787)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Alien Dictionary</a></th><td role="cell">C হলো সব word-এর মোট length। U unique character এবং E unique constraint হলে সময় O(C + U + E), auxiliary space O(U + E)।</td><td role="cell"><a href="https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150">Alien Dictionary (LC 269)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Minimum spanning tree &amp; dense Prim</a></th><td role="cell">N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</td><td role="cell"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Hierholzer &amp; Reconstruct Itinerary</a></th><td role="cell">E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</td><td role="cell"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

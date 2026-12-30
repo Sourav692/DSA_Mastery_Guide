@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFS Mastery Guide | Tree BFS Mastery Interview Prep</title><style>
+:root{color-scheme:light;--ink:#182c29;--muted:#4f6560;--green:#13644e;--accent:#087153;--line:#d7e5de;--bg:#f3f8f5;--card:#fff;--wash:#e6f5ed;--code:#132923;--soft-shadow:0 16px 46px #193c2510}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+a{color:var(--green);text-underline-offset:.22em}
+a:hover{color:#023224}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid #a36000;outline-offset:3px}
+.skip{position:absolute;left:.75rem;top:-5rem;z-index:10;padding:.5rem 1rem;background:white}
+.skip:focus{top:.5rem}
+.top{background:#102e26;color:#fff;position:sticky;top:0;z-index:2}
+.top-inner{max-width:1260px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.82rem clamp(.85rem,4vw,2.5rem)}
+.brand{color:white;font-weight:790;text-decoration:none;letter-spacing:.025em}
+.brand:hover,.top a:hover{color:#c9f8dd}
+.top a{color:#ecfff4}
+.top nav{display:flex;gap:clamp(.55rem,2vw,1.4rem);font-size:.88rem}
+.layout{display:grid;grid-template-columns:235px minmax(0,1fr);max-width:1260px;gap:clamp(1rem,4vw,3rem);margin:auto;padding:clamp(1.4rem,4vw,3rem) clamp(.85rem,4vw,2.5rem) 4rem}
+.sidebar{position:sticky;top:5.2rem;align-self:start}
+.sidebar strong{display:block;margin:.25rem 0 .7rem .65rem;color:var(--muted)}
+.sidebar a{display:block;text-decoration:none;padding:.52rem .7rem;color:var(--ink);border-radius:.55rem;margin:.12rem 0;line-height:1.35}
+.sidebar a:hover,.sidebar a[aria-current=page]{background:var(--wash);color:var(--green)}
+.sidebar a[aria-current=page]{font-weight:750;box-shadow:inset 3px 0 var(--accent)}
+.mobile-menu{display:none}
+main{min-width:0}
+.lesson{max-width:880px}
+.hero{padding:clamp(1.2rem,4vw,2.75rem);border:1px solid var(--line);background:radial-gradient(ellipse at top right,#d8f0df,transparent 72%),linear-gradient(120deg,#fff,#ebf6ee);border-radius:1.25rem;box-shadow:var(--soft-shadow);margin-bottom:1rem}
+.hero p{max-width:64ch;margin:.75rem 0 0;color:#34544a;font-size:clamp(1.02rem,2vw,1.2rem)}
+h1,h2,h3{line-height:1.18;letter-spacing:-.028em}
+h1{font-size:clamp(2rem,5.5vw,3.6rem);margin:0;max-width:18ch}
+h2{font-size:clamp(1.35rem,3.3vw,2.05rem);margin:1.65rem 0 .7rem}
+p,li{max-width:77ch}
+li+li{margin-top:.32rem}
+.steps li{margin-bottom:.55rem}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:.85rem;margin:1rem 0 1.3rem;background:var(--card)}
+table{border-collapse:collapse;width:100%;text-align:left}
+th,td{padding:.59rem .85rem;vertical-align:top}
+th{background:var(--wash);font-size:.92rem}
+td{border-top:1px solid var(--line)}
+table td:first-child{font-weight:650}
+.snippet{margin:1.15rem 0;background:var(--code);color:#e2faed;border-radius:.85rem;overflow:hidden}
+.snippet figcaption{color:#bce8d3;padding:.45rem 1rem;border-bottom:1px solid #47645a;font-size:.84rem}
+pre{margin:0;padding:.95rem 1rem;overflow:auto;line-height:1.58;tab-size:4}
+code{font: .91em ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{background:#e4efe8;color:#194835;padding:.08em .28em;border-radius:.22em;overflow-wrap:anywhere}
+.note,.tree{border:1px solid var(--line);border-radius:.85rem;background:var(--card);margin:1rem 0;padding:1rem 1.15rem}
+.note{border-left:4px solid var(--accent)}
+.note p{margin:.25rem 0 0}
+.tree{text-align:center}
+.tree-root,.tree-children span{display:table;padding:.25rem .8rem;border:1px solid #89baa5;border-radius:.5rem;background:var(--wash);font-weight:750;margin:auto}
+.tree-children{position:relative;display:flex;justify-content:space-between;max-width:280px;margin:0 auto;padding-top:1.1rem}
+.tree-children:before{content:"";position:absolute;top:0;left:50%;height:.6rem;border-left:1px solid var(--green)}
+.tree-children:after{content:"";position:absolute;left:24%;right:24%;top:.6rem;height:.52rem;border:1px solid var(--green);border-bottom:0}
+.tree figcaption{color:var(--muted);margin-top:.7rem}
+.drill,.drill-nav{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(.8rem,3vw,1.45rem);margin:.9rem 0}
+.drill h2{margin:.1rem 0 .65rem}
+.drill-nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.drill-status{font-weight:750}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.reason{font-weight:750}
+.choice{display:flex;align-items:baseline;gap:.55rem;padding:.42rem .65rem;border:1px solid var(--line);border-radius:.55rem;margin:.44rem 0;cursor:pointer}
+.choice input{accent-color:var(--green);flex:none}
+.choice:has(input:checked){border-color:var(--green);background:var(--wash)}
+.reason{display:block;margin:.85rem 0}
+textarea{width:100%;margin-top:.3rem;border:1px solid #8ba99d;border-radius:.5rem;padding:.55rem .7rem;resize:vertical}
+.actions{display:flex;gap:.45rem;flex-wrap:wrap}
+button{background:var(--green);color:#fff;border:0;border-radius:.55rem;padding:.42rem .73rem;cursor:pointer}
+button:hover{background:#084536}
+button:disabled{background:#e4ece8;color:#4e645c;cursor:default}
+.feedback{font-weight:650;color:var(--green);margin:.45rem 0}
+details{margin-top:.6rem}
+summary{cursor:pointer;color:var(--green);font-weight:730}
+.pager{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;border-top:1px solid var(--line);margin-top:2rem;padding-top:1rem}
+.pager a{background:white;border:1px solid var(--line);padding:.45rem .75rem;border-radius:.5rem}
+.print-actions{margin:1rem 0}
+@media(max-width:760px){
+ .layout{display:block;padding-top:.75rem}
+ .sidebar{display:none}
+ .mobile-menu{display:block;margin:0 0 .8rem;background:white;border-radius:.65rem;border:1px solid var(--line);padding:.55rem .75rem}
+ .mobile-menu a{display:inline-block;margin:.22rem .7rem .22rem 0}
+ th,td{padding:.48rem .57rem}
+}
+@media(max-width:370px){.top nav{font-size:.77rem}.brand{font-size:.89rem}}
+@media print{
+ @page{margin:10mm}
+ body{background:white;color:#000;font-size:9pt;line-height:1.35}
+ .top,.sidebar,.mobile-menu,.pager,.skip,.coverage,.print-actions{display:none!important}
+ .layout{display:block;max-width:none;padding:0}
+ .hero{background:white;border:0;margin:0;padding:0;box-shadow:none}
+ .hero h1{font-size:22pt}
+ .hero p,h2{margin:.5rem 0}
+ .table-wrap{border:0;overflow:visible}
+ th,td{padding:.22rem .4rem}
+ tr{break-inside:avoid}
+}
+
+.bfs-viewer{text-align:center}.bfs-legend{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}.bfs-panel{margin:1rem 0;background:var(--bg);border:1px solid var(--line);border-radius:.8rem;text-align:left;padding:1rem}.bfs-panel h3{margin:.25rem 0}.bfs-panel p{margin:.5rem 0 1rem}.bfs-queue{display:flex;gap:.35rem;flex-wrap:wrap;min-height:42px;margin:.5rem 0 1rem}.bfs-queue span{padding:.35rem .65rem;background:#d9eafd;border:1px solid #8fb7d8;border-radius:.4rem;font-weight:700;color:#24455d}.bfs-queue span:first-child{border-left:4px solid #226896}.bfs-metrics{display:grid;grid-template-columns:1fr 1fr 2fr;gap:.5rem}.bfs-metrics div{border:1px solid var(--line);background:white;padding:.5rem;border-radius:.45rem;overflow-wrap:anywhere}.bfs-metrics small,.bfs-metrics strong{display:block}.bfs-actions{justify-content:center;margin-bottom:.65rem}@media(max-width:480px){.bfs-metrics{grid-template-columns:1fr 1fr}.bfs-metrics div:last-child{grid-column:span 2}}
+</style></head>
+<body data-single="true" data-course="Tree BFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree BFS Mastery</span><nav aria-label="Quick links"><a href="#practice" data-page="practice">Practice</a><a href="#revision" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="#index" data-page="index" aria-current="page">Roadmap</a><a href="#module-1" data-page="module-1">01 · Queue foundations</a><a href="#module-2" data-page="module-2">02 · Queue trace</a><a href="#module-3" data-page="module-3">03 · Level order</a><a href="#module-4" data-page="module-4">04 · Level boundaries</a><a href="#module-5" data-page="module-5">05 · Views &amp; zigzag</a><a href="#module-6" data-page="module-6">06 · Shortest paths</a><a href="#module-7" data-page="module-7">07 · Pattern recognition</a><a href="#practice" data-page="practice">Practice · 15 drills</a><a href="#revision" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="#index" data-page="index" aria-current="page">Roadmap</a><a href="#module-1" data-page="module-1">01 · Queue foundations</a><a href="#module-2" data-page="module-2">02 · Queue trace</a><a href="#module-3" data-page="module-3">03 · Level order</a><a href="#module-4" data-page="module-4">04 · Level boundaries</a><a href="#module-5" data-page="module-5">05 · Views &amp; zigzag</a><a href="#module-6" data-page="module-6">06 · Shortest paths</a><a href="#module-7" data-page="module-7">07 · Pattern recognition</a><a href="#practice" data-page="practice">Practice · 15 drills</a><a href="#revision" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="index">
+<header class="hero"><h1 tabindex="-1">BFS Mastery Guide</h1><p>DFS শেখার পর এবার tree-কে level by level process করার mental model তৈরি করো।</p></header>
+<h2>Seven-module learning path</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Module</th><th>Core skill</th><th>Outcome</th></tr></thead><tbody><tr><td>1</td><td>Queue, FIFO &amp; deque</td><td>Queue invariant</td></tr><tr><td>2</td><td>BFS execution &amp; queue trace</td><td>Predict exact queue states</td></tr><tr><td>3</td><td>Level order traversal</td><td>Group output by depth</td></tr><tr><td>4</td><td>Level boundary recognition</td><td>Fixed-size batches</td></tr><tr><td>5</td><td>Views and zigzag</td><td>Select values per level</td></tr><tr><td>6</td><td>Minimum depth and shortest paths</td><td>Early exit and visited</td></tr><tr><td>7</td><td>DFS vs BFS pattern recognition</td><td>Choose correct traversal</td></tr></tbody></table></div><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><figure class="snippet"><figcaption>Python · TreeNode setup</figcaption><pre><code class="python">class TreeNode:
+    def __init__(self, val, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+root = TreeNode(1,
+    TreeNode(2, TreeNode(4), TreeNode(5)),
+    TreeNode(3, None, TreeNode(6)))</code></pre></figure><aside class="note"><strong>Learning goal</strong><p>প্রথমে queue invariant লিখবে, তারপর dry run, এরপর code। সব module-এ একই reference tree ব্যবহার করছি। Empty tree, single node, missing child, skewed tree এবং broad tree test করবে।</p></aside><p>Core NeetCode Trees problems: Binary Tree Level Order Traversal এবং Binary Tree Right Side View। অতিরিক্ত exercises: level statistics, zigzag, min depth, graph BFS।</p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1" data-page="module-1">01 · Queue foundations →</a></nav>
+</section>
+<section class="lesson" id="module-1">
+<header class="hero"><h1 tabindex="-1">Module 1 · Queue, FIFO &amp; deque</h1><p>BFS-এর data structure বুঝে নাও; queue invariant থেকে traversal derive করো।</p></header>
+<h2>1. Queue vs Stack</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Data structure</th><th>Order</th><th>Insert</th><th>Remove</th><th>Traversal</th></tr></thead><tbody><tr><td>Queue</td><td>FIFO</td><td>rear</td><td>front</td><td>BFS</td></tr><tr><td>Stack</td><td>LIFO</td><td>top</td><td>top</td><td>DFS</td></tr></tbody></table></div><p>Queue-তে আগে যে item ঢোকে, আগে সেটাই বের হয়। BFS-এ node process করে তার children rear-এ add করব। তাই অপেক্ষমাণ same-level nodes আগে process হবে।</p><figure class="snippet"><figcaption>Python · queue_demo</figcaption><pre><code class="python">from collections import deque
+
+def queue_demo():
+    q = deque([1, 2])
+    x = q.popleft()
+    q.append(3)
+    return x, list(q)</code></pre></figure><p>Output: (1, [2,3])। Python list.pop(0) প্রতিবার remaining elements shift করে O(n); deque.append এবং popleft দুই end operation O(1)। Indexed random access deque-এর উদ্দেশ্য নয়।</p><h2>2. Queue invariant</h2><figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Action</th><th>Queue (front → rear)</th><th>Processed</th></tr></thead><tbody><tr><td>Start</td><td>[1]</td><td>[]</td></tr><tr><td>Pop 1; enqueue 2,3</td><td>[2,3]</td><td>[1]</td></tr><tr><td>Pop 2; enqueue 4,5</td><td>[3,4,5]</td><td>[1,2]</td></tr><tr><td>Pop 3; enqueue 6</td><td>[4,5,6]</td><td>[1,2,3]</td></tr></tbody></table></div><aside class="note"><strong>Invariant</strong><p>Queue contains discovered but not yet processed real nodes, in nondecreasing distance from root. Children append at rear; do not enqueue None.</p></aside><p>Tree nodes unique parent পায়, তাই genuine rooted tree-তে visited set প্রয়োজন হয় না। General graph-এ repeated routes বা cycles থাকলে visited-on-enqueue দরকার।</p><h2>3. Correct basic loop</h2><figure class="snippet"><figcaption>Python · bfs_values</figcaption><pre><code class="python">from collections import deque
+def bfs_values(root):
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    while q:
+        node = q.popleft()
+        out.append(node.val)
+        if node.left is not None:
+            q.append(node.left)
+        if node.right is not None:
+            q.append(node.right)
+    return out</code></pre></figure><p>Contract: visit all real nodes in increasing depth, left-to-right within each level. Empty tree returns []। O(n) time, O(w) auxiliary queue, O(n) output, w = max nodes at a level। Queue may contain portions of current and next level, not exactly one level at all times।</p><h2>4. Try it</h2><article class="drill"><strong>If queue=[2,3] and processing 2 adds 4,5, next node?</strong><details><summary>Hint</summary><p>FIFO means first in first out.</p></details><details><summary>Answer and reasoning</summary><p>3, because queue becomes [3,4,5], not [4,5,3].</p></details></article><article class="drill"><strong>Why is list.pop(0) not preferred?</strong><details><summary>Hint</summary><p>Think of shifting elements.</p></details><details><summary>Answer and reasoning</summary><p>Each removal can shift O(n) items; traversing broad tree may take O(n²). deque avoids that.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I use a FIFO queue to hold discovered nodes. Each node is dequeued once and its existing children are appended to the rear.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index" data-page="index">← Roadmap</a><a href="#module-2" data-page="module-2">02 · Queue trace →</a></nav>
+</section>
+<section class="lesson" id="module-2">
+<header class="hero"><h1 tabindex="-1">Module 2 · BFS Execution &amp; Queue Trace</h1><p>প্রতিটি enqueue এবং dequeue নিজে predict করো, তারপর interactive trace দিয়ে মিলিয়ে দেখো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. From root to frontier</h2><p>DFS-এর মতো call stack-এ child-এর ভিতরে ঢুকে যাচ্ছি না। BFS-এ আমরা explicit queue রাখি। Node 1 আগে, তারপর 2 ও 3, তারপর 4,5,6।</p><div class="tree bfs-viewer" data-viewer="flat"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g data-bfs-node="1"><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g data-bfs-node="2"><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g data-bfs-node="3"><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g data-bfs-node="4"><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g data-bfs-node="5"><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g data-bfs-node="6"><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><div class="bfs-legend"><span>🟡 Current node</span><span>🔵 In queue</span><span>🟢 Processed</span></div><div class="bfs-panel" aria-live="polite"><small data-step></small><h3 data-event>Queue execution</h3><p data-desc></p><strong>Queue (front → rear)</strong><div class="bfs-queue" data-queue></div><div class="bfs-metrics"><div><small>Current level</small><strong data-level>—</strong></div><div><small>Remaining in level</small><strong data-remaining>—</strong></div><div><small>Processed order / levels</small><strong data-output>—</strong></div></div></div><div class="actions bfs-actions"><button data-prev type="button">Previous</button><button data-next type="button">Next</button><button data-reset type="button">Reset</button><button data-play type="button">Play</button></div><label>Jump to trace step <input type="range" min="0" max="18" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><h2>2. Dry run without animation</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Node processed</th><th>Queue before</th><th>Children enqueued</th><th>Queue after</th><th>Output</th></tr></thead><tbody><tr><td>1</td><td>[1]</td><td>2,3</td><td>[2,3]</td><td>[1]</td></tr><tr><td>2</td><td>[2,3]</td><td>4,5</td><td>[3,4,5]</td><td>[1,2]</td></tr><tr><td>3</td><td>[3,4,5]</td><td>6</td><td>[4,5,6]</td><td>[1,2,3]</td></tr><tr><td>4</td><td>[4,5,6]</td><td>—</td><td>[5,6]</td><td>[1,2,3,4]</td></tr><tr><td>5</td><td>[5,6]</td><td>—</td><td>[6]</td><td>[1,2,3,4,5]</td></tr><tr><td>6</td><td>[6]</td><td>—</td><td>[]</td><td>[1,2,3,4,5,6]</td></tr></tbody></table></div><p>Reference tree peak queue size = 3। At processing node 2, queue [3,4,5] contains both levels 1 and 2। Queue ordering-এর জন্য দুই level mix থাকলেও traversal order correct থাকে।</p><h2>3. BFS with depth attached</h2><figure class="snippet"><figcaption>Python · bfs_with_depth</figcaption><pre><code class="python">from collections import deque
+def bfs_with_depth(root):
+    if root is None:
+        return []
+    q = deque([(root, 0)])
+    out = []
+    while q:
+        node, depth = q.popleft()
+        out.append((node.val, depth))
+        for child in (node.left, node.right):
+            if child is not None:
+                q.append((child, depth + 1))
+    return out</code></pre></figure><p>Result [(1,0),(2,1),(3,1),(4,2),(5,2),(6,2)]। Contract: pair = node and distance in edges from root. Depth increments only along a child edge. O(n) time, O(w) aux + output।</p><h2>4. Width vs queue size</h2><p>Tree width w = maximum level size। Queue has unprocessed nodes of current level plus children already discovered for next level, therefore size ≤ 2w; peak may be larger than w by a constant factor. Complexity O(w), not necessarily exact w। Balanced tree can have w=Θ(n), skewed tree has w=1।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Tree shape</th><th>BFS queue</th><th>Recursive DFS stack</th></tr></thead><tbody><tr><td>Skewed n-node chain</td><td>O(1)</td><td>O(n)</td></tr><tr><td>Perfect / balanced broad tree</td><td>O(n)</td><td>O(log n)</td></tr><tr><td>General binary tree</td><td>O(w)</td><td>O(h)</td></tr></tbody></table></div><aside class="note"><strong>Important</strong><p>Space here excludes output. For BFS returning a list of all nodes, output O(n) regardless of queue width. DFS stack h depends on deepest path, not total recursive calls.</p></aside><h2>5. Try it</h2><article class="drill"><strong>Node 3 has no left child. Should None enter queue?</strong><details><summary>Hint</summary><p>Real node traversal vs serialization.</p></details><details><summary>Answer and reasoning</summary><p>No. Only real nodes. Serialization of shape is a different requirement.</p></details></article><article class="drill"><strong>If you enqueue right before left, what changes?</strong><details><summary>Hint</summary><p>Same depths, different sibling order.</p></details><details><summary>Answer and reasoning</summary><p>Output becomes [1,3,2,6,5,4]; levels unchanged but right-to-left.</p></details></article><aside class="note"><strong>Interview line</strong><p>“The queue always represents the frontier. I process existing nodes once, and the queue size is proportional to tree width rather than its height.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1" data-page="module-1">← 01 · Queue foundations</a><a href="#module-3" data-page="module-3">03 · Level order →</a></nav>
+</section>
+<section class="lesson" id="module-3">
+<header class="hero"><h1 tabindex="-1">Module 3 · Level Order Traversal</h1><p>BFS-এর সবচেয়ে গুরুত্বপূর্ণ pattern: snapshot len(queue) and process exactly one level।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Flat BFS vs Level Order</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Requirement</th><th>Output</th></tr></thead><tbody><tr><td>All visited node values</td><td>[1,2,3,4,5,6]</td></tr><tr><td>Group by depth</td><td>[[1],[2,3],[4,5,6]]</td></tr></tbody></table></div><p>একটি extra layer দরকার: current queue length snapshot। Outer loop = one level; inner for loop = exactly the nodes present at level start।</p><figure class="snippet"><figcaption>Python · level_order</figcaption><pre><code class="python">from collections import deque
+def level_order(root):
+    if root is None:
+        return []
+    q = deque([root])
+    levels = []
+    while q:
+        level = []
+        size = len(q)
+        for _ in range(size):
+            node = q.popleft()
+            level.append(node.val)
+            if node.left is not None:
+                q.append(node.left)
+            if node.right is not None:
+                q.append(node.right)
+        levels.append(level)
+    return levels</code></pre></figure><h3>Contract & invariant</h3><p>At the start of each outer loop queue contains exactly the nodes of that level, left to right। After processing fixed size nodes, queue contains exactly the next level। Append completed list once per level। Empty root → [] (not [[]])।</p><h2>2. Batch trace</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Outer iteration</th><th>Snapshot</th><th>Pop order</th><th>Next queue</th><th>Result</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td><td>[2,3]</td><td>[[1]]</td></tr><tr><td>1</td><td>2</td><td>2,3</td><td>[4,5,6]</td><td>[[1],[2,3]]</td></tr><tr><td>2</td><td>3</td><td>4,5,6</td><td>[]</td><td>[[1],[2,3],[4,5,6]]</td></tr></tbody></table></div><div class="tree bfs-viewer" data-viewer="levels"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g data-bfs-node="1"><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g data-bfs-node="2"><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g data-bfs-node="3"><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g data-bfs-node="4"><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g data-bfs-node="5"><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g data-bfs-node="6"><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><div class="bfs-legend"><span>🟡 Current node</span><span>🔵 In queue</span><span>🟢 Processed</span></div><div class="bfs-panel" aria-live="polite"><small data-step></small><h3 data-event>Level boundary execution</h3><p data-desc></p><strong>Queue (front → rear)</strong><div class="bfs-queue" data-queue></div><div class="bfs-metrics"><div><small>Current level</small><strong data-level>—</strong></div><div><small>Remaining in level</small><strong data-remaining>—</strong></div><div><small>Processed order / levels</small><strong data-output>—</strong></div></div></div><div class="actions bfs-actions"><button data-prev type="button">Previous</button><button data-next type="button">Next</button><button data-reset type="button">Reset</button><button data-play type="button">Play</button></div><label>Jump to trace step <input type="range" min="0" max="13" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><p>Time O(n), auxiliary queue O(w), current level list O(w), returned nested structure O(n) (plus O(number of levels), still O(n)).</p><h2>3. Follow-up: Level order using DFS</h2><figure class="snippet"><figcaption>Python · level_order_dfs</figcaption><pre><code class="python">def level_order_dfs(root):
+    out = []
+    def dfs(node, depth):
+        if node is None:
+            return
+        if depth == len(out):
+            out.append([])
+        out[depth].append(node.val)
+        dfs(node.left, depth + 1)
+        dfs(node.right, depth + 1)
+    dfs(root, 0)
+    return out</code></pre></figure><p>Top-down DFS passes depth, output index is depth; left-first preserves left-to-right within each level. Same output O(n) time, O(h) recursive stack + output. BFS usually more direct because question explicitly asks grouping. DFS recursive limit matters on deep trees।</p><h2>4. Try it</h2><article class="drill"><strong>A tree contains only one root value 9. Expected result?</strong><details><summary>Hint</summary><p>Nested, not flat.</p></details><details><summary>Answer and reasoning</summary><p>[[9]].</p></details></article><article class="drill"><strong>Can queue length change during inner for loop?</strong><details><summary>Hint</summary><p>size snapshot is fixed.</p></details><details><summary>Answer and reasoning</summary><p>Yes, but only the captured number of nodes are processed. New nodes stay for next level.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I freeze the number of nodes at the start of each iteration and drain only that many nodes, producing one list per depth.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2" data-page="module-2">← 02 · Queue trace</a><a href="#module-4" data-page="module-4">04 · Level boundaries →</a></nav>
+</section>
+<section class="lesson" id="module-4">
+<header class="hero"><h1 tabindex="-1">Module 4 · Level Boundary Recognition</h1><p>একই level-এর nodes আলাদা রাখা এবং aggregate calculate করা শিখো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Why level boundary matters</h2><p>At start of level 1 queue=[2,3], size=2. Pop 2 and append 4,5 → queue=[3,4,5], length becomes 3। যদি dynamically len(queue) দিয়ে loop condition চালাও, next-level nodes accidentally process হতে পারে।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Loop form</th><th>Effect</th></tr></thead><tbody><tr><td>for _ in range(len(q))</td><td>Python evaluates range once; correct fixed batch</td></tr><tr><td>size=len(q); for _ in range(size)</td><td>Explicit, easier to explain</td></tr><tr><td>while q inside level</td><td>Drains all future levels, wrong grouping</td></tr><tr><td>while i &lt; len(q)</td><td>Length changes during processing, unreliable</td></tr></tbody></table></div><aside class="note"><strong>Important</strong><p>Capture size before dequeueing any node of this level. Queue count after enqueueing children is not the current level size.</p></aside><h2>2. Level aggregates using one traversal</h2><figure class="snippet"><figcaption>Python · level_statistics</figcaption><pre><code class="python">from collections import deque
+def level_statistics(root):
+    if root is None:
+        return []
+    q = deque([root])
+    stats = []
+    depth = 0
+    while q:
+        size = len(q)
+        total = 0
+        largest = float(&quot;-inf&quot;)
+        for _ in range(size):
+            node = q.popleft()
+            total += node.val
+            largest = max(largest, node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        stats.append((depth, size, total, total / size, largest))
+        depth += 1
+    return stats</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Depth</th><th>Size</th><th>Sum</th><th>Average</th><th>Largest</th></tr></thead><tbody><tr><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>2</td><td>5</td><td>2.5</td><td>3</td></tr><tr><td>2</td><td>3</td><td>15</td><td>5</td><td>6</td></tr></tbody></table></div><p>Time O(n), auxiliary queue O(w), state O(1) per level plus O(h) output for level statistics; no need to build full nested output first। Initial largest −∞ handles all-negative levels।</p><h2>3. Tree maximum depth using levels</h2><figure class="snippet"><figcaption>Python · max_depth_bfs</figcaption><pre><code class="python">from collections import deque
+def max_depth_bfs(root):
+    if root is None:
+        return 0
+    q = deque([root])
+    depth = 0
+    while q:
+        size = len(q)
+        for _ in range(size):
+            node = q.popleft()
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        depth += 1
+    return depth</code></pre></figure><p>Depth here is number of nodes on longest path: 3. Edge-count height is 2 for this nonempty tree. O(n) time, O(w) queue. If only level averages needed, collect averages not nested levels; same traversal different per-level aggregation।</p><h2>4. Try it</h2><article class="drill"><strong>Find largest value on each level without storing each level.</strong><details><summary>Hint</summary><p>Keep one running maximum.</p></details><details><summary>Answer and reasoning</summary><p>Reset largest to −∞ at level start; after snapshot batch append max. O(n), O(w) queue and O(h) output.</p></details></article><article class="drill"><strong>Actual node count per level vs maximum width including null positions?</strong><details><summary>Hint</summary><p>Do we count gaps?</p></details><details><summary>Answer and reasoning</summary><p>They are different. Queue count gives real nodes only. Positional width requires indexed positions and gap-aware definition.</p></details></article><aside class="note"><strong>Interview line</strong><p>“Level boundaries come from the queue size captured before expanding children. I can keep a running count, sum or maximum for that fixed batch.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3" data-page="module-3">← 03 · Level order</a><a href="#module-5" data-page="module-5">05 · Views &amp; zigzag →</a></nav>
+</section>
+<section class="lesson" id="module-5">
+<header class="hero"><h1 tabindex="-1">Module 5 · Views &amp; Zigzag Traversal</h1><p>Level order জানা থাকলে view এবং output-order variation শুধু selection rule বদলালেই হয়।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Right view and left view</h2><p>Right side থেকে দেখলে প্রতিটি depth-এর rightmost existing node visible। Root-এর right subtree অগত্যা deepest নয়; left subtree-এর node-ও visible হতে পারে। BFS-এ one-level batch-এর last node select করলেই right view, first node select করলে left view।</p><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Level</th><th>Nodes left → right</th><th>Left view</th><th>Right view</th></tr></thead><tbody><tr><td>0</td><td>[1]</td><td>1</td><td>1</td></tr><tr><td>1</td><td>[2,3]</td><td>2</td><td>3</td></tr><tr><td>2</td><td>[4,5,6]</td><td>4</td><td>6</td></tr></tbody></table></div><figure class="snippet"><figcaption>Python · side_view</figcaption><pre><code class="python">from collections import deque
+def side_view(root, side=&quot;right&quot;):
+    if side not in (&quot;left&quot;, &quot;right&quot;):
+        raise ValueError(&quot;side must be left or right&quot;)
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    while q:
+        size = len(q)
+        for i in range(size):
+            node = q.popleft()
+            if (side == &quot;right&quot; and i == size - 1) or (side == &quot;left&quot; and i == 0):
+                out.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+    return out</code></pre></figure><p>Result right=[1,3,6], left=[1,2,4]. Time O(n), aux O(w), output O(h)। No extra full level list required. Counterexample: root 1, left 2 with left 4, right 3 leaf → right view [1,3,4]।</p><h3>Alternative: right-first DFS</h3><figure class="snippet"><figcaption>Python · right_view_dfs</figcaption><pre><code class="python">def right_view_dfs(root):
+    out = []
+    def dfs(node, depth):
+        if node is None:
+            return
+        if depth == len(out):
+            out.append(node.val)
+        dfs(node.right, depth + 1)
+        dfs(node.left, depth + 1)
+    dfs(root, 0)
+    return out</code></pre></figure><p>First node seen at each depth using right-first DFS is rightmost (left subtree explored later if right side missing). O(n) time, O(h) stack, O(h) output। If left view, visit left first; not just follow left pointer।</p><h2>2. Zigzag traversal</h2><p>Level 0 output left→right; level 1 right→left; level 2 left→right. Keep queue insertion order unchanged, reverse completed row on odd levels।</p><figure class="snippet"><figcaption>Python · zigzag</figcaption><pre><code class="python">from collections import deque
+def zigzag(root):
+    if root is None:
+        return []
+    q = deque([root])
+    out = []
+    reverse = False
+    while q:
+        size = len(q)
+        row = []
+        for _ in range(size):
+            node = q.popleft()
+            row.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        if reverse:
+            row.reverse()
+        out.append(row)
+        reverse = not reverse
+    return out</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Level</th><th>Queue order used</th><th>Reverse?</th><th>Output</th></tr></thead><tbody><tr><td>0</td><td>[1]</td><td>No</td><td>[1]</td></tr><tr><td>1</td><td>[2,3]</td><td>Yes</td><td>[3,2]</td></tr><tr><td>2</td><td>[4,5,6]</td><td>No</td><td>[4,5,6]</td></tr></tbody></table></div><p>Time O(n): each list reversal O(level size), sum of all sizes n. Auxiliary O(w), output O(n). Avoid reversing child enqueue order randomly; this can corrupt next level order।</p><h2>3. Follow-up: only last value at a selected depth</h2><figure class="snippet"><figcaption>Python · rightmost_at_depth</figcaption><pre><code class="python">from collections import deque
+def rightmost_at_depth(root, target):
+    if root is None or target &lt; 0:
+        return None
+    q = deque([root])
+    depth = 0
+    while q:
+        size = len(q)
+        last = None
+        for _ in range(size):
+            node = q.popleft()
+            last = node.val
+            if depth &lt; target:
+                for child in (node.left, node.right):
+                    if child is not None:
+                        q.append(child)
+        if depth == target:
+            return last
+        depth += 1
+    return None</code></pre></figure><p>For target depth 1, result 3; depth 3 absent → None. Stop after selected level instead of traversing descendants. Worst O(n), O(w).</p><h2>4. Try it</h2><article class="drill"><strong>Right subtree is shallow, left subtree goes deeper. Right view ignores left subtree?</strong><details><summary>Hint</summary><p>Think per depth, not root side.</p></details><details><summary>Answer and reasoning</summary><p>No. Rightmost existing node at that depth can come from left subtree.</p></details></article><article class="drill"><strong>Odd-level reversal costs O(n²)?</strong><details><summary>Hint</summary><p>Sum of level sizes.</p></details><details><summary>Answer and reasoning</summary><p>No, each node belongs to one level. Total reversal O(n).</p></details></article><aside class="note"><strong>Interview line</strong><p>“I preserve left-to-right discovery order. I choose the first/last index of each fixed-size level, or reverse the output row if the required order alternates.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4" data-page="module-4">← 04 · Level boundaries</a><a href="#module-6" data-page="module-6">06 · Shortest paths →</a></nav>
+</section>
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Minimum Depth &amp; Shortest Paths</h1><p>BFS কখন early stop করতে পারে, এবং কখন visited map দরকার, সেটা বুঝো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Minimum depth = first actual leaf</h2><p>For node-count convention minimum depth is length of shortest root-to-leaf path. Root is depth 1 node; edge distance starts at 0. Leaf means both children absent। Reference tree leaves 4,5,6 at node-depth 3. Missing left child of node 3 is not a leaf।</p><figure class="snippet"><figcaption>Python · min_depth_bfs</figcaption><pre><code class="python">from collections import deque
+def min_depth_bfs(root):
+    if root is None:
+        return 0
+    q = deque([(root, 1)])
+    while q:
+        node, depth = q.popleft()
+        if node.left is None and node.right is None:
+            return depth
+        for child in (node.left, node.right):
+            if child is not None:
+                q.append((child, depth + 1))
+    return 0</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Queue before</th><th>Dequeue</th><th>Leaf?</th><th>Result</th></tr></thead><tbody><tr><td>[(1,1)]</td><td>1</td><td>No</td><td>enqueue 2,3</td></tr><tr><td>[(2,2),(3,2)]</td><td>2</td><td>No</td><td>enqueue 4,5</td></tr><tr><td>[(3,2),(4,3),(5,3)]</td><td>3</td><td>No</td><td>enqueue 6</td></tr><tr><td>[(4,3),(5,3),(6,3)]</td><td>4</td><td>Yes</td><td>return 3</td></tr></tbody></table></div><p>Because queue processes nondecreasing depth, first dequeued leaf has minimum depth। Early return avoids deeper nodes; worst O(n) and O(w). DFS can also solve min depth, but special-case missing child and may explore deeper branches first।</p><figure class="snippet"><figcaption>Python · min_depth_dfs</figcaption><pre><code class="python">def min_depth_dfs(root):
+    if root is None:
+        return 0
+    if root.left is None:
+        return 1 + min_depth_dfs(root.right)
+    if root.right is None:
+        return 1 + min_depth_dfs(root.left)
+    return 1 + min(min_depth_dfs(root.left), min_depth_dfs(root.right))</code></pre></figure><p>Skewed tree has min depth n, not 1. The DFS helper returns shortest real root-to-leaf path in nodes. O(n) time and O(h) stack।</p><h2>2. Nearest node matching a predicate</h2><figure class="snippet"><figcaption>Python · nearest_match</figcaption><pre><code class="python">from collections import deque
+def nearest_match(root, predicate):
+    if root is None:
+        return None
+    q = deque([(root, 0)])
+    while q:
+        node, distance = q.popleft()
+        if predicate(node):
+            return node.val, distance
+        for child in (node.left, node.right):
+            if child is not None:
+                q.append((child, distance + 1))
+    return None</code></pre></figure><p>Example nearest value ≥ 5 returns (5,2), since 5 before 6 at equal distance. If target 1 → (1,0). Unweighted edges only; if edge costs differ use cost-aware method (e.g. Dijkstra for nonnegative weights).</p><h2>3. General graph BFS: visited on enqueue</h2><p>A genuine rooted tree with child pointers has no cycles/repeated children. If we convert to undirected adjacency (parent edges) or general graph, node can be reached again। Mark when enqueue to avoid duplicate queue entries and cycles।</p><figure class="snippet"><figcaption>Python · shortest_graph_path</figcaption><pre><code class="python">from collections import deque
+def shortest_graph_path(graph, start, target):
+    q = deque([start])
+    parent = {start: None}
+    while q:
+        node = q.popleft()
+        if node == target:
+            path = []
+            while node is not None:
+                path.append(node)
+                node = parent[node]
+            return path[::-1]
+        for nxt in graph.get(node, []):
+            if nxt not in parent:
+                parent[nxt] = node
+                q.append(nxt)
+    return None</code></pre></figure><p>Assume node IDs are not None. parent map doubles as visited and reconstructs shortest edge-count path. Undirected adjacency example from reference: 4→2→1→3→6 is shortest path (4 edges). O(V+E) time, O(V) auxiliary. For general graph output path no return if unreachable. For tree as graph, unique path can also be found using DFS; BFS becomes especially useful for distance layers or multiple candidate endpoints।</p><h2>4. Try it</h2><article class="drill"><strong>Node has a missing left child and an existing right child. Is it a leaf?</strong><details><summary>Hint</summary><p>Both must be absent.</p></details><details><summary>Answer and reasoning</summary><p>No. Continue traversal to the right subtree.</p></details></article><article class="drill"><strong>Why mark visited at enqueue rather than dequeue?</strong><details><summary>Hint</summary><p>Two frontier nodes can share a neighbor.</p></details><details><summary>Answer and reasoning</summary><p>If marked late, they can each enqueue same node. Marking immediately ensures one queue entry per vertex and shortest first discovery.</p></details></article><aside class="note"><strong>Interview line</strong><p>“For an unweighted traversal, FIFO processes nodes by distance. I can safely stop at the first valid endpoint; if the structure is a graph, I mark nodes visited when I enqueue them.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5" data-page="module-5">← 05 · Views &amp; zigzag</a><a href="#module-7" data-page="module-7">07 · Pattern recognition →</a></nav>
+</section>
+<section class="lesson" id="module-7">
+<header class="hero"><h1 tabindex="-1">Module 7 · DFS vs BFS Pattern Recognition</h1><p>Question-এর cue থেকে traversal বেছে নাও। Interview-এ approach, invariant ও complexity explain করো।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 205" role="img" aria-label="Tree: root 1; children 2,3; node 2 children 4,5; node 3 right child 6" style="width:100%;max-width:430px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#91a69b" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#91a69b" stroke-width="2"/><g><circle cx="160" cy="28" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">1</text></g><g><circle cx="85" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">2</text></g><g><circle cx="235" cy="95" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">3</text></g><g><circle cx="40" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">4</text></g><g><circle cx="125" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">5</text></g><g><circle cx="275" cy="165" r="20" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#183c31">6</text></g></svg><figcaption>Reference tree · 6 real nodes, 3 levels (0–2)</figcaption></figure><h2>1. Pattern decision matrix</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Cue</th><th>Prefer</th><th>Reason / counterexample</th></tr></thead><tbody><tr><td>Level by level output</td><td>BFS</td><td>Snapshot queue length; depth-indexed DFS also works</td></tr><tr><td>Nearest valid node or leaf</td><td>BFS</td><td>First match shortest unweighted distance</td></tr><tr><td>Subtree height / balance</td><td>DFS</td><td>Child result combine; BFS cannot directly return per-subtree result</td></tr><tr><td>Root-to-leaf all paths</td><td>DFS + backtracking</td><td>Single mutable path or copied branch; BFS needs multiple paths</td></tr><tr><td>View from a side</td><td>BFS or DFS</td><td>Fixed batch last/first, or first depth in directional DFS</td></tr><tr><td>BST kth smallest</td><td>Inorder DFS</td><td>Sorted order; BFS not sorted</td></tr><tr><td>Any-to-any diameter / max path</td><td>Bottom-up DFS</td><td>Branch summaries and best through node</td></tr><tr><td>Undirected distance K</td><td>Graph BFS</td><td>Parent links + visited + fixed depth</td></tr><tr><td>Weighted shortest path</td><td>Not plain BFS</td><td>Cost order, not just edge count</td></tr></tbody></table></div><h2>2. Compare implementations on same tree</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question</th><th>BFS answer</th><th>DFS answer</th></tr></thead><tbody><tr><td>Traversal order</td><td>[1,2,3,4,5,6]</td><td>preorder [1,2,4,5,3,6]</td></tr><tr><td>Maximum depth (nodes)</td><td>3 levels</td><td>1+max(L,R)=3</td></tr><tr><td>Minimum depth (nodes)</td><td>first leaf at 3</td><td>min existing child depth=3</td></tr><tr><td>Right view</td><td>[1,3,6] last per level</td><td>[1,3,6] first per depth right-first</td></tr></tbody></table></div><p>Same result থাকলেই algorithm equivalent নয়। Requirements + constraints identify simpler invariant, memory, early exit. BFS flat order may use more queue space on broad tree, DFS recursive stack may use more space on skew tree।</p><h2>3. Follow-up: Nodes exactly K levels below root</h2><figure class="snippet"><figcaption>Python · nodes_at_depth</figcaption><pre><code class="python">from collections import deque
+def nodes_at_depth(root, k):
+    if root is None or k &lt; 0:
+        return []
+    q = deque([root])
+    depth = 0
+    while q:
+        if depth == k:
+            return [node.val for node in q]
+        for _ in range(len(q)):
+            node = q.popleft()
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        depth += 1
+    return []</code></pre></figure><p>For k=2 → [4,5,6]. At outer loop start queue consists exactly of desired level when depth equals k. Do not expand that batch. Worst O(n), O(w) aux excluding result। For distance from arbitrary target (including parent direction), add parent map and visited; not covered by descendants-only helper।</p><h2>4. Follow-up: Return maximum width of real nodes</h2><figure class="snippet"><figcaption>Python · max_real_width</figcaption><pre><code class="python">from collections import deque
+def max_real_width(root):
+    if root is None:
+        return 0
+    q = deque([root])
+    best = 0
+    while q:
+        size = len(q)
+        best = max(best, size)
+        for _ in range(size):
+            node = q.popleft()
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+    return best</code></pre></figure><p>Reference width = 3. This counts real nodes only. If question asks complete-tree positions including gaps, maintain normalized positions per level (left=2i, right=2i+1) and compute last-first+1; do not enqueue all missing nodes।</p><h2>5. Mock interview</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Stage</th><th>Your task</th><th>Pass criterion</th></tr></thead><tbody><tr><td>Clarify</td><td>Tree or graph? levels or distances? real width/gaps?</td><td>Units and semantics</td></tr><tr><td>Pattern</td><td>Queue or recursion?</td><td>Justify ordering and tradeoff</td></tr><tr><td>Invariant</td><td>Define queue contents at start of level</td><td>Correct snapshot or distance state</td></tr><tr><td>Implementation</td><td>Code and null checks</td><td>Each real node enqueued once</td></tr><tr><td>Dry run</td><td>Reference plus skewed/null variants</td><td>Expected outputs</td></tr><tr><td>Complexity</td><td>Time and aux/output separately</td><td>O(n), O(w), or O(V+E)</td></tr></tbody></table></div><article class="drill"><strong>Maximum path sum anywhere — should I use BFS because title says tree?</strong><details><summary>Hint</summary><p>Need child gains.</p></details><details><summary>Answer and reasoning</summary><p>Prefer bottom-up DFS, return one usable branch and track local two-branch candidate.</p></details></article><article class="drill"><strong>Right side view of tree where right branch has no child but left has grandchildren?</strong><details><summary>Hint</summary><p>Does following only right pointers work?</p></details><details><summary>Answer and reasoning</summary><p>No, use last node per depth or right-first DFS and fall back to left.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I select BFS when the question is about layers or nearest unweighted distance. I select DFS when a parent needs subtree summaries or a single branch path state. I can explain the alternative if required.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6" data-page="module-6">← 06 · Shortest paths</a><a href="#practice" data-page="practice">Practice · 15 drills →</a></nav>
+</section>
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed BFS Practice</h1><p>নিজের queue invariant/contract লিখে তারপর approach check করো।</p></header>
+<p>১৫টি original interactive drill: queue, boundary, views, depth, graph এবং DFS-vs-BFS।</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>FIFO</h2><p>Queue [2,3]; pop 2, append 4 and 5. Which is next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>4</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>5</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>2</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Elements at front were discovered first.</p></details>
+<details class="solution"><summary>Show solution</summary><p>3; queue=[3,4,5]. FIFO. Each end operation O(1) with deque.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Python queue</h2><p>Which Python operation efficiently removes front?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>list.pop(0)</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>list.pop()</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>deque.popleft()</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>deque.appendleft()</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>We need constant-time front removal.</p></details>
+<details class="solution"><summary>Show solution</summary><p>deque.popleft; list.pop(0) shifts remaining elements.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Trace</h2><p>After node 3 processed in reference tree, queue?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[4,5,6]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[5,6]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[6,4,5]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>[1,2,3]</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>3 contributes only its right child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[4,5,6]: all depth-2 nodes wait.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Peak queue space</h2><p>A skewed binary tree of n nodes has BFS queue space?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>O(n) always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>O(log n)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>O(n²)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>O(1)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Each node has one child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>One pending node at a time; excluding output.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Level boundaries</h2><p>What do you capture before processing a level?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Number of total nodes</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>len(queue)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Root value</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Height in edges</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>New child enqueues change length.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Take size at batch start; process exactly size nodes.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Empty tree</h2><p>Level order of None?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[[]]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[None]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No levels exist.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[]; initialize only real root.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Queue invariant</h2><p>At start of each outer level loop queue contains?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Exactly that level</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only leaves</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>All remaining nodes in tree</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only next level</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Previous fixed batch is finished.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Exactly current level, ordered left-to-right.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Average</h2><p>Average values at level 1 [2,3]?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>5</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>3</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>2.5</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>sum / count.</p></details>
+<details class="solution"><summary>Show solution</summary><p>5/2=2.5; reset total every level.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Right side view</h2><p>Root 1 with children 2,3; 2 has child 4; 3 is leaf. Right view?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[1,3]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[1,3,4]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[1,2,4]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>[3,4]</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Deepest level has only node 4.</p></details>
+<details class="solution"><summary>Show solution</summary><p>[1,3,4]. Choose last node of each existing level.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Zigzag</h2><p>How to implement alternate order while preserving queue order?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Reverse children each time</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Reverse entire final answer</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Reverse completed row on odd levels</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Use arbitrary stack</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Separate discovery order from output order.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Reverse the row, not the queue. Total O(n).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Minimum depth</h2><p>Root has right child but no left. Root considered leaf?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Yes</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only with even value</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if balanced</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Both child pointers must be absent.</p></details>
+<details class="solution"><summary>Show solution</summary><p>No; continue until a real leaf. First dequeued leaf is closest.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Graph visited</h2><p>When mark newly discovered vertices visited?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>After full traversal</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Never</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>After all its children</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>When enqueueing</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Avoid duplicate discovery from multiple frontier nodes.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Mark on enqueue; ensures once per vertex, O(V+E).</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Shortest weighted path</h2><p>If edges have arbitrary unequal nonnegative costs, is plain BFS guaranteed cost-optimal?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only if depth is even</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if using recursion</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>FIFO optimizes edge count.</p></details>
+<details class="solution"><summary>Show solution</summary><p>No. Cost differs from hop count; e.g. Dijkstra for nonnegative edges.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Subtree summary</h2><p>Balanced Tree requires both children heights. Which pattern is simplest?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>BFS level count</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Queue reverse</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Bottom-up DFS</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Top-down min depth</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Parent needs subtree information.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Bottom-up DFS returns height/validity. O(n), O(h).</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Mixed interview</h2><p>Return nodes exactly distance K from target node, including ancestors. What extra state?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Parent map + visited</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only left child stack</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only kth inorder</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>No state at all</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Rooted tree needs upward links for this requirement.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Build parent mapping, then BFS from target with visited by identity; stop at K. O(n) time, O(n) additional space.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7" data-page="module-7">← 07 · Pattern recognition</a><a href="#revision" data-page="revision">Revision card →</a></nav>
+</section>
+<section class="lesson" id="revision">
+<header class="hero"><h1 tabindex="-1">BFS Revision Card</h1><p>One-page interview recap. Print revision card from this page.</p></header>
+<div class="print-actions"><button type="button" data-print>Print revision card</button></div><h2>Decision cues</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question cue</th><th>Pattern</th></tr></thead><tbody><tr><td>Level order</td><td>fixed size = len(q)</td></tr><tr><td>Left/right view</td><td>first/last per level</td></tr><tr><td>Zigzag</td><td>reverse output row on odd levels</td></tr><tr><td>Minimum depth</td><td>first real leaf</td></tr><tr><td>Distance K</td><td>BFS depth + visited if graph</td></tr><tr><td>Subtree results</td><td>DFS return contract</td></tr></tbody></table></div><h2>Template</h2><figure class="snippet"><figcaption>Python · bfs_template</figcaption><pre><code class="python">from collections import deque
+def bfs_template(root):
+    if root is None:
+        return []
+    q = deque([root])
+    result = []
+    while q:
+        size = len(q)
+        row = []
+        for _ in range(size):
+            node = q.popleft()
+            row.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        result.append(row)
+    return result</code></pre></figure><h2>Complexity / traps</h2><ul><li>Tree BFS O(n) time, aux O(w), output separate. Graph BFS O(V+E), O(V) auxiliary.</li><li>Snapshot size before appending children.</li><li>Skip None unless encoding tree shape.</li><li>Leaf requires both children absent.</li><li>Graph mark visited when enqueued.</li><li>Queue may contain two levels during batch.</li><li>Node-count depth vs edge-distance distinguish.</li></ul><p><strong>Interview line:</strong> “My queue contains discovered but unprocessed nodes. A fixed snapshot defines one level, and children are queued for the next layer. FIFO lets me stop at the first valid unweighted-distance endpoint.”</p><div class="coverage"><h2>Problem index</h2><p>Core NeetCode Trees coverage: Level Order Traversal, Right Side View. Additional variations: Average of Levels, Largest Values per Level, Zigzag, Min Depth, Max Depth, Left View, Distance K concept and graph shortest path.</p></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice" data-page="practice">← Practice · 15 drills</a></nav>
+</section></main></div></div><script>
+(() => {
+  const lessons = [...document.querySelectorAll(".lesson")];
+  if (document.body.dataset.single === "true") {
+    const route = () => {
+      const requested = location.hash.slice(1);
+      if (requested === "main" && document.querySelector(".lesson[hidden]")) return;
+      const target = document.getElementById(requested);
+      const active = target?.closest(".lesson") || lessons[0];
+      lessons.forEach(lesson => { lesson.hidden = lesson !== active; });
+      document.querySelectorAll("[data-page]").forEach(link => {
+        if (link.dataset.page === active.id) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      document.title = active.querySelector("h1").textContent + " | " + document.body.dataset.course + " Interview Prep";
+    };
+    window.addEventListener("hashchange", () => {
+      route();
+      if (lessons.some(lesson => "#" + lesson.id === location.hash)) {
+        window.scrollTo(0, 0);
+        document.querySelector(".lesson:not([hidden]) h1").focus({preventScroll:true});
+      } else {
+        document.getElementById(location.hash.slice(1))?.scrollIntoView();
+      }
+      const menu = document.querySelector(".mobile-menu");
+      if (menu) menu.open = false;
+    });
+    route();
+  }
+
+  document.querySelectorAll("[data-print]").forEach(button => {
+    button.addEventListener("click", () => window.print());
+  });
+
+  const practice = document.querySelector("#practice");
+  if (!practice) return;
+  const drills = [...practice.querySelectorAll(".drill")];
+  const navigation = practice.querySelector(".drill-nav");
+  const status = navigation.querySelector(".drill-status");
+  const previous = navigation.querySelector('[data-shift="-1"]');
+  const next = navigation.querySelector('[data-shift="1"]');
+  let position = 0;
+
+  function showDrill(index) {
+    position = index;
+    drills.forEach((drill, current) => { drill.hidden = current !== index; });
+    previous.disabled = index === 0;
+    next.disabled = index === drills.length - 1;
+    status.textContent = "Drill " + (index + 1) + " of " + drills.length;
+  }
+
+  navigation.hidden = false;
+  navigation.querySelectorAll("button").forEach(button => {
+    button.addEventListener("click", () => {
+      showDrill(position + Number(button.dataset.shift));
+      drills[position].querySelector("h2").focus();
+    });
+  });
+
+  drills.forEach(drill => {
+    drill.querySelector("h2").tabIndex = -1;
+    const solution = drill.querySelector(".solution");
+    solution.hidden = true;
+    drill.querySelector("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const selected = drill.querySelector("input:checked");
+      if (!selected) return;
+      const correct = Number(selected.value) === Number(drill.dataset.answer);
+      drill.querySelector(".feedback").textContent = correct
+        ? "Correct approach. Compare your helper contract with the solution."
+        : "Try again with the hint, or compare your choice with the solution.";
+      solution.hidden = false;
+    });
+  });
+  showDrill(0);
+})();
+
+(()=>{const data={"flat": [{"title": "Initialize queue", "desc": "Root 1 enqueue। এখনও কোনো node process হয়নি।", "queue": [1], "visited": [], "current": null, "level": null, "remaining": null, "output": []}, {"title": "Dequeue 1", "desc": "Front থেকে 1 সরিয়ে process করলাম।", "queue": [], "visited": [1], "current": 1, "level": 0, "remaining": null, "output": [1]}, {"title": "Enqueue 2", "desc": "Node 1-এর child 2 queue-এর rear-এ যোগ হলো।", "queue": [2], "visited": [1], "current": 1, "level": 0, "remaining": null, "output": [1]}, {"title": "Enqueue 3", "desc": "Node 1-এর child 3 queue-এর rear-এ যোগ হলো।", "queue": [2, 3], "visited": [1], "current": 1, "level": 0, "remaining": null, "output": [1]}, {"title": "Finish node 1", "desc": "Current node finished; next queued node will be processed.", "queue": [2, 3], "visited": [1], "current": null, "level": null, "remaining": null, "output": [1]}, {"title": "Dequeue 2", "desc": "Front থেকে 2 সরিয়ে process করলাম।", "queue": [3], "visited": [1, 2], "current": 2, "level": 1, "remaining": null, "output": [1, 2]}, {"title": "Enqueue 4", "desc": "Node 2-এর child 4 queue-এর rear-এ যোগ হলো।", "queue": [3, 4], "visited": [1, 2], "current": 2, "level": 1, "remaining": null, "output": [1, 2]}, {"title": "Enqueue 5", "desc": "Node 2-এর child 5 queue-এর rear-এ যোগ হলো।", "queue": [3, 4, 5], "visited": [1, 2], "current": 2, "level": 1, "remaining": null, "output": [1, 2]}, {"title": "Finish node 2", "desc": "Current node finished; next queued node will be processed.", "queue": [3, 4, 5], "visited": [1, 2], "current": null, "level": null, "remaining": null, "output": [1, 2]}, {"title": "Dequeue 3", "desc": "Front থেকে 3 সরিয়ে process করলাম।", "queue": [4, 5], "visited": [1, 2, 3], "current": 3, "level": 1, "remaining": null, "output": [1, 2, 3]}, {"title": "Enqueue 6", "desc": "Node 3-এর child 6 queue-এর rear-এ যোগ হলো।", "queue": [4, 5, 6], "visited": [1, 2, 3], "current": 3, "level": 1, "remaining": null, "output": [1, 2, 3]}, {"title": "Finish node 3", "desc": "Current node finished; next queued node will be processed.", "queue": [4, 5, 6], "visited": [1, 2, 3], "current": null, "level": null, "remaining": null, "output": [1, 2, 3]}, {"title": "Dequeue 4", "desc": "Front থেকে 4 সরিয়ে process করলাম।", "queue": [5, 6], "visited": [1, 2, 3, 4], "current": 4, "level": 2, "remaining": null, "output": [1, 2, 3, 4]}, {"title": "Finish node 4", "desc": "Current node finished; next queued node will be processed.", "queue": [5, 6], "visited": [1, 2, 3, 4], "current": null, "level": null, "remaining": null, "output": [1, 2, 3, 4]}, {"title": "Dequeue 5", "desc": "Front থেকে 5 সরিয়ে process করলাম।", "queue": [6], "visited": [1, 2, 3, 4, 5], "current": 5, "level": 2, "remaining": null, "output": [1, 2, 3, 4, 5]}, {"title": "Finish node 5", "desc": "Current node finished; next queued node will be processed.", "queue": [6], "visited": [1, 2, 3, 4, 5], "current": null, "level": null, "remaining": null, "output": [1, 2, 3, 4, 5]}, {"title": "Dequeue 6", "desc": "Front থেকে 6 সরিয়ে process করলাম।", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": 6, "level": 2, "remaining": null, "output": [1, 2, 3, 4, 5, 6]}, {"title": "Finish node 6", "desc": "Current node finished; next queued node will be processed.", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": null, "level": null, "remaining": null, "output": [1, 2, 3, 4, 5, 6]}, {"title": "Complete", "desc": "Queue empty → traversal ends.", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": null, "level": null, "remaining": null, "output": [1, 2, 3, 4, 5, 6]}], "levels": [{"title": "Initialize", "desc": "Queue contains root; no level started.", "queue": [1], "visited": [], "current": null, "level": 0, "remaining": 0, "output": []}, {"title": "Snapshot len(queue) = 1", "desc": "Level 0-এ ঠিক 1 nodes process করব।", "queue": [1], "visited": [], "current": null, "level": 0, "remaining": 1, "output": []}, {"title": "Process 1", "desc": "Current level-এ 0 node বাকি। Enqueued children পরের level-এর।", "queue": [2, 3], "visited": [1], "current": 1, "level": 0, "remaining": 0, "output": [[1]]}, {"title": "Commit level 0", "desc": "Level complete: [1]। পরের batch নতুন queue length থেকে শুরু হবে।", "queue": [2, 3], "visited": [1], "current": null, "level": 0, "remaining": 0, "output": [[1]]}, {"title": "Snapshot len(queue) = 2", "desc": "Level 1-এ ঠিক 2 nodes process করব।", "queue": [2, 3], "visited": [1], "current": null, "level": 1, "remaining": 2, "output": [[1]]}, {"title": "Process 2", "desc": "Current level-এ 1 node বাকি। Enqueued children পরের level-এর।", "queue": [3, 4, 5], "visited": [1, 2], "current": 2, "level": 1, "remaining": 1, "output": [[1], [2]]}, {"title": "Process 3", "desc": "Current level-এ 0 node বাকি। Enqueued children পরের level-এর।", "queue": [4, 5, 6], "visited": [1, 2, 3], "current": 3, "level": 1, "remaining": 0, "output": [[1], [2, 3]]}, {"title": "Commit level 1", "desc": "Level complete: [2, 3]। পরের batch নতুন queue length থেকে শুরু হবে।", "queue": [4, 5, 6], "visited": [1, 2, 3], "current": null, "level": 1, "remaining": 0, "output": [[1], [2, 3]]}, {"title": "Snapshot len(queue) = 3", "desc": "Level 2-এ ঠিক 3 nodes process করব।", "queue": [4, 5, 6], "visited": [1, 2, 3], "current": null, "level": 2, "remaining": 3, "output": [[1], [2, 3]]}, {"title": "Process 4", "desc": "Current level-এ 2 node বাকি। Enqueued children পরের level-এর।", "queue": [5, 6], "visited": [1, 2, 3, 4], "current": 4, "level": 2, "remaining": 2, "output": [[1], [2, 3], [4]]}, {"title": "Process 5", "desc": "Current level-এ 1 node বাকি। Enqueued children পরের level-এর।", "queue": [6], "visited": [1, 2, 3, 4, 5], "current": 5, "level": 2, "remaining": 1, "output": [[1], [2, 3], [4, 5]]}, {"title": "Process 6", "desc": "Current level-এ 0 node বাকি। Enqueued children পরের level-এর।", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": 6, "level": 2, "remaining": 0, "output": [[1], [2, 3], [4, 5, 6]]}, {"title": "Commit level 2", "desc": "Level complete: [4, 5, 6]। পরের batch নতুন queue length থেকে শুরু হবে।", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": null, "level": 2, "remaining": 0, "output": [[1], [2, 3], [4, 5, 6]]}, {"title": "Complete", "desc": "Queue empty; all levels returned.", "queue": [], "visited": [1, 2, 3, 4, 5, 6], "current": null, "level": 3, "remaining": 0, "output": [[1], [2, 3], [4, 5, 6]]}]};for(const root of document.querySelectorAll(".bfs-viewer")){const states=data[root.dataset.viewer];if(!states)continue;const el=s=>root.querySelector("[data-"+s+"]");let pos=0,timer=null;function stop(){if(timer!==null){clearInterval(timer);timer=null}el("play").textContent="Play"}function show(i){pos=Math.max(0,Math.min(i,states.length-1));const s=states[pos];el("step").textContent="Step "+(pos+1)+" / "+states.length;el("event").textContent=s.title;el("desc").textContent=s.desc;el("range").value=pos;el("level").textContent=s.level??"—";el("remaining").textContent=s.remaining??"—";el("output").textContent=JSON.stringify(s.output);el("queue").replaceChildren(...s.queue.map(n=>{const span=document.createElement("span");span.textContent=n;return span}));if(!s.queue.length)el("queue").textContent="Empty";root.querySelectorAll("[data-bfs-node]").forEach(g=>{const n=Number(g.dataset.bfsNode);g.querySelector("circle").setAttribute("fill",s.current===n?"#f8d28a":s.queue.includes(n)?"#b8d6fa":s.visited.includes(n)?"#bce7cb":"#e5e7eb")});el("prev").disabled=pos===0;el("next").disabled=pos===states.length-1;if(pos===states.length-1)stop()}el("prev").onclick=()=>{stop();show(pos-1)};el("next").onclick=()=>{stop();show(pos+1)};el("reset").onclick=()=>{stop();show(0)};el("range").oninput=e=>{stop();show(+e.target.value)};el("play").onclick=()=>{if(timer!==null){stop();return}if(pos===states.length-1)show(0);el("play").textContent="Pause";timer=setInterval(()=>show(pos+1),900)};window.addEventListener("hashchange",stop);show(0)}})();
+</script></body></html>

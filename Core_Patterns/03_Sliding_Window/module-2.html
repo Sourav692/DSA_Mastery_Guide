@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Unique Substring | DSA Mastery Guide</title>
+<meta name="description" content="Longest Unique Substring in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html" aria-current="page">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html" aria-current="page">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Longest Unique Substring</h1><p>Current unique window-এর ভেতরে একই character আবার এলে left pointer-কে আগের occurrence-এর পরের index-এ jump করাও।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>s[left:right+1]-এ characters unique। Last seen index window-এর বাইরে থাকলে left পিছাবে না। max(left, last_seen[ch]+1) দিয়ে দুই case handle করো।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Unique Substring dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read a then b in abba</th><td role="cell">Unique window ab</td><td role="cell">Best 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read second b at index 2</th><td role="cell">Previous b at 1</td><td role="cell">Move left to 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read final a at index 3</th><td role="cell">Previous a at 0 is outside window</td><td role="cell">Left stays 2; window ba</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def length_of_longest_substring(text):
+    last_seen = {}
+    left = best = 0
+    for right, ch in enumerate(text):
+        left = max(left, last_seen.get(ch, -1) + 1)
+        last_seen[ch] = right
+        best = max(best, right - left + 1)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert length_of_longest_substring(&quot;abba&quot;) == 2
+assert length_of_longest_substring(&quot;pwwkew&quot;) == 3
+assert length_of_longest_substring(&quot;au&quot;) == 2
+assert length_of_longest_substring(&quot;&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় এবং O(u) space, যেখানে u distinct input characters।</p>
+<h2>Practice</h2>
+<details><summary>abba-এর শেষ a-তে left = last_seen[a] + 1 করলে কী bug হয়?</summary><p>Left 2 থেকে 1-এ ফিরে যায়। Window bba-তে duplicate b থাকে।</p></details>
+<h3>Return a longest substring</h3>
+<p>Length-এর বদলে first maximum window ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>pwwkew → wke। Strict improvement-এ best_left আর best_length রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Longest_Unique_Substring.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" aria-label="Longest Substring Without Repeating Characters (LC 3)">Longest Unique Substring (LC 3)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

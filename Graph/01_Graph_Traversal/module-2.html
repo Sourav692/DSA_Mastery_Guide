@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connected components | DSA Mastery Guide</title>
+<meta name="description" content="Connected components in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html" aria-current="page">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html" aria-current="page">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Connected components</h1><p>একবার DFS চালালে source-এর component পাওয়া যায়। পুরো undirected graph-এর component গুনতে 0 থেকে n−1 পর্যন্ত দেখো এবং প্রতি unseen vertex থেকে নতুন DFS শুরু করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একটি DFS শেষ হলে তার component-এর সব vertex seen। Outer loop আবার কোনো vertex পেলে সেটি আগের সব component-এর বাইরে। Directed graph-এর strongly connected components-এর জন্য এই outer loop যথেষ্ট নয়।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Connected components dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 0</th><td role="cell">0-1-2</td><td role="cell">Seen {0, 1, 2}, count 1</td></tr><tr role="row"><th scope="row" role="rowheader">Skip 1 and 2</th><td role="cell">Already visited</td><td role="cell">Count 1</td></tr><tr role="row"><th scope="row" role="rowheader">Start 3</th><td role="cell">3-4</td><td role="cell">Seen adds 3 and 4, count 2</td></tr><tr role="row"><th scope="row" role="rowheader">Start 5</th><td role="cell">Isolated vertex</td><td role="cell">Count 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def count_components(n, edges):
+    adjacency = [[] for _ in range(n)]
+    for u, v in edges:
+        adjacency[u].append(v)
+        adjacency[v].append(u)
+    seen = set()
+    count = 0
+    for start in range(n):
+        if start in seen:
+            continue
+        count += 1
+        seen.add(start)
+        stack = [start]
+        while stack:
+            for neighbor in adjacency[stack.pop()]:
+                if neighbor not in seen:
+                    seen.add(neighbor)
+                    stack.append(neighbor)
+    return count</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert count_components(6, [(0, 1), (1, 2), (3, 4)]) == 3
+assert count_components(3, []) == 3
+assert count_components(3, [(0, 1), (1, 2), (2, 0)]) == 1
+assert count_components(0, []) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Adjacency list-সহ O(V + E) সময় এবং O(V + E) space। Seen ও stack মিলে O(V) অতিরিক্ত space।</p>
+<h2>Practice</h2>
+<details><summary>n = 4, edges = [(1, 2)]। কয়টা component?</summary><p>তিনটি। {0}, {1, 2}, {3}।</p></details><details><summary>Edge যোগ হওয়ার পরপরই component count দিতে হবে। কোন পদ্ধতি বাছবে?</summary><p>Union-find। দুই আলাদা root merge হলে count এক কমাও।</p></details>
+<h3>List the component sizes</h3>
+<p>Count-এর জায়গায় প্রতিটি DFS কয়টি vertex পেয়েছে তা append করো। Outer loop-এর vertex order রাখো।</p>
+<details><summary>Expected result and hint</summary><p>n = 6 এবং edges [(0, 1), (1, 2), (3, 4)] হলে [3, 2, 1]। নতুন DFS শুরুর সময় size = 0। প্রতিটি pop-এ size বাড়াও।</p></details>
+<p><a href="Notebooks/Module_02_Connected_components.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/count-connected-components/question?list=neetcode150" aria-label="Number of Connected Components in an Undirected Graph (LC 323)">Connected Components (LC 323)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

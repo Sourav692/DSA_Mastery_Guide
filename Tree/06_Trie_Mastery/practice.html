@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trie Mixed Practice | Trie Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Trie Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Trie Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5">05 · Word Search II</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Fundamentals</a><a href="module-2.html" data-page="module-2">02 · Core operations</a><a href="module-3.html" data-page="module-3">03 · Trie DFS</a><a href="module-4.html" data-page="module-4">04 · Wildcard</a><a href="module-5.html" data-page="module-5">05 · Word Search II</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Trie Mixed Practice</h1><p>প্রতিটি quiz-এর আগে prefix/state invariant লিখে তারপর answer check করো।</p></header>
+<p>১৮টি original drills: terminal flags, deletion, autocomplete, wildcard এবং grid backtracking.</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Prefix vs word</h2><p>Only cat inserted. search(&quot;ca&quot;) returns?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>True</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>False</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>None</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Depends on sorted order</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>ca not terminal.</p></details>
+<details class="solution"><summary>Show solution</summary><p>False, even though startsWith("ca") returns True.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Terminal child</h2><p>Insert car and cart. Node car must be?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Nonterminal</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Leaf</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Terminal with child t</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Removed</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Word may prefix longer word.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Terminal can have children.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Shared prefix</h2><p>When inserting car after cat, which edges reused?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>c,a</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only r</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>All c,a,r</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>None</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Common prefix ca.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Reuse c and a; create r.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Memory bound</h2><p>Trie storage worst-case in total inserted characters S?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>O(1)</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>O(log S)</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>O(S²)</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>O(S)</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>At most one node per new character.</p></details>
+<details class="solution"><summary>Show solution</summary><p>O(S) nodes plus root and child maps.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Exact search</h2><p>All characters consumed, terminal False. What return?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>True</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>False</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Try arbitrary children</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Create terminal</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Exact word required.</p></details>
+<details class="solution"><summary>Show solution</summary><p>False. Do not confuse prefix matching.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Empty prefix</h2><p>In this implementation startsWith(&quot;&quot;)?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>False</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Raises</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>True</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Depends on length of first word</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Root represents empty prefix.</p></details>
+<details class="solution"><summary>Show solution</summary><p>True regardless of inserted words by our contract.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Delete shared prefix</h2><p>Delete car but cart exists. What remove?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only car terminal flag</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Entire ca branch</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Child t</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Root</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Longer word still valid.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Keep child t and all ancestors required.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Autocomplete</h2><p>Node terminal with children: enumerate then?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Stop all DFS</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Delete child nodes</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Return false</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Continue DFS</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Longer completions.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Capture terminal and continue children.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Lexicographic suggestions</h2><p>To return first k lexicographic words, use?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Random children</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Sorted child labels; terminal before children</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>BFS only</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Rank by length always</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Lexicographic order.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Sorted DFS output with early return at k.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Wildcard length</h2><p>Dot in pattern matches?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Zero or more</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Entire suffix</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Exactly one char</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only literal dot</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>One child edge.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Dot consumes exactly one pattern char.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Wildcard base</h2><p>Pattern exhausted at nonterminal. Return?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>False</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>True</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Continue until terminal</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Insert word</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Exact length.</p></details>
+<details class="solution"><summary>Show solution</summary><p>False; longer word does not match.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Wildcard branching</h2><p>Why worst case not simply O(L)?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>String length unknown</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Trie is always binary</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>No base case</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Dot can branch across many children</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>One index can explore multiple nodes.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Time proportional to explored states; full branching exponential in dots.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Grid pruning</h2><p>Current grid prefix not found in trie. Next action?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Continue all neighbors anyway</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Return from branch</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Delete entire dictionary</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Sort board</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No word can extend absent prefix.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Prune immediately.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Grid visited</h2><p>A cell marked visited by a completed path may be used by another path?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Never</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only if same word</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Yes after restore</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if root terminal</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Visited scoped to one path.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Restore board or remove from visited on exit.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Word Search II terminal</h2><p>At terminal ca with children t and r, what next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Report ca, keep exploring longer words</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Stop entire search</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Remove ca subtree</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Report only cat</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>ca and longer words both valid.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Clear word terminal for dedup, explore children.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Safe prune</h2><p>When remove edge from parent in Word Search II?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>After any board mismatch</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>After every found word</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Before DFS starts</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>When child has no unfound terminal and no children</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No remaining dictionary word.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Only exhausted branch safe to delete globally.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Duplicate found words</h2><p>Same word can occur via two different board paths. Return how many?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>All occurrences always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Once</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Zero</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Exactly two</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Word Search II asks unique words.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Clear terminal or use found set.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Mixed cue</h2><p>Many prefix-count queries with frequent new words. Helpful state?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Only last search result</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Queue of board cells</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Subtree word count maintained on unique insert/delete</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>All complete paths</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Count words under prefix.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Maintain terminal counts; query O(P) expected, updates require duplicate handling.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · Word Search II</a><a href="revision.html" data-page="revision">Revision card →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

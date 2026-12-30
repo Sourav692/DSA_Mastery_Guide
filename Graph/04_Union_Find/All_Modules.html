@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Union-Find &amp; Undirected Cycles · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Union-Find &amp; Undirected Cycles · All lessons in the Graph Mastery study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Tree course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Disjoint sets</a>
+<a href="#module-2">02 · Graph Valid Tree</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Disjoint sets</a>
+<a href="#module-2">02 · Graph Valid Tree</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Union-Find &amp; Undirected Cycles</h1><p>Disjoint set দিয়ে connectivity track করো। Valid tree check আর redundant edge detection-এ failed union-এর মানে বোঝো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Disjoint sets</a></th><td role="cell"><a href="https://neetcode.io/problems/redundant-connection/question?list=neetcode150">Redundant Connection (LC 684)</a></td><td role="cell"><a href="Notebooks/Module_01_Disjoint_sets_Redundant_Connection.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Graph Valid Tree</a></th><td role="cell"><a href="https://neetcode.io/problems/valid-tree/question?list=neetcode150">Graph Valid Tree (LC 261)</a></td><td role="cell"><a href="Notebooks/Module_02_Graph_Valid_Tree.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../04-union-find.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Disjoint sets &amp; Redundant Connection</h2><p>প্রতিটি vertex singleton set দিয়ে শুরু করে। find root দেয়, union দুই root আলাদা হলে merge করে। Redundant Connection-এ tree-এর সঙ্গে একটি extra undirected edge আছে। Input order-এ যে cycle edge দুই connected vertex-কে আবার জুড়তে চায়, সেটি return করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একই root মানে processed edges দিয়ে দুই vertex-এর মধ্যে path আছে। আরেকটি edge দিলে ওই path বন্ধ হয়ে cycle হয়। Union by size ছোট tree-কে বড় tree-র root-এর নিচে জুড়ে দেয়। Path halving find চলাকালীন parent-কে grandparent-এ সরায়।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Disjoint sets &amp; Redundant Connection dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start with 1, 2, 3</th><td role="cell">Three singleton roots</td><td role="cell">Components 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1, 2)</th><td role="cell">Merge 1 and 2</td><td role="cell">Components 2</td></tr><tr role="row"><th scope="row" role="rowheader">Read (2, 3)</th><td role="cell">Merge their root with 3</td><td role="cell">Components 1</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1, 3)</th><td role="cell">Roots already equal</td><td role="cell">Return [1, 3]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class DisjointSet:
+    def __init__(self, n):
+        self.parent = list(range(n))
+        self.size = [1] * n
+        self.components = n
+
+    def find(self, vertex):
+        while vertex != self.parent[vertex]:
+            self.parent[vertex] = self.parent[self.parent[vertex]]
+            vertex = self.parent[vertex]
+        return vertex
+
+    def union(self, u, v):
+        a, b = self.find(u), self.find(v)
+        if a == b:
+            return False
+        if self.size[a] &lt; self.size[b]:
+            a, b = b, a
+        self.parent[b] = a
+        self.size[a] += self.size[b]
+        self.components -= 1
+        return True
+
+
+def find_redundant_connection(edges):
+    # Problem labels are 1 through len(edges).
+    sets = DisjointSet(len(edges))
+    for u, v in edges:
+        if not sets.union(u - 1, v - 1):
+            return [u, v]
+    return []</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_redundant_connection([(1, 2), (2, 3), (1, 3)]) == [1, 3]
+assert find_redundant_connection([(1, 2), (2, 3), (3, 4), (1, 4), (1, 5)]) == [1, 4]
+sets = DisjointSet(4)
+assert sets.union(0, 1) and sets.union(2, 3)
+assert not sets.union(1, 0) and sets.components == 2
+assert sets.union(1, 2) and sets.components == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>V vertex-এর জন্য O(V) space এবং initialization time। E union ও তাদের find মিলে O(E α(V)) amortized সময়, যেখানে α inverse Ackermann function।</p>
+<h2>Practice</h2>
+<details><summary>union(0, 1) দুবার করলে component count কতবার কমবে?</summary><p>একবার। দ্বিতীয় call-এ root সমান, তাই merge হয় না।</p></details><details><summary>DSU থেকে 0 আর 3-এর actual path বের করতে পারবে?</summary><p>DSU parent merge-এর internal structure রাখে। Actual path-এর জন্য original graph traverse করো।</p></details>
+<h3>Online component counts</h3>
+<p>প্রতিটি edge insert করার পরে components-এর value output list-এ append করো।</p>
+<details><summary>Expected result and hint</summary><p>n = 4, edges [(0,1), (1,2), (0,2), (2,3)] থেকে [3, 2, 2, 1]। DisjointSet.components union-এর মধ্যেই update হয়।</p></details>
+<p><a href="Notebooks/Module_01_Disjoint_sets_Redundant_Connection.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/redundant-connection/question?list=neetcode150">Redundant Connection (LC 684)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Graph Valid Tree</h2><p>একটি nonempty undirected graph tree হলে connected এবং acyclic। n−1 edges থাকলে connectivity check একাই যথেষ্ট। কোনো component cycle ধরে রাখলে n−1 edges-এর মধ্যে সব vertex-কে connect করার জায়গা থাকবে না।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>নিচের check শুরুতেই edge count দেখে। তারপর 0 থেকে DFS করে seen count মাপে। বিকল্প DSU solution-এ একই n−1 check-এর পরে যেকোনো failed union reject করো। সব n−1 merge সফল হলে একটিমাত্র component থাকে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Graph Valid Tree dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Check n = 4</th><td role="cell">Edges (0,1), (1,2), (2,0)</td><td role="cell">Three edges pass n−1 check</td></tr><tr role="row"><th scope="row" role="rowheader">Start DFS at 0</th><td role="cell">0, 1, 2 discovered</td><td role="cell">Vertex 3 stays unseen</td></tr><tr role="row"><th scope="row" role="rowheader">Compare counts</th><td role="cell">3 reached out of 4</td><td role="cell">Return false</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def valid_tree(n, edges):
+    if n == 0 or len(edges) != n - 1:
+        return False
+    graph = [[] for _ in range(n)]
+    for u, v in edges:
+        graph[u].append(v)
+        graph[v].append(u)
+    seen = {0}
+    stack = [0]
+    while stack:
+        for neighbor in graph[stack.pop()]:
+            if neighbor not in seen:
+                seen.add(neighbor)
+                stack.append(neighbor)
+    return len(seen) == n</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert valid_tree(1, [])
+assert valid_tree(4, [(0, 1), (0, 2), (2, 3)])
+assert not valid_tree(4, [(0, 1), (1, 2), (2, 0)])
+assert not valid_tree(3, [(0, 1), (1, 2), (2, 0)])
+assert not valid_tree(2, [(0, 0)])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>DFS solution O(V + E) সময় ও O(V + E) space। Edge count test pass করলে E = V−1। Vertex labels 0 থেকে n−1 ধরে নেওয়া হয়েছে।</p>
+<h2>Practice</h2>
+<details><summary>n−1 edges গুনেই কি tree বলা যায়?</summary><p>Connectivity-ও দরকার। একটি triangle আর একটি isolated vertex নিলে edge count ঠিক থাকে কিন্তু graph disconnected।</p></details><details><summary>DFS দিয়ে সরাসরি undirected cycle check করলে parent edge কেন skip করো?</summary><p>Adjacency list একই edge দুই দিকে রাখে। Child থেকে parent-কে দেখলেই আলাদা cycle হয় না। Parallel edges থাকলে parent vertex-এর বদলে parent edge ID skip করো।</p></details>
+<h3>Validate with DSU</h3>
+<p>Graph Valid Tree union-find দিয়ে আবার লেখো। Empty graph, singleton এবং triangle plus isolated vertex test করো।</p>
+<details><summary>Expected result and hint</summary><p>n = 4 এবং edges [(0,1), (1,2), (2,0)] হলে False। n−1 edges check করার পর কোনো union False দিলে reject করো।</p></details>
+<p><a href="Notebooks/Module_02_Graph_Valid_Tree.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-tree/question?list=neetcode150">Graph Valid Tree (LC 261)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Disjoint sets &amp; Redundant Connection</h2><details><summary>union(0, 1) দুবার করলে component count কতবার কমবে?</summary><p>একবার। দ্বিতীয় call-এ root সমান, তাই merge হয় না।</p></details><details><summary>DSU থেকে 0 আর 3-এর actual path বের করতে পারবে?</summary><p>DSU parent merge-এর internal structure রাখে। Actual path-এর জন্য original graph traverse করো।</p></details><details><summary>Online component counts</summary><p>প্রতিটি edge insert করার পরে components-এর value output list-এ append করো। n = 4, edges [(0,1), (1,2), (0,2), (2,3)] থেকে [3, 2, 2, 1]। DisjointSet.components union-এর মধ্যেই update হয়।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Graph Valid Tree</h2><details><summary>n−1 edges গুনেই কি tree বলা যায়?</summary><p>Connectivity-ও দরকার। একটি triangle আর একটি isolated vertex নিলে edge count ঠিক থাকে কিন্তু graph disconnected।</p></details><details><summary>DFS দিয়ে সরাসরি undirected cycle check করলে parent edge কেন skip করো?</summary><p>Adjacency list একই edge দুই দিকে রাখে। Child থেকে parent-কে দেখলেই আলাদা cycle হয় না। Parallel edges থাকলে parent vertex-এর বদলে parent edge ID skip করো।</p></details><details><summary>Validate with DSU</summary><p>Graph Valid Tree union-find দিয়ে আবার লেখো। Empty graph, singleton এবং triangle plus isolated vertex test করো। n = 4 এবং edges [(0,1), (1,2), (2,0)] হলে False। n−1 edges check করার পর কোনো union False দিলে reject করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Undirected edge insert হলে DSU দিয়ে connectivity update করো।</li><li>Same root হলে নতুন edge একটি cycle বন্ধ করে।</li><li>Nonempty graph-এ n−1 edges এবং connectivity tree প্রমাণ করে।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Disjoint sets &amp; Redundant Connection</a></th><td role="cell">V vertex-এর জন্য O(V) space এবং initialization time। E union ও তাদের find মিলে O(E α(V)) amortized সময়, যেখানে α inverse Ackermann function।</td><td role="cell"><a href="https://neetcode.io/problems/redundant-connection/question?list=neetcode150">Redundant Connection (LC 684)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Graph Valid Tree</a></th><td role="cell">DFS solution O(V + E) সময় ও O(V + E) space। Edge count test pass করলে E = V−1। Vertex labels 0 থেকে n−1 ধরে নেওয়া হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/valid-tree/question?list=neetcode150">Graph Valid Tree (LC 261)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

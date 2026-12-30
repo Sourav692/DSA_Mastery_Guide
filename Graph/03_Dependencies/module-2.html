@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alien Dictionary | DSA Mastery Guide</title>
+<meta name="description" content="Alien Dictionary in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Course Schedule</a>
+<a href="module-2.html" aria-current="page">02 · Alien Dictionary</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Course Schedule</a>
+<a href="module-2.html" aria-current="page">02 · Alien Dictionary</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Alien Dictionary</h1><p>Alphabet-এর সব unique character vertex। পাশাপাশি দুই word compare করে first mismatch থেকে একটিমাত্র directed edge নাও। আগের word যদি পরের word-এর strict extension হয়, sorted order অসম্ভব।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম unequal character-ই ওই pair-এর order ঠিক করে। পরের characters থেকে constraint যোগ কোরো না। একই edge বারবার এলে indegree একবারই বাড়ে। Kahn-এর output-এ সব character থাকা চাই।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Alien Dictionary dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Compare wrt / wrf</th><td role="cell">First mismatch t / f</td><td role="cell">t→f</td></tr><tr role="row"><th scope="row" role="rowheader">Compare wrf / er</th><td role="cell">First mismatch w / e</td><td role="cell">w→e</td></tr><tr role="row"><th scope="row" role="rowheader">Compare er / ett</th><td role="cell">First mismatch r / t</td><td role="cell">r→t</td></tr><tr role="row"><th scope="row" role="rowheader">Compare ett / rftt</th><td role="cell">First mismatch e / r</td><td role="cell">e→r; result wertf</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+
+def alien_order(words):
+    outgoing = {ch: set() for word in words for ch in word}
+    indegree = dict.fromkeys(outgoing, 0)
+    for first, second in zip(words, words[1:]):
+        for a, b in zip(first, second):
+            if a != b:
+                if b not in outgoing[a]:
+                    outgoing[a].add(b)
+                    indegree[b] += 1
+                break
+        else:
+            if len(first) &gt; len(second):
+                return &quot;&quot;
+
+    queue = deque(ch for ch, degree in indegree.items() if degree == 0)
+    order = []
+    while queue:
+        ch = queue.popleft()
+        order.append(ch)
+        for neighbor in outgoing[ch]:
+            indegree[neighbor] -= 1
+            if indegree[neighbor] == 0:
+                queue.append(neighbor)
+    return &quot;&quot;.join(order) if len(order) == len(indegree) else &quot;&quot;</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert alien_order([&quot;wrt&quot;, &quot;wrf&quot;, &quot;er&quot;, &quot;ett&quot;, &quot;rftt&quot;]) == &quot;wertf&quot;
+assert alien_order([&quot;abc&quot;, &quot;ab&quot;]) == &quot;&quot;
+assert alien_order([&quot;z&quot;, &quot;x&quot;, &quot;z&quot;]) == &quot;&quot;
+assert alien_order([&quot;aa&quot;, &quot;ab&quot;, &quot;ba&quot;, &quot;bb&quot;]) == &quot;ab&quot;
+assert set(alien_order([&quot;xyz&quot;])) == set(&quot;xyz&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>C হলো সব word-এর মোট length। U unique character এবং E unique constraint হলে সময় O(C + U + E), auxiliary space O(U + E)।</p>
+<h2>Practice</h2>
+<details><summary>[&#x27;ab&#x27;, &#x27;ac&#x27;] থেকে কোন edge আসে? a কি output-এ থাকবে?</summary><p>b→c। a কোনো constraint-এ না থাকলেও output-এ থাকবে।</p></details><details><summary>[&#x27;abc&#x27;, &#x27;ab&#x27;]-এ mismatch নেই। তাহলে invalid কীভাবে?</summary><p>Shared prefix শেষ হওয়ার পর ছোট word আগে থাকার কথা। Character ordering বদলালেও এই pair ঠিক হবে না।</p></details>
+<h3>Check an inferred alphabet</h3>
+<p>Candidate alphabet সব input characters একবার করে রেখেছে কি না দেখো। তারপর ওই alphabet দিয়ে adjacent word pairs verify করো।</p>
+<details><summary>Expected result and hint</summary><p>[&#x27;ab&#x27;, &#x27;ac&#x27;]-এর জন্য &#x27;abc&#x27; valid, &#x27;acb&#x27; invalid। Rank dict বানিয়ে first mismatch compare করো। Mismatch না থাকলে lengths compare করো।</p></details>
+<p><a href="Notebooks/Module_02_Alien_Dictionary.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/foreign-dictionary/question?list=neetcode150">Alien Dictionary (LC 269)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6 · Kth Smallest &amp; Kth Largest | Binary Search Tree Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Binary Search Tree Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Binary Search Tree Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · BST foundations</a><a href="module-2.html" data-page="module-2">02 · Search</a><a href="module-3.html" data-page="module-3">03 · Insert &amp; delete</a><a href="module-4.html" data-page="module-4">04 · Ordered traversal</a><a href="module-5.html" data-page="module-5">05 · Validation</a><a href="module-6.html" data-page="module-6" aria-current="page">06 · Kth queries</a><a href="module-7.html" data-page="module-7">07 · LCA</a><a href="module-8.html" data-page="module-8">08 · Successor/predecessor</a><a href="practice.html" data-page="practice">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-6">
+<header class="hero"><h1 tabindex="-1">Module 6 · Kth Smallest &amp; Kth Largest</h1><p>Ordered stream, early termination এবং augmented subtree-size follow-up।</p></header>
+<figure class="tree"><svg viewBox="0 0 360 285" role="img" aria-label="Binary search tree diagram" style="width:100%;max-width:450px;display:block;margin:auto"><line x1="180" y1="25" x2="94" y2="89" stroke="#8fa59a" stroke-width="2"/><line x1="94" y1="89" x2="51.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="51.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="51.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">2</text><line x1="94" y1="89" x2="137.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="137.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="137.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">6</text><circle cx="94" cy="89" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="94" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">4</text><line x1="180" y1="25" x2="266" y2="89" stroke="#8fa59a" stroke-width="2"/><line x1="266" y1="89" x2="223.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="223.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="223.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">10</text><line x1="266" y1="89" x2="309.0" y2="153" stroke="#8fa59a" stroke-width="2"/><circle cx="309.0" cy="153" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="309.0" y="158" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">14</text><circle cx="266" cy="89" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="266" y="94" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">12</text><circle cx="180" cy="25" r="17" fill="#e6f5ed" stroke="#498d73"/><text x="180" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#183c31">8</text></svg><figcaption>Reference BST: unique keys; all left descendants smaller, right descendants larger</figcaption></figure><h2>1. Kth smallest = kth inorder visit</h2><p>Reference inorder [2,4,6,8,10,12,14]. k=3 (1-indexed) → 6. Need only first k values, not full traversal. Maintain counter, decrement after pop, stop at zero. This is an ordered visit problem, not heap by default.</p><figure class="snippet"><figcaption>Python · kth_smallest</figcaption><pre><code class="python">def kth_smallest(root, k):
+    if k &lt;= 0:
+        raise ValueError(&quot;k must be positive&quot;)
+    stack = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.right
+    raise ValueError(&quot;k exceeds number of nodes&quot;)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Visit</th><th>Value</th><th>k remaining after visit</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>2</td></tr><tr><td>2</td><td>4</td><td>1</td></tr><tr><td>3</td><td>6</td><td>0</td></tr></tbody></table></div><p>Time O(h+k), worst O(n); each popped node processed once; pending stack O(h). If k invalid, traverse available tree then raise (interview problem usually guarantees valid k). Auxiliary O(h).</p><h2>2. Kth largest</h2><figure class="snippet"><figcaption>Python · kth_largest</figcaption><pre><code class="python">def kth_largest(root, k):
+    if k &lt;= 0:
+        raise ValueError(&quot;k must be positive&quot;)
+    stack = []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.right
+        node = stack.pop()
+        k -= 1
+        if k == 0:
+            return node.val
+        node = node.left
+    raise ValueError(&quot;k exceeds number of nodes&quot;)</code></pre></figure><p>Reverse inorder: R → N → L; kth largest k=3 gives 10. Complexity O(h+k), O(h). Do not need n if using reverse traversal.</p><h2>3. Follow-up: many kth queries</h2><p>If queries repeat frequently and tree updates, maintain subtree size metadata. At current node, let left_size count all keys in left subtree. Rank of current within subtree = left_size+1. If k equals rank return node, if smaller go left, else subtract rank and go right. This turns ordered scan into rank-guided search.</p><figure class="snippet"><figcaption>Python · size_index</figcaption><pre><code class="python">def size_index(root):
+    sizes = {}
+    def count(node):
+        if node is None:
+            return 0
+        sizes[node] = 1 + count(node.left) + count(node.right)
+        return sizes[node]
+    count(root)
+    return sizes</code></pre></figure><figure class="snippet"><figcaption>Python · kth_with_sizes</figcaption><pre><code class="python">def kth_with_sizes(root, k, sizes):
+    if k &lt; 1 or k &gt; sizes.get(root, 0):
+        raise ValueError(&quot;k out of range&quot;)
+    while root is not None:
+        rank = sizes.get(root.left, 0) + 1
+        if k == rank:
+            return root.val
+        if k &lt; rank:
+            root = root.left
+        else:
+            k -= rank
+            root = root.right
+    raise ValueError(&quot;inconsistent size index&quot;)</code></pre></figure><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Current node</th><th>Left size</th><th>Rank</th><th>k</th><th>Decision</th></tr></thead><tbody><tr><td>8</td><td>3</td><td>4</td><td>3</td><td>left</td></tr><tr><td>4</td><td>1</td><td>2</td><td>3</td><td>right; k=1</td></tr><tr><td>6</td><td>0</td><td>1</td><td>1</td><td>return 6</td></tr></tbody></table></div><p>Build index O(n) time, O(n) map + O(h) recursion. Query O(h), O(1) extra. Map keyed by node identity (TreeNode class hashable). Mutable tree changes make map stale; update size information on insert/delete path or rebuild. Full order-statistic BST stores sizes in nodes and maintains them during mutation (balanced variant ensures logarithmic height).</p><h2>4. Try it</h2><article class="drill"><strong>k=1: do we need visit all nodes?</strong><details><summary>Hint</summary><p>Leftmost node.</p></details><details><summary>Answer and reasoning</summary><p>No. Descend left; first inorder visit is minimum. O(h).</p></details></article><article class="drill"><strong>Why subtract rank when moving right?</strong><details><summary>Hint</summary><p>How many keys were skipped?</p></details><details><summary>Answer and reasoning</summary><p>All left subtree keys plus current. New k is relative to right subtree.</p></details></article><aside class="note"><strong>Interview line</strong><p>“A strict BST gives ordered inorder visits. For a single kth query I stop at the kth pop; for frequent queries I can maintain subtree counts and descend by rank.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html" data-page="module-5">← 05 · Validation</a><a href="module-7.html" data-page="module-7">07 · LCA →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

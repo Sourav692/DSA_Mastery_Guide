@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Largest Rectangle in Histogram | DSA Mastery Guide</title>
+<meta name="description" content="Largest Rectangle in Histogram in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html" aria-current="page">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html" aria-current="page">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Largest Rectangle in Histogram</h1><p>Stack-এ height আর তার earliest possible start রাখো। ছোট bar এলে সব taller open rectangles-এর right edge current bar-এর আগে শেষ হয়। তাদের exact width তখন জানা যায়।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Stack heights strictly increasing। Taller height pop করলে area height × (right − start)। New smaller height popped bar-এর start পর্যন্ত extend করতে পারে। Equal height-এ earliest start already stored। Trailing 0 sentinel positive rectangles flush করে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Largest Rectangle in Histogram dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read [2,1,5,6,2,3]</th><td role="cell">At index 1, pop height 2 with width 1</td><td role="cell">Best 2</td></tr><tr role="row"><th scope="row" role="rowheader">At index 4, height 2</th><td role="cell">Pop 6 at start 3 and 5 at start 2</td><td role="cell">Areas 6 and 10; best 10</td></tr><tr role="row"><th scope="row" role="rowheader">Push height 2</th><td role="cell">It can start at index 2</td><td role="cell">Continue</td></tr><tr role="row"><th scope="row" role="rowheader">Read trailing sentinel 0</th><td role="cell">Close remaining positive heights</td><td role="cell">Return 10</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def largest_rectangle_area(heights):
+    stack = []
+    best = 0
+    for right in range(len(heights) + 1):
+        height = heights[right] if right &lt; len(heights) else 0
+        start = right
+        while stack and stack[-1][1] &gt; height:
+            previous_start, previous_height = stack.pop()
+            best = max(best, previous_height * (right - previous_start))
+            start = previous_start
+        if not stack or stack[-1][1] &lt; height:
+            stack.append((start, height))
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert largest_rectangle_area([2, 1, 5, 6, 2, 3]) == 10
+assert largest_rectangle_area([2, 2, 2]) == 6
+assert largest_rectangle_area([4, 3, 2, 1]) == 6
+assert largest_rectangle_area([0, 2, 0]) == 2
+assert largest_rectangle_area([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) stack space। প্রতিটি stored height entry একবার push এবং সর্বোচ্চ একবার pop হয়। Heights nonnegative।</p>
+<h2>Practice</h2>
+<details><summary>Equal heights-এ নতুন entry skip করলে পুরনো start হারাবে?</summary><p>না। পুরনো entry-তেই earliest start আছে। একই height দিয়ে পরের start রাখলে rectangle narrower হবে।</p></details>
+<h3>Return one rectangle</h3>
+<p>Best area-এর সঙ্গে start এবং inclusive end return করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,1,5,6,2,3] → (10,2,3)। Pop-এর সময় candidate end হলো right − 1।</p></details>
+<p><a href="Notebooks/Module_06_Largest_Rectangle_in_Histogram.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/largest-rectangle-in-histogram/question?list=neetcode150" aria-label="Largest Rectangle in Histogram (LC 84)">Histogram Rectangle (LC 84)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

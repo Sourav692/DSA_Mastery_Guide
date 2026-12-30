@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valid Sudoku | DSA Mastery Guide</title>
+<meta name="description" content="Valid Sudoku in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html" aria-current="page">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html" aria-current="page">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-8">
+<header class="hero"><h1>08 · Valid Sudoku</h1><p>Filled cells-এর প্রতিটি digit তিনটি group-এ unique হতে হবে। Row r, column c এবং box (r // 3, c // 3) check করো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতিটি set-এ সেই group-এর আগে scan করা filled digits রাখা আছে। Dot skip হয়। Filled cell-এর কোনো group-এ একই digit পেলে board invalid। Puzzle solvable কি না check করার দরকার নেই।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Valid Sudoku dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read (0,0) = 5</th><td role="cell">Row 0, column 0, box (0,0)</td><td role="cell">Store 5 in all three groups</td></tr><tr role="row"><th scope="row" role="rowheader">Read (0,4) = .</th><td role="cell">Empty cell</td><td role="cell">Skip</td></tr><tr role="row"><th scope="row" role="rowheader">Read (1,1) = 5</th><td role="cell">Different row and column; same box</td><td role="cell">Return False</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def is_valid_sudoku(board):
+    rows = defaultdict(set)
+    columns = defaultdict(set)
+    boxes = defaultdict(set)
+    for r, row in enumerate(board):
+        for c, value in enumerate(row):
+            if value == &quot;.&quot;:
+                continue
+            box = (r // 3, c // 3)
+            groups = (rows[r], columns[c], boxes[box])
+            if any(value in group for group in groups):
+                return False
+            for group in groups:
+                group.add(value)
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>board = [[&quot;.&quot;] * 9 for _ in range(9)]
+board[0][0] = board[4][4] = &quot;5&quot;
+assert is_valid_sudoku(board)
+board[1][1] = &quot;5&quot;
+assert not is_valid_sudoku(board)
+board[1][1] = &quot;.&quot;
+board[8][0] = &quot;5&quot;
+assert not is_valid_sudoku(board)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Standard 9×9 board-এ bounded constant কাজ ও storage। General N×N board-এ O(N²) সময় ও O(N²) space।</p>
+<h2>Practice</h2>
+<details><summary>Cells (2, 5) আর (0, 3) কি একই box?</summary><p>হ্যাঁ। দুইটির box index (0, 1)।</p></details>
+<h3>Report the first conflict</h3>
+<p>False-এর বদলে first conflicting cell এবং group name return করো।</p>
+<details><summary>Expected result and hint</summary><p>(0,0) ও (1,1)-এ 5 → (1,1,&#x27;box&#x27;)। যদি একাধিক group conflict করে, row, column, box order ঘোষণা করে রাখো।</p></details>
+<p><a href="Notebooks/Module_08_Valid_Sudoku.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150">Valid Sudoku (LC 36)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html">Previous lesson</a><a href="module-9.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

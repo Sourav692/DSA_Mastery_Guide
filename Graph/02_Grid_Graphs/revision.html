@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Flood fill</a>
+<a href="module-2.html">02 · Multi-source BFS</a>
+<a href="module-3.html">03 · Reverse reachability</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Count বা max size চাইলে component flood fill।</li><li>Nearest source বা simultaneous spread হলে সব sources একই BFS queue-তে দাও।</li><li>Boundary থেকে safe cells খোঁজো। Water flow reverse করতে uphill edges নাও।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Flood fill &amp; island area</a></th><td role="cell">R × C grid-এ O(RC) সময় ও O(RC) worst-case space। Grid বদলানো চললে seen set-এর বদলে land-কে water mark করতে পারো। Stack-এর worst-case space তখনও O(RC)।</td><td role="cell"><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150">Number of Islands (LC 200)</a>, <a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150">Max Area of Island (LC 695)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Multi-source BFS</a></th><td role="cell">দুই implementation-ই O(RC) সময় ও O(RC) queue space নেয় এবং input grid বদলায়। Walls and Gates-এ empty room-এর value INF, gate 0 এবং wall −1। Rotting Oranges-এ 0 empty, 1 fresh, 2 rotten।</td><td role="cell"><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150">Walls and Gates (LC 286)</a>, <a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150">Rotting Oranges (LC 994)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Boundary &amp; reverse reachability</a></th><td role="cell">প্রতিটি solution O(RC) সময় ও O(RC) space নেয়। Surrounded Regions board in place বদলায়। Pacific Atlantic-এ grid অপরিবর্তিত থাকে।</td><td role="cell"><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150">Surrounded Regions (LC 130)</a>, <a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150">Pacific Atlantic Water Flow (LC 417)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

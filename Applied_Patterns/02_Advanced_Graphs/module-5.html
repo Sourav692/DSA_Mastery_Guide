@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum spanning tree &amp; dense Prim | DSA Mastery Guide</title>
+<meta name="description" content="Minimum spanning tree &amp; dense Prim in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html" aria-current="page">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html" aria-current="page">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Minimum spanning tree &amp; dense Prim</h1><p>Point pair-এর Manhattan distance edge weight। সব points জুড়তে selected edges-এর total weight minimize করো। Complete graph-এর সব edges store না করে কোনো point নেওয়ার সময় তার distance অন্য points-এর জন্য হিসাব করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>best[v] হলো tree-এর ভেতর থেকে outside vertex v-তে সবচেয়ে সস্তা edge। সবচেয়ে ছোট best বাছলে tree/outside cut-এর lightest edge পাওয়া যায়। একটি MST-তে ওই edge রাখা যায়, কারণ cut পার হওয়া অন্য edge সরিয়ে তার জায়গায় এটি বসানোতে cost বাড়ে না।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Minimum spanning tree &amp; dense Prim dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start at (0,0)</th><td role="cell">Other points (2,0), (2,3)</td><td role="cell">Best joining costs 2 and 5</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,0)</th><td role="cell">Take cost 2</td><td role="cell">Update best for (2,3) to 3</td></tr><tr role="row"><th scope="row" role="rowheader">Add (2,3)</th><td role="cell">Take cost 3</td><td role="cell">Total 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from math import inf
+
+
+def min_cost_connect_points(points):
+    n = len(points)
+    if not n:
+        return 0
+    used = [False] * n
+    best = [inf] * n
+    best[0] = 0
+    total = 0
+    for _ in range(n):
+        u = min((i for i in range(n) if not used[i]), key=best.__getitem__)
+        used[u] = True
+        total += best[u]
+        x, y = points[u]
+        for v, (vx, vy) in enumerate(points):
+            if not used[v]:
+                distance = abs(x - vx) + abs(y - vy)
+                best[v] = min(best[v], distance)
+    return total</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_cost_connect_points([(0, 0), (2, 0), (2, 3)]) == 5
+assert min_cost_connect_points([(0, 0), (2, 2), (3, 10), (5, 2), (7, 0)]) == 20
+assert min_cost_connect_points([(1, 1)]) == 0
+assert min_cost_connect_points([(0, 0), (0, 0)]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</p>
+<h2>Practice</h2>
+<details><summary>Prim heap key আর Dijkstra heap key-এর পার্থক্য কী?</summary><p>Prim-এ key একটি joining edge-এর weight। Dijkstra-তে key source থেকে পুরো path-এর distance।</p></details><details><summary>Complete point graph-এর adjacency list বানানো দরকার?</summary><p>না। নতুন point নেওয়ার পর Manhattan distance হিসাব করে O(N) array update করো।</p></details>
+<h3>Record MST edges</h3>
+<p>Prim cost-এর পাশাপাশি selected edge list return করো।</p>
+<details><summary>Expected result and hint</summary><p>Points (0,0), (2,0), (2,3) থেকে [(0, 1), (1, 2)] valid। best[v] update করলে v-এর parent-ও update করো। Start vertex-এর parent নেই।</p></details>
+<p><a href="Notebooks/Module_05_Minimum_spanning_tree_dense_Prim.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

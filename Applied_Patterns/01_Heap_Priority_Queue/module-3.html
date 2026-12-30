@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K Closest Points | DSA Mastery Guide</title>
+<meta name="description" content="K Closest Points in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html" aria-current="page">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Streaming Top K</a>
+<a href="module-2.html">02 · Last Stone Weight</a>
+<a href="module-3.html" aria-current="page">03 · K Closest Points</a>
+<a href="module-4.html">04 · Array Selection</a>
+<a href="module-5.html">05 · Task Scheduler</a>
+<a href="module-6.html">06 · Design Twitter</a>
+<a href="module-7.html">07 · Streaming Median</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · K Closest Points</h1><p>Origin থেকে distance compare করতে x²+y² যথেষ্ট। এখন পর্যন্ত nearest k points রাখো এবং root-এ তাদের farthest point রাখো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap full হলে নতুন point-এর squared distance root-এর চেয়ে ছোট হলেই replace করো। Negative distance root-কে farthest করে। Tied distance হলে যেকোনো valid k points গ্রহণযোগ্য।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="K Closest Points dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start k=2 with (3,3) and (1,1)</th><td role="cell">Distances squared 18 and 2</td><td role="cell">Root distance 18</td></tr><tr role="row"><th scope="row" role="rowheader">Read (-2,2)</th><td role="cell">Distance 8 replaces 18</td><td role="cell">Retain distances 2 and 8</td></tr><tr role="row"><th scope="row" role="rowheader">Read (0,4)</th><td role="cell">Distance 16 exceeds current root 8</td><td role="cell">Ignore point</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappush, heapreplace
+
+
+def k_closest(points, k):
+    if k == 0:
+        return []
+    heap = []
+    for x, y in points:
+        distance = x*x + y*y
+        entry = (-distance, x, y)
+        if len(heap) &lt; k:
+            heappush(heap, entry)
+        elif distance &lt; -heap[0][0]:
+            heapreplace(heap, entry)
+    return [[x, y] for _, x, y in heap]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert {tuple(p) for p in k_closest([[3, 3], [1, 1], [-2, 2], [0, 4]], 2)} == {
+    (1, 1), (-2, 2)
+}
+assert k_closest([[2, 0]], 0) == []
+assert len(k_closest([[1, 1], [1, 1], [9, 9]], 2)) == 2
+assert k_closest([[0, 0], [1, 0]], 1) == [[0, 0]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n points-এর জন্য O(n log(k+1)) সময় ও O(k) heap space। Output-এর জন্য heap sort করতে হয় না।</p>
+<h2>Practice</h2>
+<details><summary>Distance-এ square root বাদ দিলে ordering বদলায়?</summary><p>না। Nonnegative values-এ square root strictly increasing।</p></details>
+<h3>Pick the nearest points to another center</h3>
+<p>Distance (x−cx)²+(y−cy)² করো।</p>
+<details><summary>Expected result and hint</summary><p>Center (2,2), points (0,0),(2,3), k=1 → (2,3)। Heap entry-তে original coordinates-ই রাখো।</p></details>
+<p><a href="Notebooks/Module_03_K_Closest_Points.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/k-closest-points-to-origin/question?list=neetcode150" aria-label="K Closest Points to Origin (LC 973)">K Closest Points (LC 973)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

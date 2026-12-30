@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Temperatures | DSA Mastery Guide</title>
+<meta name="description" content="Daily Temperatures in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html" aria-current="page">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html" aria-current="page">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Daily Temperatures</h1><p>Stack-এ সেই day indices রাখো যাদের warmer day এখনো পাওয়া যায়নি। Current day warmer হলে stack top resolve করো, যতক্ষণ top-এর চেয়ে current temperature বেশি।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Unresolved indices-এর temperatures bottom থেকে top-এ nonincreasing। Equal temperature pop করবে না। Current day কোনো index pop করলে সেটিই তার প্রথম warmer day।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Daily Temperatures dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Day 0 at 73, day 1 at 73</th><td role="cell">Equal temperatures</td><td role="cell">Keep both unresolved</td></tr><tr role="row"><th scope="row" role="rowheader">Day 2 at 75</th><td role="cell">Pop days 1 and 0</td><td role="cell">Waits 1 and 2</td></tr><tr role="row"><th scope="row" role="rowheader">Day 3 at 72</th><td role="cell">No warmer day follows</td><td role="cell">Wait 0; result [2,1,0,0]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def daily_temperatures(temperatures):
+    waits = [0] * len(temperatures)
+    unresolved = []
+    for day, temperature in enumerate(temperatures):
+        while unresolved and temperatures[unresolved[-1]] &lt; temperature:
+            previous = unresolved.pop()
+            waits[previous] = day - previous
+        unresolved.append(day)
+    return waits</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert daily_temperatures([73, 73, 75, 72]) == [2, 1, 0, 0]
+assert daily_temperatures([73, 74, 75, 71, 69, 72, 76, 73]) == [1, 1, 4, 2, 1, 1, 0, 0]
+assert daily_temperatures([80, 70, 60]) == [0, 0, 0]
+assert daily_temperatures([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) auxiliary stack space। প্রতিটি index একবার push ও সর্বোচ্চ একবার pop হয়। Answer array আলাদা।</p>
+<h2>Practice</h2>
+<details><summary>শুধু temperatures stack-এ রেখে answer বের করা যাবে?</summary><p>Wait = current day − previous day। Day index রাখলে temperature এবং distance দুটোই পাওয়া যায়।</p></details>
+<h3>Next colder day</h3>
+<p>প্রতি day থেকে প্রথম strictly colder temperature পর্যন্ত wait বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[70,70,69] → [2,1,0]। Top temperature-এর চেয়ে current ছোট হলে pop করো।</p></details>
+<p><a href="Notebooks/Module_04_Daily_Temperatures.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/daily-temperatures/question?list=neetcode150">Daily Temperatures (LC 739)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

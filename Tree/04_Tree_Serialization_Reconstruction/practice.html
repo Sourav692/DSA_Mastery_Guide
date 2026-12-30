@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed Serialization Practice | Tree Serialization &amp; Reconstruction Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree Serialization &amp; Reconstruction Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree Serialization &amp; Reconstruction Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Representation</a><a href="module-2.html" data-page="module-2">02 · Build from traversals</a><a href="module-3.html" data-page="module-3">03 · Index management</a><a href="module-4.html" data-page="module-4">04 · DFS encoder</a><a href="module-5.html" data-page="module-5">05 · DFS decoder</a><a href="module-6.html" data-page="module-6">06 · BFS codec</a><a href="module-7.html" data-page="module-7">07 · Edge cases</a><a href="practice.html" data-page="practice" aria-current="page">Practice · 18 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="practice">
+<header class="hero"><h1 tabindex="-1">Mixed Serialization Practice</h1><p>Contract লিখে তারপর approach check করো।</p></header>
+<p>১৮টি original drill: reconstruction, cursor, full/compact codecs, input validation এবং ambiguity.</p><div class="drill-nav" hidden><span class="drill-status" role="status"></span><div class="actions"><button type="button" data-shift="-1">Previous drill</button><button type="button" data-shift="1">Next drill</button></div></div>
+<article class="drill" data-answer="1">
+<h2>Shape collision</h2><p>Preorder [1,2] alone uniquely identifies arbitrary binary tree?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only if 1&lt;2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Yes if both positive</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>2 could be left or right child.</p></details>
+<details class="solution"><summary>Show solution</summary><p>No; missing child positions not encoded.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Token count</h2><p>Full null-marked encoding for six real nodes contains how many tokens?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>6</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>7</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>13</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>12</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>2n+1.</p></details>
+<details class="solution"><summary>Show solution</summary><p>13 tokens: 6 values + 7 empty slots.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Preorder root</h2><p>Which preorder item gives subtree root?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>First unconsumed</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Last unconsumed</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Middle index</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Smallest</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Preorder N,L,R.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Consume next root, then children.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Inorder split</h2><p>Root 1 in inorder [4,2,5,1,3,6]. Left interval?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>[1,3,6]</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>[3,6]</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>[4,2,5,1]</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>[4,2,5]</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Root excluded.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Values before root form left subtree.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Cursor base</h2><p>Inclusive lo&gt;hi. What happens to cursor?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Increment</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Unchanged</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Reset to 0</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Decrement</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>No real node.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Empty interval consumes no preorder item.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Complexity</h2><p>Why precompute inorder value→index map?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Avoid all recursion</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Sort values</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Avoid repeated linear searches</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Allow every duplicate</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Repeated index search may be O(n²).</p></details>
+<details class="solution"><summary>Show solution</summary><p>Expected O(n) total time with O(n) map.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Postorder reverse</h2><p>Reading postorder backwards, build which child first?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Right</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Left</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Either arbitrary</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Neither</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Reverse L,R,N is N,R,L.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Right first matches stream order.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>DFS encoding</h2><p>Root 1 with right child 2 only. Preorder with N?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>1,2,N,N,N</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>1,2</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>1,N,N,2</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>1,N,2,N,N</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Left slot must be N.</p></details>
+<details class="solution"><summary>Show solution</summary><p>1,N,2,N,N preserves right orientation.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>DFS parser</h2><p>Current token N means?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Skip and parse next as same node</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Consume and return None</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Create node N</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Reset cursor</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>A null encodes full empty subtree.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Consume exactly one N, return None.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Malformed stream</h2><p>Full preorder 1,N ends. What do we do?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Valid leaf</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Return root silently</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Reject truncated input</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Treat N as key</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Missing second child marker.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Strict protocol requires both child encodings.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Iterative serializer</h2><p>To emit preorder left before right, stack push order?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Right then left</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Left then right</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only left</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Sort children</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>LIFO.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Right pushed first, left popped first.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>BFS decode</h2><p>After root token, next two tokens represent?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Any two descendants</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Grandchildren</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Inorder boundaries</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Left and right child slots</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Queue real parent order.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Consume left and right pair for parent.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Compact BFS</h2><p>Can internal N markers be removed?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Yes always</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Only on leaf values</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only with duplicates</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Internal null distinguishes sides.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Only trailing N suffix may be omitted per compact protocol.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Duplicates</h2><p>Can null-marked codec encode duplicate integers?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Only BST</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Yes</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only positives</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Structure independent of value uniqueness.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Yes; null markers encode slots.</p></details>
+</article>
+<article class="drill" data-answer="0">
+<h2>Ambiguous traversals</h2><p>Pre [1,2] and post [2,1] determine single-child orientation?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>No</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Yes left</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Yes right</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Only if BST false</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Both placements yield same order.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Not unique without additional constraint.</p></details>
+</article>
+<article class="drill" data-answer="3">
+<h2>Checked construction</h2><p>Same unique value sets but split index outside current inorder range. What next?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Keep constructing</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Sort arrays</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Ignore root</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Reject inconsistent order</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Subtree contract violated.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Raise; same set not sufficient.</p></details>
+</article>
+<article class="drill" data-answer="1">
+<h2>Deep chain</h2><p>A very deep tree risks Python recursion limit. Which variant avoids it?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Recursive with bigger output</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Iterative slot stack</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Duplicate map</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Sort preorder</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>Explicit stack removes Python call stack.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Use iterative encoder/decoder; memory still proportional to stack/input.</p></details>
+</article>
+<article class="drill" data-answer="2">
+<h2>Roundtrip</h2><p>What should decoder(encoder(tree)) preserve?</p>
+<form><fieldset><legend>Which approach fits?</legend><label class="choice"><input type="radio" name="choice" value="0" required> <span>Same object identity</span></label><label class="choice"><input type="radio" name="choice" value="1" required> <span>Same sorted values only</span></label><label class="choice"><input type="radio" name="choice" value="2" required> <span>Same values and left/right shape</span></label><label class="choice"><input type="radio" name="choice" value="3" required> <span>Same memory address</span></label></fieldset>
+<label class="reason">Your reasoning and invariant or helper contract
+<textarea rows="3" placeholder="What do you track, and why does the update work?"></textarea></label>
+<button type="submit">Check approach</button><p class="feedback" role="status"></p></form>
+<details><summary>Show hint</summary><p>New objects can represent same tree.</p></details>
+<details class="solution"><summary>Show solution</summary><p>Structural equality; exact shape and values.</p></details>
+</article>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html" data-page="module-7">← 07 · Edge cases</a><a href="revision.html" data-page="revision">Revision card →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

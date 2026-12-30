@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character Replacement | DSA Mastery Guide</title>
+<meta name="description" content="Character Replacement in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html" aria-current="page">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html" aria-current="page">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Character Replacement</h1><p>একটি window-কে এক character-এ বদলাতে সবচেয়ে frequent character রেখে বাকিগুলো replace করো। Exact validity test হলো window length − actual max count ≤ k।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এই length-only version max_seen কমায় না। Window shrink করার test-এ এটি upper bound, তাই feasible window ভুল করে কাটে না। কোনো পুরনো window max_seen occurrence পেয়েছিল। পরে সেই count stale হলেও, recorded length ≤ max_seen + k হলে পুরনো witness window-কে দরকারমতো extend করে ওই length পাওয়া যায়। Current window নিজে তখন invalid হতে পারে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Character Replacement dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read AABA, k = 1</th><td role="cell">Length 4, max_seen 3</td><td role="cell">Can replace B; best 4</td></tr><tr role="row"><th scope="row" role="rowheader">Append B</th><td role="cell">Length 5, max_seen 3</td><td role="cell">Shrink once; window ABAB</td></tr><tr role="row"><th scope="row" role="rowheader">Check current ABAB</th><td role="cell">Actual max 2, stale max_seen 3</td><td role="cell">Current window invalid; earlier AABA witnesses length 4</td></tr><tr role="row"><th scope="row" role="rowheader">Finish AABABBA</th><td role="cell">No window yields length 5 under the bound</td><td role="cell">Return 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def character_replacement(text, k):
+    counts = defaultdict(int)
+    left = best = max_seen = 0
+    for right, ch in enumerate(text):
+        counts[ch] += 1
+        max_seen = max(max_seen, counts[ch])
+        while right - left + 1 - max_seen &gt; k:
+            counts[text[left]] -= 1
+            left += 1
+        best = max(best, right - left + 1)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert character_replacement(&quot;AABABBA&quot;, 1) == 4
+assert character_replacement(&quot;ABAB&quot;, 2) == 4
+assert character_replacement(&quot;BAAA&quot;, 0) == 3
+assert character_replacement(&quot;&quot;, 2) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Expected O(n) সময় ও O(u) space। Actual best substring ফেরাতে হলে stale count ধরে current endpoints save করা যথেষ্ট নয়।</p>
+<h2>Practice</h2>
+<details><summary>Current window valid কি না return করতে stale max_seen যথেষ্ট?</summary><p>না। ABAB-এর actual max 2। k=1 হলে length 4 invalid, stale max_seen 3 হলেও।</p></details>
+<h3>Return a valid witness window</h3>
+<p>Assume 26 uppercase letters। Actual max recompute করে একটি valid best substring ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>AABABBA, k=1 → AABA একটি valid result। প্রতি shrink check-এ max(counts.values()) ব্যবহার করো। Alphabet fixed থাকলে প্রতি check O(26)।</p></details>
+<p><a href="Notebooks/Module_03_Character_Replacement.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" aria-label="Longest Repeating Character Replacement (LC 424)">Character Replacement (LC 424)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

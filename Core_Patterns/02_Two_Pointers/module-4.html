@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Container With Most Water | DSA Mastery Guide</title>
+<meta name="description" content="Container With Most Water in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Palindrome</a>
+<a href="module-2.html">02 · Two Sum II</a>
+<a href="module-3.html">03 · 3Sum</a>
+<a href="module-4.html" aria-current="page">04 · Max Water Container</a>
+<a href="module-5.html">05 · Trapping Rain Water</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Palindrome</a>
+<a href="module-2.html">02 · Two Sum II</a>
+<a href="module-3.html">03 · 3Sum</a>
+<a href="module-4.html" aria-current="page">04 · Max Water Container</a>
+<a href="module-5.html">05 · Trapping Rain Water</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Container With Most Water</h1><p>দুই line-এর capacity হলো width × lower height। Widest pair দিয়ে শুরু করো, area হিসাব করো, তারপর shorter line পিছনে ফেলে move করো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Shorter endpoint h fix রেখে ভিতরের যেকোনো line নিলে width কমবে এবং limiting height h-এর বেশি হবে না। সেই endpoint-সহ বর্তমান area-এর চেয়ে ভালো pair বাকি নেই। Equal height-এ যেকোনো একটি side move করা যায়।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Container With Most Water dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start heights [1,5,4,3]</th><td role="cell">Ends 1 and 3, width 3</td><td role="cell">Area 3; move left</td></tr><tr role="row"><th scope="row" role="rowheader">Look at 5 and 3</th><td role="cell">Width 2, limiting height 3</td><td role="cell">Area 6; move right</td></tr><tr role="row"><th scope="row" role="rowheader">Look at 5 and 4</th><td role="cell">Width 1</td><td role="cell">Area 4; best stays 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_area(heights):
+    left, right = 0, len(heights) - 1
+    best = 0
+    while left &lt; right:
+        area = (right - left) * min(heights[left], heights[right])
+        best = max(best, area)
+        if heights[left] &lt;= heights[right]:
+            left += 1
+        else:
+            right -= 1
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_area([1, 5, 4, 3]) == 6
+assert max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]) == 49
+assert max_area([5, 5]) == 5
+assert max_area([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Shorter pointer সরালেই কি area বাড়বে?</summary><p>Guarantee নেই। Move-টি সেই endpoint-এর বাকি pairs বাদ দেয়, আগের best answer ধরে রাখো।</p></details>
+<h3>Return the chosen walls</h3>
+<p>Maximum area-এর সঙ্গে সেই pair-এর indices ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,5,4,3] → (6,1,3)। Area strictly improve করলে witness pair update করো। সব area 0 হলেও প্রথম measured pair ধরে রাখো।</p></details>
+<p><a href="Notebooks/Module_04_Container_With_Most_Water.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/max-water-container/question?list=neetcode150">Container With Most Water (LC 11)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

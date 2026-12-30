@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid Graphs · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Grid Graphs · All lessons in the Graph Mastery study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing Tree course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Flood fill</a>
+<a href="#module-2">02 · Multi-source BFS</a>
+<a href="#module-3">03 · Reverse reachability</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Flood fill</a>
+<a href="#module-2">02 · Multi-source BFS</a>
+<a href="#module-3">03 · Reverse reachability</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Grid Graphs</h1><p>Grid-এ neighbors on demand বের করো। Island, nearest source, boundary আর reverse reachability আলাদা করে চিনতে শেখো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Flood fill</a></th><td role="cell"><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150">Number of Islands (LC 200)</a>, <a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150">Max Area of Island (LC 695)</a></td><td role="cell"><a href="Notebooks/Module_01_Flood_fill_island_area.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Multi-source BFS</a></th><td role="cell"><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150">Walls and Gates (LC 286)</a>, <a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150">Rotting Oranges (LC 994)</a></td><td role="cell"><a href="Notebooks/Module_02_Multi_source_BFS.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Reverse reachability</a></th><td role="cell"><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150">Surrounded Regions (LC 130)</a>, <a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150">Pacific Atlantic Water Flow (LC 417)</a></td><td role="cell"><a href="Notebooks/Module_03_Boundary_reverse_reachability.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../02-grid-graphs.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Flood fill &amp; island area</h2><p>চার দিকের adjacent land cell নিয়ে একটি implicit undirected graph ভাবো। প্রতিটি unseen land থেকে flood fill শুরু করলে island count পাওয়া যায়। সেই fill-এ কয়টি cell pop করলে component-এর area পাওয়া যায়।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Push করার সময় seen mark করো। প্রতিটি land cell একবার pop হয়। Diagonal cell neighbor হিসেবে ধরা হয় না। নিচের implementation integer 0/1 grid নেয়। Number of Islands-এর string grid-এ &#x27;1&#x27; check করো অথবা input convert করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Flood fill &amp; island area dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Scan 110 / 010 / 001</th><td role="cell">Start (0,0)</td><td role="cell">Component count becomes 1</td></tr><tr role="row"><th scope="row" role="rowheader">Flood first island</th><td role="cell">(0,0), (0,1), (1,1)</td><td role="cell">Area 3</td></tr><tr role="row"><th scope="row" role="rowheader">Continue scan</th><td role="cell">Start (2,2)</td><td role="cell">Diagonal connection is excluded</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">Second area 1</td><td role="cell">Count 2, max area 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def island_stats(grid):
+    if not grid or not grid[0]:
+        return 0, 0
+    rows, cols = len(grid), len(grid[0])
+    moves = [(1, 0), (-1, 0), (0, 1), (0, -1)]
+    seen = set()
+    count = best = 0
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] != 1 or (r, c) in seen:
+                continue
+            count += 1
+            area = 0
+            seen.add((r, c))
+            stack = [(r, c)]
+            while stack:
+                y, x = stack.pop()
+                area += 1
+                for dy, dx in moves:
+                    ny, nx = y + dy, x + dx
+                    if (0 &lt;= ny &lt; rows and 0 &lt;= nx &lt; cols
+                            and grid[ny][nx] == 1 and (ny, nx) not in seen):
+                        seen.add((ny, nx))
+                        stack.append((ny, nx))
+            best = max(best, area)
+    return count, best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert island_stats([[1, 1, 0], [0, 1, 0], [0, 0, 1]]) == (2, 3)
+assert island_stats([[0, 0]]) == (0, 0)
+assert island_stats([[1, 0, 1]]) == (2, 1)
+assert island_stats([]) == (0, 0)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>R × C grid-এ O(RC) সময় ও O(RC) worst-case space। Grid বদলানো চললে seen set-এর বদলে land-কে water mark করতে পারো। Stack-এর worst-case space তখনও O(RC)।</p>
+<h2>Practice</h2>
+<details><summary>[[1, 0], [0, 1]]-এ কয়টি island?</summary><p>দুটি। চার দিকের adjacency-তে diagonal edge নেই।</p></details><details><summary>একটি cell খুঁজে তার island-এর area দিলে outer loop লাগবে?</summary><p>না। সেই cell থেকেই একবার flood fill করো।</p></details>
+<h3>Eight-neighbor islands</h3>
+<p>Diagonal adjacency যোগ করে island_stats-এর একটি variant লিখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1, 0], [0, 1]] থেকে (1, 2) পাওয়া উচিত। চার diagonal offset যোগ করো। Bounds এবং seen check একই থাকবে।</p></details>
+<p><a href="Notebooks/Module_01_Flood_fill_island_area.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150">Number of Islands (LC 200)</a>, <a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150">Max Area of Island (LC 695)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Multi-source BFS</h2><p>সব gate বা rotten orange-কে distance 0 দিয়ে একই queue-তে ঢোকাও। Walls and Gates-এ প্রথম arrival-এর distance room-এ লেখো। Rotting Oranges-এ last arrival-এর minute রাখো এবং queue খালি হওয়ার পর fresh orange আছে কি না দেখো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Queue-তে distance nondecreasing। Unit edge-এ first discovery-ই nearest source থেকে minimum distance। Gate বা orange পৌঁছানোর সাথে সাথে grid-এ লিখলে আরেক source একই cell আবার enqueue করে না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Multi-source BFS dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Rooms [0, INF, INF, INF, 0]</th><td role="cell">Queue starts with columns 0 and 4</td><td role="cell">Distance 0</td></tr><tr role="row"><th scope="row" role="rowheader">Expand both gates</th><td role="cell">Columns 1 and 3 enter queue</td><td role="cell">Distance 1</td></tr><tr role="row"><th scope="row" role="rowheader">Expand columns 1 and 3</th><td role="cell">Column 2 enters queue once</td><td role="cell">Distance 2</td></tr><tr role="row"><th scope="row" role="rowheader">Finish</th><td role="cell">[0, 1, 2, 1, 0]</td><td role="cell">Each room takes its nearest gate</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+INF = 2**31 - 1
+
+
+def grid_bfs(grid, source_value, target_value, replacement):
+    &quot;&quot;&quot;Yield arrival distances while replacing newly reached target cells.&quot;&quot;&quot;
+    if not grid or not grid[0]:
+        return
+    rows, cols = len(grid), len(grid[0])
+    queue = deque((r, c, 0) for r in range(rows) for c in range(cols)
+                  if grid[r][c] == source_value)
+    while queue:
+        r, c, distance = queue.popleft()
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and grid[nr][nc] == target_value:
+                arrival = distance + 1
+                grid[nr][nc] = replacement(arrival)
+                queue.append((nr, nc, arrival))
+                yield arrival
+
+
+def walls_and_gates(grid):
+    for _ in grid_bfs(grid, source_value=0, target_value=INF,
+                      replacement=lambda distance: distance):
+        pass
+
+
+def oranges_rotting(grid):
+    elapsed = max(grid_bfs(grid, source_value=2, target_value=1,
+                           replacement=lambda distance: 2), default=0)
+    return -1 if any(1 in row for row in grid) else elapsed</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>rooms = [[0, INF, INF, INF, 0], [-1, -1, -1, -1, -1], [INF] * 5]
+walls_and_gates(rooms)
+assert rooms == [[0, 1, 2, 1, 0], [-1] * 5, [INF] * 5]
+assert oranges_rotting([[2, 1, 1], [1, 1, 0], [0, 1, 1]]) == 4
+assert oranges_rotting([[2, 0, 1]]) == -1
+assert oranges_rotting([[0, 2]]) == 0
+assert oranges_rotting([[1]]) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>দুই implementation-ই O(RC) সময় ও O(RC) queue space নেয় এবং input grid বদলায়। Walls and Gates-এ empty room-এর value INF, gate 0 এবং wall −1। Rotting Oranges-এ 0 empty, 1 fresh, 2 rotten।</p>
+<h2>Practice</h2>
+<details><summary>[2, 1, 1, 1, 2] পুরো rotten হতে কত সময়?</summary><p>দুই মিনিট। দুই প্রান্ত থেকে একই minute-এ spread শুরু হয়।</p></details><details><summary>Gate না থাকলে Walls and Gates কী বদলাবে?</summary><p>কিছুই বদলাবে না। Initial queue empty, তাই সব empty room INF থাকে।</p></details>
+<h3>Spread time per cell</h3>
+<p>প্রতিটি orange cell কখন rotten হয়েছে তার minute matrix return করো। Empty এবং unreachable cell-এর জন্য −1 রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[[2, 1, 1], [0, 0, 1]] থেকে [[0, 1, 2], [-1, -1, 3]]। Queue seed করার সময় rotten cells-এর সময় 0। Fresh cell প্রথম enqueue হলে parent minute + 1 লেখো।</p></details>
+<p><a href="Notebooks/Module_02_Multi_source_BFS.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150">Walls and Gates (LC 286)</a>, <a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150">Rotting Oranges (LC 994)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Boundary &amp; reverse reachability</h2><p>Surrounded Regions-এ border O থেকে পৌঁছানো যায় এমন O safe। Pacific Atlantic-এ প্রতিটি cell থেকে ocean খোঁজার বদলে দুই ocean-এর border থেকে আলাদা search করো। Reversed edge ধরে উঠতে গেলে neighbor height current height-এর সমান বা বেশি হতে হবে।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Border search original puzzle-এর safe set বা reverse-reachable set বানায়। Pacific ও Atlantic search-এর intersection-ই answer। Surrounded Regions-এর capture step-এ safe set-এর বাইরের O flip করো।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Boundary &amp; reverse reachability dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Mark safe regions</th><td role="cell">XXXX / XOOX / XXOX / XOXX</td><td role="cell">Only border O at (3,1) is safe</td></tr><tr role="row"><th scope="row" role="rowheader">Flip remaining O</th><td role="cell">Three interior cells become X</td><td role="cell">XXXX / XXXX / XXXX / XOXX</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse an ocean edge</th><td role="cell">Height 2 can expand to 2 or 3</td><td role="cell">Height 1 cannot flow uphill to 2</td></tr><tr role="row"><th scope="row" role="rowheader">Combine ocean results</th><td role="cell">Keep cells seen in both searches</td><td role="cell">Keep the intersection</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def explore(grid, starts, can_step):
+    rows, cols = len(grid), len(grid[0])
+    seen = set(starts)
+    stack = list(seen)
+    while stack:
+        r, c = stack.pop()
+        for dr, dc in [(1, 0), (-1, 0), (0, 1), (0, -1)]:
+            nr, nc = r + dr, c + dc
+            if (0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols and (nr, nc) not in seen
+                    and can_step(grid[r][c], grid[nr][nc])):
+                seen.add((nr, nc))
+                stack.append((nr, nc))
+    return seen
+
+
+def solve_surrounded(board):
+    if not board or not board[0]:
+        return
+    rows, cols = len(board), len(board[0])
+    boundary = ([(r, c) for r in range(rows) for c in (0, cols - 1)] +
+                [(r, c) for c in range(cols) for r in (0, rows - 1)])
+    starts = [(r, c) for r, c in boundary if board[r][c] == &quot;O&quot;]
+    safe = explore(board, starts, lambda current, neighbor: neighbor == &quot;O&quot;)
+    for r in range(rows):
+        for c in range(cols):
+            if board[r][c] == &quot;O&quot; and (r, c) not in safe:
+                board[r][c] = &quot;X&quot;
+
+
+def pacific_atlantic(heights):
+    if not heights or not heights[0]:
+        return []
+    rows, cols = len(heights), len(heights[0])
+    pacific = [(r, 0) for r in range(rows)] + [(0, c) for c in range(cols)]
+    atlantic = ([(r, cols - 1) for r in range(rows)] +
+                [(rows - 1, c) for c in range(cols)])
+
+    def uphill(current, neighbor):
+        return neighbor &gt;= current
+
+    both = explore(heights, pacific, uphill) &amp; explore(heights, atlantic, uphill)
+    return [[r, c] for r, c in both]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>board = list(map(list, [&quot;XXXX&quot;, &quot;XOOX&quot;, &quot;XXOX&quot;, &quot;XOXX&quot;]))
+solve_surrounded(board)
+assert [&quot;&quot;.join(row) for row in board] == [&quot;XXXX&quot;, &quot;XXXX&quot;, &quot;XXXX&quot;, &quot;XOXX&quot;]
+row = [list(&quot;OXO&quot;)]
+solve_surrounded(row)
+assert row == [list(&quot;OXO&quot;)]
+assert {tuple(cell) for cell in pacific_atlantic([[1, 2], [4, 3]])} == {
+    (0, 1), (1, 0), (1, 1)
+}
+assert pacific_atlantic([[5]]) == [[0, 0]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>প্রতিটি solution O(RC) সময় ও O(RC) space নেয়। Surrounded Regions board in place বদলায়। Pacific Atlantic-এ grid অপরিবর্তিত থাকে।</p>
+<h2>Practice</h2>
+<details><summary>সমান height-এর দুই cell-এর মধ্যে reverse search যাবে?</summary><p>হ্যাঁ। Original water flow সমান height-এও যায়, তাই reverse condition &gt;=।</p></details><details><summary>Boundary O-তে পৌঁছাতে পারা interior O safe কেন?</summary><p>O adjacency undirected। Boundary থেকে interior পর্যন্ত একই path উল্টো দিকে হাঁটা যায়।</p></details>
+<h3>Return the safe set</h3>
+<p>Surrounded Regions board বদলানো ছাড়াই safe cell coordinates return করো।</p>
+<details><summary>Expected result and hint</summary><p>XXXX / XOOX / XXOX / XOXX থেকে {(3, 1)}। Border search শেষ হলেই safe set return করো।</p></details>
+<p><a href="Notebooks/Module_03_Boundary_reverse_reachability.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150">Surrounded Regions (LC 130)</a>, <a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150">Pacific Atlantic Water Flow (LC 417)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Flood fill &amp; island area</h2><details><summary>[[1, 0], [0, 1]]-এ কয়টি island?</summary><p>দুটি। চার দিকের adjacency-তে diagonal edge নেই।</p></details><details><summary>একটি cell খুঁজে তার island-এর area দিলে outer loop লাগবে?</summary><p>না। সেই cell থেকেই একবার flood fill করো।</p></details><details><summary>Eight-neighbor islands</summary><p>Diagonal adjacency যোগ করে island_stats-এর একটি variant লিখো। [[1, 0], [0, 1]] থেকে (1, 2) পাওয়া উচিত। চার diagonal offset যোগ করো। Bounds এবং seen check একই থাকবে।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Multi-source BFS</h2><details><summary>[2, 1, 1, 1, 2] পুরো rotten হতে কত সময়?</summary><p>দুই মিনিট। দুই প্রান্ত থেকে একই minute-এ spread শুরু হয়।</p></details><details><summary>Gate না থাকলে Walls and Gates কী বদলাবে?</summary><p>কিছুই বদলাবে না। Initial queue empty, তাই সব empty room INF থাকে।</p></details><details><summary>Spread time per cell</summary><p>প্রতিটি orange cell কখন rotten হয়েছে তার minute matrix return করো। Empty এবং unreachable cell-এর জন্য −1 রাখো। [[2, 1, 1], [0, 0, 1]] থেকে [[0, 1, 2], [-1, -1, 3]]। Queue seed করার সময় rotten cells-এর সময় 0। Fresh cell প্রথম enqueue হলে parent minute + 1 লেখো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Boundary &amp; reverse reachability</h2><details><summary>সমান height-এর দুই cell-এর মধ্যে reverse search যাবে?</summary><p>হ্যাঁ। Original water flow সমান height-এও যায়, তাই reverse condition &gt;=।</p></details><details><summary>Boundary O-তে পৌঁছাতে পারা interior O safe কেন?</summary><p>O adjacency undirected। Boundary থেকে interior পর্যন্ত একই path উল্টো দিকে হাঁটা যায়।</p></details><details><summary>Return the safe set</summary><p>Surrounded Regions board বদলানো ছাড়াই safe cell coordinates return করো। XXXX / XOOX / XXOX / XOXX থেকে {(3, 1)}। Border search শেষ হলেই safe set return করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Count বা max size চাইলে component flood fill।</li><li>Nearest source বা simultaneous spread হলে সব sources একই BFS queue-তে দাও।</li><li>Boundary থেকে safe cells খোঁজো। Water flow reverse করতে uphill edges নাও।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Flood fill &amp; island area</a></th><td role="cell">R × C grid-এ O(RC) সময় ও O(RC) worst-case space। Grid বদলানো চললে seen set-এর বদলে land-কে water mark করতে পারো। Stack-এর worst-case space তখনও O(RC)।</td><td role="cell"><a href="https://neetcode.io/problems/count-number-of-islands/question?list=neetcode150">Number of Islands (LC 200)</a>, <a href="https://neetcode.io/problems/max-area-of-island/question?list=neetcode150">Max Area of Island (LC 695)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Multi-source BFS</a></th><td role="cell">দুই implementation-ই O(RC) সময় ও O(RC) queue space নেয় এবং input grid বদলায়। Walls and Gates-এ empty room-এর value INF, gate 0 এবং wall −1। Rotting Oranges-এ 0 empty, 1 fresh, 2 rotten।</td><td role="cell"><a href="https://neetcode.io/problems/islands-and-treasure/question?list=neetcode150">Walls and Gates (LC 286)</a>, <a href="https://neetcode.io/problems/rotting-fruit/question?list=neetcode150">Rotting Oranges (LC 994)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Boundary &amp; reverse reachability</a></th><td role="cell">প্রতিটি solution O(RC) সময় ও O(RC) space নেয়। Surrounded Regions board in place বদলায়। Pacific Atlantic-এ grid অপরিবর্তিত থাকে।</td><td role="cell"><a href="https://neetcode.io/problems/surrounded-regions/question?list=neetcode150">Surrounded Regions (LC 130)</a>, <a href="https://neetcode.io/problems/pacific-atlantic-water-flow/question?list=neetcode150">Pacific Atlantic Water Flow (LC 417)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

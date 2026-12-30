@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Adjacency lists</a>
+<a href="module-2.html">02 · Components</a>
+<a href="module-3.html">03 · Clone Graph</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Adjacency lists &amp; reachability</h2><details><summary>0→1 আছে। Vertex 1 থেকে DFS করলে 0 পাবে?</summary><p>Directed graph-এ 1 থেকে 0 যাওয়ার edge নেই। Undirected list-এ দুই দিকে entry থাকত।</p></details><details><summary>Adjacency matrix কখন কাজে লাগে?</summary><p>u→v edge আছে কি না বারবার দেখতে হলে matrix O(1) lookup দেয়। Space O(V²)।</p></details><details><summary>Shortest route reconstruction</summary><p>BFS দিয়ে source থেকে target পর্যন্ত shortest path return করো। First discovery-তে parent রাখো। Unreachable হলে [] দাও। 0→1, 0→2, 2→3 graph-এ 0 থেকে 3-এর path [0, 2, 3]। Target থেকে parent pointer source পর্যন্ত follow করে list reverse করো।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Connected components</h2><details><summary>n = 4, edges = [(1, 2)]। কয়টা component?</summary><p>তিনটি। {0}, {1, 2}, {3}।</p></details><details><summary>Edge যোগ হওয়ার পরপরই component count দিতে হবে। কোন পদ্ধতি বাছবে?</summary><p>Union-find। দুই আলাদা root merge হলে count এক কমাও।</p></details><details><summary>List the component sizes</summary><p>Count-এর জায়গায় প্রতিটি DFS কয়টি vertex পেয়েছে তা append করো। Outer loop-এর vertex order রাখো। n = 6 এবং edges [(0, 1), (1, 2), (3, 4)] হলে [3, 2, 1]। নতুন DFS শুরুর সময় size = 0। প্রতিটি pop-এ size বাড়াও।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Clone Graph</h2><details><summary>A-এর neighbors-এ A নিজে আছে। Clone-এ কী থাকবে?</summary><p>A′-এর neighbors-এ A′ থাকবে। Map আগে লেখায় self-loop দ্বিতীয় clone বানায় না।</p></details><details><summary>শুধু values কপি করলে shared neighbor-এর কী হয়?</summary><p>একই original neighbor-এর একাধিক clone হতে পারে। Object-to-clone map shared connection ধরে রাখে।</p></details><details><summary>Verify shared neighbors</summary><p>Clone function-এর জন্য diamond-shaped graph বানাও। দুই branch থেকে একই original node reachable হবে। Clone-এর দুই branch একই copied object-এ পৌঁছায় কি না assert করো। A→B, A→C, B→D, C→D। Cloned B এবং cloned C একই cloned D ব্যবহার করবে। Equality-এর বদলে Python-এর is দিয়ে identity check করো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

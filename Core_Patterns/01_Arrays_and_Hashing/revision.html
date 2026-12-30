@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Contains Duplicate</a>
+<a href="module-2.html">02 · Valid Anagram</a>
+<a href="module-3.html">03 · Two Sum</a>
+<a href="module-4.html">04 · Group Anagrams</a>
+<a href="module-5.html">05 · Top K Frequent</a>
+<a href="module-6.html">06 · String Codec</a>
+<a href="module-7.html">07 · Product Except Self</a>
+<a href="module-8.html">08 · Valid Sudoku</a>
+<a href="module-9.html">09 · Consecutive Run</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Membership দরকার হলে set। Count দরকার হলে frequency map। Index ফেরাতে value-to-index map।</li><li>Anagrams-এর জন্য canonical key। Arbitrary strings encode করতে length prefix রাখো।</li><li>Product Except Self-এ exclusive prefix ও suffix। Consecutive run শুরু করো শুধু predecessor না থাকলে।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Contains Duplicate</a></th><td role="cell">Expected O(n) সময়, O(n) space। Duplicate পেলেই scan শেষ হয়।</td><td role="cell"><a href="https://neetcode.io/problems/duplicate-integer/question?list=neetcode150">Contains Duplicate (LC 217)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Valid Anagram</a></th><td role="cell">Expected O(n + m) সময় এবং O(u) auxiliary space, যেখানে u প্রথম string-এর distinct characters। Fixed alphabet হলে array counters ব্যবহার করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/is-anagram/question?list=neetcode150">Valid Anagram (LC 242)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Two Sum</a></th><td role="cell">Expected O(n) সময় ও O(n) space। নিচের function pair না থাকলে [] দেয়।</td><td role="cell"><a href="https://neetcode.io/problems/two-integer-sum/question?list=neetcode150">Two Sum (LC 1)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Group Anagrams</a></th><td role="cell">n strings-এর মোট length S এবং maximum length L হলে O(n + S log(L+1)) সময় এবং O(n + S) space, result-সহ। Empty strings-এর processing-ও n term-এ ধরা আছে।</td><td role="cell"><a href="https://neetcode.io/problems/anagram-groups/question?list=neetcode150">Group Anagrams (LC 49)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Top K Frequent Elements</a></th><td role="cell">Expected O(n) সময় ও O(n) space। k-এর range 0 থেকে distinct count। ছোট k আর memory-sensitive input হলে frequency map-এর পরে size-k heap দিয়ে O(u log(k+1)) add-on কাজ করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/top-k-elements-in-list/question?list=neetcode150">Top K Frequent Elements (LC 347)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Encode and Decode Strings</a></th><td role="cell">Encoded length B হলে encode ও decode O(B) সময় ও O(B) output-সহ space। এই example valid encoded input ধরে এবং length Python characters-এ মাপে। Bytes protocol হলে দুদিকেই byte length মাপতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/string-encode-and-decode/question?list=neetcode150" aria-label="Encode and Decode Strings (LC 271)">String Codec (LC 271)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Product Except Self</a></th><td role="cell">O(n) সময় এবং returned array বাদে O(1) auxiliary space। Integer multiplication unit-cost ধরে interview complexity বলা হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/products-of-array-discluding-self/question?list=neetcode150" aria-label="Product of Array Except Self (LC 238)">Product Except Self (LC 238)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">Valid Sudoku</a></th><td role="cell">Standard 9×9 board-এ bounded constant কাজ ও storage। General N×N board-এ O(N²) সময় ও O(N²) space।</td><td role="cell"><a href="https://neetcode.io/problems/valid-sudoku/question?list=neetcode150">Valid Sudoku (LC 36)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-9.html">Longest Consecutive Sequence</a></th><td role="cell">Expected O(n) সময় ও O(n) space। Input sort করতে হয় না।</td><td role="cell"><a href="https://neetcode.io/problems/longest-consecutive-sequence/question?list=neetcode150" aria-label="Longest Consecutive Sequence (LC 128)">Consecutive Sequence (LC 128)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

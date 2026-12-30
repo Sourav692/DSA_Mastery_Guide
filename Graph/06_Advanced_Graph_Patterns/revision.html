@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Graph Mastery study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Graph_Mastery_Plan.html" class="brand">Graph Mastery</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dense Prim</a>
+<a href="module-2.html">02 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Dense Prim</a>
+<a href="module-2.html">02 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>সব points connect করার minimum total cost চাইলে MST। Dense complete graph-এ Prim array রাখো।</li><li>সব tickets একবার করে route-এ বসাতে চাইলে Hierholzer। Dead end থেকে reverse route তৈরি করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Minimum spanning tree &amp; dense Prim</a></th><td role="cell">N points-এর dense Prim O(N²) সময় এবং O(N) auxiliary space। Kruskal variant-এ সব pair বানালে Θ(N²) edges store ও sort করতে হয়।</td><td role="cell"><a href="https://neetcode.io/problems/min-cost-to-connect-points/question?list=neetcode150" aria-label="Min Cost to Connect All Points (LC 1584)">Connect All Points (LC 1584)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Hierholzer &amp; Reconstruct Itinerary</a></th><td role="cell">E tickets ও V airports-এর জন্য sorting-সহ O(V + E log(E + 1)) সময়, O(V + E) space। প্রতিটি ticket একবার pop হয়। Output-এ E+1 airports থাকে।</td><td role="cell"><a href="https://neetcode.io/problems/reconstruct-flight-path/question?list=neetcode150">Reconstruct Itinerary (LC 332)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

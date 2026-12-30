@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1 · Recursive vs Iterative DFS | Advanced Tree Patterns &amp; Tree DP Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Advanced Tree Patterns &amp; Tree DP">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Advanced Tree Patterns &amp; Tree DP</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1" aria-current="page">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1" aria-current="page">01 · Iterative DFS</a><a href="module-2.html" data-page="module-2">02 · Multi-return</a><a href="module-3.html" data-page="module-3">03 · Tree DP</a><a href="module-4.html" data-page="module-4">04 · Local vs global</a><a href="module-5.html" data-page="module-5">05 · Mutation</a><a href="module-6.html" data-page="module-6">06 · Tree as graph</a><a href="module-7.html" data-page="module-7">07 · HashMap &amp; N-ary</a><a href="module-8.html" data-page="module-8">08 · Mixed mock</a><a href="practice.html" data-page="practice">Practice · 20 drills</a><a href="revision.html" data-page="revision">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="module-1">
+<header class="hero"><h1 tabindex="-1">Module 1 · Recursive vs Iterative DFS</h1><p>Explicit phases দিয়ে recursion simulation ও iterative bottom-up computation।</p></header>
+<figure class="tree"><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg><figcaption>Reference tree · 6 nodes</figcaption></figure><h2>1. A recursive frame can be simulated</h2><p>Recursive call stack stores node, phase and child results. Iterative DFS-এ explicit stack নিজে manage করব। Preorder visit on enter, inorder between children, postorder after children. When subtree results needed, use enter/exit events or explicit frame state.</p><figure class="snippet"><figcaption>Python · preorder_iterative</figcaption><pre><code class="python">def preorder_iterative(root):
+    if root is None:
+        return []
+    stack, out = [root], []
+    while stack:
+        node = stack.pop()
+        out.append(node.val)
+        if node.right is not None:
+            stack.append(node.right)
+        if node.left is not None:
+            stack.append(node.left)
+    return out</code></pre></figure><p>Reference preorder [1,2,4,5,3,6]. Push right before left because LIFO. O(n) time, O(h) auxiliary for binary tree, output O(n). A skewed one-child chain may need only O(1) explicit preorder stack.</p><h2>2. Postorder via enter/exit frames</h2><div class="tree adv-viewer" data-viewer="iterative"><div data-tree><svg viewBox="0 0 320 222" role="img" aria-label="Reference binary tree" style="width:100%;max-width:440px;display:block;margin:auto"><line x1="160" y1="28" x2="85" y2="95" stroke="#89a398" stroke-width="2"/><line x1="160" y1="28" x2="235" y2="95" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="40" y2="165" stroke="#89a398" stroke-width="2"/><line x1="85" y1="95" x2="125" y2="165" stroke="#89a398" stroke-width="2"/><line x1="235" y1="95" x2="275" y2="165" stroke="#89a398" stroke-width="2"/><circle cx="160" cy="28" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="160" y="33" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">1</text><circle cx="85" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="85" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">2</text><circle cx="235" cy="95" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="235" y="100" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">3</text><circle cx="40" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="40" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">4</text><circle cx="125" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="125" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">5</text><circle cx="275" cy="165" r="18" fill="#e6f5ed" stroke="#498d73"/><text x="275" y="170" text-anchor="middle" font-size="14" font-weight="700" fill="#183c31">6</text></svg></div><div class="adv-panel" aria-live="polite"><small data-step></small><h3 data-title></h3><p data-desc></p><p><strong>State:</strong> <span data-state></span></p></div><div class="actions adv-actions"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button><button type="button" data-reset>Reset</button><button type="button" data-play>Play</button></div><label>Jump to step <input type="range" min="0" max="12" value="0" data-range style="width:100%;accent-color:#13644e"></label></div><figure class="snippet"><figcaption>Python · postorder_iterative</figcaption><pre><code class="python">def postorder_iterative(root):
+    if root is None:
+        return []
+    stack = [(root, False)]
+    out = []
+    while stack:
+        node, exiting = stack.pop()
+        if exiting:
+            out.append(node.val)
+        else:
+            stack.append((node, True))
+            if node.right is not None:
+                stack.append((node.right, False))
+            if node.left is not None:
+                stack.append((node.left, False))
+    return out</code></pre></figure><p>Output [4,5,2,6,3,1]. Enter phase schedules work; exit phase guaranteed after both children. Time O(n) (two frames per real node), aux O(h), output O(n). Unlike simple preorder, skewed tree still needs many pending exit frames.</p><h2>3. Inorder with pending ancestors</h2><figure class="snippet"><figcaption>Python · inorder_iterative</figcaption><pre><code class="python">def inorder_iterative(root):
+    stack, out = [], []
+    node = root
+    while node is not None or stack:
+        while node is not None:
+            stack.append(node)
+            node = node.left
+        node = stack.pop()
+        out.append(node.val)
+        node = node.right
+    return out</code></pre></figure><p>Output [4,2,5,1,3,6]. Stack holds nodes awaiting visit after left subtree. O(n), O(h). If BST, sorted output; arbitrary tree not sorted.</p><h2>4. Follow-up: iterative subtree height</h2><figure class="snippet"><figcaption>Python · height_iterative</figcaption><pre><code class="python">def height_iterative(root):
+    if root is None:
+        return 0
+    stack = [(root, False)]
+    height = {}
+    while stack:
+        node, exiting = stack.pop()
+        if exiting:
+            height[node] = 1 + max(height.pop(node.left, 0),
+                                   height.pop(node.right, 0))
+        else:
+            stack.append((node, True))
+            for child in (node.right, node.left):
+                if child is not None:
+                    stack.append((child, False))
+    return height[root]</code></pre></figure><p>Exit uses previously computed child heights and removes them after consumption. Map stores only pending subtree summaries; O(h) auxiliary in a tree (not DAG), O(n) expected time. Keeping all node summaries instead would cost O(n). Height in nodes: reference 3. For extremely deep tree explicit stack avoids Python recursion limit.</p><article class="drill"><strong>Why cannot postorder append at entry?</strong><details><summary>Hint</summary><p>Children not yet processed.</p></details><details><summary>Answer and reasoning</summary><p>That yields preorder. Use exit marker.</p></details></article><article class="drill"><strong>Could iterative DFS still overflow memory?</strong><details><summary>Hint</summary><p>Explicit stack is stored in memory.</p></details><details><summary>Answer and reasoning</summary><p>Yes, it avoids Python call depth limit, not asymptotic memory constraints.</p></details></article><aside class="note"><strong>Interview line</strong><p>“I model each recursion frame with a node and phase. For bottom-up computation I execute the exit phase only after children have produced their summaries.”</p></aside>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html" data-page="index">← Roadmap</a><a href="module-2.html" data-page="module-2">02 · Multi-return →</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

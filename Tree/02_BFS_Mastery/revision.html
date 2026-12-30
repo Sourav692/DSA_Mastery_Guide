@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BFS Revision Card | Tree BFS Mastery Interview Prep</title><link rel="stylesheet" href="style.css"></head>
+<body data-single="false" data-course="Tree BFS Mastery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><span class="brand">DSA Prep / Tree BFS Mastery</span><nav aria-label="Quick links"><a href="practice.html" data-page="practice">Practice</a><a href="revision.html" data-page="revision">Revision card</a></nav></div></header>
+<div class="layout"><nav class="sidebar" aria-label="Course"><strong>Course contents</strong><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision" aria-current="page">Revision card</a></nav>
+<div><details class="mobile-menu"><summary>Course contents</summary><nav aria-label="Course on mobile"><a href="index.html" data-page="index">Roadmap</a><a href="module-1.html" data-page="module-1">01 · Queue foundations</a><a href="module-2.html" data-page="module-2">02 · Queue trace</a><a href="module-3.html" data-page="module-3">03 · Level order</a><a href="module-4.html" data-page="module-4">04 · Level boundaries</a><a href="module-5.html" data-page="module-5">05 · Views &amp; zigzag</a><a href="module-6.html" data-page="module-6">06 · Shortest paths</a><a href="module-7.html" data-page="module-7">07 · Pattern recognition</a><a href="practice.html" data-page="practice">Practice · 15 drills</a><a href="revision.html" data-page="revision" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section class="lesson" id="revision">
+<header class="hero"><h1 tabindex="-1">BFS Revision Card</h1><p>One-page interview recap. Print revision card from this page.</p></header>
+<div class="print-actions"><button type="button" data-print>Print revision card</button></div><h2>Decision cues</h2><div class="table-wrap" tabindex="0" role="region" aria-label="Study table"><table><thead><tr><th>Question cue</th><th>Pattern</th></tr></thead><tbody><tr><td>Level order</td><td>fixed size = len(q)</td></tr><tr><td>Left/right view</td><td>first/last per level</td></tr><tr><td>Zigzag</td><td>reverse output row on odd levels</td></tr><tr><td>Minimum depth</td><td>first real leaf</td></tr><tr><td>Distance K</td><td>BFS depth + visited if graph</td></tr><tr><td>Subtree results</td><td>DFS return contract</td></tr></tbody></table></div><h2>Template</h2><figure class="snippet"><figcaption>Python · bfs_template</figcaption><pre><code class="python">from collections import deque
+def bfs_template(root):
+    if root is None:
+        return []
+    q = deque([root])
+    result = []
+    while q:
+        size = len(q)
+        row = []
+        for _ in range(size):
+            node = q.popleft()
+            row.append(node.val)
+            for child in (node.left, node.right):
+                if child is not None:
+                    q.append(child)
+        result.append(row)
+    return result</code></pre></figure><h2>Complexity / traps</h2><ul><li>Tree BFS O(n) time, aux O(w), output separate. Graph BFS O(V+E), O(V) auxiliary.</li><li>Snapshot size before appending children.</li><li>Skip None unless encoding tree shape.</li><li>Leaf requires both children absent.</li><li>Graph mark visited when enqueued.</li><li>Queue may contain two levels during batch.</li><li>Node-count depth vs edge-distance distinguish.</li></ul><p><strong>Interview line:</strong> “My queue contains discovered but unprocessed nodes. A fixed snapshot defines one level, and children are queued for the next layer. FIFO lets me stop at the first valid unweighted-distance endpoint.”</p><div class="coverage"><h2>Problem index</h2><p>Core NeetCode Trees coverage: Level Order Traversal, Right Side View. Additional variations: Average of Levels, Largest Values per Level, Zigzag, Min Depth, Max Depth, Left View, Distance K concept and graph shortest path.</p></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html" data-page="practice">← Practice · 15 drills</a></nav>
+</section></main></div></div><script src="course.js" defer></script></body></html>

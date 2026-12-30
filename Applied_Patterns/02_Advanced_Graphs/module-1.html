@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dijkstra &amp; Network Delay Time | DSA Mastery Guide</title>
+<meta name="description" content="Dijkstra &amp; Network Delay Time in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Dijkstra</a>
+<a href="module-2.html">02 · Minimax Dijkstra</a>
+<a href="module-3.html">03 · Bounded Relaxation</a>
+<a href="module-4.html">04 · Alien Dictionary</a>
+<a href="module-5.html">05 · Dense Prim</a>
+<a href="module-6.html">06 · Hierholzer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Dijkstra &amp; Network Delay Time</h1><p>Edge weights nonnegative হলে min-heap থেকে সবচেয়ে ছোট tentative distance pop করো। Network Delay Time source থেকে shortest distances-এর maximum চায়। কোনো vertex unreachable হলে −1।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap থেকে current best pop হলে ওই distance final। এখনো pending route ছোট distance দিতে পারত হলে তার prefix-টি আগে pop হতো। Relax করলে পুরনো heap entry থাকতে পারে। Popped distance current best-এর সঙ্গে না মিললে skip করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Dijkstra &amp; Network Delay Time dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 1</th><td role="cell">1→2 cost 8, 1→3 cost 2, 3→2 cost 1</td><td role="cell">Heap [(2,3), (8,2)]</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (2,3)</th><td role="cell">Relax 3→2</td><td role="cell">New distance 3 for vertex 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (3,2)</th><td role="cell">Finalize vertex 2</td><td role="cell">All vertices now reachable</td></tr><tr role="row"><th scope="row" role="rowheader">Pop (8,2)</th><td role="cell">Stale entry</td><td role="cell">Network delay 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from heapq import heappop, heappush
+from math import inf
+
+
+def network_delay(times, n, source):
+    graph = [[] for _ in range(n + 1)]
+    for u, v, weight in times:
+        graph[u].append((v, weight))
+    distance = [inf] * (n + 1)
+    distance[source] = 0
+    heap = [(0, source)]
+    while heap:
+        cost, u = heappop(heap)
+        if cost != distance[u]:
+            continue
+        for v, weight in graph[u]:
+            candidate = cost + weight
+            if candidate &lt; distance[v]:
+                distance[v] = candidate
+                heappush(heap, (candidate, v))
+    latest = max(distance[1:])
+    return -1 if latest == inf else latest</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert network_delay([(1, 2, 8), (1, 3, 2), (3, 2, 1)], 3, 1) == 3
+assert network_delay([(1, 2, 1)], 2, 2) == -1
+assert network_delay([], 1, 1) == 0
+assert network_delay([(1, 2, 0), (2, 3, 0)], 3, 1) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Lazy heap implementation-এ O(V + E log(E + 1)) সময় ও O(V + E) space। Graph directed এবং labels 1 থেকে n। Negative weight-এ এই finalization যুক্তি চলে না।</p>
+<h2>Practice</h2>
+<details><summary>Vertex প্রথম heap-এ ঢুকলেই visited final কেন লেখা যাবে না?</summary><p>1→2 cost 8 আগে পাওয়া গেলেও 1→3→2 cost 3 পরে বের হয়। Best heap entry pop হওয়া পর্যন্ত অপেক্ষা করো।</p></details><details><summary>Answer shortest distances-এর sum হবে?</summary><p>না। Signal সব edge ধরে ছড়াতে পারে। শেষ vertex যে সময়ে পায়, সেটিই maximum shortest distance।</p></details>
+<h3>Extract one weighted route</h3>
+<p>Dijkstra-তে source থেকে given target পর্যন্ত একটি cheapest route return করো।</p>
+<details><summary>Expected result and hint</summary><p>1→2 cost 8, 1→3 cost 2, 3→2 cost 1 হলে target 2-এর route [1, 3, 2]। Successful relaxation-এ predecessor বদলাও। Target final pop হলে predecessor chain follow করো।</p></details>
+<p><a href="Notebooks/Module_01_Dijkstra_Network_Delay_Time.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/network-delay-time/question?list=neetcode150">Network Delay Time (LC 743)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

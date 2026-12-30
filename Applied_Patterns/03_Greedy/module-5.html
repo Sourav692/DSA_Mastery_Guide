@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand of Straights | DSA Mastery Guide</title>
+<meta name="description" content="Hand of Straights in the Applied Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Applied_Patterns_Mastery_Plan.html" class="brand">Applied Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html" aria-current="page">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Maximum Subarray</a>
+<a href="module-2.html">02 · Jump Game</a>
+<a href="module-3.html">03 · Jump Game II</a>
+<a href="module-4.html">04 · Gas Station</a>
+<a href="module-5.html" aria-current="page">05 · Hand of Straights</a>
+<a href="module-6.html">06 · Merge Triplets</a>
+<a href="module-7.html">07 · Partition Labels</a>
+<a href="module-8.html">08 · Balance Range</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Hand of Straights</h1><p>সব cards-কে group_size length-এর consecutive groups-এ ভাগ করো। Smallest remaining card x কোনো group-এর middle হতে পারে না, কারণ x−1 নেই। তাই যতগুলো x আছে, ততগুলো group x থেকে শুরু করতে হবে।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Sorted distinct values scan করো। counts[x]=c হলে x থেকে x+group_size−1 পর্যন্ত প্রতিটি value-এর c copies থাকতে হবে। একবারে c groups subtract করলে overlapping groups-এর জন্য remaining counts ঠিক থাকে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Hand of Straights dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Hand [1,2,2,3,3,4], group=3</th><td role="cell">Smallest 1 appears once</td><td role="cell">Consume [1,2,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Remaining [2,3,4]</th><td role="cell">Smallest 2 appears once</td><td role="cell">Consume [2,3,4]</td></tr><tr role="row"><th scope="row" role="rowheader">No remaining cards</th><td role="cell">Both groups consecutive</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter
+
+
+def is_n_straight_hand(hand, group_size):
+    if len(hand) % group_size != 0:
+        return False
+    counts = Counter(hand)
+    for start in sorted(counts):
+        copies = counts[start]
+        if copies == 0:
+            continue
+        for value in range(start, start + group_size):
+            if counts[value] &lt; copies:
+                return False
+            counts[value] -= copies
+    return True</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_n_straight_hand([1, 2, 2, 3, 3, 4], 3)
+assert is_n_straight_hand([1, 2, 3, 6, 2, 3, 4, 7, 8], 3)
+assert not is_n_straight_hand([1, 1, 2, 3, 4, 5], 3)
+assert not is_n_straight_hand([1, 2, 3, 4, 5], 4)
+assert is_n_straight_hand([], 2)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n cards ও u distinct values-এর জন্য expected O(n+u log(u+1)) সময় এবং O(u) space। Successful subtraction-এর প্রতিটি step অন্তত একটি card remove করে।</p>
+<h2>Practice</h2>
+<details><summary>Smallest card 2 দুইবার আছে। একটিকে 1 দিয়ে শুরু করা group-এ রাখতে পারি?</summary><p>না। Smallest remaining card 2 হলে আর 1 নেই। দুটি group-ই 2 দিয়ে শুরু করবে।</p></details>
+<h3>Return the groups</h3>
+<p>True হলে explicit groups ফেরাও, impossible হলে None।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,2,3,3,4], group size 3 → [[1,2,3],[2,3,4]]। একটি forced batch complete হলে copies সংখ্যক group append করো।</p></details>
+<p><a href="Notebooks/Module_05_Hand_of_Straights.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/hand-of-straights/question?list=neetcode150">Hand of Straights (LC 846)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

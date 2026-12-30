@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min Stack | DSA Mastery Guide</title>
+<meta name="description" content="Min Stack in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html" aria-current="page">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Valid Parentheses</a>
+<a href="module-2.html" aria-current="page">02 · Min Stack</a>
+<a href="module-3.html">03 · Evaluate RPN</a>
+<a href="module-4.html">04 · Daily Temperatures</a>
+<a href="module-5.html">05 · Car Fleet</a>
+<a href="module-6.html">06 · Histogram Rectangle</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Min Stack</h1><p>প্রতি push-এ value-এর সঙ্গে stack-এর তখনকার minimum save করো। Pop হলে snapshot-টিও যায়, আর আগের minimum next top-এ থাকে।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Top pair-এর second field সব current elements-এর minimum। Duplicate minimum দুইবার push হলে দুই snapshot থাকে, তাই একবার pop করলে অন্যটি minimum হিসেবেই থাকে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Min Stack dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Push 3</th><td role="cell">Store (3,3)</td><td role="cell">Minimum 3</td></tr><tr role="row"><th scope="row" role="rowheader">Push 1 twice</th><td role="cell">Store (1,1) twice</td><td role="cell">Minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Pop once</th><td role="cell">Another (1,1) stays</td><td role="cell">Minimum 1</td></tr><tr role="row"><th scope="row" role="rowheader">Pop again</th><td role="cell">Reveal (3,3)</td><td role="cell">Minimum 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class MinStack:
+    def __init__(self):
+        self.entries = []
+
+    def push(self, value):
+        minimum = min(value, self.entries[-1][1]) if self.entries else value
+        self.entries.append((value, minimum))
+
+    def pop(self):
+        self.entries.pop()
+
+    def top(self):
+        return self.entries[-1][0]
+
+    def get_min(self):
+        return self.entries[-1][1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>stack = MinStack()
+stack.push(3)
+stack.push(1)
+stack.push(1)
+assert stack.get_min() == 1
+stack.pop()
+assert stack.top() == 1 and stack.get_min() == 1
+stack.pop()
+assert stack.top() == 3 and stack.get_min() == 3
+stack.push(-5)
+assert stack.get_min() == -5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>প্রতি push, pop, top এবং get_min O(1) amortized সময়। n elements-এ O(n) space। Problem pop, top, get_min-এর জন্য nonempty stack guarantee দেয়।</p>
+<h2>Practice</h2>
+<details><summary>Single minimum variable pop-এর পরে কেন যথেষ্ট নয়?</summary><p>Popped value minimum হলে next minimum জানতে বাকি stack scan করতে হয়। Snapshot আগের minimum ধরে রাখে।</p></details>
+<h3>Add get_max</h3>
+<p>Constant-time get_max যোগ করো।</p>
+<details><summary>Expected result and hint</summary><p>3,1,8 push করে 8 pop করলে get_max() → 3। প্রতিটি entry-তে value, minimum ও maximum রাখো।</p></details>
+<p><a href="Notebooks/Module_02_Min_Stack.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/minimum-stack/question?list=neetcode150">Min Stack (LC 155)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

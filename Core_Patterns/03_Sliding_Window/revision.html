@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Buy and Sell Stock</a>
+<a href="module-2.html">02 · Unique Substring</a>
+<a href="module-3.html">03 · Replacement Window</a>
+<a href="module-4.html">04 · Permutation in String</a>
+<a href="module-5.html">05 · Minimum Window</a>
+<a href="module-6.html">06 · Window Maximum</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Buy and Sell Stock-এ minimum earlier price রাখো। Unique substring-এ left কখনো পিছাবে না।</li><li>Permutation-এ fixed width। Minimum Window-এ coverage পাওয়ার পর shrink। Replacement-এ length − frequency হিসাব করো।</li><li>Window maximum-এ deque front থেকে expired index আর back থেকে dominated index সরাও।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Buy and Sell Stock</a></th><td role="cell">O(n) সময় ও O(1) auxiliary space। একবার buy করে তার পরের যেকোনো দিনে একবার sell করা যায়।</td><td role="cell"><a href="https://neetcode.io/problems/buy-and-sell-crypto/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock (LC 121)">Buy and Sell Stock (LC 121)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Longest Unique Substring</a></th><td role="cell">Expected O(n) সময় এবং O(u) space, যেখানে u distinct input characters।</td><td role="cell"><a href="https://neetcode.io/problems/longest-substring-without-duplicates/question?list=neetcode150" aria-label="Longest Substring Without Repeating Characters (LC 3)">Longest Unique Substring (LC 3)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Character Replacement</a></th><td role="cell">Expected O(n) সময় ও O(u) space। Actual best substring ফেরাতে হলে stale count ধরে current endpoints save করা যথেষ্ট নয়।</td><td role="cell"><a href="https://neetcode.io/problems/longest-repeating-substring-with-replacement/question?list=neetcode150" aria-label="Longest Repeating Character Replacement (LC 424)">Character Replacement (LC 424)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Permutation in String</a></th><td role="cell">Expected O(n+m) সময় ও O(u) space, যেখানে u pattern আর text-এর distinct characters-এর সংখ্যা upper bound। Empty pattern এই implementation-এ True।</td><td role="cell"><a href="https://neetcode.io/problems/permutation-string/question?list=neetcode150">Permutation in String (LC 567)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Minimum Window Substring</a></th><td role="cell">Expected O(n+m) সময় ও O(u) auxiliary space, u target-এর distinct characters। Answer slice একবার শেষে করা হয়েছে।</td><td role="cell"><a href="https://neetcode.io/problems/minimum-window-with-characters/question?list=neetcode150">Minimum Window Substring (LC 76)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Sliding Window Maximum</a></th><td role="cell">O(n) সময় ও O(k) auxiliary space। প্রতিটি index একবার push হয় এবং সর্বোচ্চ একবার remove হয়। Valid k হলো 1..n।</td><td role="cell"><a href="https://neetcode.io/problems/sliding-window-maximum/question?list=neetcode150">Sliding Window Maximum (LC 239)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
