@@ -1,0 +1,154 @@
+{
+  "Core_Patterns/01_Arrays_and_Hashing": {
+    "1": {"questions": [{"id": 217, "solution": "contains_duplicate"}]},
+    "2": {"questions": [{"id": 242, "solution": "is_anagram"}]},
+    "3": {"questions": [{"id": 1, "solution": "two_sum"}]},
+    "4": {"questions": [{"id": 49, "solution": "group_anagrams"}]},
+    "5": {"questions": [{"id": 347, "solution": "top_k_frequent"}]},
+    "6": {"questions": [{"id": 271, "solution": "encode", "part": "decode সহ"}]},
+    "7": {"questions": [{"id": 238, "solution": "product_except_self"}]},
+    "8": {"questions": [{"id": 36, "solution": "is_valid_sudoku"}]},
+    "9": {"questions": [{"id": 128, "solution": "longest_consecutive"}]}
+  },
+  "Core_Patterns/02_Two_Pointers": {
+    "1": {"questions": [{"id": 125, "solution": "is_palindrome"}]},
+    "2": {"questions": [{"id": 167, "solution": "two_sum_sorted"}]},
+    "3": {"questions": [{"id": 15, "solution": "three_sum"}]},
+    "4": {"questions": [{"id": 11, "solution": "max_area"}]},
+    "5": {"questions": [{"id": 42, "solution": "trap"}]}
+  },
+  "Core_Patterns/03_Sliding_Window": {
+    "1": {"questions": [{"id": 121, "solution": "max_profit"}]},
+    "2": {"questions": [{"id": 3, "solution": "length_of_longest_substring"}]},
+    "3": {"questions": [{"id": 424, "solution": "character_replacement"}]},
+    "4": {"questions": [{"id": 567, "solution": "check_inclusion"}]},
+    "5": {"questions": [{"id": 76, "solution": "min_window"}]},
+    "6": {"questions": [{"id": 239, "solution": "max_sliding_window"}]}
+  },
+  "Core_Patterns/04_Stack": {
+    "1": {"questions": [{"id": 20, "solution": "is_valid_parentheses"}]},
+    "2": {"questions": [{"id": 155, "solution": "MinStack"}]},
+    "3": {"questions": [{"id": 150, "solution": "eval_rpn"}]},
+    "4": {"questions": [{"id": 739, "solution": "daily_temperatures"}]},
+    "5": {"questions": [{"id": 853, "solution": "car_fleet"}]},
+    "6": {"questions": [{"id": 84, "solution": "largest_rectangle_area"}]}
+  },
+  "Tree/01_DFS_Recursion_Mastery": {
+    "1": {"none": "এটা recursion-এর ভিত্তি: node count দিয়ে base case আর return শেখা।"},
+    "2": {"none": "এটা call stack বোঝার module, আলাদা কোনো problem pattern নয়।"},
+    "3": {"questions": [{"id": 230, "solution": "kth_smallest"}]},
+    "4": {"questions": [{"id": 104, "solution": "max_depth"}, {"id": 100, "solution": "same_tree"}, {"id": 110, "solution": "is_balanced"}]},
+    "5": {"questions": [{"id": 1448, "solution": "good_nodes"}, {"id": 543, "solution": "diameter"}]},
+    "6": {"none": "এই module-এর problem LC 257 (Binary Tree Paths), LC 113 (Path Sum II) আর LC 437 (Path Sum III)। এগুলো দুই list-এর বাইরে।"},
+    "7": {"questions": [{"id": 98, "solution": "validate_bst"}, {"id": 226, "solution": "invert_tree"}]},
+    "8": {"questions": [{"id": 235, "solution": "lca_bst"}, {"id": 124, "solution": "max_path_sum"}, {"id": 572, "solution": "is_subtree"}, {"id": 105, "solution": "build_tree"}]}
+  },
+  "Tree/02_BFS_Mastery": {
+    "1": {"none": "এটা queue আর deque-এর ভিত্তি। এর উপর Module 3-এর level order দাঁড়ায়।"},
+    "2": {"none": "এটা BFS loop-এর dry run। প্রথম list question আসে Module 3-এ।"},
+    "3": {"questions": [{"id": 102, "solution": "level_order"}]},
+    "4": {"questions": [{"id": 104, "solution": "max_depth_bfs"}]},
+    "5": {"questions": [{"id": 199, "solution": "right_view_dfs"}]},
+    "6": {"questions": [{"id": 127, "same": "shortest_graph_path-এর মতো visited on enqueue BFS, এখানে প্রতিটা word একটা graph node।"}]},
+    "7": {"none": "এটা DFS না BFS, সেটা বেছে নেওয়ার practice।"}
+  },
+  "Tree/03_Binary_Search_Tree_Mastery": {
+    "1": {"none": "এটা BST-এর সংজ্ঞা আর balanced বনাম skewed shape-এর module।"},
+    "2": {"none": "এই module-এর problem LC 700 (Search in a BST), দুই list-এর বাইরে।"},
+    "3": {"none": "এই module-এর problem LC 701 (Insert into a BST) আর LC 450 (Delete Node in a BST), দুই list-এর বাইরে।"},
+    "4": {"questions": [{"id": 230, "same": "inorder_iterative-এর একই stack, শুধু k নম্বর visit-এ থামতে হয়। Solution Module 6-এ।"}]},
+    "5": {"questions": [{"id": 98, "solution": "validate_bst"}]},
+    "6": {"questions": [{"id": 230, "solution": "kth_smallest"}]},
+    "7": {"questions": [{"id": 235, "solution": "lca_bst"}]},
+    "8": {"none": "এই module-এর problem LC 285 (Inorder Successor in BST) আর LC 270 (Closest BST Value), দুই list-এর বাইরে।"}
+  },
+  "Tree/04_Tree_Serialization_Reconstruction": {
+    "1": {"none": "এটা null marker-এর ভিত্তি। এর উপর LC 297-এর solution আসে Module 4, 5 আর 6-এ।"},
+    "2": {"questions": [{"id": 105, "solution": "build_pre_in"}]},
+    "3": {"questions": [{"id": 105, "solution": "build_half_open"}]},
+    "4": {"questions": [{"id": 297, "solution": "serialize_dfs", "part": "serialize অংশ, বাকিটা Module 5-এ"}]},
+    "5": {"questions": [{"id": 297, "solution": "deserialize_dfs", "part": "deserialize অংশ, Module 4-এর পরের ধাপ"}, {"id": 100, "solution": "same_tree"}]},
+    "6": {"questions": [{"id": 297, "solution": "serialize_bfs", "part": "deserialize_bfs সহ পুরো BFS version"}]},
+    "7": {"questions": [{"id": 105, "solution": "build_pre_in_checked", "part": "input validation সহ"}]}
+  },
+  "Tree/05_Advanced_Tree_Patterns_DP": {
+    "1": {"questions": [{"id": 104, "solution": "height_iterative", "part": "recursion ছাড়া"}]},
+    "2": {"questions": [{"id": 110, "solution": "is_balanced"}, {"id": 543, "solution": "height_diameter", "part": "return pair-এর দ্বিতীয় value হলো diameter"}]},
+    "3": {"none": "এই module-এর problem LC 337 (House Robber III) আর LC 968 (Binary Tree Cameras), দুই list-এর বাইরে।"},
+    "4": {"questions": [{"id": 124, "solution": "max_path_sum"}]},
+    "5": {"questions": [{"id": 226, "solution": "invert_in_place"}]},
+    "6": {"none": "এই module-এর problem LC 863 (All Nodes Distance K in Binary Tree), দুই list-এর বাইরে।"},
+    "7": {"none": "এই module-এর problem LC 437 (Path Sum III) আর LC 429 (N-ary Tree Level Order Traversal), দুই list-এর বাইরে।"},
+    "8": {"none": "এটা mixed mock interview। এর problem LC 1644 (Lowest Common Ancestor of a Binary Tree II) আর LC 333 (Largest BST Subtree), দুই list-এর বাইরে।"}
+  },
+  "Tree/06_Trie_Mastery": {
+    "1": {"none": "এটা Trie node আর shared prefix-এর ভিত্তি। প্রথম list question আসে Module 2-এ।"},
+    "2": {"questions": [{"id": 208, "solution": "Trie"}]},
+    "3": {"none": "এর কাছাকাছি problem LC 1268 (Search Suggestions System), দুই list-এর বাইরে।"},
+    "4": {"questions": [{"id": 211, "solution": "WordDictionary"}]},
+    "5": {"questions": [{"id": 212, "solution": "find_words"}, {"id": 79, "solution": "word_exists"}]}
+  },
+  "Graph/01_Graph_Traversal": {
+    "1": {"none": "এই module-এর কাছাকাছি problem LC 1971 (Find if Path Exists in Graph), দুই list-এর বাইরে। Adjacency list বানানো পরের সব graph module-এ লাগবে।"},
+    "2": {"questions": [{"id": 323, "solution": "count_components"}]},
+    "3": {"questions": [{"id": 133, "solution": "clone_graph"}]}
+  },
+  "Graph/02_Grid_Graphs": {
+    "1": {"questions": [{"id": 200, "solution": "island_stats", "part": "return pair-এর প্রথম value"}, {"id": 695, "solution": "island_stats", "part": "return pair-এর দ্বিতীয় value"}]},
+    "2": {"questions": [{"id": 286, "solution": "walls_and_gates"}, {"id": 994, "solution": "oranges_rotting"}]},
+    "3": {"questions": [{"id": 130, "solution": "solve_surrounded"}, {"id": 417, "solution": "pacific_atlantic"}]}
+  },
+  "Graph/03_Dependencies": {
+    "1": {"questions": [{"id": 207, "solution": "can_finish"}, {"id": 210, "solution": "find_order"}]},
+    "2": {"questions": [{"id": 269, "solution": "alien_order"}]}
+  },
+  "Graph/04_Union_Find": {
+    "1": {"questions": [{"id": 684, "solution": "find_redundant_connection"}]},
+    "2": {"questions": [{"id": 261, "solution": "valid_tree"}]}
+  },
+  "Graph/05_Shortest_Paths": {
+    "1": {"questions": [{"id": 127, "solution": "ladder_length"}]},
+    "2": {"questions": [{"id": 743, "solution": "network_delay"}]},
+    "3": {"questions": [{"id": 778, "solution": "swim_in_water"}]},
+    "4": {"questions": [{"id": 787, "solution": "cheapest_price"}]}
+  },
+  "Graph/06_Advanced_Graph_Patterns": {
+    "1": {"questions": [{"id": 1584, "solution": "min_cost_connect_points"}]},
+    "2": {"questions": [{"id": 332, "solution": "find_itinerary"}]}
+  },
+  "Applied_Patterns/01_Heap_Priority_Queue": {
+    "1": {"questions": [{"id": 703, "solution": "KthLargest"}]},
+    "2": {"questions": [{"id": 1046, "solution": "last_stone_weight"}]},
+    "3": {"questions": [{"id": 973, "solution": "k_closest"}]},
+    "4": {"questions": [{"id": 215, "solution": "kth_largest_heap", "part": "kth_largest_quickselect-ও আছে"}]},
+    "5": {"questions": [{"id": 621, "solution": "least_interval"}]},
+    "6": {"questions": [{"id": 355, "solution": "Twitter"}]},
+    "7": {"questions": [{"id": 295, "solution": "MedianFinder"}]}
+  },
+  "Applied_Patterns/02_Advanced_Graphs": {
+    "1": {"questions": [{"id": 743, "solution": "network_delay"}]},
+    "2": {"questions": [{"id": 778, "solution": "swim_in_water"}]},
+    "3": {"questions": [{"id": 787, "solution": "cheapest_price"}]},
+    "4": {"questions": [{"id": 269, "solution": "alien_order"}]},
+    "5": {"questions": [{"id": 1584, "solution": "min_cost_connect_points"}]},
+    "6": {"questions": [{"id": 332, "solution": "find_itinerary"}]}
+  },
+  "Applied_Patterns/03_Greedy": {
+    "1": {"questions": [{"id": 53, "solution": "max_subarray"}]},
+    "2": {"questions": [{"id": 55, "solution": "can_jump"}]},
+    "3": {"questions": [{"id": 45, "solution": "jump"}]},
+    "4": {"questions": [{"id": 134, "solution": "can_complete_circuit"}]},
+    "5": {"questions": [{"id": 846, "solution": "is_n_straight_hand"}]},
+    "6": {"questions": [{"id": 1899, "solution": "merge_triplets"}]},
+    "7": {"questions": [{"id": 763, "solution": "partition_labels"}]},
+    "8": {"questions": [{"id": 678, "solution": "check_valid_string"}]}
+  },
+  "Applied_Patterns/04_Intervals": {
+    "1": {"questions": [{"id": 57, "solution": "insert_interval"}]},
+    "2": {"questions": [{"id": 56, "solution": "merge_intervals"}]},
+    "3": {"questions": [{"id": 435, "solution": "erase_overlap_intervals"}]},
+    "4": {"questions": [{"id": 252, "solution": "can_attend_meetings"}]},
+    "5": {"questions": [{"id": 253, "solution": "min_meeting_rooms"}]},
+    "6": {"questions": [{"id": 1851, "solution": "min_interval"}]}
+  }
+}

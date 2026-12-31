@@ -22,7 +22,7 @@ Open http://localhost:8000.
 ## Add a course
 
 1. Put the course in a numbered folder inside its track, for example `Core_Patterns/05_Binary_Search/`. It needs an `index.html` that links to its `module-N.html` pages.
-2. Run `python3 tools/build_site.py`. It updates the homepage index, adds the shared theme to new pages and checks every internal link.
+2. Run `python3 tools/build_site.py`. It updates the homepage index, adds the shared theme to new pages and checks every internal link. To give a course a problem tracker, first list its modules and their questions in `tools/problem_map.json`.
 3. Push to `main`. GitHub Pages publishes the repository root.
 
 Colours and fonts for every page live in `assets/site.css`. The fonts (Radio Canada, Radio Canada Big, Anek Bangla) are under the SIL Open Font License.

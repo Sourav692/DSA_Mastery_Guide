@@ -1,9 +1,11 @@
-"""Rebuild the course index in index.html, attach the shared theme to every page, check links.
+"""Rebuild course trackers and the course index, attach the shared theme to every page, check links.
 
 Run after adding or renaming a course:  python3 tools/build_site.py
+Course trackers come from tools/problem_map.json; question details come from DSA_Problem_Tracker.html.
 Safe to run repeatedly. Exits non-zero if an internal link is broken.
 """
 import html
+import json
 import os
 import re
 import sys
@@ -30,10 +32,94 @@ def course_block(course):
         lessons.setdefault(href, re.sub(r"^\d+ · ", "", re.sub(r"<.*?>", "", text)))
     items = "".join(f'<li><a href="{base}/{href}">{text}</a></li>' for href, text in lessons.items())
     extras = [("index.html", "Course roadmap"), ("practice.html", "Practice"), ("revision.html", "Revision card"),
-              ("All_Modules.html", "Read on one page")]
+              ("All_Modules.html", "Read on one page"), ("tracker.html", "Course tracker")]
     links = "".join(f'<a href="{base}/{f}">{label}</a>' for f, label in extras if (course / f).exists())
     return len(lessons), (f'<details class="course"><summary>{title}<span>{len(lessons)} lessons</span></summary>'
                           f'<ul>{items}</ul><div class="extras">{links}</div></details>')
+
+
+def load_problems():
+    text = (ROOT / "DSA_Problem_Tracker.html").read_text(encoding="utf-8")
+    problems = {}
+    for number, blind, level, row in re.findall(
+            r'<tr data-id="(\d+)"[^>]*data-blind="(\d)" data-difficulty="(\w+)">(.*?)</tr>', text, re.S):
+        url, name, about = re.search(r'<a href="([^"]+)"[^>]*>(.*?) <span.*?<small>LC \d+ · (.*?)</small>', row, re.S).groups()
+        problems[int(number)] = {"blind": blind, "level": level, "url": url, "name": name, "about": about}
+    return problems
+
+
+def question_item(entry, problem, page, where):
+    if "solution" in entry:
+        name = entry["solution"]
+        if not re.search(rf"(def|class) {name}\b", page):
+            sys.exit(f"{where}: no {name} in the lesson")
+        note = f"এই module-এ solution আছে: <code>{name}</code>" + (f" ({entry['part']})" if "part" in entry else "")
+    else:
+        note = f"একই technique, নিজে চেষ্টা করো: {entry['same']}"
+    blind = '<span class="tag blind">Blind 75</span>' if problem["blind"] == "1" else ""
+    options = "".join(f'<option value="{value}">{label}</option>' for value, label in [
+        ("not-started", "Not started"), ("in-progress", "In progress"), ("solved", "Solved"), ("revision", "Needs revision")])
+    return (f'<li><div><a class="title" href="{problem["url"]}" target="_blank" rel="noopener noreferrer">{problem["name"]}</a> '
+            f'<span class="tag">{problem["level"]}</span> <span class="tag">NeetCode 150</span> {blind}'
+            f'<p>LC {entry["id"]}: {problem["about"]}</p><p>{note}</p></div>'
+            f'<select data-id="{entry["id"]}" data-blind="{problem["blind"]}" aria-label="Progress for {problem["name"]}">{options}</select></li>')
+
+
+def build_trackers():
+    problems = load_problems()
+    courses = json.loads((ROOT / "tools/problem_map.json").read_text(encoding="utf-8"))
+    link = '<a href="tracker.html" data-page="tracker">Course tracker</a>'
+    for folder, modules in courses.items():
+        course = ROOT / folder
+        for path in course.glob("*.html"):
+            text = path.read_text(encoding="utf-8")
+            if path.name != "tracker.html" and link not in text:
+                # Sidebar and mobile menu only; the top bar has no room on phones.
+                text = re.sub(r'(<(?:nav class="sidebar"|details class="mobile-menu").*?)(</nav>)', rf"\1{link}\2", text, flags=re.S)
+                path.write_text(text, encoding="utf-8")
+        lessons = {p.stem.split("-")[1]: p for p in course.glob("module-*.html")}
+        if set(lessons) != set(modules):
+            sys.exit(f"{folder}: problem_map.json modules do not match the lesson files")
+        sections, used, empty = [], {}, 0
+        for number in sorted(modules, key=int):
+            page = lessons[number].read_text(encoding="utf-8")
+            title = re.sub(r"<.*?>", "", re.search(r"<h1[^>]*>(.*?)</h1>", page, re.S).group(1))
+            if "none" in modules[number]:
+                empty += 1
+                outside = [n for n in re.findall(r"LC (\d+) \(", modules[number]["none"]) if int(n) in problems]
+                if outside:
+                    sys.exit(f"{folder} module {number}: LC {outside} is in NeetCode 150")
+                body = ('<p class="none"><strong>NeetCode 150 বা Blind 75-এ এই module-এর নিজস্ব কোনো question নেই।</strong> '
+                        f'{modules[number]["none"]}</p>')
+            else:
+                items = []
+                for entry in modules[number]["questions"]:
+                    used[entry["id"]] = problems[entry["id"]]
+                    items.append(question_item(entry, problems[entry["id"]], page, f"{folder} module {number}"))
+                body = f'<ul>{"".join(items)}</ul>'
+            sections.append(f'<section class="track-module"><h2><a href="module-{number}.html">{title}</a></h2>{body}</section>')
+        blind = sum(p["blind"] == "1" for p in used.values())
+        shell = (course / "index.html").read_text(encoding="utf-8")
+        name = re.sub(r"<.*?>", "", re.search(r"<h1[^>]*>(.*?)</h1>", shell, re.S).group(1))
+        up = "../" * len(Path(folder).parts)
+        content = (
+            '<section class="lesson" id="tracker"><header class="hero"><h1 tabindex="-1">Course tracker</h1>'
+            f'<p>{name}: কোন module NeetCode 150 আর Blind 75-এর কোন question-এর সাথে যুক্ত।</p></header>'
+            f'<dl class="track-stats"><div><dt>NeetCode 150 solved</dt><dd><span id="solved-all">0</span> / {len(used)}</dd></div>'
+            f'<div><dt>Blind 75 solved</dt><dd><span id="solved-blind">0</span> / {blind}</dd></div>'
+            f'<div><dt>Question নেই এমন module</dt><dd>{empty} / {len(modules)}</dd></div></dl>'
+            '<p>Blind 75-এর সব question NeetCode 150-তেও আছে। একই question একাধিক module-এ থাকলে উপরের হিসাবে একবারই গোনা হয়। '
+            f'Progress <a href="{up}DSA_Problem_Tracker.html">main tracker</a>-এর সাথে shared।</p>'
+            f'<p id="save-status" role="status"></p>{"".join(sections)}</section>')
+        shell = re.sub(r'<section[^>]* id="index">.*</section>(?=\s*</main>)', lambda m: content, shell, flags=re.S)
+        shell = shell.replace(' aria-current="page"', "").replace('data-page="tracker"', 'data-page="tracker" aria-current="page"')
+        shell = re.sub(r"<title>.*?</title>", f"<title>Course tracker | {name}</title>", shell, flags=re.S)
+        shell = shell.replace("</head>", f'<link rel="stylesheet" href="{up}assets/course-tracker.css"></head>')
+        shell = re.sub(r'<script src="[^"]*course\.js[^"]*" defer>', f'<script src="{up}assets/course-tracker.js" defer>', shell)
+        if 'id="tracker"' not in shell or "course-tracker.js" not in shell:
+            sys.exit(f"{folder}: index.html does not have the expected layout")
+        (course / "tracker.html").write_text(shell, encoding="utf-8")
+        print(f"{folder}: {len(used)} NeetCode 150, {blind} Blind 75, {empty} of {len(modules)} modules without a question")
 
 
 def build_index():
@@ -115,6 +201,7 @@ def check_links():
 
 
 if __name__ == "__main__":
+    build_trackers()
     build_index()
     attach_theme()
     check_links()
