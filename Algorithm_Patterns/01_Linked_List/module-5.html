@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Nth from End | DSA Mastery Guide</title>
+<meta name="description" content="Remove Nth from End in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html" aria-current="page">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html" aria-current="page">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Remove Nth from End</h1><p>Dummy থেকে fast-কে n steps এগিয়ে slow-এর সঙ্গে চালাও।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Fast tail-এ পৌঁছালে slow target-এর predecessor। Dummy থাকায় target head হলেও link update একই।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Remove Nth from End dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">List 1→2→3→4, n=2</th><td role="cell">fast at 2 after two moves</td><td role="cell">slow at dummy</td></tr><tr role="row"><th scope="row" role="rowheader">Move both to fast tail</th><td role="cell">fast 4, slow 2</td><td role="cell">Target 3</td></tr><tr role="row"><th scope="row" role="rowheader">Bypass target</th><td role="cell">2.next becomes 4</td><td role="cell">Return 1→2→4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def remove_nth_from_end(head, n):
+    dummy = ListNode(0, head)
+    slow = fast = dummy
+    for _ in range(n):
+        fast = fast.next
+    while fast.next:
+        slow, fast = slow.next, fast.next
+    slow.next = slow.next.next
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(remove_nth_from_end(make([1, 2, 3, 4]), 2)) == [1, 2, 4]
+assert values(remove_nth_from_end(make([1, 2]), 2)) == [2]
+assert remove_nth_from_end(make([1]), 1) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(L) সময়, O(1) অতিরিক্ত space। 1 ≤ n ≤ L।</p>
+<h2>Practice</h2>
+<details><summary>n list length হলে slow কোথায়?</summary><p>Dummy-তে। ফলে original head bypass হয়।</p></details>
+<h3>Read without deleting</h3>
+<p>Nth from end-এর node ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3, n=2 → node 2। একই gap রেখে slow.next return করো।</p></details>
+<p><a href="Notebooks/Module_05_Remove_Nth_from_End.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" aria-label="Remove Nth Node From End of List (LC 19)">Remove Nth from End (LC 19)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

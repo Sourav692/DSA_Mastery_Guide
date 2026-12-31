@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Path record করার সময় copy করো। Recursion ফেরার পরে choice restore করো।</li><li>Combination reuse-এ start=i, one-use-এ start=i+1। Equal siblings একই depth-এ skip করো।</li><li>Board search-এ visited current path-এর। Queens-এ col, row−col, row+col track করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Subsets</a></th><td role="cell">O(n·2ⁿ) সময় ও output, O(n) auxiliary space। Distinct input।</td><td role="cell"><a href="https://neetcode.io/problems/subsets/question?list=neetcode150">Subsets (LC 78)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Combination Sum</a></th><td role="cell">m candidates, depth d=target/min(candidate)। O((m+1)^(d+1)+output size) loose bound, O(d+m) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum/question?list=neetcode150">Combination Sum (LC 39)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Combination Sum II</a></th><td role="cell">O(n·2ⁿ) upper bound, O(n) auxiliary space, output ছাড়া। Positive values।</td><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150">Combination Sum II (LC 40)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Permutations</a></th><td role="cell">O(n·n!) সময় ও output, O(n) auxiliary space। Distinct input।</td><td role="cell"><a href="https://neetcode.io/problems/permutations/question?list=neetcode150">Permutations (LC 46)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Subsets II</a></th><td role="cell">O(n·2ⁿ) upper bound সময়, O(n) auxiliary space, output বাদে।</td><td role="cell"><a href="https://neetcode.io/problems/subsets-ii/question?list=neetcode150">Subsets II (LC 90)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Generate Parentheses</a></th><td role="cell">Cₙ Catalan outputs। O(n·Cₙ) সময় ও output, O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/generate-parentheses/question?list=neetcode150">Generate Parentheses (LC 22)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Word Search</a></th><td role="cell">R×C board, word L। O(RC·3^(L−1)) loose bound, O(L) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/search-for-word/question?list=neetcode150">Word Search (LC 79)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">Palindrome Partitioning</a></th><td role="cell">O(n² + n·2ⁿ) সময়, O(n²) auxiliary space এবং আলাদা output।</td><td role="cell"><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150">Palindrome Partitioning (LC 131)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-9.html">Phone Letter Combinations</a></th><td role="cell">n digits, P combinations। O(nP) সময় ও output, O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" aria-label="Letter Combinations of a Phone Number (LC 17)">Phone Combinations (LC 17)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-10.html">N Queens</a></th><td role="cell">O(n·n! + S·n²) upper bound এবং O(n) auxiliary state, S solutions-এর board output আলাদা।</td><td role="cell"><a href="https://neetcode.io/problems/n-queens/question?list=neetcode150">N Queens (LC 51)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,838 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked List · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Linked List · All lessons in the Algorithm Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Reverse Linked List</a>
+<a href="#module-2">02 · Merge Two Lists</a>
+<a href="#module-3">03 · Linked List Cycle</a>
+<a href="#module-4">04 · Reorder List</a>
+<a href="#module-5">05 · Remove Nth from End</a>
+<a href="#module-6">06 · Copy Random List</a>
+<a href="#module-7">07 · Add Two Numbers</a>
+<a href="#module-8">08 · Find Duplicate</a>
+<a href="#module-9">09 · LRU Cache</a>
+<a href="#module-10">10 · Merge K Sorted Lists</a>
+<a href="#module-11">11 · Reverse K Group</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Reverse Linked List</a>
+<a href="#module-2">02 · Merge Two Lists</a>
+<a href="#module-3">03 · Linked List Cycle</a>
+<a href="#module-4">04 · Reorder List</a>
+<a href="#module-5">05 · Remove Nth from End</a>
+<a href="#module-6">06 · Copy Random List</a>
+<a href="#module-7">07 · Add Two Numbers</a>
+<a href="#module-8">08 · Find Duplicate</a>
+<a href="#module-9">09 · LRU Cache</a>
+<a href="#module-10">10 · Merge K Sorted Lists</a>
+<a href="#module-11">11 · Reverse K Group</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Linked List</h1><p>Pointer বদলানোর আগে next save করো। Dummy node, fast/slow pointers আর linked-list invariants trace করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Reverse Linked List</a></th><td role="cell"><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150">Reverse Linked List (LC 206)</a></td><td role="cell"><a href="Notebooks/Module_01_Reverse_Linked_List.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Merge Two Lists</a></th><td role="cell"><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150">Merge Two Sorted Lists (LC 21)</a></td><td role="cell"><a href="Notebooks/Module_02_Merge_Two_Sorted_Lists.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Linked List Cycle</a></th><td role="cell"><a href="https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150">Linked List Cycle (LC 141)</a></td><td role="cell"><a href="Notebooks/Module_03_Linked_List_Cycle.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Reorder List</a></th><td role="cell"><a href="https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150">Reorder List (LC 143)</a></td><td role="cell"><a href="Notebooks/Module_04_Reorder_List.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Remove Nth from End</a></th><td role="cell"><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" aria-label="Remove Nth Node From End of List (LC 19)">Remove Nth from End (LC 19)</a></td><td role="cell"><a href="Notebooks/Module_05_Remove_Nth_from_End.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Copy Random List</a></th><td role="cell"><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" aria-label="Copy List With Random Pointer (LC 138)">Copy Random List (LC 138)</a></td><td role="cell"><a href="Notebooks/Module_06_Copy_Random_List.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Add Two Numbers</a></th><td role="cell"><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150">Add Two Numbers (LC 2)</a></td><td role="cell"><a href="Notebooks/Module_07_Add_Two_Numbers.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Find Duplicate</a></th><td role="cell"><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150">Find the Duplicate Number (LC 287)</a></td><td role="cell"><a href="Notebooks/Module_08_Find_the_Duplicate_Number.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">09 · LRU Cache</a></th><td role="cell"><a href="https://neetcode.io/problems/lru-cache/question?list=neetcode150">LRU Cache (LC 146)</a></td><td role="cell"><a href="Notebooks/Module_09_LRU_Cache.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">10 · Merge K Sorted Lists</a></th><td role="cell"><a href="https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150">Merge K Sorted Lists (LC 23)</a></td><td role="cell"><a href="Notebooks/Module_10_Merge_K_Sorted_Lists.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-11">11 · Reverse K Group</a></th><td role="cell"><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" aria-label="Reverse Nodes in K Group (LC 25)">Reverse K Group (LC 25)</a></td><td role="cell"><a href="Notebooks/Module_11_Reverse_Nodes_in_K_Group.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../01-linked-list.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Reverse Linked List</h2><p>প্রতিটি next link উল্টো দিকে ঘোরাও।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>prev হলো reversed prefix, current হলো untouched suffix। Link overwrite করার আগে next save করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Linked List dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 1→2→3</th><td role="cell">prev empty</td><td role="cell">current 1</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse link at 1</th><td role="cell">1→None</td><td role="cell">current 2</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse the rest</th><td role="cell">3→2→1</td><td role="cell">return prev</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def reverse_list(head):
+    previous = None
+    while head:
+        following = head.next
+        head.next = previous
+        previous, head = head, following
+    return previous</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(reverse_list(make([1, 2, 3]))) == [3, 2, 1]
+assert reverse_list(None) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space।</p>
+<h2>Practice</h2>
+<details><summary>আগে next save না করলে কী হারাবে?</summary><p>Unprocessed suffix-এর entry হারাবে।</p></details>
+<h3>Reverse recursively</h3>
+<p>Tail থেকে unwind করে links reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3 becomes 3→2→1। head.next.next = head করার পর head.next = None।</p></details>
+<p><a href="Notebooks/Module_01_Reverse_Linked_List.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150">Reverse Linked List (LC 206)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Merge Two Sorted Lists</h2><p>দুই sorted head compare করে ছোটটিকে result tail-এ লাগাও।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>দুই head নিজ নিজ suffix-এর minimum। Dummy node প্রথম append ও empty input একইভাবে handle করে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge Two Sorted Lists dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,4] and [2,3]</th><td role="cell">Take 1</td><td role="cell">Tail 1</td></tr><tr role="row"><th scope="row" role="rowheader">Compare 4 with 2, then 3</th><td role="cell">Take 2 and 3</td><td role="cell">Second list empty</td></tr><tr role="row"><th scope="row" role="rowheader">Append remainder</th><td role="cell">Attach 4</td><td role="cell">[1,2,3,4]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def merge_two_lists(first, second):
+    dummy = tail = ListNode()
+    while first and second:
+        if first.val &lt;= second.val:
+            tail.next, first = first, first.next
+        else:
+            tail.next, second = second, second.next
+        tail = tail.next
+    tail.next = first or second
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(merge_two_lists(make([1, 4]), make([2, 3]))) == [1, 2, 3, 4]
+assert values(merge_two_lists(None, make([2]))) == [2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n+m) সময়, O(1) অতিরিক্ত space। Inputs disjoint এবং links reuse হয়।</p>
+<h2>Practice</h2>
+<details><summary>Equal values দুটিই রাখবে?</summary><p>হ্যাঁ। Compare ties-এ first নিলেও second পরে attach হয়।</p></details>
+<h3>Merge descending lists</h3>
+<p>Descending input-এর জন্য selection বদলাও।</p>
+<details><summary>Expected result and hint</summary><p>[4,1] এবং [3,2] → [4,3,2,1]। প্রতিবার বড় head নাও।</p></details>
+<p><a href="Notebooks/Module_02_Merge_Two_Sorted_Lists.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150">Merge Two Sorted Lists (LC 21)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Linked List Cycle</h2><p>Slow এক step আর fast দুই step নেয়।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Fast None পেলে list শেষ। Cycle-এ ঢুকলে তাদের relative distance প্রতি round এক কমে, তাই একই node-এ মিলবে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Linked List Cycle dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">List 1→2→3→2</th><td role="cell">Start both at 1</td><td role="cell">No comparison initially</td></tr><tr role="row"><th scope="row" role="rowheader">After one round</th><td role="cell">slow 2, fast 3</td><td role="cell">Different objects</td></tr><tr role="row"><th scope="row" role="rowheader">After two rounds</th><td role="cell">slow 3, fast 3</td><td role="cell">Cycle detected</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def has_cycle(head):
+    slow = fast = head
+    while fast and fast.next:
+        slow = slow.next
+        fast = fast.next.next
+        if slow is fast:
+            return True
+    return False</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>a, b, c = ListNode(1), ListNode(2), ListNode(2)
+a.next, b.next = b, c
+assert not has_cycle(a)
+c.next = b
+assert has_cycle(a)
+assert not has_cycle(None)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space।</p>
+<h2>Practice</h2>
+<details><summary>Value equality ব্যবহার করলে কী হয়?</summary><p>Distinct nodes-এর value একই হতে পারে। Identity check করো।</p></details>
+<h3>Find the cycle length</h3>
+<p>Meeting point থেকে loop ঘুরে steps গুনো।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3→2 cycle length 2। এক step move করে count 1 দিয়ে শুরু করো।</p></details>
+<p><a href="Notebooks/Module_03_Linked_List_Cycle.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150">Linked List Cycle (LC 141)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Reorder List</h2><p>List-কে midpoint-এ কাটো, second half reverse করো, তারপর পালা করে weave করো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>First half second-এর সমান বা এক node বড়। Merge-এর আগে দুই half disjoint করলে tail থেকে cycle তৈরি হবে না।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reorder List dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Split 1→2→3→4→5</th><td role="cell">First 1→2→3; second 4→5</td><td role="cell">Detach after 3</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse second</th><td role="cell">5→4</td><td role="cell">Start weaving</td></tr><tr role="row"><th scope="row" role="rowheader">Alternate</th><td role="cell">1→5→2→4→3</td><td role="cell">Final order</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def reorder_list(head):
+    if not head:
+        return
+    slow, fast = head, head.next
+    while fast and fast.next:
+        slow, fast = slow.next, fast.next.next
+    current, slow.next = slow.next, None
+    reversed_half = None
+    while current:
+        following = current.next
+        current.next = reversed_half
+        reversed_half, current = current, following
+    first, second = head, reversed_half
+    while second:
+        first_next, second_next = first.next, second.next
+        first.next, second.next = second, first_next
+        first, second = first_next, second_next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+for source, expected in [([1, 2, 3, 4, 5], [1, 5, 2, 4, 3]), ([1, 2], [1, 2]), ([], [])]:
+    head = make(source)
+    reorder_list(head)
+    assert values(head) == expected</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space। In place।</p>
+<h2>Practice</h2>
+<details><summary>Odd length-এ middle কোথায় থাকবে?</summary><p>First half-এ। Weave শেষে middle tail হয়।</p></details>
+<h3>Compare a deque approach</h3>
+<p>Node references deque-তে রাখো এবং দুই end থেকে পালা করে নাও।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3→4 becomes 1→4→2→3। শেষ node-এর next = None করো।</p></details>
+<p><a href="Notebooks/Module_04_Reorder_List.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150">Reorder List (LC 143)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Remove Nth from End</h2><p>Dummy থেকে fast-কে n steps এগিয়ে slow-এর সঙ্গে চালাও।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Fast tail-এ পৌঁছালে slow target-এর predecessor। Dummy থাকায় target head হলেও link update একই।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Remove Nth from End dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">List 1→2→3→4, n=2</th><td role="cell">fast at 2 after two moves</td><td role="cell">slow at dummy</td></tr><tr role="row"><th scope="row" role="rowheader">Move both to fast tail</th><td role="cell">fast 4, slow 2</td><td role="cell">Target 3</td></tr><tr role="row"><th scope="row" role="rowheader">Bypass target</th><td role="cell">2.next becomes 4</td><td role="cell">Return 1→2→4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def remove_nth_from_end(head, n):
+    dummy = ListNode(0, head)
+    slow = fast = dummy
+    for _ in range(n):
+        fast = fast.next
+    while fast.next:
+        slow, fast = slow.next, fast.next
+    slow.next = slow.next.next
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(remove_nth_from_end(make([1, 2, 3, 4]), 2)) == [1, 2, 4]
+assert values(remove_nth_from_end(make([1, 2]), 2)) == [2]
+assert remove_nth_from_end(make([1]), 1) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(L) সময়, O(1) অতিরিক্ত space। 1 ≤ n ≤ L।</p>
+<h2>Practice</h2>
+<details><summary>n list length হলে slow কোথায়?</summary><p>Dummy-তে। ফলে original head bypass হয়।</p></details>
+<h3>Read without deleting</h3>
+<p>Nth from end-এর node ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3, n=2 → node 2। একই gap রেখে slow.next return করো।</p></details>
+<p><a href="Notebooks/Module_05_Remove_Nth_from_End.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" aria-label="Remove Nth Node From End of List (LC 19)">Remove Nth from End (LC 19)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Copy Random List</h2><p>প্রতিটি original node-এর copy বানিয়ে dictionary-তে রাখো, তারপর সব edges copy করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম pass শেষে সব targets map-এ আছে। দ্বিতীয় pass-এ clone-এর next এবং random কেবল clone বা None হবে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Copy Random List dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Nodes A→B</th><td role="cell">A.random=B, B.random=B</td><td role="cell">Allocate A′ and B′</td></tr><tr role="row"><th scope="row" role="rowheader">Wire A′</th><td role="cell">next and random both B′</td><td role="cell">No edge goes to B</td></tr><tr role="row"><th scope="row" role="rowheader">Wire B′</th><td role="cell">next None, random B′</td><td role="cell">Self-reference preserved</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class RandomNode:
+    def __init__(self, val):
+        self.val, self.next, self.random = val, None, None
+
+
+def copy_random_list(head):
+    copies = {None: None}
+    node = head
+    while node:
+        copies[node] = RandomNode(node.val)
+        node = node.next
+    node = head
+    while node:
+        copies[node].next = copies[node.next]
+        copies[node].random = copies[node.random]
+        node = node.next
+    return copies[head]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>a, b = RandomNode(5), RandomNode(5)
+a.next = a.random = b
+b.random = b
+c = copy_random_list(a)
+assert c is not a and c.next is not b and c.next is c.random
+assert c.next.random is c.next
+assert copy_random_list(None) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) auxiliary map space, output বাদে।</p>
+<h2>Practice</h2>
+<details><summary>Map key হিসেবে node.val কেন নয়?</summary><p>Equal values-এর distinct node আলাদা clone চায়।</p></details>
+<h3>Trace backward random edges</h3>
+<p>দ্বিতীয় node-এর random প্রথম node-এ দাও এবং clone assert করো।</p>
+<details><summary>Expected result and hint</summary><p>Copied second.random points to copied first। Identity check করতে is ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_06_Copy_Random_List.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" aria-label="Copy List With Random Pointer (LC 138)">Copy Random List (LC 138)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Add Two Numbers</h2><p>Digits least significant first। Parallel scan-এ দুই digit ও carry যোগ করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি iteration এক output digit final করে। divmod(total,10) next carry ও current digit দেয়।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Add Two Numbers dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add [9,9] and [1]</th><td role="cell">9+1=10</td><td role="cell">Write 0, carry 1</td></tr><tr role="row"><th scope="row" role="rowheader">Next column</th><td role="cell">9+0+1=10</td><td role="cell">Write 0, carry 1</td></tr><tr role="row"><th scope="row" role="rowheader">Inputs exhausted</th><td role="cell">Carry remains</td><td role="cell">Write 1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def add_two_numbers(first, second):
+    dummy = tail = ListNode()
+    carry = 0
+    while first or second or carry:
+        total = carry
+        if first:
+            total += first.val
+            first = first.next
+        if second:
+            total += second.val
+            second = second.next
+        carry, digit = divmod(total, 10)
+        tail.next = ListNode(digit)
+        tail = tail.next
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(add_two_numbers(make([9, 9]), make([1]))) == [0, 0, 1]
+assert values(add_two_numbers(make([2, 4, 3]), make([5, 6, 4]))) == [7, 0, 8]
+assert values(add_two_numbers(make([0]), make([0]))) == [0]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(max(n,m)) সময় ও O(1) auxiliary space, output ছাড়া।</p>
+<h2>Practice</h2>
+<details><summary>Loop condition-এ carry কেন আছে?</summary><p>Final sum নতুন most significant digit বানাতে পারে।</p></details>
+<h3>Add in base b</h3>
+<p>Base argument নাও এবং সব digits valid ধরে যোগ করো।</p>
+<details><summary>Expected result and hint</summary><p>Base 2-তে [1,1]+[1] → [0,0,1]। divmod-এর 10 বদলাও।</p></details>
+<p><a href="Notebooks/Module_07_Add_Two_Numbers.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150">Add Two Numbers (LC 2)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Find the Duplicate Number</h2><p>Array-কে functional graph হিসেবে পড়ো, index i থেকে nums[i]-এ edge।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>0-এর indegree zero। 0 থেকে cycle entry-তে path ও cycle-এর দুই incoming edges আছে, তাই entry duplicate। Floyd meeting-এর পর এক pointer 0-তে reset করে দুটো এক step নাও।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Find the Duplicate Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Use [1,3,4,2,2]</th><td role="cell">Walk 0→1→3→2→4→2</td><td role="cell">Cycle entry 2</td></tr><tr role="row"><th scope="row" role="rowheader">Move slow and fast</th><td role="cell">First meeting at index 4</td><td role="cell">Reset slow to 0</td></tr><tr role="row"><th scope="row" role="rowheader">Move both one step</th><td role="cell">Meet at 2</td><td role="cell">Return duplicate 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def find_duplicate(nums):
+    slow = fast = 0
+    while True:
+        slow, fast = nums[slow], nums[nums[fast]]
+        if slow == fast:
+            break
+    slow = 0
+    while slow != fast:
+        slow, fast = nums[slow], nums[fast]
+    return slow</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_duplicate([1, 3, 4, 2, 2]) == 2
+assert find_duplicate([3, 1, 3, 4, 2]) == 3
+assert find_duplicate([2, 2, 2, 2, 2]) == 2
+assert find_duplicate([1, 1]) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং O(1) space। n+1 entries, values 1..n, একটি distinct duplicate।</p>
+<h2>Practice</h2>
+<details><summary>First meeting-ই duplicate?</summary><p>না। First meeting cycle-এর ভেতরে। Entry পেতে দ্বিতীয় phase লাগে।</p></details>
+<h3>Show the sequence</h3>
+<p>ছোট input-এ seen set দিয়ে প্রথম repeated node খুঁজে Floyd result-এর সঙ্গে মিলাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,1,3,4,2] → 3। Index 0 দিয়ে traversal শুরু করো।</p></details>
+<p><a href="Notebooks/Module_08_Find_the_Duplicate_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150">Find the Duplicate Number (LC 287)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#module-9">Next lesson</a></nav>
+</section>
+<section id="module-9">
+<header class="hero"><h2>09 · LRU Cache</h2><p>Hash map থেকে key-এর node পাও, doubly linked list recency রাখে।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Left sentinel-এর পর LRU, right sentinel-এর আগে MRU। Successful get এবং put node-কে MRU-তে নিয়ে যায়।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="LRU Cache dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Capacity 2; put 1, put 2</th><td role="cell">Recency 1,2</td><td role="cell">1 is LRU</td></tr><tr role="row"><th scope="row" role="rowheader">Get 1</th><td role="cell">Move 1 to MRU</td><td role="cell">Recency 2,1</td></tr><tr role="row"><th scope="row" role="rowheader">Put 3</th><td role="cell">Evict 2</td><td role="cell">Recency 1,3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class CacheNode:
+    def __init__(self, key=None, value=None):
+        self.key, self.value = key, value
+        self.prev = self.next = None
+
+
+class LRUCache:
+    def __init__(self, capacity):
+        self.capacity = capacity
+        self.nodes = {}
+        self.left, self.right = CacheNode(), CacheNode()
+        self.left.next, self.right.prev = self.right, self.left
+
+    def _remove(self, node):
+        node.prev.next, node.next.prev = node.next, node.prev
+
+    def _append(self, node):
+        last = self.right.prev
+        node.prev, node.next = last, self.right
+        last.next = self.right.prev = node
+
+    def get(self, key):
+        if key not in self.nodes:
+            return -1
+        node = self.nodes[key]
+        self._remove(node)
+        self._append(node)
+        return node.value
+
+    def put(self, key, value):
+        node = self.nodes.get(key)
+        if node is None:
+            node = self.nodes[key] = CacheNode(key, value)
+        else:
+            self._remove(node)
+            node.value = value
+        self._append(node)
+        if len(self.nodes) &gt; self.capacity:
+            oldest = self.left.next
+            self._remove(oldest)
+            del self.nodes[oldest.key]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>cache = LRUCache(2)
+cache.put(1, 10)
+cache.put(2, 20)
+assert cache.get(1) == 10
+cache.put(3, 30)
+assert cache.get(2) == -1
+cache.put(1, 11)
+assert cache.get(1) == 11
+disabled = LRUCache(0)
+disabled.put(1, 10)
+assert disabled.get(1) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Get/put expected O(1), capacity C-তে O(C) space।</p>
+<h2>Practice</h2>
+<details><summary>Eviction-এ শুধু list থেকে node সরালে?</summary><p>Map-এ stale key থেকে যাবে। দুই structure থেকে সরাও।</p></details>
+<h3>Add a read without refresh</h3>
+<p>peek(key) value দেবে কিন্তু recency বদলাবে না।</p>
+<details><summary>Expected result and hint</summary><p>put 1, put 2, peek 1, put 3 হলে 1 evicted। Map lookup করো, _remove বা _append call কোরো না।</p></details>
+<p><a href="Notebooks/Module_09_LRU_Cache.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/lru-cache/question?list=neetcode150">LRU Cache (LC 146)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-8">Previous lesson</a><a href="#module-10">Next lesson</a></nav>
+</section>
+<section id="module-10">
+<header class="hero"><h2>10 · Merge K Sorted Lists</h2><p>সব nonempty list-এর head min-heap-এ রাখো।</p><a href="#module-10-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Heap-এ প্রতি list-এর first unmerged node। Node পপ করলে তার following node push করো। List index tie-breaker হওয়ায় nodes compare করতে হয় না।</p></aside>
+<section id="module-10-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge K Sorted Lists dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Lists [1,4], [1,3], [2]</th><td role="cell">Seed roots 1,1,2</td><td role="cell">Use list index for ties</td></tr><tr role="row"><th scope="row" role="rowheader">Pop both 1s</th><td role="cell">Push 4 then 3</td><td role="cell">Next minimum 2</td></tr><tr role="row"><th scope="row" role="rowheader">Continue</th><td role="cell">Output 2,3,4</td><td role="cell">Merged [1,1,2,3,4]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+from heapq import heapify, heappop, heappush
+
+
+def merge_k_lists(lists):
+    heap = [(node.val, i, node) for i, node in enumerate(lists) if node]
+    heapify(heap)
+    dummy = tail = ListNode()
+    while heap:
+        _, i, node = heappop(heap)
+        if node.next:
+            heappush(heap, (node.next.val, i, node.next))
+        tail.next = node
+        tail = node
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(merge_k_lists([make([1, 4]), make([1, 3]), make([2])])) == [1, 1, 2, 3, 4]
+assert merge_k_lists([None, None]) is None
+assert values(merge_k_lists([make([1])])) == [1]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>মোট N nodes ও k lists-এ O(k+N log(k+1)) সময়, O(k) অতিরিক্ত space।</p>
+<h2>Practice</h2>
+<details><summary>Heap-এ সব nodes আগে ঢোকানো দরকার?</summary><p>না। Sorted list-এর first candidate আগের সব unmerged nodes-এর minimum।</p></details>
+<h3>Merge in rounds</h3>
+<p>Pairs merge করে list count অর্ধেক করতে থাকো।</p>
+<details><summary>Expected result and hint</summary><p>[1,4], [2], [3] → [1,2,3,4]। Odd list হলে next round-এ unchanged carry করো।</p></details>
+<p><a href="Notebooks/Module_10_Merge_K_Sorted_Lists.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150">Merge K Sorted Lists (LC 23)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-9">Previous lesson</a><a href="#module-11">Next lesson</a></nav>
+</section>
+<section id="module-11">
+<header class="hero"><h2>11 · Reverse Nodes in K Group</h2><p>পরের k nodes আগে খুঁজে তারপর reverse করো।</p><a href="#module-11-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>group_end.next boundary। Reverse loop-এ prev boundary থেকে শুরু করলে old head tail হয়ে suffix-এ ঠিকমতো জোড়ে। Short suffix untouched।</p></aside>
+<section id="module-11-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Nodes in K Group dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">List 1→2→3→4→5, k=2</th><td role="cell">Group 1,2; boundary 3</td><td role="cell">2→1 reconnects to 3</td></tr><tr role="row"><th scope="row" role="rowheader">Next group 3,4</th><td role="cell">Boundary 5</td><td role="cell">4→3 reconnects to 5</td></tr><tr role="row"><th scope="row" role="rowheader">Only 5 remains</th><td role="cell">Fewer than k</td><td role="cell">Result 2→1→4→3→5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def reverse_k_group(head, k):
+    dummy = ListNode(0, head)
+    before = dummy
+    while True:
+        end = before
+        for _ in range(k):
+            end = end.next
+            if end is None:
+                return dummy.next
+        boundary = end.next
+        current, previous = before.next, boundary
+        while current is not boundary:
+            following = current.next
+            current.next = previous
+            previous, current = current, following
+        old_head = before.next
+        before.next = end
+        before = old_head</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(reverse_k_group(make([1, 2, 3, 4, 5]), 2)) == [2, 1, 4, 3, 5]
+assert values(reverse_k_group(make([1, 2, 3, 4, 5]), 3)) == [3, 2, 1, 4, 5]
+assert values(reverse_k_group(make([1, 2]), 1)) == [1, 2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space। k ≥ 1।</p>
+<h2>Practice</h2>
+<details><summary>Reverse করে পরে count check করলে কী ঝুঁকি?</summary><p>Short tail restore করতে হবে। Boundary আগে দেখলে links untouched থাকে।</p></details>
+<h3>Reverse the short tail too</h3>
+<p>শেষ incomplete group-ও উল্টে দাও।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3→4→5, k=3 → 3→2→1→5→4। শেষ available node-কে end ধরে boundary None দাও।</p></details>
+<p><a href="Notebooks/Module_11_Reverse_Nodes_in_K_Group.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" aria-label="Reverse Nodes in K Group (LC 25)">Reverse K Group (LC 25)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-10">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Reverse Linked List</h2><details><summary>আগে next save না করলে কী হারাবে?</summary><p>Unprocessed suffix-এর entry হারাবে।</p></details><details><summary>Reverse recursively</summary><p>Tail থেকে unwind করে links reverse করো। 1→2→3 becomes 3→2→1। head.next.next = head করার পর head.next = None।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Two Sorted Lists</h2><details><summary>Equal values দুটিই রাখবে?</summary><p>হ্যাঁ। Compare ties-এ first নিলেও second পরে attach হয়।</p></details><details><summary>Merge descending lists</summary><p>Descending input-এর জন্য selection বদলাও। [4,1] এবং [3,2] → [4,3,2,1]। প্রতিবার বড় head নাও।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Linked List Cycle</h2><details><summary>Value equality ব্যবহার করলে কী হয়?</summary><p>Distinct nodes-এর value একই হতে পারে। Identity check করো।</p></details><details><summary>Find the cycle length</summary><p>Meeting point থেকে loop ঘুরে steps গুনো। 1→2→3→2 cycle length 2। এক step move করে count 1 দিয়ে শুরু করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Reorder List</h2><details><summary>Odd length-এ middle কোথায় থাকবে?</summary><p>First half-এ। Weave শেষে middle tail হয়।</p></details><details><summary>Compare a deque approach</summary><p>Node references deque-তে রাখো এবং দুই end থেকে পালা করে নাও। 1→2→3→4 becomes 1→4→2→3। শেষ node-এর next = None করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Remove Nth from End</h2><details><summary>n list length হলে slow কোথায়?</summary><p>Dummy-তে। ফলে original head bypass হয়।</p></details><details><summary>Read without deleting</summary><p>Nth from end-এর node ফেরাও। 1→2→3, n=2 → node 2। একই gap রেখে slow.next return করো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Copy Random List</h2><details><summary>Map key হিসেবে node.val কেন নয়?</summary><p>Equal values-এর distinct node আলাদা clone চায়।</p></details><details><summary>Trace backward random edges</summary><p>দ্বিতীয় node-এর random প্রথম node-এ দাও এবং clone assert করো। Copied second.random points to copied first। Identity check করতে is ব্যবহার করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Add Two Numbers</h2><details><summary>Loop condition-এ carry কেন আছে?</summary><p>Final sum নতুন most significant digit বানাতে পারে।</p></details><details><summary>Add in base b</summary><p>Base argument নাও এবং সব digits valid ধরে যোগ করো। Base 2-তে [1,1]+[1] → [0,0,1]। divmod-এর 10 বদলাও।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Find the Duplicate Number</h2><details><summary>First meeting-ই duplicate?</summary><p>না। First meeting cycle-এর ভেতরে। Entry পেতে দ্বিতীয় phase লাগে।</p></details><details><summary>Show the sequence</summary><p>ছোট input-এ seen set দিয়ে প্রথম repeated node খুঁজে Floyd result-এর সঙ্গে মিলাও। [3,1,3,4,2] → 3। Index 0 দিয়ে traversal শুরু করো।</p></details><p><a href="#module-8">Review the lesson</a></p></section><section class="practice-group"><h2>LRU Cache</h2><details><summary>Eviction-এ শুধু list থেকে node সরালে?</summary><p>Map-এ stale key থেকে যাবে। দুই structure থেকে সরাও।</p></details><details><summary>Add a read without refresh</summary><p>peek(key) value দেবে কিন্তু recency বদলাবে না। put 1, put 2, peek 1, put 3 হলে 1 evicted। Map lookup করো, _remove বা _append call কোরো না।</p></details><p><a href="#module-9">Review the lesson</a></p></section><section class="practice-group"><h2>Merge K Sorted Lists</h2><details><summary>Heap-এ সব nodes আগে ঢোকানো দরকার?</summary><p>না। Sorted list-এর first candidate আগের সব unmerged nodes-এর minimum।</p></details><details><summary>Merge in rounds</summary><p>Pairs merge করে list count অর্ধেক করতে থাকো। [1,4], [2], [3] → [1,2,3,4]। Odd list হলে next round-এ unchanged carry করো।</p></details><p><a href="#module-10">Review the lesson</a></p></section><section class="practice-group"><h2>Reverse Nodes in K Group</h2><details><summary>Reverse করে পরে count check করলে কী ঝুঁকি?</summary><p>Short tail restore করতে হবে। Boundary আগে দেখলে links untouched থাকে।</p></details><details><summary>Reverse the short tail too</summary><p>শেষ incomplete group-ও উল্টে দাও। 1→2→3→4→5, k=3 → 3→2→1→5→4। শেষ available node-কে end ধরে boundary None দাও।</p></details><p><a href="#module-11">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Reverse করার আগে next save করো। Dummy head দিয়ে first node-ও remove করা যায়।</li><li>Fast/slow দিয়ে cycle বা midpoint। Two-pointer gap দিয়ে end-relative position।</li><li>LRU-তে map lookup আর list order একসঙ্গে update। K-way merge-এ প্রতি list-এর এক candidate heap-এ রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Reverse Linked List</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150">Reverse Linked List (LC 206)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Merge Two Sorted Lists</a></th><td role="cell">O(n+m) সময়, O(1) অতিরিক্ত space। Inputs disjoint এবং links reuse হয়।</td><td role="cell"><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150">Merge Two Sorted Lists (LC 21)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Linked List Cycle</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150">Linked List Cycle (LC 141)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Reorder List</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space। In place।</td><td role="cell"><a href="https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150">Reorder List (LC 143)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Remove Nth from End</a></th><td role="cell">O(L) সময়, O(1) অতিরিক্ত space। 1 ≤ n ≤ L।</td><td role="cell"><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" aria-label="Remove Nth Node From End of List (LC 19)">Remove Nth from End (LC 19)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Copy Random List</a></th><td role="cell">O(n) সময় ও O(n) auxiliary map space, output বাদে।</td><td role="cell"><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" aria-label="Copy List With Random Pointer (LC 138)">Copy Random List (LC 138)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Add Two Numbers</a></th><td role="cell">O(max(n,m)) সময় ও O(1) auxiliary space, output ছাড়া।</td><td role="cell"><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150">Add Two Numbers (LC 2)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Find the Duplicate Number</a></th><td role="cell">O(n) সময় এবং O(1) space। n+1 entries, values 1..n, একটি distinct duplicate।</td><td role="cell"><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150">Find the Duplicate Number (LC 287)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">LRU Cache</a></th><td role="cell">Get/put expected O(1), capacity C-তে O(C) space।</td><td role="cell"><a href="https://neetcode.io/problems/lru-cache/question?list=neetcode150">LRU Cache (LC 146)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">Merge K Sorted Lists</a></th><td role="cell">মোট N nodes ও k lists-এ O(k+N log(k+1)) সময়, O(k) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150">Merge K Sorted Lists (LC 23)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-11">Reverse Nodes in K Group</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space। k ≥ 1।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" aria-label="Reverse Nodes in K Group (LC 25)">Reverse K Group (LC 25)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

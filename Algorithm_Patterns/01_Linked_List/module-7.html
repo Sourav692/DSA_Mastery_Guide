@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add Two Numbers | DSA Mastery Guide</title>
+<meta name="description" content="Add Two Numbers in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html" aria-current="page">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html" aria-current="page">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-7">
+<header class="hero"><h1>07 · Add Two Numbers</h1><p>Digits least significant first। Parallel scan-এ দুই digit ও carry যোগ করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি iteration এক output digit final করে। divmod(total,10) next carry ও current digit দেয়।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Add Two Numbers dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add [9,9] and [1]</th><td role="cell">9+1=10</td><td role="cell">Write 0, carry 1</td></tr><tr role="row"><th scope="row" role="rowheader">Next column</th><td role="cell">9+0+1=10</td><td role="cell">Write 0, carry 1</td></tr><tr role="row"><th scope="row" role="rowheader">Inputs exhausted</th><td role="cell">Carry remains</td><td role="cell">Write 1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def add_two_numbers(first, second):
+    dummy = tail = ListNode()
+    carry = 0
+    while first or second or carry:
+        total = carry
+        if first:
+            total += first.val
+            first = first.next
+        if second:
+            total += second.val
+            second = second.next
+        carry, digit = divmod(total, 10)
+        tail.next = ListNode(digit)
+        tail = tail.next
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(add_two_numbers(make([9, 9]), make([1]))) == [0, 0, 1]
+assert values(add_two_numbers(make([2, 4, 3]), make([5, 6, 4]))) == [7, 0, 8]
+assert values(add_two_numbers(make([0]), make([0]))) == [0]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(max(n,m)) সময় ও O(1) auxiliary space, output ছাড়া।</p>
+<h2>Practice</h2>
+<details><summary>Loop condition-এ carry কেন আছে?</summary><p>Final sum নতুন most significant digit বানাতে পারে।</p></details>
+<h3>Add in base b</h3>
+<p>Base argument নাও এবং সব digits valid ধরে যোগ করো।</p>
+<details><summary>Expected result and hint</summary><p>Base 2-তে [1,1]+[1] → [0,0,1]। divmod-এর 10 বদলাও।</p></details>
+<p><a href="Notebooks/Module_07_Add_Two_Numbers.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150">Add Two Numbers (LC 2)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html">Previous lesson</a><a href="module-8.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

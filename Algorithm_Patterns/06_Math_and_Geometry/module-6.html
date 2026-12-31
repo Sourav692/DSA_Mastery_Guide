@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pow(x, n) | DSA Mastery Guide</title>
+<meta name="description" content="Pow(x, n) in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html" aria-current="page">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html" aria-current="page">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Pow(x, n)</h1><p>Exponent-এর bits অনুযায়ী repeated squaring করো। Odd exponent হলে current base result-এ multiply করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>result × base^remaining invariant। Negative exponent-এ base reciprocal এবং exponent positive করো।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pow(x, n) dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Compute 2^13</th><td role="cell">13 odd: take factor 2</td><td role="cell">Remaining 6, base 4</td></tr><tr role="row"><th scope="row" role="rowheader">6 even: skip factor 4</th><td role="cell">Remaining 3, base 16</td><td role="cell">Result 2</td></tr><tr role="row"><th scope="row" role="rowheader">3 and then 1 odd</th><td role="cell">Take 16 then 256</td><td role="cell">Result 8192</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def my_pow(base, exponent):
+    if exponent &lt; 0:
+        base = 1/base
+        exponent = -exponent
+    result = 1
+    while exponent:
+        if exponent &amp; 1:
+            result *= base
+        base *= base
+        exponent &gt;&gt;= 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert my_pow(2,13) == 8192
+assert my_pow(2,-3) == 0.125
+assert my_pow(0,5) == 0
+assert my_pow(5,0) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(log(|n|+1)) multiplications, O(1) auxiliary space। Zero-এর negative exponent undefined।</p>
+<h2>Practice</h2>
+<details><summary>Exponent 0-এ কেন result 1?</summary><p>Empty product-এর multiplicative identity 1।</p></details>
+<h3>Count multiplications</h3>
+<p>Power-এর সঙ্গে loop count ও selected factors count ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>Exponent 13 has four rounds and three set bits। Odd branch ও main loop আলাদা count করো।</p></details>
+<p><a href="Notebooks/Module_06_Pow_x_n.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/pow-x-n/question?list=neetcode150">Pow(x, n) (LC 50)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

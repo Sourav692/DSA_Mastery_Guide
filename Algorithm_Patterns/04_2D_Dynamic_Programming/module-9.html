@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Distance | DSA Mastery Guide</title>
+<meta name="description" content="Edit Distance in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html" aria-current="page">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html" aria-current="page">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-9">
+<header class="hero"><h1>09 · Edit Distance</h1><p>dp[i][j] first[:i] কে second[:j] বানানোর minimum edits।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Equal ends-এ diagonal। Otherwise delete top, insert left, replace diagonal থেকে minimum+1। Empty prefix costs length।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Edit Distance dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Transform horse into ros</th><td role="cell">Replace h with r</td><td role="cell">rorse</td></tr><tr role="row"><th scope="row" role="rowheader">Delete the second r</th><td role="cell">rose</td><td role="cell">Two edits</td></tr><tr role="row"><th scope="row" role="rowheader">Delete e</th><td role="cell">ros</td><td role="cell">Three edits</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def min_distance(first, second):
+    m, n = len(first), len(second)
+    dp = [list(range(n+1))] + [[i]+[0]*n for i in range(1,m+1)]
+    for i in range(1,m+1):
+        for j in range(1,n+1):
+            if first[i-1] == second[j-1]:
+                dp[i][j] = dp[i-1][j-1]
+            else:
+                dp[i][j] = 1 + min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1])
+    return dp[m][n]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_distance(&quot;horse&quot;,&quot;ros&quot;) == 3
+assert min_distance(&quot;intention&quot;,&quot;execution&quot;) == 5
+assert min_distance(&quot;&quot;, &quot;abc&quot;) == 3
+assert min_distance(&quot;same&quot;,&quot;same&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(mn+m+n) সময় ও O((m+1)(n+1)) space।</p>
+<h2>Practice</h2>
+<details><summary>Replacement বাদ দিলে কোন example বদলাবে?</summary><p>a→b এক replacement, দুই insert/delete।</p></details>
+<h3>Recover edit operations</h3>
+<p>Optimal script-এর operations ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>a→b uses replace। dp end state থেকে chosen predecessor follow করো।</p></details>
+<p><a href="Notebooks/Module_09_Edit_Distance.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/edit-distance/question?list=neetcode150">Edit Distance (LC 72)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-8.html">Previous lesson</a><a href="module-10.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

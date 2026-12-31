@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-D Dynamic Programming | DSA Mastery Guide</title>
+<meta name="description" content="2-D Dynamic Programming in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>2-D Dynamic Programming</h1><p>Grid, paired prefixes, interval subproblems আর state transitions-এর dependency order আঁকো।</p><a href="module-1.html" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">01 · Unique Paths</a></th><td role="cell"><a href="https://neetcode.io/problems/count-paths/question?list=neetcode150">Unique Paths (LC 62)</a></td><td role="cell"><a href="Notebooks/Module_01_Unique_Paths.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">02 · LCS</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-common-subsequence/question?list=neetcode150" aria-label="Longest Common Subsequence (LC 1143)">Common Subsequence (LC 1143)</a></td><td role="cell"><a href="Notebooks/Module_02_Longest_Common_Subsequence.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">03 · Stock Cooldown</a></th><td role="cell"><a href="https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock with Cooldown (LC 309)">Stock with Cooldown (LC 309)</a></td><td role="cell"><a href="Notebooks/Module_03_Stock_Trading_with_Cooldown.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">04 · Coin Change II</a></th><td role="cell"><a href="https://neetcode.io/problems/coin-change-ii/question?list=neetcode150">Coin Change II (LC 518)</a></td><td role="cell"><a href="Notebooks/Module_04_Coin_Change_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">05 · Target Sum</a></th><td role="cell"><a href="https://neetcode.io/problems/target-sum/question?list=neetcode150">Target Sum (LC 494)</a></td><td role="cell"><a href="Notebooks/Module_05_Target_Sum.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">06 · Interleaving String</a></th><td role="cell"><a href="https://neetcode.io/problems/interleaving-string/question?list=neetcode150">Interleaving String (LC 97)</a></td><td role="cell"><a href="Notebooks/Module_06_Interleaving_String.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">07 · Increasing Path</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150" aria-label="Longest Increasing Path in a Matrix (LC 329)">Increasing Matrix Path (LC 329)</a></td><td role="cell"><a href="Notebooks/Module_07_Longest_Increasing_Matrix_Path.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">08 · Subsequence Count</a></th><td role="cell"><a href="https://neetcode.io/problems/count-subsequences/question?list=neetcode150">Distinct Subsequences (LC 115)</a></td><td role="cell"><a href="Notebooks/Module_08_Distinct_Subsequences.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-9.html">09 · Edit Distance</a></th><td role="cell"><a href="https://neetcode.io/problems/edit-distance/question?list=neetcode150">Edit Distance (LC 72)</a></td><td role="cell"><a href="Notebooks/Module_09_Edit_Distance.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-10.html">10 · Burst Balloons</a></th><td role="cell"><a href="https://neetcode.io/problems/burst-balloons/question?list=neetcode150">Burst Balloons (LC 312)</a></td><td role="cell"><a href="Notebooks/Module_10_Burst_Balloons.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-11.html">11 · Regex Matching</a></th><td role="cell"><a href="https://neetcode.io/problems/regular-expression-matching/question?list=neetcode150" aria-label="Regular Expression Matching (LC 10)">Regex Matching (LC 10)</a></td><td role="cell"><a href="Notebooks/Module_11_Regular_Expression_Matching.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="practice.html">Mixed practice</a> <a href="revision.html">Revision card</a>
+<a href="All_Modules.html">Read all lessons on one page</a>
+<a href="../04-2d-dynamic-programming.zip" download>Download course ZIP</a></div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

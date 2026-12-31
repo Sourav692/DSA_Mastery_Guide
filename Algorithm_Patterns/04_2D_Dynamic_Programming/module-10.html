@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burst Balloons | DSA Mastery Guide</title>
+<meta name="description" content="Burst Balloons in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html" aria-current="page">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html" aria-current="page">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-10">
+<header class="hero"><h1>10 · Burst Balloons</h1><p>Interval-এর প্রথম burst-এর neighbors বদলায়। শেষ burst k fix করলে current boundaries তখনও present থাকে।</p><a href="#module-10-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>dp[left][right] open interval-এর maximum। Last burst k-এর gain boundary product, আর দুই disjoint subinterval আগে solve হয়।</p></aside>
+<section id="module-10-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Burst Balloons dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Pad [3,1,5,8] with boundary 1s</th><td role="cell">Consider 8 as last burst</td><td role="cell">Final gain 8</td></tr><tr role="row"><th scope="row" role="rowheader">Inside left segment burst 1 first</th><td role="cell">3×1×5=15</td><td role="cell">Then burst 5 for 120</td></tr><tr role="row"><th scope="row" role="rowheader">Burst 3 then 8</th><td role="cell">24+8 more</td><td role="cell">Total 167</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_coins(nums):
+    values = [1] + nums + [1]
+    n = len(values)
+    dp = [[0]*n for _ in range(n)]
+    for gap in range(2,n):
+        for left in range(n-gap):
+            right = left+gap
+            dp[left][right] = max(dp[left][k]+dp[k][right]+values[left]*values[k]*values[right]
+                                  for k in range(left+1,right))
+    return dp[0][-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_coins([3,1,5,8]) == 167
+assert max_coins([1,5]) == 10
+assert max_coins([]) == 0
+assert max_coins([0]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n³) সময় ও O(n²) space।</p>
+<h2>Practice</h2>
+<details><summary>শেষ burst fix করলে কী পাওয়া যায়?</summary><p>Last-এর neighbors fixed interval boundaries। First burst-এর পরে বাকি neighbor relations বদলায়।</p></details>
+<h3>Recover one burst order</h3>
+<p>Maximum coins-এর সঙ্গে original balloon indices দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,5] → burst 0 then 1। Best k store করে left ও right suborders-এর পরে k emit করো।</p></details>
+<p><a href="Notebooks/Module_10_Burst_Balloons.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/burst-balloons/question?list=neetcode150">Burst Balloons (LC 312)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-9.html">Previous lesson</a><a href="module-11.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merge Two Sorted Lists | DSA Mastery Guide</title>
+<meta name="description" content="Merge Two Sorted Lists in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html" aria-current="page">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html" aria-current="page">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Merge Two Sorted Lists</h1><p>দুই sorted head compare করে ছোটটিকে result tail-এ লাগাও।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>দুই head নিজ নিজ suffix-এর minimum। Dummy node প্রথম append ও empty input একইভাবে handle করে।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Merge Two Sorted Lists dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,4] and [2,3]</th><td role="cell">Take 1</td><td role="cell">Tail 1</td></tr><tr role="row"><th scope="row" role="rowheader">Compare 4 with 2, then 3</th><td role="cell">Take 2 and 3</td><td role="cell">Second list empty</td></tr><tr role="row"><th scope="row" role="rowheader">Append remainder</th><td role="cell">Attach 4</td><td role="cell">[1,2,3,4]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def merge_two_lists(first, second):
+    dummy = tail = ListNode()
+    while first and second:
+        if first.val &lt;= second.val:
+            tail.next, first = first, first.next
+        else:
+            tail.next, second = second, second.next
+        tail = tail.next
+    tail.next = first or second
+    return dummy.next</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(merge_two_lists(make([1, 4]), make([2, 3]))) == [1, 2, 3, 4]
+assert values(merge_two_lists(None, make([2]))) == [2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n+m) সময়, O(1) অতিরিক্ত space। Inputs disjoint এবং links reuse হয়।</p>
+<h2>Practice</h2>
+<details><summary>Equal values দুটিই রাখবে?</summary><p>হ্যাঁ। Compare ties-এ first নিলেও second পরে attach হয়।</p></details>
+<h3>Merge descending lists</h3>
+<p>Descending input-এর জন্য selection বদলাও।</p>
+<details><summary>Expected result and hint</summary><p>[4,1] এবং [3,2] → [4,3,2,1]। প্রতিবার বড় head নাও।</p></details>
+<p><a href="Notebooks/Module_02_Merge_Two_Sorted_Lists.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150">Merge Two Sorted Lists (LC 21)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Change II | DSA Mastery Guide</title>
+<meta name="description" content="Coin Change II in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html" aria-current="page">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html" aria-current="page">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Coin Change II</h1><p>Amount বানানোর order-independent combinations count করো। Coins outer loop-এ, amounts ascending।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>dp[s] current coin পর্যন্ত allowed। Ascending update current denomination পুনরায় allow করে, কিন্তু earlier denominations-এ ফেরে না।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Coin Change II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Amount 5, coins 1,2,5</th><td role="cell">After coin 1, all sums have one way</td><td role="cell">dp[5]=1</td></tr><tr role="row"><th scope="row" role="rowheader">After coin 2</th><td role="cell">1+1+1+2 and 1+2+2 join</td><td role="cell">dp[5]=3</td></tr><tr role="row"><th scope="row" role="rowheader">After coin 5</th><td role="cell">Add dp[0] for standalone 5</td><td role="cell">dp[5]=4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def change(amount, coins):
+    dp = [1] + [0] * amount
+    for coin in coins:
+        for total in range(coin, amount + 1):
+            dp[total] += dp[total - coin]
+    return dp[amount]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert change(5, [1,2,5]) == 4
+assert change(3, [2]) == 0
+assert change(0, []) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(dA) সময়, O(A) space। Denominations distinct এবং positive।</p>
+<h2>Practice</h2>
+<details><summary>Amounts outer loop করলে কী count হয়?</summary><p>Ordered sequences। 1+2 আর 2+1 আলাদা হয়।</p></details>
+<h3>Count order-sensitive routes</h3>
+<p>Coin order আলাদা ধরে recurrence বদলাও।</p>
+<details><summary>Expected result and hint</summary><p>Amount 3, [1,2] → 3। Outer loop amounts, core recurrence copies from smaller amounts।</p></details>
+<p><a href="Notebooks/Module_04_Coin_Change_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/coin-change-ii/question?list=neetcode150">Coin Change II (LC 518)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

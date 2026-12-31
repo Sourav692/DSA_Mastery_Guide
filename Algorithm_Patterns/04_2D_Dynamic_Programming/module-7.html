@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Increasing Matrix Path | DSA Mastery Guide</title>
+<meta name="description" content="Longest Increasing Matrix Path in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html" aria-current="page">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html" aria-current="page">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-7">
+<header class="hero"><h1>07 · Longest Increasing Matrix Path</h1><p>Each cell থেকে strictly higher neighbors-এ edge বানাও। Strict increases-এর জন্য graph acyclic।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Local minima থেকে Kahn layers চালাও। কোনো node-এর predecessors সব process হওয়ার পরে ready হয়, তাই layer index longest ending path length।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Increasing Matrix Path dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grid [1,2] / [4,3]</th><td role="cell">Indegree-zero cell is 1</td><td role="cell">First layer</td></tr><tr role="row"><th scope="row" role="rowheader">Remove 1 then 2</th><td role="cell">3 waits for 2</td><td role="cell">Layers 2 and 3 follow</td></tr><tr role="row"><th scope="row" role="rowheader">Remove 3</th><td role="cell">4 becomes ready</td><td role="cell">Layer 4 is the longest path length</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import deque
+
+
+def longest_increasing_path(matrix):
+    if not matrix or not matrix[0]:
+        return 0
+    rows, cols = len(matrix), len(matrix[0])
+    degree = [[0]*cols for _ in range(rows)]
+
+    def neighbors(r, c):
+        for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)):
+            nr, nc = r+dr, c+dc
+            if 0 &lt;= nr &lt; rows and 0 &lt;= nc &lt; cols:
+                yield nr, nc
+
+    for r in range(rows):
+        for c in range(cols):
+            degree[r][c] = sum(matrix[y][x] &lt; matrix[r][c] for y, x in neighbors(r,c))
+    queue = deque((r,c) for r in range(rows) for c in range(cols) if degree[r][c] == 0)
+    depth = 0
+    while queue:
+        for _ in range(len(queue)):
+            r, c = queue.popleft()
+            for y, x in neighbors(r,c):
+                if matrix[y][x] &gt; matrix[r][c]:
+                    degree[y][x] -= 1
+                    if degree[y][x] == 0:
+                        queue.append((y,x))
+        depth += 1
+    return depth</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert longest_increasing_path([[1,2],[4,3]]) == 4
+assert longest_increasing_path([[9,9,4],[6,6,8],[2,1,1]]) == 4
+assert longest_increasing_path([[2,2]]) == 1
+assert longest_increasing_path([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(RC) সময় ও O(RC) space।</p>
+<h2>Practice</h2>
+<details><summary>Equal-height neighbors-এ edge দিলে কী বদলায়?</summary><p>Strict increase আর DAG guarantee হারাবে।</p></details>
+<h3>Try memoized DFS</h3>
+<p>প্রতি cell থেকে longest outgoing path cache করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,2] / [4,3] → 4। Strictly greater neighbors-এর best+1 নাও।</p></details>
+<p><a href="Notebooks/Module_07_Longest_Increasing_Matrix_Path.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-increasing-path-in-matrix/question?list=neetcode150" aria-label="Longest Increasing Path in a Matrix (LC 329)">Increasing Matrix Path (LC 329)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html">Previous lesson</a><a href="module-8.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

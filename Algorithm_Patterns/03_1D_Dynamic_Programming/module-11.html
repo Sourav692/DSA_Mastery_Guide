@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Increasing Subsequence | DSA Mastery Guide</title>
+<meta name="description" content="Longest Increasing Subsequence in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html" aria-current="page">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html" aria-current="page">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-11">
+<header class="hero"><h1>11 · Longest Increasing Subsequence</h1><p>tails[k] হলো length k+1-এর increasing subsequence-এর minimum possible tail।</p><a href="#module-11-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>bisect_left দিয়ে first tail ≥ x replace করো। Equal value নতুন length বানায় না। tails নিজে original subsequence হওয়ার guarantee নেই।</p></aside>
+<section id="module-11-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Increasing Subsequence dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 10,9,2</th><td role="cell">Replace length-1 tail twice</td><td role="cell">tails [2]</td></tr><tr role="row"><th scope="row" role="rowheader">Read 5 then 3</th><td role="cell">Append 5, then replace it with 3</td><td role="cell">tails [2,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Read 7,101,18</th><td role="cell">Append twice; replace 101</td><td role="cell">tails [2,3,7,18]; length 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from bisect import bisect_left
+
+
+def length_of_lis(nums):
+    tails = []
+    for value in nums:
+        i = bisect_left(tails, value)
+        if i == len(tails):
+            tails.append(value)
+        else:
+            tails[i] = value
+    return len(tails)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert length_of_lis([10,9,2,5,3,7,101,18]) == 4
+assert length_of_lis([7,7,7]) == 1
+assert length_of_lis([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময়, O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Nondecreasing variant-এ কোন bisect?</summary><p>bisect_right, যাতে equal value existing tail-এর পরে append হতে পারে।</p></details>
+<h3>Build quadratic reference</h3>
+<p>dp[i] = best length ending at i রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[0,1,0,3,2,3] → 4। সব j &lt; i যেখানে nums[j] &lt; nums[i] consider করো।</p></details>
+<p><a href="Notebooks/Module_11_Longest_Increasing_Subsequence.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" aria-label="Longest Increasing Subsequence (LC 300)">Increasing Subsequence (LC 300)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-10.html">Previous lesson</a><a href="module-12.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Robber II | DSA Mastery Guide</title>
+<meta name="description" content="House Robber II in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html" aria-current="page">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html" aria-current="page">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · House Robber II</h1><p>Circle-এ first ও last houses adjacent। দুই linear case চালাও, first বাদ অথবা last বাদ।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>যেকোনো valid selection ওই দুটির অন্তত একটিতে পড়ে। Singleton আলাদা handle করো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="House Robber II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Circle [2,3,2]</th><td role="cell">Exclude last: [2,3]</td><td role="cell">Best 3</td></tr><tr role="row"><th scope="row" role="rowheader">Exclude first: [3,2]</th><td role="cell">Best 3</td><td role="cell">Both valid</td></tr><tr role="row"><th scope="row" role="rowheader">Combine</th><td role="cell">Maximum of cases</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def rob_circle(nums):
+    if len(nums) &lt;= 1:
+        return nums[0] if nums else 0
+
+    def linear(start, end):
+        earlier = later = 0
+        for i in range(start, end):
+            earlier, later = later, max(later, earlier + nums[i])
+        return later
+
+    return max(linear(0, len(nums)-1), linear(1, len(nums)))</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert rob_circle([2,3,2]) == 3
+assert rob_circle([1,2,3,1]) == 4
+assert rob_circle([5]) == 5
+assert rob_circle([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং O(1) auxiliary space, indices দিয়ে scan।</p>
+<h2>Practice</h2>
+<details><summary>দুটি case একে অপরকে overlap করলে সমস্যা?</summary><p>না। Maximum নিচ্ছি, selections count করছি না।</p></details>
+<h3>Show which case won</h3>
+<p>Amount-এর সঙ্গে excluded endpoint label দাও।</p>
+<details><summary>Expected result and hint</summary><p>[8,2,1,5] → best 9, exclude last। দুই linear result আলাদা রাখো।</p></details>
+<p><a href="Notebooks/Module_04_House_Robber_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150">House Robber II (LC 213)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

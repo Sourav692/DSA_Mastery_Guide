@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min Cost Climbing Stairs | DSA Mastery Guide</title>
+<meta name="description" content="Min Cost Climbing Stairs in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html" aria-current="page">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html" aria-current="page">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Min Cost Climbing Stairs</h1><p>Step 0 বা 1-এ শুরু করা যায়। Step i-তে reach করার cost নির্ভর করে কোন আগের step থেকে উঠেছো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>dp[i] হলো i-তে পৌঁছানোর cost, i-এর cost তখনও দেওয়া হয়নি। Top index n-এ কোনো cost নেই।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Min Cost Climbing Stairs dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Cost [10,15,20]</th><td role="cell">dp[0]=dp[1]=0</td><td role="cell">Both starts free</td></tr><tr role="row"><th scope="row" role="rowheader">Reach index 2</th><td role="cell">min(15,10)=10</td><td role="cell">Could start 0</td></tr><tr role="row"><th scope="row" role="rowheader">Reach top index 3</th><td role="cell">min(10+20,0+15)=15</td><td role="cell">Return 15</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def min_cost_climbing_stairs(cost):
+    earlier = later = 0
+    for i in range(2, len(cost) + 1):
+        earlier, later = later, min(later + cost[i-1], earlier + cost[i-2])
+    return later</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_cost_climbing_stairs([10, 15, 20]) == 15
+assert min_cost_climbing_stairs([1,100,1,1,1,100,1,1,100,1]) == 6
+assert min_cost_climbing_stairs([2, 3]) == 2</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Top-এর cost array-তে আছে?</summary><p>না। Top হলো index len(cost), transition শুধু আগের costs নেয়।</p></details>
+<h3>Reconstruct paid steps</h3>
+<p>Minimum cost path-এর paid indices ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[10,15,20] → [1]। প্রতিটি dp state-এর predecessor store করো।</p></details>
+<p><a href="Notebooks/Module_02_Min_Cost_Climbing_Stairs.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" aria-label="Min Cost Climbing Stairs (LC 746)">Min Cost Stairs (LC 746)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

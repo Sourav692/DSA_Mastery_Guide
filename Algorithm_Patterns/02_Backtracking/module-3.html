@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combination Sum II | DSA Mastery Guide</title>
+<meta name="description" content="Combination Sum II in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html" aria-current="page">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html" aria-current="page">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Combination Sum II</h1><p>Sorted candidates থেকে প্রতিটি index একবার নেওয়া যায়।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এক depth-এ equal siblings skip করো। Child start=i+1 করে একই index reuse বন্ধ করো। Equal values আলাদা depths-এ নেওয়া যায়।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Combination Sum II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sorted [1,1,2,5,6,7,10], target 8</th><td role="cell">First 1 branch can choose second 1</td><td role="cell">[1,1,6] valid</td></tr><tr role="row"><th scope="row" role="rowheader">Return to root</th><td role="cell">Second 1 is same-depth duplicate</td><td role="cell">Skip it</td></tr><tr role="row"><th scope="row" role="rowheader">Root chooses 2</th><td role="cell">Choose 6 below it</td><td role="cell">Record [2,6]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def combination_sum2(candidates, target):
+    numbers = sorted(candidates)
+    result, path = [], []
+
+    def visit(start, remaining):
+        if remaining == 0:
+            result.append(path.copy())
+            return
+        for i in range(start, len(numbers)):
+            value = numbers[i]
+            if i &gt; start and value == numbers[i - 1]:
+                continue
+            if value &gt; remaining:
+                break
+            path.append(value)
+            visit(i + 1, remaining - value)
+            path.pop()
+
+    visit(0, target)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert combination_sum2([10, 1, 2, 7, 6, 1, 5], 8) == [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]
+assert combination_sum2([2, 2, 2], 4) == [[2, 2]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·2ⁿ) upper bound, O(n) auxiliary space, output ছাড়া। Positive values।</p>
+<h2>Practice</h2>
+<details><summary>i&gt;0 দিয়ে dup skip করলে কী হারাবে?</summary><p>Child depth-এ valid second 1 বাদ পড়বে। Compare i&gt;start।</p></details>
+<h3>Return a witness</h3>
+<p>সব result-এর বদলে প্রথম valid combination ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2], target 2 → [1,1]। Found result parent frames-এ propagate করো।</p></details>
+<p><a href="Notebooks/Module_03_Combination_Sum_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150">Combination Sum II (LC 40)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

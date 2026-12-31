@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Integer | DSA Mastery Guide</title>
+<meta name="description" content="Reverse Integer in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html" aria-current="page">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html" aria-current="page">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-7">
+<header class="hero"><h1>07 · Reverse Integer</h1><p>Sign আলাদা করে decimal digits pop করো। New digit append-এর আগে 32-bit limit check করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Magnitude limit positive-এ 2³¹−1, negative-এ 2³¹। result &gt; (limit−digit)//10 হলে append overflow করত।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Integer dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input -120</th><td role="cell">Extract magnitude 120</td><td role="cell">Sign negative</td></tr><tr role="row"><th scope="row" role="rowheader">Pop digits 0,2,1</th><td role="cell">Result 0,2,21</td><td role="cell">All within magnitude limit</td></tr><tr role="row"><th scope="row" role="rowheader">Restore sign</th><td role="cell">−21</td><td role="cell">Return −21</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def reverse_integer(value):
+    negative = value &lt; 0
+    remaining = abs(value)
+    limit = 2**31 if negative else 2**31-1
+    result = 0
+    while remaining:
+        remaining, digit = divmod(remaining, 10)
+        if result &gt; (limit-digit)//10:
+            return 0
+        result = result*10 + digit
+    return -result if negative else result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert reverse_integer(-120) == -21
+assert reverse_integer(1463847412) == 2147483641
+assert reverse_integer(1534236469) == 0
+assert reverse_integer(0) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>d decimal digits-এর জন্য O(d) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Trailing zeros reverse হওয়ার পরে কেন নেই?</summary><p>শুরুতে result zero, zero digit append করলেও leading zeros integer-এ থাকে না।</p></details>
+<h3>Reverse in another radix</h3>
+<p>Magnitude base b-তে reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>6 decimal, base 2: 110→011 → 3। divmod এবং multiply-এর radix বদলাও।</p></details>
+<p><a href="Notebooks/Module_07_Reverse_Integer.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-integer/question?list=neetcode150">Reverse Integer (LC 7)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

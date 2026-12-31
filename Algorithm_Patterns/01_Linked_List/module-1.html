@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Linked List | DSA Mastery Guide</title>
+<meta name="description" content="Reverse Linked List in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Reverse Linked List</h1><p>প্রতিটি next link উল্টো দিকে ঘোরাও।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>prev হলো reversed prefix, current হলো untouched suffix। Link overwrite করার আগে next save করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Linked List dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 1→2→3</th><td role="cell">prev empty</td><td role="cell">current 1</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse link at 1</th><td role="cell">1→None</td><td role="cell">current 2</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse the rest</th><td role="cell">3→2→1</td><td role="cell">return prev</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def reverse_list(head):
+    previous = None
+    while head:
+        following = head.next
+        head.next = previous
+        previous, head = head, following
+    return previous</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(reverse_list(make([1, 2, 3]))) == [3, 2, 1]
+assert reverse_list(None) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space।</p>
+<h2>Practice</h2>
+<details><summary>আগে next save না করলে কী হারাবে?</summary><p>Unprocessed suffix-এর entry হারাবে।</p></details>
+<h3>Reverse recursively</h3>
+<p>Tail থেকে unwind করে links reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3 becomes 3→2→1। head.next.next = head করার পর head.next = None।</p></details>
+<p><a href="Notebooks/Module_01_Reverse_Linked_List.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150">Reverse Linked List (LC 206)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Longest Palindrome | DSA Mastery Guide</title>
+<meta name="description" content="Longest Palindrome in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html" aria-current="page">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html" aria-current="page">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Longest Palindrome</h1><p>প্রতিটি odd এবং even center থেকে equal characters পেলে expand করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>সব palindrome-এর একটি center আছে। Expansion থামলে সেই center-এর longest span [left+1,right)।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Palindrome dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text cbbd</th><td role="cell">Odd centers reach length 1</td><td role="cell">Best c initially</td></tr><tr role="row"><th scope="row" role="rowheader">Center between b and b</th><td role="cell">Expand to bb</td><td role="cell">Length 2</td></tr><tr role="row"><th scope="row" role="rowheader">Try outside c and d</th><td role="cell">Mismatch</td><td role="cell">Return bb</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def expand(text, left, right):
+    while left &gt;= 0 and right &lt; len(text) and text[left] == text[right]:
+        left -= 1
+        right += 1
+    return left + 1, right
+
+def longest_palindrome(text):
+    start = stop = 0
+    for i in range(len(text)):
+        for right in (i, i + 1):
+            left, end = expand(text, i, right)
+            if end - left &gt; stop - start:
+                start, stop = left, end
+    return text[start:stop]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert longest_palindrome(&quot;cbbd&quot;) == &quot;bb&quot;
+assert longest_palindrome(&quot;babad&quot;) in {&quot;bab&quot;,&quot;aba&quot;}
+assert longest_palindrome(&quot;&quot;) == &quot;&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময়, O(1) auxiliary space, returned substring ছাড়া।</p>
+<h2>Practice</h2>
+<details><summary>শুধু single character center নিলে?</summary><p>Even palindrome যেমন bb miss হবে।</p></details>
+<h3>Return indices</h3>
+<p>Substring-এর বদলে half-open range ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>cbbd → (1,3)। Saved start ও stop সরাসরি ফেরাও।</p></details>
+<p><a href="Notebooks/Module_05_Longest_Palindrome.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" aria-label="Longest Palindromic Substring (LC 5)">Longest Palindrome (LC 5)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

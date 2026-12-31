@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Number | DSA Mastery Guide</title>
+<meta name="description" content="Happy Number in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html" aria-current="page">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html" aria-current="page">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Happy Number</h1><p>Digit squares sum বারবার apply করো। Deterministic transition-এ repeated state মানে cycle।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>1 হলো fixed point। Slow এক transition, fast দুই transitions। Meeting 1-এ হলে happy, নয়তো non-1 cycle।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Happy Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 19</th><td role="cell">1²+9²=82</td><td role="cell">Next state</td></tr><tr role="row"><th scope="row" role="rowheader">82 then 68</th><td role="cell">64+4=68, then 36+64=100</td><td role="cell">Reach 100</td></tr><tr role="row"><th scope="row" role="rowheader">Apply again</th><td role="cell">1²=1</td><td role="cell">Fixed point, happy</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_happy(n):
+    def next_value(value):
+        total = 0
+        while value:
+            value, digit = divmod(value,10)
+            total += digit*digit
+        return total
+
+    slow,fast = n,next_value(n)
+    while fast != 1 and slow != fast:
+        slow = next_value(slow)
+        fast = next_value(next_value(fast))
+    return fast == 1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_happy(19)
+assert is_happy(1)
+assert not is_happy(2)
+assert not is_happy(4)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Floyd detection O(1) auxiliary state। Initial d-digit transform O(d), তারপর decimal digit-square states bounded shrink করে।</p>
+<h2>Practice</h2>
+<details><summary>Repeated non-1 value থেকে পরে 1 reach করা সম্ভব?</summary><p>না। Deterministic next state একই cycle repeat করবে।</p></details>
+<h3>Trace with a set</h3>
+<p>Floyd-এর বদলে seen states ও visited order রাখো।</p>
+<details><summary>Expected result and hint</summary><p>19 → [19,82,68,100,1]। Repeat detect করলে stop করো।</p></details>
+<p><a href="Notebooks/Module_04_Happy_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150">Happy Number (LC 202)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

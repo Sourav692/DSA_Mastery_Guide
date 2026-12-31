@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distinct Subsequences | DSA Mastery Guide</title>
+<meta name="description" content="Distinct Subsequences in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html" aria-current="page">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html" aria-current="page">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-8">
+<header class="hero"><h1>08 · Distinct Subsequences</h1><p>dp[j] target prefix length j বানানোর ways। Source character skip করলে dp[j] থাকে। Match হলে dp[j−1] যোগ হয়।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>j descending হওয়ায় dp[j−1] এখনও previous source prefix-এর, current char দুবার লাগে না। Empty target-এর ঠিক এক way।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Distinct Subsequences dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Source rabbbit, target rabbit</th><td role="cell">Prefix ra matches once</td><td role="cell">Track existing prefixes</td></tr><tr role="row"><th scope="row" role="rowheader">Read three b characters</th><td role="cell">Choose any two of the three</td><td role="cell">Target prefix rabb has 3 ways</td></tr><tr role="row"><th scope="row" role="rowheader">Read i then t</th><td role="cell">Each of the 3 extends</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def num_distinct(source, target):
+    dp = [1] + [0]*len(target)
+    for ch in source:
+        for j in range(len(target), 0, -1):
+            if ch == target[j-1]:
+                dp[j] += dp[j-1]
+    return dp[-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert num_distinct(&quot;rabbbit&quot;,&quot;rabbit&quot;) == 3
+assert num_distinct(&quot;babgbag&quot;,&quot;bag&quot;) == 5
+assert num_distinct(&quot;a&quot;,&quot;aa&quot;) == 0
+assert num_distinct(&quot;abc&quot;,&quot;&quot;) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(mn) সময় ও O(n) space, n target length।</p>
+<h2>Practice</h2>
+<details><summary>একই resultant string হলো, তবুও count কেন 3?</summary><p>Source index selections আলাদা।</p></details>
+<h3>List small index witnesses</h3>
+<p>Matching index tuples enumerate করো।</p>
+<details><summary>Expected result and hint</summary><p>aaa, aa → (0,1), (0,2), (1,2)। DFS-এ source position strictly increase করো।</p></details>
+<p><a href="Notebooks/Module_08_Distinct_Subsequences.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/count-subsequences/question?list=neetcode150">Distinct Subsequences (LC 115)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html">Previous lesson</a><a href="module-9.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

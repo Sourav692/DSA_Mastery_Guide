@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone Letter Combinations | DSA Mastery Guide</title>
+<meta name="description" content="Phone Letter Combinations in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html" aria-current="page">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html" aria-current="page">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-9">
+<header class="hero"><h1>09 · Phone Letter Combinations</h1><p>প্রতিটি digit-এর letters থেকে একটি choose করো।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Path length বর্তমান digit index। All digits consumed হলে join করো। Empty input-এ problem [] চায়।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Phone Letter Combinations dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Digits 23</th><td role="cell">Choose a under 2</td><td role="cell">Next choices d,e,f</td></tr><tr role="row"><th scope="row" role="rowheader">Choose d,e,f</th><td role="cell">Emit ad, ae, af</td><td role="cell">Undo a</td></tr><tr role="row"><th scope="row" role="rowheader">Repeat b then c</th><td role="cell">Emit six more strings</td><td role="cell">Nine combinations</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def letter_combinations(digits):
+    if not digits:
+        return []
+    letters = {&quot;2&quot;:&quot;abc&quot;,&quot;3&quot;:&quot;def&quot;,&quot;4&quot;:&quot;ghi&quot;,&quot;5&quot;:&quot;jkl&quot;,
+               &quot;6&quot;:&quot;mno&quot;,&quot;7&quot;:&quot;pqrs&quot;,&quot;8&quot;:&quot;tuv&quot;,&quot;9&quot;:&quot;wxyz&quot;}
+    result, path = [], []
+
+    def visit(i):
+        if i == len(digits):
+            result.append(&quot;&quot;.join(path))
+            return
+        for ch in letters[digits[i]]:
+            path.append(ch)
+            visit(i + 1)
+            path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert letter_combinations(&quot;23&quot;) == [&quot;ad&quot;,&quot;ae&quot;,&quot;af&quot;,&quot;bd&quot;,&quot;be&quot;,&quot;bf&quot;,&quot;cd&quot;,&quot;ce&quot;,&quot;cf&quot;]
+assert len(letter_combinations(&quot;79&quot;)) == 16
+assert letter_combinations(&quot;&quot;) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n digits, P combinations। O(nP) সময় ও output, O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Digit 7 আর 9 কেন branching factor বদলায়?</summary><p>দুটির mapping-এ চারটি letters।</p></details>
+<h3>Produce combinations lazily</h3>
+<p>List বানানোর বদলে generator লেখো।</p>
+<details><summary>Expected result and hint</summary><p>next for 23 → ad। Recursive calls-এ yield from ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_09_Phone_Letter_Combinations.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" aria-label="Letter Combinations of a Phone Number (LC 17)">Phone Combinations (LC 17)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-8.html">Previous lesson</a><a href="module-10.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

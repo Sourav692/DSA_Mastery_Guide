@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palindromic Substrings | DSA Mastery Guide</title>
+<meta name="description" content="Palindromic Substrings in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html" aria-current="page">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html" aria-current="page">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Palindromic Substrings</h1><p>প্রতিটি center থেকে যতবার expand হয়, ততটি নতুন palindrome occurrence পাওয়া যায়।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একই string value বিভিন্ন positions-এ থাকলে আলাদা count। প্রতিটি palindrome এক center এবং radius-এ count হয়।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Palindromic Substrings dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text aaa</th><td role="cell">Odd centers find a, a, aaa, a</td><td role="cell">Count 4</td></tr><tr role="row"><th scope="row" role="rowheader">Even center 0/1</th><td role="cell">Find aa</td><td role="cell">Count 5</td></tr><tr role="row"><th scope="row" role="rowheader">Even center 1/2</th><td role="cell">Find aa at another position</td><td role="cell">Count 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def count_substrings(text):
+    count = 0
+    for center in range(len(text)):
+        for right in (center, center + 1):
+            left = center
+            while left &gt;= 0 and right &lt; len(text) and text[left] == text[right]:
+                count += 1
+                left -= 1
+                right += 1
+    return count</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert count_substrings(&quot;aaa&quot;) == 6
+assert count_substrings(&quot;abc&quot;) == 3
+assert count_substrings(&quot;&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>aaa-তে aa কয়বার count হয়?</summary><p>দুইবার, দুই আলাদা index range।</p></details>
+<h3>Count by parity</h3>
+<p>Odd ও even palindrome counts আলাদা return করো।</p>
+<details><summary>Expected result and hint</summary><p>aaa → (4,2)। Even branch-এ আলাদা accumulator রাখো।</p></details>
+<p><a href="Notebooks/Module_06_Palindromic_Substrings.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150">Palindromic Substrings (LC 647)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

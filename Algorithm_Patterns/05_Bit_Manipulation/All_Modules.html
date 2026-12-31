@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bit Manipulation · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Bit Manipulation · All lessons in the Algorithm Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Single Number</a>
+<a href="#module-2">02 · Number of 1 Bits</a>
+<a href="#module-3">03 · Counting Bits</a>
+<a href="#module-4">04 · Reverse Bits</a>
+<a href="#module-5">05 · Missing Number</a>
+<a href="#module-6">06 · Sum of Two Integers</a>
+<a href="#module-7">07 · Reverse Integer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Single Number</a>
+<a href="#module-2">02 · Number of 1 Bits</a>
+<a href="#module-3">03 · Counting Bits</a>
+<a href="#module-4">04 · Reverse Bits</a>
+<a href="#module-5">05 · Missing Number</a>
+<a href="#module-6">06 · Sum of Two Integers</a>
+<a href="#module-7">07 · Reverse Integer</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Bit Manipulation</h1><p>XOR cancellation, bit masks আর fixed-width signed representation দিয়ে integer operations trace করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Single Number</a></th><td role="cell"><a href="https://neetcode.io/problems/single-number/question?list=neetcode150">Single Number (LC 136)</a></td><td role="cell"><a href="Notebooks/Module_01_Single_Number.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Number of 1 Bits</a></th><td role="cell"><a href="https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150">Number of 1 Bits (LC 191)</a></td><td role="cell"><a href="Notebooks/Module_02_Number_of_1_Bits.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Counting Bits</a></th><td role="cell"><a href="https://neetcode.io/problems/counting-bits/question?list=neetcode150">Counting Bits (LC 338)</a></td><td role="cell"><a href="Notebooks/Module_03_Counting_Bits.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Reverse Bits</a></th><td role="cell"><a href="https://neetcode.io/problems/reverse-bits/question?list=neetcode150">Reverse Bits (LC 190)</a></td><td role="cell"><a href="Notebooks/Module_04_Reverse_Bits.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Missing Number</a></th><td role="cell"><a href="https://neetcode.io/problems/missing-number/question?list=neetcode150">Missing Number (LC 268)</a></td><td role="cell"><a href="Notebooks/Module_05_Missing_Number.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Sum of Two Integers</a></th><td role="cell"><a href="https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150">Sum of Two Integers (LC 371)</a></td><td role="cell"><a href="Notebooks/Module_06_Sum_of_Two_Integers.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Reverse Integer</a></th><td role="cell"><a href="https://neetcode.io/problems/reverse-integer/question?list=neetcode150">Reverse Integer (LC 7)</a></td><td role="cell"><a href="Notebooks/Module_07_Reverse_Integer.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../05-bit-manipulation.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Single Number</h2><p>XOR equal pair cancel করে: x XOR x=0, x XOR 0=x।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Associative ও commutative বলে pairs পাশাপাশি থাকা লাগে না। সব paired values cancel হলে singleton থাকে।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Single Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 4,1,2</th><td role="cell">Accumulate XOR</td><td role="cell">7</td></tr><tr role="row"><th scope="row" role="rowheader">Read second 1</th><td role="cell">Both 1s cancel</td><td role="cell">6</td></tr><tr role="row"><th scope="row" role="rowheader">Read second 2</th><td role="cell">Both 2s cancel</td><td role="cell">4 remains</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def single_number(nums):
+    result = 0
+    for value in nums:
+        result ^= value
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert single_number([4,1,2,1,2]) == 4
+assert single_number([-7,2,2]) == -7
+assert single_number([0]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) auxiliary space, fixed-width integers ধরে।</p>
+<h2>Practice</h2>
+<details><summary>Elements দুইবারের বদলে তিনবার হলে একই rule চলে?</summary><p>না। x XOR x XOR x = x।</p></details>
+<h3>Find two unique numbers</h3>
+<p>বাকি values pairs হলে দুই singletons ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,1,3,2,5] → {3,5}। Total XOR-এর একটি set bit দিয়ে দুই groups split করো।</p></details>
+<p><a href="Notebooks/Module_01_Single_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/single-number/question?list=neetcode150">Single Number (LC 136)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Number of 1 Bits</h2><p>n−1 করলে least significant set bit clear হয় এবং নিচের zeros ones হয়। AND করলে ওই set bit-টিই শুধু clear থাকে।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি n &amp;= n−1 iteration এক set bit সরায়। Zero হলে সব counted।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Number of 1 Bits dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 10110₂</th><td role="cell">Clear lowest 1</td><td role="cell">10100₂</td></tr><tr role="row"><th scope="row" role="rowheader">Clear next 1</th><td role="cell">10000₂</td><td role="cell">Count 2</td></tr><tr role="row"><th scope="row" role="rowheader">Clear last 1</th><td role="cell">0</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def hamming_weight(n):
+    count = 0
+    while n:
+        n &amp;= n-1
+        count += 1
+    return count</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert hamming_weight(0b10110) == 3
+assert hamming_weight(0) == 0
+assert hamming_weight(0xffffffff) == 32</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Set bits b হলে O(b) iterations, O(1) space। Nonnegative integer input।</p>
+<h2>Practice</h2>
+<details><summary>Negative Python int-এ same loop safe?</summary><p>না। Fixed-width bits চাইলে আগে mask দিয়ে unsigned view নাও।</p></details>
+<h3>Count set bits in signed 32-bit words</h3>
+<p>Negative inputs mask করে count দাও।</p>
+<details><summary>Expected result and hint</summary><p>−1 → 32। n &amp;= 0xffffffff।</p></details>
+<p><a href="Notebooks/Module_02_Number_of_1_Bits.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150">Number of 1 Bits (LC 191)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Counting Bits</h2><p>i&gt;&gt;1 শেষ bit বাদ দেয়। count[i]=count[i&gt;&gt;1]+(i&amp;1)।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>i&gt;0 হলে i&gt;&gt;1&lt;i, তাই state আগে computed।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Counting Bits dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">i=0</th><td role="cell">Base</td><td role="cell">0 set bits</td></tr><tr role="row"><th scope="row" role="rowheader">i=3 (11₂)</th><td role="cell">dp[1]+1</td><td role="cell">2</td></tr><tr role="row"><th scope="row" role="rowheader">i=4 (100₂)</th><td role="cell">dp[2]+0</td><td role="cell">1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def count_bits(n):
+    counts = [0]*(n+1)
+    for i in range(1,n+1):
+        counts[i] = counts[i&gt;&gt;1] + (i&amp;1)
+    return counts</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert count_bits(5) == [0,1,1,2,1,2]
+assert count_bits(0) == [0]
+assert count_bits(8)[-1] == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) auxiliary space, O(n) returned list।</p>
+<h2>Practice</h2>
+<details><summary>Alternative recurrence কী?</summary><p>count[i &amp; (i−1)] + 1।</p></details>
+<h3>Sum only</h3>
+<p>0..n-এর total set bits return করো।</p>
+<details><summary>Expected result and hint</summary><p>n=5 → 7। Computed counts sum করো, তারপর space tradeoff লিখো।</p></details>
+<p><a href="Notebooks/Module_03_Counting_Bits.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/counting-bits/question?list=neetcode150">Counting Bits (LC 338)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Reverse Bits</h2><p>32-bit input-এর low bit বের করে result-এর ডানে append করো। ঠিক 32 বার repeat।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি step result shift left, তারপর extracted bit OR। Leading zeros-ও process করতে হয়।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Bits dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input 4-bit illustration 0011</th><td role="cell">Read low bits 1 then 1</td><td role="cell">Result so far 11₂</td></tr><tr role="row"><th scope="row" role="rowheader">Read next two zeros</th><td role="cell">Shift and append each</td><td role="cell">1100₂</td></tr><tr role="row"><th scope="row" role="rowheader">Apply 32-bit rule to 1</th><td role="cell">Consume 31 zeros after first bit</td><td role="cell">1 shifts to position 31</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def reverse_bits(n):
+    result = 0
+    for _ in range(32):
+        result = (result &lt;&lt; 1) | (n &amp; 1)
+        n &gt;&gt;= 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert reverse_bits(1) == 1 &lt;&lt; 31
+assert reverse_bits(0) == 0
+assert reverse_bits(43261596) == 964176192
+assert reverse_bits(reverse_bits(17)) == 17</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>32 fixed iterations, O(1) space। General width w-তে O(w) bit operations।</p>
+<h2>Practice</h2>
+<details><summary>Input zero হয়ে গেলে early return করা যাবে?</summary><p>Remaining shifts apply করতে হবে। Loop break alone ভুল।</p></details>
+<h3>Parameterize width</h3>
+<p>Width argument দিয়ে তার low w bits reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>3, width=4 → 12। Loop count w করো।</p></details>
+<p><a href="Notebooks/Module_04_Reverse_Bits.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-bits/question?list=neetcode150">Reverse Bits (LC 190)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Missing Number</h2><p>0..n expected labels আর actual labels XOR করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Present labels দুবার এসে cancel হয়। n আলাদা seed, loop indices 0..n−1 যোগ করে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Missing Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [3,0,1]</th><td role="cell">Expected 0,1,2,3</td><td role="cell">Actual omits 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pair 0 and 1 across lists</th><td role="cell">Cancel both</td><td role="cell">2 and paired 3 remain</td></tr><tr role="row"><th scope="row" role="rowheader">Cancel both 3s</th><td role="cell">Only 2 remains</td><td role="cell">Return 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def missing_number(nums):
+    result = len(nums)
+    for i, value in enumerate(nums):
+        result ^= i ^ value
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert missing_number([3,0,1]) == 2
+assert missing_number([0,1]) == 2
+assert missing_number([1]) == 0
+assert missing_number([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space। Distinct values 0..n।</p>
+<h2>Practice</h2>
+<details><summary>n seed বাদ দিলে কী হয়?</summary><p>Expected range 0..n−1 হয়ে যায়। n cancel হওয়ার সুযোগ পায় না।</p></details>
+<h3>Use arithmetic sum</h3>
+<p>Expected sum থেকে actual sum বাদ দাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,0,1] → 2। Expected n(n+1)//2, fixed-width overflow নিয়ে ভাবো।</p></details>
+<p><a href="Notebooks/Module_05_Missing_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/missing-number/question?list=neetcode150">Missing Number (LC 268)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Sum of Two Integers</h2><p>XOR carry ছাড়া sum দেয়। AND-এর set bits যেখানে carry দরকার, সেগুলো এক ঘর left shift করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Masked 32-bit values-এ carry high দিকে move করে, তাই terminate করে। শেষ unsigned word sign bit set হলে signed representation ফেরাও।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sum of Two Integers dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add 5 and 3</th><td role="cell">XOR 6, shifted carry 2</td><td role="cell">Continue with 6 and 2</td></tr><tr role="row"><th scope="row" role="rowheader">XOR 4, shifted carry 4</th><td role="cell">Continue with 4 and 4</td><td role="cell">Carry propagates</td></tr><tr role="row"><th scope="row" role="rowheader">XOR 0, shifted carry 8</th><td role="cell">Next XOR gives 8 without carry</td><td role="cell">Result 8</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def get_sum(a, b):
+    mask = 0xffffffff
+    a, b = a &amp; mask, b &amp; mask
+    while b:
+        a, b = (a ^ b) &amp; mask, ((a &amp; b) &lt;&lt; 1) &amp; mask
+    return a if a &lt; 0x80000000 else ~(a ^ mask)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert get_sum(5,3) == 8
+assert get_sum(-4,3) == -1
+assert get_sum(-1,1) == 0
+assert get_sum(-2,-3) == -5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>32-bit words-এর জন্য O(1) সময়/space। Width w ধরে সর্বোচ্চ w carry rounds।</p>
+<h2>Practice</h2>
+<details><summary>Mask কেন Python-এ দরকার?</summary><p>Negative integers sign-extend হয়। Fixed-width carry trim না করলে loop চলতে পারে।</p></details>
+<h3>Explore 8-bit wraparound</h3>
+<p>Mask ও sign threshold বদলে 8-bit result দাও।</p>
+<details><summary>Expected result and hint</summary><p>127 plus 1 → −128। Mask 0xff, sign bit 0x80।</p></details>
+<p><a href="Notebooks/Module_06_Sum_of_Two_Integers.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150">Sum of Two Integers (LC 371)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Reverse Integer</h2><p>Sign আলাদা করে decimal digits pop করো। New digit append-এর আগে 32-bit limit check করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Magnitude limit positive-এ 2³¹−1, negative-এ 2³¹। result &gt; (limit−digit)//10 হলে append overflow করত।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Integer dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input -120</th><td role="cell">Extract magnitude 120</td><td role="cell">Sign negative</td></tr><tr role="row"><th scope="row" role="rowheader">Pop digits 0,2,1</th><td role="cell">Result 0,2,21</td><td role="cell">All within magnitude limit</td></tr><tr role="row"><th scope="row" role="rowheader">Restore sign</th><td role="cell">−21</td><td role="cell">Return −21</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def reverse_integer(value):
+    negative = value &lt; 0
+    remaining = abs(value)
+    limit = 2**31 if negative else 2**31-1
+    result = 0
+    while remaining:
+        remaining, digit = divmod(remaining, 10)
+        if result &gt; (limit-digit)//10:
+            return 0
+        result = result*10 + digit
+    return -result if negative else result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert reverse_integer(-120) == -21
+assert reverse_integer(1463847412) == 2147483641
+assert reverse_integer(1534236469) == 0
+assert reverse_integer(0) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>d decimal digits-এর জন্য O(d) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Trailing zeros reverse হওয়ার পরে কেন নেই?</summary><p>শুরুতে result zero, zero digit append করলেও leading zeros integer-এ থাকে না।</p></details>
+<h3>Reverse in another radix</h3>
+<p>Magnitude base b-তে reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>6 decimal, base 2: 110→011 → 3। divmod এবং multiply-এর radix বদলাও।</p></details>
+<p><a href="Notebooks/Module_07_Reverse_Integer.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-integer/question?list=neetcode150">Reverse Integer (LC 7)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Single Number</h2><details><summary>Elements দুইবারের বদলে তিনবার হলে একই rule চলে?</summary><p>না। x XOR x XOR x = x।</p></details><details><summary>Find two unique numbers</summary><p>বাকি values pairs হলে দুই singletons ফেরাও। [1,2,1,3,2,5] → {3,5}। Total XOR-এর একটি set bit দিয়ে দুই groups split করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Number of 1 Bits</h2><details><summary>Negative Python int-এ same loop safe?</summary><p>না। Fixed-width bits চাইলে আগে mask দিয়ে unsigned view নাও।</p></details><details><summary>Count set bits in signed 32-bit words</summary><p>Negative inputs mask করে count দাও। −1 → 32। n &amp;= 0xffffffff।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Counting Bits</h2><details><summary>Alternative recurrence কী?</summary><p>count[i &amp; (i−1)] + 1।</p></details><details><summary>Sum only</summary><p>0..n-এর total set bits return করো। n=5 → 7। Computed counts sum করো, তারপর space tradeoff লিখো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Reverse Bits</h2><details><summary>Input zero হয়ে গেলে early return করা যাবে?</summary><p>Remaining shifts apply করতে হবে। Loop break alone ভুল।</p></details><details><summary>Parameterize width</summary><p>Width argument দিয়ে তার low w bits reverse করো। 3, width=4 → 12। Loop count w করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Missing Number</h2><details><summary>n seed বাদ দিলে কী হয়?</summary><p>Expected range 0..n−1 হয়ে যায়। n cancel হওয়ার সুযোগ পায় না।</p></details><details><summary>Use arithmetic sum</summary><p>Expected sum থেকে actual sum বাদ দাও। [3,0,1] → 2। Expected n(n+1)//2, fixed-width overflow নিয়ে ভাবো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Sum of Two Integers</h2><details><summary>Mask কেন Python-এ দরকার?</summary><p>Negative integers sign-extend হয়। Fixed-width carry trim না করলে loop চলতে পারে।</p></details><details><summary>Explore 8-bit wraparound</summary><p>Mask ও sign threshold বদলে 8-bit result দাও। 127 plus 1 → −128। Mask 0xff, sign bit 0x80।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Reverse Integer</h2><details><summary>Trailing zeros reverse হওয়ার পরে কেন নেই?</summary><p>শুরুতে result zero, zero digit append করলেও leading zeros integer-এ থাকে না।</p></details><details><summary>Reverse in another radix</summary><p>Magnitude base b-তে reverse করো। 6 decimal, base 2: 110→011 → 3। divmod এবং multiply-এর radix বদলাও।</p></details><p><a href="#module-7">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Pair cancel করতে XOR। Lowest set bit clear করতে x &amp; (x−1)।</li><li>Fixed-width operation-এ width ও signed interpretation ধরে রাখো।</li><li>Reverse Integer-এ next digit append-এর আগে magnitude limit check করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Single Number</a></th><td role="cell">O(n) সময়, O(1) auxiliary space, fixed-width integers ধরে।</td><td role="cell"><a href="https://neetcode.io/problems/single-number/question?list=neetcode150">Single Number (LC 136)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Number of 1 Bits</a></th><td role="cell">Set bits b হলে O(b) iterations, O(1) space। Nonnegative integer input।</td><td role="cell"><a href="https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150">Number of 1 Bits (LC 191)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Counting Bits</a></th><td role="cell">O(n) সময়, O(1) auxiliary space, O(n) returned list।</td><td role="cell"><a href="https://neetcode.io/problems/counting-bits/question?list=neetcode150">Counting Bits (LC 338)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Reverse Bits</a></th><td role="cell">32 fixed iterations, O(1) space। General width w-তে O(w) bit operations।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-bits/question?list=neetcode150">Reverse Bits (LC 190)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Missing Number</a></th><td role="cell">O(n) সময়, O(1) space। Distinct values 0..n।</td><td role="cell"><a href="https://neetcode.io/problems/missing-number/question?list=neetcode150">Missing Number (LC 268)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Sum of Two Integers</a></th><td role="cell">32-bit words-এর জন্য O(1) সময়/space। Width w ধরে সর্বোচ্চ w carry rounds।</td><td role="cell"><a href="https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150">Sum of Two Integers (LC 371)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Reverse Integer</a></th><td role="cell">d decimal digits-এর জন্য O(d) সময়, O(1) space।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-integer/question?list=neetcode150">Reverse Integer (LC 7)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

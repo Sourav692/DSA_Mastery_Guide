@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy Random List | DSA Mastery Guide</title>
+<meta name="description" content="Copy Random List in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html" aria-current="page">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html" aria-current="page">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Copy Random List</h1><p>প্রতিটি original node-এর copy বানিয়ে dictionary-তে রাখো, তারপর সব edges copy করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রথম pass শেষে সব targets map-এ আছে। দ্বিতীয় pass-এ clone-এর next এবং random কেবল clone বা None হবে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Copy Random List dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Nodes A→B</th><td role="cell">A.random=B, B.random=B</td><td role="cell">Allocate A′ and B′</td></tr><tr role="row"><th scope="row" role="rowheader">Wire A′</th><td role="cell">next and random both B′</td><td role="cell">No edge goes to B</td></tr><tr role="row"><th scope="row" role="rowheader">Wire B′</th><td role="cell">next None, random B′</td><td role="cell">Self-reference preserved</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class RandomNode:
+    def __init__(self, val):
+        self.val, self.next, self.random = val, None, None
+
+
+def copy_random_list(head):
+    copies = {None: None}
+    node = head
+    while node:
+        copies[node] = RandomNode(node.val)
+        node = node.next
+    node = head
+    while node:
+        copies[node].next = copies[node.next]
+        copies[node].random = copies[node.random]
+        node = node.next
+    return copies[head]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>a, b = RandomNode(5), RandomNode(5)
+a.next = a.random = b
+b.random = b
+c = copy_random_list(a)
+assert c is not a and c.next is not b and c.next is c.random
+assert c.next.random is c.next
+assert copy_random_list(None) is None</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(n) auxiliary map space, output বাদে।</p>
+<h2>Practice</h2>
+<details><summary>Map key হিসেবে node.val কেন নয়?</summary><p>Equal values-এর distinct node আলাদা clone চায়।</p></details>
+<h3>Trace backward random edges</h3>
+<p>দ্বিতীয় node-এর random প্রথম node-এ দাও এবং clone assert করো।</p>
+<details><summary>Expected result and hint</summary><p>Copied second.random points to copied first। Identity check করতে is ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_06_Copy_Random_List.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" aria-label="Copy List With Random Pointer (LC 138)">Copy Random List (LC 138)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

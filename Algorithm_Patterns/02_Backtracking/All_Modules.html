@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtracking · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Backtracking · All lessons in the Algorithm Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Subsets</a>
+<a href="#module-2">02 · Combination Sum</a>
+<a href="#module-3">03 · Combination Sum II</a>
+<a href="#module-4">04 · Permutations</a>
+<a href="#module-5">05 · Subsets II</a>
+<a href="#module-6">06 · Generate Parentheses</a>
+<a href="#module-7">07 · Word Search</a>
+<a href="#module-8">08 · Palindrome Cuts</a>
+<a href="#module-9">09 · Phone Letters</a>
+<a href="#module-10">10 · N Queens</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Subsets</a>
+<a href="#module-2">02 · Combination Sum</a>
+<a href="#module-3">03 · Combination Sum II</a>
+<a href="#module-4">04 · Permutations</a>
+<a href="#module-5">05 · Subsets II</a>
+<a href="#module-6">06 · Generate Parentheses</a>
+<a href="#module-7">07 · Word Search</a>
+<a href="#module-8">08 · Palindrome Cuts</a>
+<a href="#module-9">09 · Phone Letters</a>
+<a href="#module-10">10 · N Queens</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Backtracking</h1><p>Choice, recursive state আর undo rules লেখো। Duplicates, pruning আর board constraints trace করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Subsets</a></th><td role="cell"><a href="https://neetcode.io/problems/subsets/question?list=neetcode150">Subsets (LC 78)</a></td><td role="cell"><a href="Notebooks/Module_01_Subsets.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Combination Sum</a></th><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum/question?list=neetcode150">Combination Sum (LC 39)</a></td><td role="cell"><a href="Notebooks/Module_02_Combination_Sum.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Combination Sum II</a></th><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150">Combination Sum II (LC 40)</a></td><td role="cell"><a href="Notebooks/Module_03_Combination_Sum_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Permutations</a></th><td role="cell"><a href="https://neetcode.io/problems/permutations/question?list=neetcode150">Permutations (LC 46)</a></td><td role="cell"><a href="Notebooks/Module_04_Permutations.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Subsets II</a></th><td role="cell"><a href="https://neetcode.io/problems/subsets-ii/question?list=neetcode150">Subsets II (LC 90)</a></td><td role="cell"><a href="Notebooks/Module_05_Subsets_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Generate Parentheses</a></th><td role="cell"><a href="https://neetcode.io/problems/generate-parentheses/question?list=neetcode150">Generate Parentheses (LC 22)</a></td><td role="cell"><a href="Notebooks/Module_06_Generate_Parentheses.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Word Search</a></th><td role="cell"><a href="https://neetcode.io/problems/search-for-word/question?list=neetcode150">Word Search (LC 79)</a></td><td role="cell"><a href="Notebooks/Module_07_Word_Search.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Palindrome Cuts</a></th><td role="cell"><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150">Palindrome Partitioning (LC 131)</a></td><td role="cell"><a href="Notebooks/Module_08_Palindrome_Partitioning.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">09 · Phone Letters</a></th><td role="cell"><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" aria-label="Letter Combinations of a Phone Number (LC 17)">Phone Combinations (LC 17)</a></td><td role="cell"><a href="Notebooks/Module_09_Phone_Letter_Combinations.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">10 · N Queens</a></th><td role="cell"><a href="https://neetcode.io/problems/n-queens/question?list=neetcode150">N Queens (LC 51)</a></td><td role="cell"><a href="Notebooks/Module_10_N_Queens.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../02-backtracking.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Subsets</h2><p>প্রতিটি node-এ current subset record করো এবং শুধু পরের indices থেকে choose করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Increasing indices একই subset-এর permutations তৈরি হতে দেয় না। Store করার সময় path copy করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Subsets dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,2]</th><td role="cell">Record []</td><td role="cell">Choose 1</td></tr><tr role="row"><th scope="row" role="rowheader">Under 1</th><td role="cell">Record [1], then [1,2]</td><td role="cell">Undo both choices</td></tr><tr role="row"><th scope="row" role="rowheader">Choose 2</th><td role="cell">Record [2]</td><td role="cell">Four subsets</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def subsets(nums):
+    result, path = [], []
+
+    def visit(start):
+        result.append(path.copy())
+        for i in range(start, len(nums)):
+            path.append(nums[i])
+            visit(i + 1)
+            path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert subsets([1, 2]) == [[], [1], [1, 2], [2]]
+assert subsets([]) == [[]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·2ⁿ) সময় ও output, O(n) auxiliary space। Distinct input।</p>
+<h2>Practice</h2>
+<details><summary>Append path আর append path.copy() একই?</summary><p>না। Original path undo হলে saved references-ও বদলাবে।</p></details>
+<h3>Keep only size k</h3>
+<p>শুধু k elements-এর subset return করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,3], k=2 → [1,2], [1,3], [2,3]। Depth k-তে append করে return করো।</p></details>
+<p><a href="Notebooks/Module_01_Subsets.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/subsets/question?list=neetcode150">Subsets (LC 78)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Combination Sum</h2><p>Positive candidates sort করো। Remaining target থেকে value বাদ দিয়ে branch করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একটি value reuse করতে recursive start=i। Sorted order আর remaining-এর চেয়ে বড় value পেলে break safe।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Combination Sum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Target 7, candidates 2,3,6,7</th><td role="cell">Choose 2 twice</td><td role="cell">Remaining 3</td></tr><tr role="row"><th scope="row" role="rowheader">Choose 3</th><td role="cell">Remaining 0</td><td role="cell">Record [2,2,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Return to root and choose 7</th><td role="cell">Remaining 0</td><td role="cell">Record [7]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def combination_sum(candidates, target):
+    numbers = sorted(candidates)
+    result, path = [], []
+
+    def visit(start, remaining):
+        if remaining == 0:
+            result.append(path.copy())
+            return
+        for i in range(start, len(numbers)):
+            if numbers[i] &gt; remaining:
+                break
+            path.append(numbers[i])
+            visit(i, remaining - numbers[i])
+            path.pop()
+
+    visit(0, target)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert combination_sum([2, 3, 6, 7], 7) == [[2, 2, 3], [7]]
+assert combination_sum([3, 5], 2) == []
+assert combination_sum([2], 6) == [[2, 2, 2]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>m candidates, depth d=target/min(candidate)। O((m+1)^(d+1)+output size) loose bound, O(d+m) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Zero candidate allow করলে কী হয়?</summary><p>Remaining কমে না। Reuse branch terminate নাও করতে পারে।</p></details>
+<h3>Filter for exact length</h3>
+<p>Sum-এর পাশাপাশি exactly k choices রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[2,3,6,7], target 7, k=3 → [2,2,3]। Depth k ও remaining zero দুটোই check করো।</p></details>
+<p><a href="Notebooks/Module_02_Combination_Sum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/combination-target-sum/question?list=neetcode150">Combination Sum (LC 39)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Combination Sum II</h2><p>Sorted candidates থেকে প্রতিটি index একবার নেওয়া যায়।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এক depth-এ equal siblings skip করো। Child start=i+1 করে একই index reuse বন্ধ করো। Equal values আলাদা depths-এ নেওয়া যায়।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Combination Sum II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Sorted [1,1,2,5,6,7,10], target 8</th><td role="cell">First 1 branch can choose second 1</td><td role="cell">[1,1,6] valid</td></tr><tr role="row"><th scope="row" role="rowheader">Return to root</th><td role="cell">Second 1 is same-depth duplicate</td><td role="cell">Skip it</td></tr><tr role="row"><th scope="row" role="rowheader">Root chooses 2</th><td role="cell">Choose 6 below it</td><td role="cell">Record [2,6]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def combination_sum2(candidates, target):
+    numbers = sorted(candidates)
+    result, path = [], []
+
+    def visit(start, remaining):
+        if remaining == 0:
+            result.append(path.copy())
+            return
+        for i in range(start, len(numbers)):
+            value = numbers[i]
+            if i &gt; start and value == numbers[i - 1]:
+                continue
+            if value &gt; remaining:
+                break
+            path.append(value)
+            visit(i + 1, remaining - value)
+            path.pop()
+
+    visit(0, target)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert combination_sum2([10, 1, 2, 7, 6, 1, 5], 8) == [[1, 1, 6], [1, 2, 5], [1, 7], [2, 6]]
+assert combination_sum2([2, 2, 2], 4) == [[2, 2]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·2ⁿ) upper bound, O(n) auxiliary space, output ছাড়া। Positive values।</p>
+<h2>Practice</h2>
+<details><summary>i&gt;0 দিয়ে dup skip করলে কী হারাবে?</summary><p>Child depth-এ valid second 1 বাদ পড়বে। Compare i&gt;start।</p></details>
+<h3>Return a witness</h3>
+<p>সব result-এর বদলে প্রথম valid combination ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2], target 2 → [1,1]। Found result parent frames-এ propagate করো।</p></details>
+<p><a href="Notebooks/Module_03_Combination_Sum_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150">Combination Sum II (LC 40)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Permutations</h2><p>প্রতি depth-এ যেকোনো unused index choose করো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>used[i] path-এ ওই index আছে কি না রাখে। Return-এর পর flag ও path দুটো restore করো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Permutations dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,2,3]</th><td role="cell">Choose 1 then 2</td><td role="cell">Only 3 remains</td></tr><tr role="row"><th scope="row" role="rowheader">Emit [1,2,3]</th><td role="cell">Undo 3 and 2</td><td role="cell">Choose 3 next under 1</td></tr><tr role="row"><th scope="row" role="rowheader">Emit [1,3,2]</th><td role="cell">Undo to root for 2 and 3</td><td role="cell">Six permutations</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def permute(nums):
+    used = [False] * len(nums)
+    result, path = [], []
+
+    def visit():
+        if len(path) == len(nums):
+            result.append(path.copy())
+            return
+        for i, value in enumerate(nums):
+            if used[i]:
+                continue
+            used[i] = True
+            path.append(value)
+            visit()
+            path.pop()
+            used[i] = False
+
+    visit()
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert permute([1, 2]) == [[1, 2], [2, 1]]
+assert len({tuple(p) for p in permute([1, 2, 3])}) == 6
+assert permute([]) == [[]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·n!) সময় ও output, O(n) auxiliary space। Distinct input।</p>
+<h2>Practice</h2>
+<details><summary>Subsets-এর increasing index loop এখানে চলে?</summary><p>না। [2,1] তৈরি করতে পরে smaller index choose করতে হয়।</p></details>
+<h3>Build unique permutations</h3>
+<p>Repeated values allow করে distinct outputs দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2] → 3 outputs। Value frequency map decrement এবং restore করো।</p></details>
+<p><a href="Notebooks/Module_04_Permutations.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/permutations/question?list=neetcode150">Permutations (LC 46)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Subsets II</h2><p>Sort করে identical values পাশাপাশি আনো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এক depth-এ next equal sibling skip করো। কিন্তু current branch-এর child একই value নিতে পারে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Subsets II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [2,1,2] sorted [1,2,2]</th><td role="cell">Choose first 2 at root</td><td role="cell">Record [2]</td></tr><tr role="row"><th scope="row" role="rowheader">Choose second 2 below it</th><td role="cell">Record [2,2]</td><td role="cell">Allowed at a new depth</td></tr><tr role="row"><th scope="row" role="rowheader">Try second 2 at root</th><td role="cell">First sibling already explored its choices</td><td role="cell">Skip</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def subsets_with_dup(nums):
+    numbers = sorted(nums)
+    result, path = [], []
+
+    def visit(start):
+        result.append(path.copy())
+        for i in range(start, len(numbers)):
+            if i &gt; start and numbers[i] == numbers[i - 1]:
+                continue
+            path.append(numbers[i])
+            visit(i + 1)
+            path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert subsets_with_dup([2, 1, 2]) == [[], [1], [1, 2], [1, 2, 2], [2], [2, 2]]
+assert subsets_with_dup([0, 0]) == [[], [0], [0, 0]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·2ⁿ) upper bound সময়, O(n) auxiliary space, output বাদে।</p>
+<h2>Practice</h2>
+<details><summary>Duplicate input বাদ দিলে কী হারাবে?</summary><p>[2,2]-এর মতো valid subset হারাবে।</p></details>
+<h3>Count without enumeration</h3>
+<p>Distinct subsets-এর count বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,2] → 6। Frequency f হলে 0..f copies, তাই product of (f+1)।</p></details>
+<p><a href="Notebooks/Module_05_Subsets_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/subsets-ii/question?list=neetcode150">Subsets II (LC 90)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Generate Parentheses</h2><p>Open ও close count দিয়ে শুধু valid prefixes build করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>open &lt; n হলে &#x27;(&#x27; যোগ করা যায়। close &lt; open হলে &#x27;)&#x27; যোগ করা যায়। Length 2n হলে balanced string।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Generate Parentheses dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">n=2, prefix (</th><td role="cell">Can open or close</td><td role="cell">Explore ((</td></tr><tr role="row"><th scope="row" role="rowheader">Prefix ((</th><td role="cell">Open budget used</td><td role="cell">Close twice to get (())</td></tr><tr role="row"><th scope="row" role="rowheader">Prefix ()</th><td role="cell">Close cannot exceed opens</td><td role="cell">Open then close to get ()()</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def generate_parenthesis(n):
+    result, path = [], []
+
+    def visit(opened, closed):
+        if closed == n:
+            result.append(&quot;&quot;.join(path))
+            return
+        if opened &lt; n:
+            path.append(&quot;(&quot;)
+            visit(opened + 1, closed)
+            path.pop()
+        if closed &lt; opened:
+            path.append(&quot;)&quot;)
+            visit(opened, closed + 1)
+            path.pop()
+
+    visit(0, 0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert generate_parenthesis(2) == [&quot;(())&quot;, &quot;()()&quot;]
+assert len(generate_parenthesis(3)) == 5
+assert generate_parenthesis(0) == [&quot;&quot;]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Cₙ Catalan outputs। O(n·Cₙ) সময় ও output, O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>close == n হলেই stop safe?</summary><p>হ্যাঁ। closed ≤ opened ≤ n, তাই দুটোই n।</p></details>
+<h3>Limit nesting</h3>
+<p>Maximum nesting depth d-এর বেশি হতে দিয়ো না।</p>
+<details><summary>Expected result and hint</summary><p>n=2, d=1 → ()()। Open করার আগে opened−closed &lt; d check করো।</p></details>
+<p><a href="Notebooks/Module_06_Generate_Parentheses.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/generate-parentheses/question?list=neetcode150">Generate Parentheses (LC 22)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Word Search</h2><p>Grid-এর প্রতিটি matching start থেকে DFS চালাও। চার প্রতিবেশী এবং current path visited ধরো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>এক search path-এ cell reuse করা যায় না। Failed এবং successful branch দুটোতেই visited restore করো।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Word Search dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Board AB / DC, word ABCD</th><td role="cell">Start A then right to B</td><td role="cell">Both cells visited</td></tr><tr role="row"><th scope="row" role="rowheader">Move down to C</th><td role="cell">C matches next letter</td><td role="cell">Continue left</td></tr><tr role="row"><th scope="row" role="rowheader">Reach D</th><td role="cell">Last character matches</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def word_exists(board, word):
+    if not word:
+        return True
+    if not board or not board[0]:
+        return False
+    rows, cols = len(board), len(board[0])
+    visited = set()
+
+    def find(r, c, i):
+        if not (0 &lt;= r &lt; rows and 0 &lt;= c &lt; cols) or (r, c) in visited:
+            return False
+        if board[r][c] != word[i]:
+            return False
+        if i == len(word) - 1:
+            return True
+        visited.add((r, c))
+        found = any(find(r+dr, c+dc, i+1) for dr, dc in ((1,0),(-1,0),(0,1),(0,-1)))
+        visited.remove((r, c))
+        return found
+
+    return any(find(r, c, 0) for r in range(rows) for c in range(cols))</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>board = [list(&quot;AB&quot;), list(&quot;DC&quot;)]
+assert word_exists(board, &quot;ABCD&quot;)
+assert not word_exists(board, &quot;ABA&quot;)
+assert board == [list(&quot;AB&quot;), list(&quot;DC&quot;)]
+assert not word_exists([], &quot;A&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>R×C board, word L। O(RC·3^(L−1)) loose bound, O(L) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Global visited across starts কেন ভুল?</summary><p>আগের failed path যে cell ব্যবহার করেছে, পরের path সেটি ব্যবহার করতে পারে।</p></details>
+<h3>Return a matching route</h3>
+<p>True-এর বদলে coordinate sequence ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>AB / DC, ABC → [(0,0),(0,1),(1,1)]। Reached last letter হলে path copy রাখো।</p></details>
+<p><a href="Notebooks/Module_07_Word_Search.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/search-for-word/question?list=neetcode150">Word Search (LC 79)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Palindrome Partitioning</h2><p>বর্তমান start থেকে সব palindrome prefixes চেষ্টা করো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Cut আগে palindrome table দিয়ে check করা যায়। Index n-এ গেলে path একটি complete partition।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Palindrome Partitioning dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text aab</th><td role="cell">Choose prefix a</td><td role="cell">Remaining ab</td></tr><tr role="row"><th scope="row" role="rowheader">Choose a then b</th><td role="cell">Complete</td><td role="cell">Record [a,a,b]</td></tr><tr role="row"><th scope="row" role="rowheader">Choose prefix aa at root</th><td role="cell">Remaining b</td><td role="cell">Record [aa,b]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def palindrome_partitions(text):
+    n = len(text)
+    pal = [[False] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):
+        for j in range(i, n):
+            pal[i][j] = text[i] == text[j] and (j-i &lt; 2 or pal[i+1][j-1])
+    result, path = [], []
+
+    def visit(start):
+        if start == n:
+            result.append(path.copy())
+            return
+        for end in range(start, n):
+            if pal[start][end]:
+                path.append(text[start:end+1])
+                visit(end+1)
+                path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert palindrome_partitions(&quot;aab&quot;) == [[&quot;a&quot;, &quot;a&quot;, &quot;b&quot;], [&quot;aa&quot;, &quot;b&quot;]]
+assert palindrome_partitions(&quot;aba&quot;) == [[&quot;a&quot;, &quot;b&quot;, &quot;a&quot;], [&quot;aba&quot;]]
+assert palindrome_partitions(&quot;&quot;) == [[]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n² + n·2ⁿ) সময়, O(n²) auxiliary space এবং আলাদা output।</p>
+<h2>Practice</h2>
+<details><summary>2-character palindrome test-এ inner table দরকার?</summary><p>না। Equal endpoints যথেষ্ট, interior empty।</p></details>
+<h3>Find the fewest cuts</h3>
+<p>সব partition enumerate না করে minimum cuts বের করো।</p>
+<details><summary>Expected result and hint</summary><p>aab → 1। pal[start][end] true হলে prefix DP transition করো।</p></details>
+<p><a href="Notebooks/Module_08_Palindrome_Partitioning.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150">Palindrome Partitioning (LC 131)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#module-9">Next lesson</a></nav>
+</section>
+<section id="module-9">
+<header class="hero"><h2>09 · Phone Letter Combinations</h2><p>প্রতিটি digit-এর letters থেকে একটি choose করো।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Path length বর্তমান digit index। All digits consumed হলে join করো। Empty input-এ problem [] চায়।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Phone Letter Combinations dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Digits 23</th><td role="cell">Choose a under 2</td><td role="cell">Next choices d,e,f</td></tr><tr role="row"><th scope="row" role="rowheader">Choose d,e,f</th><td role="cell">Emit ad, ae, af</td><td role="cell">Undo a</td></tr><tr role="row"><th scope="row" role="rowheader">Repeat b then c</th><td role="cell">Emit six more strings</td><td role="cell">Nine combinations</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def letter_combinations(digits):
+    if not digits:
+        return []
+    letters = {&quot;2&quot;:&quot;abc&quot;,&quot;3&quot;:&quot;def&quot;,&quot;4&quot;:&quot;ghi&quot;,&quot;5&quot;:&quot;jkl&quot;,
+               &quot;6&quot;:&quot;mno&quot;,&quot;7&quot;:&quot;pqrs&quot;,&quot;8&quot;:&quot;tuv&quot;,&quot;9&quot;:&quot;wxyz&quot;}
+    result, path = [], []
+
+    def visit(i):
+        if i == len(digits):
+            result.append(&quot;&quot;.join(path))
+            return
+        for ch in letters[digits[i]]:
+            path.append(ch)
+            visit(i + 1)
+            path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert letter_combinations(&quot;23&quot;) == [&quot;ad&quot;,&quot;ae&quot;,&quot;af&quot;,&quot;bd&quot;,&quot;be&quot;,&quot;bf&quot;,&quot;cd&quot;,&quot;ce&quot;,&quot;cf&quot;]
+assert len(letter_combinations(&quot;79&quot;)) == 16
+assert letter_combinations(&quot;&quot;) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n digits, P combinations। O(nP) সময় ও output, O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Digit 7 আর 9 কেন branching factor বদলায়?</summary><p>দুটির mapping-এ চারটি letters।</p></details>
+<h3>Produce combinations lazily</h3>
+<p>List বানানোর বদলে generator লেখো।</p>
+<details><summary>Expected result and hint</summary><p>next for 23 → ad। Recursive calls-এ yield from ব্যবহার করো।</p></details>
+<p><a href="Notebooks/Module_09_Phone_Letter_Combinations.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" aria-label="Letter Combinations of a Phone Number (LC 17)">Phone Combinations (LC 17)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-8">Previous lesson</a><a href="#module-10">Next lesson</a></nav>
+</section>
+<section id="module-10">
+<header class="hero"><h2>10 · N Queens</h2><p>প্রতি row-তে এক queen রাখো। Column আর দুই diagonal key track করো।</p><a href="#module-10-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Cells একই diagonal share করে যদি row−col অথবা row+col equal হয়। Placement শেষে তিন sets থেকে keys undo করো।</p></aside>
+<section id="module-10-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="N Queens dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">n=4; first row column 1</th><td role="cell">Mark col 1 and both diagonals</td><td role="cell">Second row can choose 3</td></tr><tr role="row"><th scope="row" role="rowheader">Next rows choose 0 then 2</th><td role="cell">No conflict</td><td role="cell">Emit columns [1,3,0,2]</td></tr><tr role="row"><th scope="row" role="rowheader">Backtrack to row 0</th><td role="cell">Try column 2</td><td role="cell">Find mirrored solution</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def solve_n_queens(n):
+    result, path = [], []
+    cols, down, up = set(), set(), set()
+
+    def visit(row):
+        if row == n:
+            result.append([&quot;.&quot; * col + &quot;Q&quot; + &quot;.&quot; * (n-col-1) for col in path])
+            return
+        for col in range(n):
+            a, b = row-col, row+col
+            if col in cols or a in down or b in up:
+                continue
+            cols.add(col)
+            down.add(a)
+            up.add(b)
+            path.append(col)
+            visit(row+1)
+            path.pop()
+            up.remove(b)
+            down.remove(a)
+            cols.remove(col)
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert solve_n_queens(1) == [[&quot;Q&quot;]]
+assert solve_n_queens(3) == []
+assert len(solve_n_queens(4)) == 2
+assert len(solve_n_queens(5)) == 10</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·n! + S·n²) upper bound এবং O(n) auxiliary state, S solutions-এর board output আলাদা।</p>
+<h2>Practice</h2>
+<details><summary>Row check আলাদা set-এ নেই কেন?</summary><p>Recursive depth এক row। Row প্রতি এক placement করলেই যথেষ্ট।</p></details>
+<h3>Count boards only</h3>
+<p>Boards store না করে solution count return করো।</p>
+<details><summary>Expected result and hint</summary><p>n=5 → 10। Base case 1 return, branch counts sum করো।</p></details>
+<p><a href="Notebooks/Module_10_N_Queens.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/n-queens/question?list=neetcode150">N Queens (LC 51)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-9">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Subsets</h2><details><summary>Append path আর append path.copy() একই?</summary><p>না। Original path undo হলে saved references-ও বদলাবে।</p></details><details><summary>Keep only size k</summary><p>শুধু k elements-এর subset return করো। [1,2,3], k=2 → [1,2], [1,3], [2,3]। Depth k-তে append করে return করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Combination Sum</h2><details><summary>Zero candidate allow করলে কী হয়?</summary><p>Remaining কমে না। Reuse branch terminate নাও করতে পারে।</p></details><details><summary>Filter for exact length</summary><p>Sum-এর পাশাপাশি exactly k choices রাখো। [2,3,6,7], target 7, k=3 → [2,2,3]। Depth k ও remaining zero দুটোই check করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Combination Sum II</h2><details><summary>i&gt;0 দিয়ে dup skip করলে কী হারাবে?</summary><p>Child depth-এ valid second 1 বাদ পড়বে। Compare i&gt;start।</p></details><details><summary>Return a witness</summary><p>সব result-এর বদলে প্রথম valid combination ফেরাও। [1,1,2], target 2 → [1,1]। Found result parent frames-এ propagate করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Permutations</h2><details><summary>Subsets-এর increasing index loop এখানে চলে?</summary><p>না। [2,1] তৈরি করতে পরে smaller index choose করতে হয়।</p></details><details><summary>Build unique permutations</summary><p>Repeated values allow করে distinct outputs দাও। [1,1,2] → 3 outputs। Value frequency map decrement এবং restore করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Subsets II</h2><details><summary>Duplicate input বাদ দিলে কী হারাবে?</summary><p>[2,2]-এর মতো valid subset হারাবে।</p></details><details><summary>Count without enumeration</summary><p>Distinct subsets-এর count বের করো। [1,2,2] → 6। Frequency f হলে 0..f copies, তাই product of (f+1)।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Generate Parentheses</h2><details><summary>close == n হলেই stop safe?</summary><p>হ্যাঁ। closed ≤ opened ≤ n, তাই দুটোই n।</p></details><details><summary>Limit nesting</summary><p>Maximum nesting depth d-এর বেশি হতে দিয়ো না। n=2, d=1 → ()()। Open করার আগে opened−closed &lt; d check করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Word Search</h2><details><summary>Global visited across starts কেন ভুল?</summary><p>আগের failed path যে cell ব্যবহার করেছে, পরের path সেটি ব্যবহার করতে পারে।</p></details><details><summary>Return a matching route</summary><p>True-এর বদলে coordinate sequence ফেরাও। AB / DC, ABC → [(0,0),(0,1),(1,1)]। Reached last letter হলে path copy রাখো।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Palindrome Partitioning</h2><details><summary>2-character palindrome test-এ inner table দরকার?</summary><p>না। Equal endpoints যথেষ্ট, interior empty।</p></details><details><summary>Find the fewest cuts</summary><p>সব partition enumerate না করে minimum cuts বের করো। aab → 1। pal[start][end] true হলে prefix DP transition করো।</p></details><p><a href="#module-8">Review the lesson</a></p></section><section class="practice-group"><h2>Phone Letter Combinations</h2><details><summary>Digit 7 আর 9 কেন branching factor বদলায়?</summary><p>দুটির mapping-এ চারটি letters।</p></details><details><summary>Produce combinations lazily</summary><p>List বানানোর বদলে generator লেখো। next for 23 → ad। Recursive calls-এ yield from ব্যবহার করো।</p></details><p><a href="#module-9">Review the lesson</a></p></section><section class="practice-group"><h2>N Queens</h2><details><summary>Row check আলাদা set-এ নেই কেন?</summary><p>Recursive depth এক row। Row প্রতি এক placement করলেই যথেষ্ট।</p></details><details><summary>Count boards only</summary><p>Boards store না করে solution count return করো। n=5 → 10। Base case 1 return, branch counts sum করো।</p></details><p><a href="#module-10">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Path record করার সময় copy করো। Recursion ফেরার পরে choice restore করো।</li><li>Combination reuse-এ start=i, one-use-এ start=i+1। Equal siblings একই depth-এ skip করো।</li><li>Board search-এ visited current path-এর। Queens-এ col, row−col, row+col track করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Subsets</a></th><td role="cell">O(n·2ⁿ) সময় ও output, O(n) auxiliary space। Distinct input।</td><td role="cell"><a href="https://neetcode.io/problems/subsets/question?list=neetcode150">Subsets (LC 78)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Combination Sum</a></th><td role="cell">m candidates, depth d=target/min(candidate)। O((m+1)^(d+1)+output size) loose bound, O(d+m) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum/question?list=neetcode150">Combination Sum (LC 39)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Combination Sum II</a></th><td role="cell">O(n·2ⁿ) upper bound, O(n) auxiliary space, output ছাড়া। Positive values।</td><td role="cell"><a href="https://neetcode.io/problems/combination-target-sum-ii/question?list=neetcode150">Combination Sum II (LC 40)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Permutations</a></th><td role="cell">O(n·n!) সময় ও output, O(n) auxiliary space। Distinct input।</td><td role="cell"><a href="https://neetcode.io/problems/permutations/question?list=neetcode150">Permutations (LC 46)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Subsets II</a></th><td role="cell">O(n·2ⁿ) upper bound সময়, O(n) auxiliary space, output বাদে।</td><td role="cell"><a href="https://neetcode.io/problems/subsets-ii/question?list=neetcode150">Subsets II (LC 90)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Generate Parentheses</a></th><td role="cell">Cₙ Catalan outputs। O(n·Cₙ) সময় ও output, O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/generate-parentheses/question?list=neetcode150">Generate Parentheses (LC 22)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Word Search</a></th><td role="cell">R×C board, word L। O(RC·3^(L−1)) loose bound, O(L) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/search-for-word/question?list=neetcode150">Word Search (LC 79)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Palindrome Partitioning</a></th><td role="cell">O(n² + n·2ⁿ) সময়, O(n²) auxiliary space এবং আলাদা output।</td><td role="cell"><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150">Palindrome Partitioning (LC 131)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">Phone Letter Combinations</a></th><td role="cell">n digits, P combinations। O(nP) সময় ও output, O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/combinations-of-a-phone-number/question?list=neetcode150" aria-label="Letter Combinations of a Phone Number (LC 17)">Phone Combinations (LC 17)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">N Queens</a></th><td role="cell">O(n·n! + S·n²) upper bound এবং O(n) auxiliary state, S solutions-এর board output আলাদা।</td><td role="cell"><a href="https://neetcode.io/problems/n-queens/question?list=neetcode150">N Queens (LC 51)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

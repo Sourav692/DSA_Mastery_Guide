@@ -1,6 +1,6 @@
 # DSA Mastery Guide
 
-119 data structures and algorithms lessons in Bengali and English, with dry runs, Python notebooks and a NeetCode 150 tracker.
+178 data structures and algorithms lessons in Bengali and English, with dry runs, Python notebooks and a NeetCode 150 tracker.
 
 **Live site:** https://sourav692.github.io/DSA_Mastery_Guide/
 
@@ -10,6 +10,7 @@
 | Trees and tries | DFS, BFS, BST, Serialization, Tree DP, Trie | 43 |
 | Graphs | Traversal, Grids, Topological Order, Union-Find, Shortest Paths, Spanning Trees | 16 |
 | Applied patterns | Heap, Advanced Graphs, Greedy, Intervals | 27 |
+| Algorithm patterns | Linked List, Backtracking, 1-D DP, 2-D DP, Bit Manipulation, Math & Geometry | 59 |
 
 ## Preview locally
 

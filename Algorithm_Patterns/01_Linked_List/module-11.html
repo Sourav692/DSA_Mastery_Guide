@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse Nodes in K Group | DSA Mastery Guide</title>
+<meta name="description" content="Reverse Nodes in K Group in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html" aria-current="page">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html" aria-current="page">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-11">
+<header class="hero"><h1>11 · Reverse Nodes in K Group</h1><p>পরের k nodes আগে খুঁজে তারপর reverse করো।</p><a href="#module-11-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>group_end.next boundary। Reverse loop-এ prev boundary থেকে শুরু করলে old head tail হয়ে suffix-এ ঠিকমতো জোড়ে। Short suffix untouched।</p></aside>
+<section id="module-11-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reverse Nodes in K Group dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">List 1→2→3→4→5, k=2</th><td role="cell">Group 1,2; boundary 3</td><td role="cell">2→1 reconnects to 3</td></tr><tr role="row"><th scope="row" role="rowheader">Next group 3,4</th><td role="cell">Boundary 5</td><td role="cell">4→3 reconnects to 5</td></tr><tr role="row"><th scope="row" role="rowheader">Only 5 remains</th><td role="cell">Fewer than k</td><td role="cell">Result 2→1→4→3→5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val, self.next = val, next
+
+def reverse_k_group(head, k):
+    dummy = ListNode(0, head)
+    before = dummy
+    while True:
+        end = before
+        for _ in range(k):
+            end = end.next
+            if end is None:
+                return dummy.next
+        boundary = end.next
+        current, previous = before.next, boundary
+        while current is not boundary:
+            following = current.next
+            current.next = previous
+            previous, current = current, following
+        old_head = before.next
+        before.next = end
+        before = old_head</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>def make(values):
+    head = None
+    for val in reversed(values):
+        head = ListNode(val, head)
+    return head
+
+
+def values(head):
+    result = []
+    while head:
+        result.append(head.val)
+        head = head.next
+    return result
+
+assert values(reverse_k_group(make([1, 2, 3, 4, 5]), 2)) == [2, 1, 4, 3, 5]
+assert values(reverse_k_group(make([1, 2, 3, 4, 5]), 3)) == [3, 2, 1, 4, 5]
+assert values(reverse_k_group(make([1, 2]), 1)) == [1, 2]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) অতিরিক্ত space। k ≥ 1।</p>
+<h2>Practice</h2>
+<details><summary>Reverse করে পরে count check করলে কী ঝুঁকি?</summary><p>Short tail restore করতে হবে। Boundary আগে দেখলে links untouched থাকে।</p></details>
+<h3>Reverse the short tail too</h3>
+<p>শেষ incomplete group-ও উল্টে দাও।</p>
+<details><summary>Expected result and hint</summary><p>1→2→3→4→5, k=3 → 3→2→1→5→4। শেষ available node-কে end ধরে boundary None দাও।</p></details>
+<p><a href="Notebooks/Module_11_Reverse_Nodes_in_K_Group.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" aria-label="Reverse Nodes in K Group (LC 25)">Reverse K Group (LC 25)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-10.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

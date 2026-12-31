@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sum of Two Integers | DSA Mastery Guide</title>
+<meta name="description" content="Sum of Two Integers in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html" aria-current="page">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html" aria-current="page">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Sum of Two Integers</h1><p>XOR carry ছাড়া sum দেয়। AND-এর set bits যেখানে carry দরকার, সেগুলো এক ঘর left shift করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Masked 32-bit values-এ carry high দিকে move করে, তাই terminate করে। শেষ unsigned word sign bit set হলে signed representation ফেরাও।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Sum of Two Integers dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add 5 and 3</th><td role="cell">XOR 6, shifted carry 2</td><td role="cell">Continue with 6 and 2</td></tr><tr role="row"><th scope="row" role="rowheader">XOR 4, shifted carry 4</th><td role="cell">Continue with 4 and 4</td><td role="cell">Carry propagates</td></tr><tr role="row"><th scope="row" role="rowheader">XOR 0, shifted carry 8</th><td role="cell">Next XOR gives 8 without carry</td><td role="cell">Result 8</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def get_sum(a, b):
+    mask = 0xffffffff
+    a, b = a &amp; mask, b &amp; mask
+    while b:
+        a, b = (a ^ b) &amp; mask, ((a &amp; b) &lt;&lt; 1) &amp; mask
+    return a if a &lt; 0x80000000 else ~(a ^ mask)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert get_sum(5,3) == 8
+assert get_sum(-4,3) == -1
+assert get_sum(-1,1) == 0
+assert get_sum(-2,-3) == -5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>32-bit words-এর জন্য O(1) সময়/space। Width w ধরে সর্বোচ্চ w carry rounds।</p>
+<h2>Practice</h2>
+<details><summary>Mask কেন Python-এ দরকার?</summary><p>Negative integers sign-extend হয়। Fixed-width carry trim না করলে loop চলতে পারে।</p></details>
+<h3>Explore 8-bit wraparound</h3>
+<p>Mask ও sign threshold বদলে 8-bit result দাও।</p>
+<details><summary>Expected result and hint</summary><p>127 plus 1 → −128। Mask 0xff, sign bit 0x80।</p></details>
+<p><a href="Notebooks/Module_06_Sum_of_Two_Integers.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/sum-of-two-integers/question?list=neetcode150">Sum of Two Integers (LC 371)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

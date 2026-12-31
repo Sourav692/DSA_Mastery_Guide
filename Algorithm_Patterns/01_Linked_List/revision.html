@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revision card | DSA Mastery Guide</title>
+<meta name="description" content="Revision card in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Reverse করার আগে next save করো। Dummy head দিয়ে first node-ও remove করা যায়।</li><li>Fast/slow দিয়ে cycle বা midpoint। Two-pointer gap দিয়ে end-relative position।</li><li>LRU-তে map lookup আর list order একসঙ্গে update। K-way merge-এ প্রতি list-এর এক candidate heap-এ রাখো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Reverse Linked List</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-a-linked-list/question?list=neetcode150">Reverse Linked List (LC 206)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Merge Two Sorted Lists</a></th><td role="cell">O(n+m) সময়, O(1) অতিরিক্ত space। Inputs disjoint এবং links reuse হয়।</td><td role="cell"><a href="https://neetcode.io/problems/merge-two-sorted-linked-lists/question?list=neetcode150">Merge Two Sorted Lists (LC 21)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Linked List Cycle</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/linked-list-cycle-detection/question?list=neetcode150">Linked List Cycle (LC 141)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Reorder List</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space। In place।</td><td role="cell"><a href="https://neetcode.io/problems/reorder-linked-list/question?list=neetcode150">Reorder List (LC 143)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Remove Nth from End</a></th><td role="cell">O(L) সময়, O(1) অতিরিক্ত space। 1 ≤ n ≤ L।</td><td role="cell"><a href="https://neetcode.io/problems/remove-node-from-end-of-linked-list/question?list=neetcode150" aria-label="Remove Nth Node From End of List (LC 19)">Remove Nth from End (LC 19)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Copy Random List</a></th><td role="cell">O(n) সময় ও O(n) auxiliary map space, output বাদে।</td><td role="cell"><a href="https://neetcode.io/problems/copy-linked-list-with-random-pointer/question?list=neetcode150" aria-label="Copy List With Random Pointer (LC 138)">Copy Random List (LC 138)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Add Two Numbers</a></th><td role="cell">O(max(n,m)) সময় ও O(1) auxiliary space, output ছাড়া।</td><td role="cell"><a href="https://neetcode.io/problems/add-two-numbers/question?list=neetcode150">Add Two Numbers (LC 2)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">Find the Duplicate Number</a></th><td role="cell">O(n) সময় এবং O(1) space। n+1 entries, values 1..n, একটি distinct duplicate।</td><td role="cell"><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150">Find the Duplicate Number (LC 287)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-9.html">LRU Cache</a></th><td role="cell">Get/put expected O(1), capacity C-তে O(C) space।</td><td role="cell"><a href="https://neetcode.io/problems/lru-cache/question?list=neetcode150">LRU Cache (LC 146)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-10.html">Merge K Sorted Lists</a></th><td role="cell">মোট N nodes ও k lists-এ O(k+N log(k+1)) সময়, O(k) অতিরিক্ত space।</td><td role="cell"><a href="https://neetcode.io/problems/merge-k-sorted-linked-lists/question?list=neetcode150">Merge K Sorted Lists (LC 23)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-11.html">Reverse Nodes in K Group</a></th><td role="cell">O(n) সময়, O(1) অতিরিক্ত space। k ≥ 1।</td><td role="cell"><a href="https://neetcode.io/problems/reverse-nodes-in-k-group/question?list=neetcode150" aria-label="Reverse Nodes in K Group (LC 25)">Reverse K Group (LC 25)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

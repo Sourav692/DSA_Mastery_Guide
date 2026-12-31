@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math &amp; Geometry · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="Math &amp; Geometry · All lessons in the Algorithm Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Rotate Image</a>
+<a href="#module-2">02 · Spiral Matrix</a>
+<a href="#module-3">03 · Set Matrix Zeroes</a>
+<a href="#module-4">04 · Happy Number</a>
+<a href="#module-5">05 · Plus One</a>
+<a href="#module-6">06 · Pow(x, n)</a>
+<a href="#module-7">07 · Multiply Strings</a>
+<a href="#module-8">08 · Detect Squares</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Rotate Image</a>
+<a href="#module-2">02 · Spiral Matrix</a>
+<a href="#module-3">03 · Set Matrix Zeroes</a>
+<a href="#module-4">04 · Happy Number</a>
+<a href="#module-5">05 · Plus One</a>
+<a href="#module-6">06 · Pow(x, n)</a>
+<a href="#module-7">07 · Multiply Strings</a>
+<a href="#module-8">08 · Detect Squares</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Math &amp; Geometry</h1><p>Matrix coordinate movement, carry propagation, finite-state cycles আর counting arguments শেখো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Rotate Image</a></th><td role="cell"><a href="https://neetcode.io/problems/rotate-matrix/question?list=neetcode150">Rotate Image (LC 48)</a></td><td role="cell"><a href="Notebooks/Module_01_Rotate_Image.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Spiral Matrix</a></th><td role="cell"><a href="https://neetcode.io/problems/spiral-matrix/question?list=neetcode150">Spiral Matrix (LC 54)</a></td><td role="cell"><a href="Notebooks/Module_02_Spiral_Matrix.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · Set Matrix Zeroes</a></th><td role="cell"><a href="https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150">Set Matrix Zeroes (LC 73)</a></td><td role="cell"><a href="Notebooks/Module_03_Set_Matrix_Zeroes.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · Happy Number</a></th><td role="cell"><a href="https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150">Happy Number (LC 202)</a></td><td role="cell"><a href="Notebooks/Module_04_Happy_Number.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Plus One</a></th><td role="cell"><a href="https://neetcode.io/problems/plus-one/question?list=neetcode150">Plus One (LC 66)</a></td><td role="cell"><a href="Notebooks/Module_05_Plus_One.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Pow(x, n)</a></th><td role="cell"><a href="https://neetcode.io/problems/pow-x-n/question?list=neetcode150">Pow(x, n) (LC 50)</a></td><td role="cell"><a href="Notebooks/Module_06_Pow_x_n.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Multiply Strings</a></th><td role="cell"><a href="https://neetcode.io/problems/multiply-strings/question?list=neetcode150">Multiply Strings (LC 43)</a></td><td role="cell"><a href="Notebooks/Module_07_Multiply_Strings.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Detect Squares</a></th><td role="cell"><a href="https://neetcode.io/problems/count-squares/question?list=neetcode150">Detect Squares (LC 2013)</a></td><td role="cell"><a href="Notebooks/Module_08_Detect_Squares.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../06-math-and-geometry.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Rotate Image</h2><p>Square matrix clockwise rotate করতে transpose করে প্রতিটি row reverse করো।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Original (r,c) transpose-এ (c,r), row reverse-এ (c,n−1−r) হয়। Diagonal-এর এক side swap করো।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Rotate Image dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Matrix [1,2] / [3,4]</th><td role="cell">Transpose</td><td role="cell">[1,3] / [2,4]</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse first row</th><td role="cell">[3,1]</td><td role="cell">Original 1 moves right</td></tr><tr role="row"><th scope="row" role="rowheader">Reverse second row</th><td role="cell">[4,2]</td><td role="cell">Clockwise rotation complete</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def rotate(matrix):
+    n = len(matrix)
+    for r in range(n):
+        for c in range(r+1,n):
+            matrix[r][c], matrix[c][r] = matrix[c][r], matrix[r][c]
+    for row in matrix:
+        row.reverse()</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>matrix = [[1,2],[3,4]]
+rotate(matrix)
+assert matrix == [[3,1],[4,2]]
+matrix = [[7]]
+rotate(matrix)
+assert matrix == [[7]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময় ও O(1) auxiliary space। In place।</p>
+<h2>Practice</h2>
+<details><summary>Transpose-এ সব pairs swap করলে?</summary><p>প্রতিটি off-diagonal pair দুবার swap হয়ে revert করবে।</p></details>
+<h3>Rotate counterclockwise</h3>
+<p>Transpose-এর পরে row order reverse করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,2] / [3,4] → [2,4] / [1,3]। Inner rows নয়, outer list reverse করো।</p></details>
+<p><a href="Notebooks/Module_01_Rotate_Image.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/rotate-matrix/question?list=neetcode150">Rotate Image (LC 48)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Spiral Matrix</h2><p>Unvisited rectangle-এর চার boundaries রাখো। প্রতি side emit করে boundary inward move করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Bottom এবং left visit-এর আগে remaining row/column আছে কি না দেখো। এতে single row বা column duplicate হয় না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Spiral Matrix dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grid 1..9 in three rows</th><td role="cell">Top 1,2,3 then right 6,9</td><td role="cell">Shrink top and right</td></tr><tr role="row"><th scope="row" role="rowheader">Bottom 8,7 then left 4</th><td role="cell">Shrink bottom and left</td><td role="cell">Only center remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read 5</th><td role="cell">Boundaries cross</td><td role="cell">Return clockwise order</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def spiral_order(matrix):
+    if not matrix or not matrix[0]:
+        return []
+    top,bottom = 0,len(matrix)-1
+    left,right = 0,len(matrix[0])-1
+    output = []
+    while top &lt;= bottom and left &lt;= right:
+        for c in range(left,right+1):
+            output.append(matrix[top][c])
+        top += 1
+        for r in range(top,bottom+1):
+            output.append(matrix[r][right])
+        right -= 1
+        if top &lt;= bottom:
+            for c in range(right,left-1,-1):
+                output.append(matrix[bottom][c])
+            bottom -= 1
+        if left &lt;= right:
+            for r in range(bottom,top-1,-1):
+                output.append(matrix[r][left])
+            left += 1
+    return output</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert spiral_order([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]
+assert spiral_order([[1],[2],[3]]) == [1,2,3]
+assert spiral_order([[1,2,3]]) == [1,2,3]
+assert spiral_order([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(RC) সময়, O(1) auxiliary space, output বাদে।</p>
+<h2>Practice</h2>
+<details><summary>Single remaining row-এ bottom pass চালানো safe?</summary><p>Top consume করার পরে top&gt;bottom। Guard না থাকলে duplicate হবে।</p></details>
+<h3>Fill a spiral matrix</h3>
+<p>Traversal order-এ 1..n² লিখে matrix ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>n=2 → [1,2] / [4,3]। Read-এর বদলে next counter assign করো।</p></details>
+<p><a href="Notebooks/Module_02_Spiral_Matrix.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/spiral-matrix/question?list=neetcode150">Spiral Matrix (LC 54)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · Set Matrix Zeroes</h2><p>First row ও column-কে interior zero markers হিসেবে reuse করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Original first row/column-এ zero ছিল কি না আগে save করো। Interior mark শেষে interior zero করো, boundary flags সবশেষে apply করো।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Set Matrix Zeroes dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grid [1,1,1] / [1,0,1] / [1,1,1]</th><td role="cell">Interior zero at (1,1)</td><td role="cell">Mark row 1 and column 1</td></tr><tr role="row"><th scope="row" role="rowheader">Zero interior using markers</th><td role="cell">Row 1 or column 1 cells become zero</td><td role="cell">Other cells remain</td></tr><tr role="row"><th scope="row" role="rowheader">Apply saved boundary flags</th><td role="cell">Neither boundary originally had zero</td><td role="cell">Result 101 / 000 / 101</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def set_zeroes(matrix):
+    if not matrix or not matrix[0]:
+        return
+    rows,cols = len(matrix),len(matrix[0])
+    zero_row = any(value == 0 for value in matrix[0])
+    zero_col = any(row[0] == 0 for row in matrix)
+    for r in range(1,rows):
+        for c in range(1,cols):
+            if matrix[r][c] == 0:
+                matrix[r][0] = matrix[0][c] = 0
+    for r in range(1,rows):
+        for c in range(1,cols):
+            if matrix[r][0] == 0 or matrix[0][c] == 0:
+                matrix[r][c] = 0
+    if zero_row:
+        for c in range(cols):
+            matrix[0][c] = 0
+    if zero_col:
+        for r in range(rows):
+            matrix[r][0] = 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>matrix = [[1,1,1],[1,0,1],[1,1,1]]
+set_zeroes(matrix)
+assert matrix == [[1,0,1],[0,0,0],[1,0,1]]
+matrix = [[0,1,2],[3,4,5]]
+set_zeroes(matrix)
+assert matrix == [[0,0,0],[0,4,5]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(RC) সময়, O(1) auxiliary space। In place।</p>
+<h2>Practice</h2>
+<details><summary>During first scan directly full row zero করলে কী হয়?</summary><p>নতুন zeros ভুল করে original markers হয়ে অন্য columns মুছে দেবে।</p></details>
+<h3>Use explicit marker sets</h3>
+<p>Constant-space shortcut বাদ দিয়ে two sets-এর reference লিখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1,0],[1,1]] → [[0,0],[1,0]]। Read pass শেষে write pass করো।</p></details>
+<p><a href="Notebooks/Module_03_Set_Matrix_Zeroes.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150">Set Matrix Zeroes (LC 73)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · Happy Number</h2><p>Digit squares sum বারবার apply করো। Deterministic transition-এ repeated state মানে cycle।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>1 হলো fixed point। Slow এক transition, fast দুই transitions। Meeting 1-এ হলে happy, নয়তো non-1 cycle।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Happy Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 19</th><td role="cell">1²+9²=82</td><td role="cell">Next state</td></tr><tr role="row"><th scope="row" role="rowheader">82 then 68</th><td role="cell">64+4=68, then 36+64=100</td><td role="cell">Reach 100</td></tr><tr role="row"><th scope="row" role="rowheader">Apply again</th><td role="cell">1²=1</td><td role="cell">Fixed point, happy</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_happy(n):
+    def next_value(value):
+        total = 0
+        while value:
+            value, digit = divmod(value,10)
+            total += digit*digit
+        return total
+
+    slow,fast = n,next_value(n)
+    while fast != 1 and slow != fast:
+        slow = next_value(slow)
+        fast = next_value(next_value(fast))
+    return fast == 1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_happy(19)
+assert is_happy(1)
+assert not is_happy(2)
+assert not is_happy(4)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Floyd detection O(1) auxiliary state। Initial d-digit transform O(d), তারপর decimal digit-square states bounded shrink করে।</p>
+<h2>Practice</h2>
+<details><summary>Repeated non-1 value থেকে পরে 1 reach করা সম্ভব?</summary><p>না। Deterministic next state একই cycle repeat করবে।</p></details>
+<h3>Trace with a set</h3>
+<p>Floyd-এর বদলে seen states ও visited order রাখো।</p>
+<details><summary>Expected result and hint</summary><p>19 → [19,82,68,100,1]। Repeat detect করলে stop করো।</p></details>
+<p><a href="Notebooks/Module_04_Happy_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150">Happy Number (LC 202)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Plus One</h2><p>Rightmost digit থেকে carry propagate করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>9 হলে digit zero করে carry left-এ। First non-9 increment হলেই finish। সব 9 হলে leading 1 প্রয়োজন।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Plus One dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Digits [1,9,9]</th><td role="cell">Rightmost 9 becomes 0</td><td role="cell">Carry 1</td></tr><tr role="row"><th scope="row" role="rowheader">Next 9 becomes 0</th><td role="cell">Carry still 1</td><td role="cell">Prefix [1]</td></tr><tr role="row"><th scope="row" role="rowheader">Increment 1</th><td role="cell">Become 2</td><td role="cell">Return [2,0,0]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def plus_one(digits):
+    for i in range(len(digits)-1,-1,-1):
+        if digits[i] &lt; 9:
+            digits[i] += 1
+            return digits
+        digits[i] = 0
+    return [1] + digits</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert plus_one([1,9,9]) == [2,0,0]
+assert plus_one([9,9]) == [1,0,0]
+assert plus_one([0]) == [1]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) worst-case সময়, O(1) auxiliary space, longer output ছাড়া। Input digits mutate হয়।</p>
+<h2>Practice</h2>
+<details><summary>সব digits 9 হলে old list-ই যথেষ্ট?</summary><p>না। Result-এ এক digit বেশি লাগে।</p></details>
+<h3>Add a small digit</h3>
+<p>0..9 integer k input হিসেবে add করো।</p>
+<details><summary>Expected result and hint</summary><p>[9,8] plus 7 → [1,0,5]। প্রতিটি digit-এ divmod দিয়ে carry গণনা করো।</p></details>
+<p><a href="Notebooks/Module_05_Plus_One.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/plus-one/question?list=neetcode150">Plus One (LC 66)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Pow(x, n)</h2><p>Exponent-এর bits অনুযায়ী repeated squaring করো। Odd exponent হলে current base result-এ multiply করো।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>result × base^remaining invariant। Negative exponent-এ base reciprocal এবং exponent positive করো।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Pow(x, n) dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Compute 2^13</th><td role="cell">13 odd: take factor 2</td><td role="cell">Remaining 6, base 4</td></tr><tr role="row"><th scope="row" role="rowheader">6 even: skip factor 4</th><td role="cell">Remaining 3, base 16</td><td role="cell">Result 2</td></tr><tr role="row"><th scope="row" role="rowheader">3 and then 1 odd</th><td role="cell">Take 16 then 256</td><td role="cell">Result 8192</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def my_pow(base, exponent):
+    if exponent &lt; 0:
+        base = 1/base
+        exponent = -exponent
+    result = 1
+    while exponent:
+        if exponent &amp; 1:
+            result *= base
+        base *= base
+        exponent &gt;&gt;= 1
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert my_pow(2,13) == 8192
+assert my_pow(2,-3) == 0.125
+assert my_pow(0,5) == 0
+assert my_pow(5,0) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(log(|n|+1)) multiplications, O(1) auxiliary space। Zero-এর negative exponent undefined।</p>
+<h2>Practice</h2>
+<details><summary>Exponent 0-এ কেন result 1?</summary><p>Empty product-এর multiplicative identity 1।</p></details>
+<h3>Count multiplications</h3>
+<p>Power-এর সঙ্গে loop count ও selected factors count ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>Exponent 13 has four rounds and three set bits। Odd branch ও main loop আলাদা count করো।</p></details>
+<p><a href="Notebooks/Module_06_Pow_x_n.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/pow-x-n/question?list=neetcode150">Pow(x, n) (LC 50)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Multiply Strings</h2><p>Grade-school multiplication-এ positions i,j-এর product result positions i+j এবং i+j+1-এ যায়।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Right-to-left loops-এ lower position normalize করে carry বামে add করো। শেষে leading zeros drop করো।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Multiply Strings dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Multiply 12 and 34</th><td role="cell">2×4 contributes 8 units</td><td role="cell">Units digit 8</td></tr><tr role="row"><th scope="row" role="rowheader">Cross terms contribute 2×3+1×4</th><td role="cell">10 tens gives carry 1</td><td role="cell">Tens digit 0</td></tr><tr role="row"><th scope="row" role="rowheader">Hundreds 1×3 plus carry</th><td role="cell">4 hundreds</td><td role="cell">Return 408</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def multiply_strings(first, second):
+    m,n = len(first),len(second)
+    digits = [0]*(m+n)
+    for i in range(m-1,-1,-1):
+        a = ord(first[i])-ord(&quot;0&quot;)
+        for j in range(n-1,-1,-1):
+            b = ord(second[j])-ord(&quot;0&quot;)
+            position = i+j+1
+            carry,digits[position] = divmod(digits[position]+a*b,10)
+            digits[position-1] += carry
+    return &quot;&quot;.join(map(str,digits)).lstrip(&quot;0&quot;) or &quot;0&quot;</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert multiply_strings(&quot;12&quot;,&quot;34&quot;) == &quot;408&quot;
+assert multiply_strings(&quot;999&quot;,&quot;999&quot;) == &quot;998001&quot;
+assert multiply_strings(&quot;123456&quot;,&quot;0&quot;) == &quot;0&quot;
+assert multiply_strings(&quot;001&quot;,&quot;006&quot;) == &quot;6&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Lengths m,n হলে O(mn) সময় এবং O(m+n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Whole inputs int-এ convert করতে হবে?</summary><p>না। Individual digit conversion-ই যথেষ্ট।</p></details>
+<h3>Return partial rows</h3>
+<p>প্রতিটি multiplier digit-এর shifted product record করো।</p>
+<details><summary>Expected result and hint</summary><p>12×34 → 48 and 360। i-th row-এর shift multiplier place-এর উপর নির্ভর করে।</p></details>
+<p><a href="Notebooks/Module_07_Multiply_Strings.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/multiply-strings/question?list=neetcode150">Multiply Strings (LC 43)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Detect Squares</h2><p>Query point-এর same x-এ vertical partner বাছো। Side length abs(y−qy); opposite column বামে বা ডানে হতে পারে।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি orientation-এ three stored points-এর multiplicities multiply হয়। Query point নিজে stored হওয়া দরকার নেই।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Detect Squares dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Add (3,10),(11,2),(3,2)</th><td role="cell">Query (11,10)</td><td role="cell">Vertical partner (11,2)</td></tr><tr role="row"><th scope="row" role="rowheader">Side length 8</th><td role="cell">Check x=3 and x=19</td><td role="cell">Only x=3 has both corners</td></tr><tr role="row"><th scope="row" role="rowheader">Add another (3,2)</th><td role="cell">One corner now has multiplicity 2</td><td role="cell">Count increases to 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import Counter, defaultdict
+
+
+class DetectSquares:
+    def __init__(self):
+        self.columns = defaultdict(Counter)
+
+    def add(self, point):
+        x,y = point
+        self.columns[x][y] += 1
+
+    def count(self, point):
+        qx,qy = point
+        total = 0
+        for y,count in self.columns.get(qx, {}).items():
+            side = abs(y-qy)
+            if side == 0:
+                continue
+            for x in (qx-side,qx+side):
+                other = self.columns.get(x)
+                if other is not None:
+                    total += count * other[y] * other[qy]
+        return total</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>squares = DetectSquares()
+for point in [(3,10),(11,2),(3,2)]:
+    squares.add(point)
+assert squares.count((11,10)) == 1
+assert squares.count((14,8)) == 0
+squares.add((3,2))
+assert squares.count((11,10)) == 2</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>add expected O(1)। Same x-এ u distinct y হলে count expected O(u)। Stored distinct points অনুযায়ী space।</p>
+<h2>Practice</h2>
+<details><summary>Same point added twice কি একবার count হবে?</summary><p>না। Stored occurrences আলাদা choices।</p></details>
+<h3>List distinct squares</h3>
+<p>Count-এর বদলে compatible coordinates triples ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>(11,10) query → one coordinate triple in the example। Multiplicities ignore করে দুই other-column counts positive কিনা দেখো।</p></details>
+<p><a href="Notebooks/Module_08_Detect_Squares.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/count-squares/question?list=neetcode150">Detect Squares (LC 2013)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Rotate Image</h2><details><summary>Transpose-এ সব pairs swap করলে?</summary><p>প্রতিটি off-diagonal pair দুবার swap হয়ে revert করবে।</p></details><details><summary>Rotate counterclockwise</summary><p>Transpose-এর পরে row order reverse করো। [1,2] / [3,4] → [2,4] / [1,3]। Inner rows নয়, outer list reverse করো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Spiral Matrix</h2><details><summary>Single remaining row-এ bottom pass চালানো safe?</summary><p>Top consume করার পরে top&gt;bottom। Guard না থাকলে duplicate হবে।</p></details><details><summary>Fill a spiral matrix</summary><p>Traversal order-এ 1..n² লিখে matrix ফেরাও। n=2 → [1,2] / [4,3]। Read-এর বদলে next counter assign করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>Set Matrix Zeroes</h2><details><summary>During first scan directly full row zero করলে কী হয়?</summary><p>নতুন zeros ভুল করে original markers হয়ে অন্য columns মুছে দেবে।</p></details><details><summary>Use explicit marker sets</summary><p>Constant-space shortcut বাদ দিয়ে two sets-এর reference লিখো। [[1,0],[1,1]] → [[0,0],[1,0]]। Read pass শেষে write pass করো।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>Happy Number</h2><details><summary>Repeated non-1 value থেকে পরে 1 reach করা সম্ভব?</summary><p>না। Deterministic next state একই cycle repeat করবে।</p></details><details><summary>Trace with a set</summary><p>Floyd-এর বদলে seen states ও visited order রাখো। 19 → [19,82,68,100,1]। Repeat detect করলে stop করো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Plus One</h2><details><summary>সব digits 9 হলে old list-ই যথেষ্ট?</summary><p>না। Result-এ এক digit বেশি লাগে।</p></details><details><summary>Add a small digit</summary><p>0..9 integer k input হিসেবে add করো। [9,8] plus 7 → [1,0,5]। প্রতিটি digit-এ divmod দিয়ে carry গণনা করো।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Pow(x, n)</h2><details><summary>Exponent 0-এ কেন result 1?</summary><p>Empty product-এর multiplicative identity 1।</p></details><details><summary>Count multiplications</summary><p>Power-এর সঙ্গে loop count ও selected factors count ফেরাও। Exponent 13 has four rounds and three set bits। Odd branch ও main loop আলাদা count করো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Multiply Strings</h2><details><summary>Whole inputs int-এ convert করতে হবে?</summary><p>না। Individual digit conversion-ই যথেষ্ট।</p></details><details><summary>Return partial rows</summary><p>প্রতিটি multiplier digit-এর shifted product record করো। 12×34 → 48 and 360। i-th row-এর shift multiplier place-এর উপর নির্ভর করে।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Detect Squares</h2><details><summary>Same point added twice কি একবার count হবে?</summary><p>না। Stored occurrences আলাদা choices।</p></details><details><summary>List distinct squares</summary><p>Count-এর বদলে compatible coordinates triples ফেরাও। (11,10) query → one coordinate triple in the example। Multiplicities ignore করে দুই other-column counts positive কিনা দেখো।</p></details><p><a href="#module-8">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Rotate-এ coordinate mapping। Spiral-এ shrinking boundaries। Zeroes-এ marks এবং writes আলাদা passes।</li><li>Repeated deterministic state cycle বোঝায়। Power-এ exponent প্রতি round অর্ধেক।</li><li>Digit products উপযুক্ত positions-এ জমা করো। Detect Squares-এ একই side-এর three multiplicities গুণ করো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Rotate Image</a></th><td role="cell">O(n²) সময় ও O(1) auxiliary space। In place।</td><td role="cell"><a href="https://neetcode.io/problems/rotate-matrix/question?list=neetcode150">Rotate Image (LC 48)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Spiral Matrix</a></th><td role="cell">O(RC) সময়, O(1) auxiliary space, output বাদে।</td><td role="cell"><a href="https://neetcode.io/problems/spiral-matrix/question?list=neetcode150">Spiral Matrix (LC 54)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">Set Matrix Zeroes</a></th><td role="cell">O(RC) সময়, O(1) auxiliary space। In place।</td><td role="cell"><a href="https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150">Set Matrix Zeroes (LC 73)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">Happy Number</a></th><td role="cell">Floyd detection O(1) auxiliary state। Initial d-digit transform O(d), তারপর decimal digit-square states bounded shrink করে।</td><td role="cell"><a href="https://neetcode.io/problems/non-cyclical-number/question?list=neetcode150">Happy Number (LC 202)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Plus One</a></th><td role="cell">O(n) worst-case সময়, O(1) auxiliary space, longer output ছাড়া। Input digits mutate হয়।</td><td role="cell"><a href="https://neetcode.io/problems/plus-one/question?list=neetcode150">Plus One (LC 66)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Pow(x, n)</a></th><td role="cell">O(log(|n|+1)) multiplications, O(1) auxiliary space। Zero-এর negative exponent undefined।</td><td role="cell"><a href="https://neetcode.io/problems/pow-x-n/question?list=neetcode150">Pow(x, n) (LC 50)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Multiply Strings</a></th><td role="cell">Lengths m,n হলে O(mn) সময় এবং O(m+n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/multiply-strings/question?list=neetcode150">Multiply Strings (LC 43)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Detect Squares</a></th><td role="cell">add expected O(1)। Same x-এ u distinct y হলে count expected O(u)। Stored distinct points অনুযায়ী space।</td><td role="cell"><a href="https://neetcode.io/problems/count-squares/question?list=neetcode150">Detect Squares (LC 2013)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

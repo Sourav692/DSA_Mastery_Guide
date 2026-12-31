@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleaving String | DSA Mastery Guide</title>
+<meta name="description" content="Interleaving String in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html" aria-current="page">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html" aria-current="page">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Interleaving String</h1><p>dp[i][j] বলে প্রথম i ও দ্বিতীয় j characters দিয়ে target prefix length i+j বানানো যায় কি না।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Last character first বা second থেকে এসেছে। তার source prefix এক কমিয়ে previous state ও character match দেখো।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Interleaving String dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">First ab, second cd, target acbd</th><td role="cell">Take a from first</td><td role="cell">State (1,0)</td></tr><tr role="row"><th scope="row" role="rowheader">Take c from second, then b from first</th><td role="cell">Preserve each source order</td><td role="cell">State (2,1)</td></tr><tr role="row"><th scope="row" role="rowheader">Take d from second</th><td role="cell">Both sources exhausted</td><td role="cell">True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def is_interleave(first, second, target):
+    m, n = len(first), len(second)
+    if m+n != len(target):
+        return False
+    dp = [[False]*(n+1) for _ in range(m+1)]
+    dp[0][0] = True
+    for i in range(m+1):
+        for j in range(n+1):
+            if i+j == 0:
+                continue
+            ch = target[i+j-1]
+            dp[i][j] = (i &gt; 0 and first[i-1] == ch and dp[i-1][j]) or (
+                j &gt; 0 and second[j-1] == ch and dp[i][j-1])
+    return dp[m][n]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert is_interleave(&quot;ab&quot;,&quot;cd&quot;,&quot;acbd&quot;)
+assert not is_interleave(&quot;ab&quot;,&quot;cd&quot;,&quot;adbc&quot;)
+assert is_interleave(&quot;&quot;,&quot;abc&quot;,&quot;abc&quot;)
+assert not is_interleave(&quot;a&quot;,&quot;&quot;,&quot;&quot;)</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(mn+m+n) সময় ও space; full table (m+1)×(n+1)।</p>
+<h2>Practice</h2>
+<details><summary>Repeated char দুই source-এ match হলে greedy choice safe?</summary><p>না। Suffix compatibility আলাদা। দুই reachable predecessor check করো।</p></details>
+<h3>Roll into one row</h3>
+<p>Same recurrence এক-dimensional array-তে লেখো।</p>
+<details><summary>Expected result and hint</summary><p>ab, cd, acbd → True। Left-to-right update: old dp[j] above, new dp[j−1] left।</p></details>
+<p><a href="Notebooks/Module_06_Interleaving_String.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/interleaving-string/question?list=neetcode150">Interleaving String (LC 97)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

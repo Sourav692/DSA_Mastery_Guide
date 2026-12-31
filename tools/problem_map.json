@@ -159,5 +159,76 @@
     "4": {"questions": [{"id": 252, "solution": "can_attend_meetings"}]},
     "5": {"questions": [{"id": 253, "solution": "min_meeting_rooms"}]},
     "6": {"questions": [{"id": 1851, "solution": "min_interval"}]}
+  },
+  "Algorithm_Patterns/01_Linked_List": {
+    "1": {"questions": [{"id": 206, "solution": "reverse_list"}]},
+    "2": {"questions": [{"id": 21, "solution": "merge_two_lists"}]},
+    "3": {"questions": [{"id": 141, "solution": "has_cycle"}]},
+    "4": {"questions": [{"id": 143, "solution": "reorder_list"}]},
+    "5": {"questions": [{"id": 19, "solution": "remove_nth_from_end"}]},
+    "6": {"questions": [{"id": 138, "solution": "copy_random_list"}]},
+    "7": {"questions": [{"id": 2, "solution": "add_two_numbers"}]},
+    "8": {"questions": [{"id": 287, "solution": "find_duplicate"}]},
+    "9": {"questions": [{"id": 146, "solution": "LRUCache"}]},
+    "10": {"questions": [{"id": 23, "solution": "merge_k_lists"}]},
+    "11": {"questions": [{"id": 25, "solution": "reverse_k_group"}]}
+  },
+  "Algorithm_Patterns/02_Backtracking": {
+    "1": {"questions": [{"id": 78, "solution": "subsets"}]},
+    "2": {"questions": [{"id": 39, "solution": "combination_sum"}]},
+    "3": {"questions": [{"id": 40, "solution": "combination_sum2"}]},
+    "4": {"questions": [{"id": 46, "solution": "permute"}]},
+    "5": {"questions": [{"id": 90, "solution": "subsets_with_dup"}]},
+    "6": {"questions": [{"id": 22, "solution": "generate_parenthesis"}]},
+    "7": {"questions": [{"id": 79, "solution": "word_exists"}]},
+    "8": {"questions": [{"id": 131, "solution": "palindrome_partitions"}]},
+    "9": {"questions": [{"id": 17, "solution": "letter_combinations"}]},
+    "10": {"questions": [{"id": 51, "solution": "solve_n_queens"}]}
+  },
+  "Algorithm_Patterns/03_1D_Dynamic_Programming": {
+    "1": {"questions": [{"id": 70, "solution": "climb_stairs"}]},
+    "2": {"questions": [{"id": 746, "solution": "min_cost_climbing_stairs"}]},
+    "3": {"questions": [{"id": 198, "solution": "rob"}]},
+    "4": {"questions": [{"id": 213, "solution": "rob_circle"}]},
+    "5": {"questions": [{"id": 5, "solution": "longest_palindrome"}]},
+    "6": {"questions": [{"id": 647, "solution": "count_substrings"}]},
+    "7": {"questions": [{"id": 91, "solution": "num_decodings"}]},
+    "8": {"questions": [{"id": 322, "solution": "coin_change"}]},
+    "9": {"questions": [{"id": 152, "solution": "max_product"}]},
+    "10": {"questions": [{"id": 139, "solution": "word_break"}]},
+    "11": {"questions": [{"id": 300, "solution": "length_of_lis"}]},
+    "12": {"questions": [{"id": 416, "solution": "can_partition"}]}
+  },
+  "Algorithm_Patterns/04_2D_Dynamic_Programming": {
+    "1": {"questions": [{"id": 62, "solution": "unique_paths"}]},
+    "2": {"questions": [{"id": 1143, "solution": "longest_common_subsequence"}]},
+    "3": {"questions": [{"id": 309, "solution": "max_profit_cooldown"}]},
+    "4": {"questions": [{"id": 518, "solution": "change"}]},
+    "5": {"questions": [{"id": 494, "solution": "find_target_sum_ways"}]},
+    "6": {"questions": [{"id": 97, "solution": "is_interleave"}]},
+    "7": {"questions": [{"id": 329, "solution": "longest_increasing_path"}]},
+    "8": {"questions": [{"id": 115, "solution": "num_distinct"}]},
+    "9": {"questions": [{"id": 72, "solution": "min_distance"}]},
+    "10": {"questions": [{"id": 312, "solution": "max_coins"}]},
+    "11": {"questions": [{"id": 10, "solution": "is_match"}]}
+  },
+  "Algorithm_Patterns/05_Bit_Manipulation": {
+    "1": {"questions": [{"id": 136, "solution": "single_number"}]},
+    "2": {"questions": [{"id": 191, "solution": "hamming_weight"}]},
+    "3": {"questions": [{"id": 338, "solution": "count_bits"}]},
+    "4": {"questions": [{"id": 190, "solution": "reverse_bits"}]},
+    "5": {"questions": [{"id": 268, "solution": "missing_number"}]},
+    "6": {"questions": [{"id": 371, "solution": "get_sum"}]},
+    "7": {"questions": [{"id": 7, "solution": "reverse_integer"}]}
+  },
+  "Algorithm_Patterns/06_Math_and_Geometry": {
+    "1": {"questions": [{"id": 48, "solution": "rotate"}]},
+    "2": {"questions": [{"id": 54, "solution": "spiral_order"}]},
+    "3": {"questions": [{"id": 73, "solution": "set_zeroes"}]},
+    "4": {"questions": [{"id": 202, "solution": "is_happy"}]},
+    "5": {"questions": [{"id": 66, "solution": "plus_one"}]},
+    "6": {"questions": [{"id": 50, "solution": "my_pow"}]},
+    "7": {"questions": [{"id": 43, "solution": "multiply_strings"}]},
+    "8": {"questions": [{"id": 2013, "solution": "DetectSquares"}]}
   }
 }

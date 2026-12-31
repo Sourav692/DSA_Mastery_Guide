@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Target Sum | DSA Mastery Guide</title>
+<meta name="description" content="Target Sum in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html" aria-current="page">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html" aria-current="page">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Target Sum</h1><p>প্রতি number-এর আগে plus বা minus বসিয়ে possible totals-এর frequency রাখো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি step নতুন map-এ দুই transitions যোগ হয়। Zero-তে +0 ও −0 একই sum দিলেও দুই assignments।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Target Sum dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Values [1,1,1], target 1</th><td role="cell">Start {0:1}</td><td role="cell">One empty assignment</td></tr><tr role="row"><th scope="row" role="rowheader">After first two</th><td role="cell">Totals -2,0,2 with ways 1,2,1</td><td role="cell">Signed choices merge</td></tr><tr role="row"><th scope="row" role="rowheader">Read third 1</th><td role="cell">Target 1 comes from 0 and 2</td><td role="cell">2+1=3 ways</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from collections import defaultdict
+
+
+def find_target_sum_ways(nums, target):
+    ways = {0: 1}
+    for value in nums:
+        following = defaultdict(int)
+        for total, count in ways.items():
+            following[total+value] += count
+            following[total-value] += count
+        ways = following
+    return ways.get(target, 0)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_target_sum_ways([1]*5, 3) == 5
+assert find_target_sum_ways([0,0,1], 1) == 4
+assert find_target_sum_ways([1], 2) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(nS) worst case সময় ও O(S) space, S হলো total absolute value+1।</p>
+<h2>Practice</h2>
+<details><summary>Zero-তে transitions dedup করা উচিত?</summary><p>না। দুই signs আলাদা expressions।</p></details>
+<h3>Return all final counts</h3>
+<p>Target lookup-এর বদলে complete sum map return করো।</p>
+<details><summary>Expected result and hint</summary><p>[1,1] → {-2:1,0:2,2:1}। Final ways map ফেরাও।</p></details>
+<p><a href="Notebooks/Module_05_Target_Sum.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/target-sum/question?list=neetcode150">Target Sum (LC 494)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

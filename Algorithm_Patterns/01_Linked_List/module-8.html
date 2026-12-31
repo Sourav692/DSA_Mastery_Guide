@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find the Duplicate Number | DSA Mastery Guide</title>
+<meta name="description" content="Find the Duplicate Number in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html" aria-current="page">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html" aria-current="page">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-8">
+<header class="hero"><h1>08 · Find the Duplicate Number</h1><p>Array-কে functional graph হিসেবে পড়ো, index i থেকে nums[i]-এ edge।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>0-এর indegree zero। 0 থেকে cycle entry-তে path ও cycle-এর দুই incoming edges আছে, তাই entry duplicate। Floyd meeting-এর পর এক pointer 0-তে reset করে দুটো এক step নাও।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Find the Duplicate Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Use [1,3,4,2,2]</th><td role="cell">Walk 0→1→3→2→4→2</td><td role="cell">Cycle entry 2</td></tr><tr role="row"><th scope="row" role="rowheader">Move slow and fast</th><td role="cell">First meeting at index 4</td><td role="cell">Reset slow to 0</td></tr><tr role="row"><th scope="row" role="rowheader">Move both one step</th><td role="cell">Meet at 2</td><td role="cell">Return duplicate 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def find_duplicate(nums):
+    slow = fast = 0
+    while True:
+        slow, fast = nums[slow], nums[nums[fast]]
+        if slow == fast:
+            break
+    slow = 0
+    while slow != fast:
+        slow, fast = nums[slow], nums[fast]
+    return slow</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_duplicate([1, 3, 4, 2, 2]) == 2
+assert find_duplicate([3, 1, 3, 4, 2]) == 3
+assert find_duplicate([2, 2, 2, 2, 2]) == 2
+assert find_duplicate([1, 1]) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং O(1) space। n+1 entries, values 1..n, একটি distinct duplicate।</p>
+<h2>Practice</h2>
+<details><summary>First meeting-ই duplicate?</summary><p>না। First meeting cycle-এর ভেতরে। Entry পেতে দ্বিতীয় phase লাগে।</p></details>
+<h3>Show the sequence</h3>
+<p>ছোট input-এ seen set দিয়ে প্রথম repeated node খুঁজে Floyd result-এর সঙ্গে মিলাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,1,3,4,2] → 3। Index 0 দিয়ে traversal শুরু করো।</p></details>
+<p><a href="Notebooks/Module_08_Find_the_Duplicate_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/find-duplicate-integer/question?list=neetcode150">Find the Duplicate Number (LC 287)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html">Previous lesson</a><a href="module-9.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Matrix Zeroes | DSA Mastery Guide</title>
+<meta name="description" content="Set Matrix Zeroes in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html" aria-current="page">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html">02 · Spiral Matrix</a>
+<a href="module-3.html" aria-current="page">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Set Matrix Zeroes</h1><p>First row ও column-কে interior zero markers হিসেবে reuse করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Original first row/column-এ zero ছিল কি না আগে save করো। Interior mark শেষে interior zero করো, boundary flags সবশেষে apply করো।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Set Matrix Zeroes dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grid [1,1,1] / [1,0,1] / [1,1,1]</th><td role="cell">Interior zero at (1,1)</td><td role="cell">Mark row 1 and column 1</td></tr><tr role="row"><th scope="row" role="rowheader">Zero interior using markers</th><td role="cell">Row 1 or column 1 cells become zero</td><td role="cell">Other cells remain</td></tr><tr role="row"><th scope="row" role="rowheader">Apply saved boundary flags</th><td role="cell">Neither boundary originally had zero</td><td role="cell">Result 101 / 000 / 101</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def set_zeroes(matrix):
+    if not matrix or not matrix[0]:
+        return
+    rows,cols = len(matrix),len(matrix[0])
+    zero_row = any(value == 0 for value in matrix[0])
+    zero_col = any(row[0] == 0 for row in matrix)
+    for r in range(1,rows):
+        for c in range(1,cols):
+            if matrix[r][c] == 0:
+                matrix[r][0] = matrix[0][c] = 0
+    for r in range(1,rows):
+        for c in range(1,cols):
+            if matrix[r][0] == 0 or matrix[0][c] == 0:
+                matrix[r][c] = 0
+    if zero_row:
+        for c in range(cols):
+            matrix[0][c] = 0
+    if zero_col:
+        for r in range(rows):
+            matrix[r][0] = 0</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>matrix = [[1,1,1],[1,0,1],[1,1,1]]
+set_zeroes(matrix)
+assert matrix == [[1,0,1],[0,0,0],[1,0,1]]
+matrix = [[0,1,2],[3,4,5]]
+set_zeroes(matrix)
+assert matrix == [[0,0,0],[0,4,5]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(RC) সময়, O(1) auxiliary space। In place।</p>
+<h2>Practice</h2>
+<details><summary>During first scan directly full row zero করলে কী হয়?</summary><p>নতুন zeros ভুল করে original markers হয়ে অন্য columns মুছে দেবে।</p></details>
+<h3>Use explicit marker sets</h3>
+<p>Constant-space shortcut বাদ দিয়ে two sets-এর reference লিখো।</p>
+<details><summary>Expected result and hint</summary><p>[[1,0],[1,1]] → [[0,0],[1,0]]। Read pass শেষে write pass করো।</p></details>
+<p><a href="Notebooks/Module_03_Set_Matrix_Zeroes.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/set-zeroes-in-matrix/question?list=neetcode150">Set Matrix Zeroes (LC 73)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

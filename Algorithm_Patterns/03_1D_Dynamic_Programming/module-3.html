@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Robber | DSA Mastery Guide</title>
+<meta name="description" content="House Robber in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html" aria-current="page">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html" aria-current="page">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · House Robber</h1><p>Current house skip করলে আগের best। Rob করলে previous house বাদ দিয়ে তার আগের best যোগ করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>later হলো processed prefix-এর optimum, earlier এক house ছোট prefix-এর optimum।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="House Robber dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Values [2,7,9,3,1]</th><td role="cell">Best after 2,7 is 7</td><td role="cell">Choose 7</td></tr><tr role="row"><th scope="row" role="rowheader">Read 9</th><td role="cell">max(7,2+9)=11</td><td role="cell">Choose 2 and 9</td></tr><tr role="row"><th scope="row" role="rowheader">Read 3, then 1</th><td role="cell">Best becomes 11 then 12</td><td role="cell">Return 12</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def rob(nums):
+    earlier = later = 0
+    for amount in nums:
+        earlier, later = later, max(later, earlier + amount)
+    return later</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert rob([2,7,9,3,1]) == 12
+assert rob([2,1,1,2]) == 4
+assert rob([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Current larger than previous হলে সবসময় rob করবে?</summary><p>না। Compare পুরো compatible prefix totals।</p></details>
+<h3>Return robbed indices</h3>
+<p>DP table এবং reconstruction দিয়ে chosen houses বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,7,9,3,1] → [0,2,4]। Take করলে দুই index পিছাও।</p></details>
+<p><a href="Notebooks/Module_03_House_Robber.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150">House Robber (LC 198)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

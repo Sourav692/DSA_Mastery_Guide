@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missing Number | DSA Mastery Guide</title>
+<meta name="description" content="Missing Number in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html" aria-current="page">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html" aria-current="page">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Missing Number</h1><p>0..n expected labels আর actual labels XOR করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Present labels দুবার এসে cancel হয়। n আলাদা seed, loop indices 0..n−1 যোগ করে।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Missing Number dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Input [3,0,1]</th><td role="cell">Expected 0,1,2,3</td><td role="cell">Actual omits 2</td></tr><tr role="row"><th scope="row" role="rowheader">Pair 0 and 1 across lists</th><td role="cell">Cancel both</td><td role="cell">2 and paired 3 remain</td></tr><tr role="row"><th scope="row" role="rowheader">Cancel both 3s</th><td role="cell">Only 2 remains</td><td role="cell">Return 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def missing_number(nums):
+    result = len(nums)
+    for i, value in enumerate(nums):
+        result ^= i ^ value
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert missing_number([3,0,1]) == 2
+assert missing_number([0,1]) == 2
+assert missing_number([1]) == 0
+assert missing_number([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space। Distinct values 0..n।</p>
+<h2>Practice</h2>
+<details><summary>n seed বাদ দিলে কী হয়?</summary><p>Expected range 0..n−1 হয়ে যায়। n cancel হওয়ার সুযোগ পায় না।</p></details>
+<h3>Use arithmetic sum</h3>
+<p>Expected sum থেকে actual sum বাদ দাও।</p>
+<details><summary>Expected result and hint</summary><p>[3,0,1] → 2। Expected n(n+1)//2, fixed-width overflow নিয়ে ভাবো।</p></details>
+<p><a href="Notebooks/Module_05_Missing_Number.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/missing-number/question?list=neetcode150">Missing Number (LC 268)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

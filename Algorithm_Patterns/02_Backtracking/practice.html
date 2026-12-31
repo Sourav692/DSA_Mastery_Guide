@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Subsets</h2><details><summary>Append path আর append path.copy() একই?</summary><p>না। Original path undo হলে saved references-ও বদলাবে।</p></details><details><summary>Keep only size k</summary><p>শুধু k elements-এর subset return করো। [1,2,3], k=2 → [1,2], [1,3], [2,3]। Depth k-তে append করে return করো।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Combination Sum</h2><details><summary>Zero candidate allow করলে কী হয়?</summary><p>Remaining কমে না। Reuse branch terminate নাও করতে পারে।</p></details><details><summary>Filter for exact length</summary><p>Sum-এর পাশাপাশি exactly k choices রাখো। [2,3,6,7], target 7, k=3 → [2,2,3]। Depth k ও remaining zero দুটোই check করো।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Combination Sum II</h2><details><summary>i&gt;0 দিয়ে dup skip করলে কী হারাবে?</summary><p>Child depth-এ valid second 1 বাদ পড়বে। Compare i&gt;start।</p></details><details><summary>Return a witness</summary><p>সব result-এর বদলে প্রথম valid combination ফেরাও। [1,1,2], target 2 → [1,1]। Found result parent frames-এ propagate করো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Permutations</h2><details><summary>Subsets-এর increasing index loop এখানে চলে?</summary><p>না। [2,1] তৈরি করতে পরে smaller index choose করতে হয়।</p></details><details><summary>Build unique permutations</summary><p>Repeated values allow করে distinct outputs দাও। [1,1,2] → 3 outputs। Value frequency map decrement এবং restore করো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Subsets II</h2><details><summary>Duplicate input বাদ দিলে কী হারাবে?</summary><p>[2,2]-এর মতো valid subset হারাবে।</p></details><details><summary>Count without enumeration</summary><p>Distinct subsets-এর count বের করো। [1,2,2] → 6। Frequency f হলে 0..f copies, তাই product of (f+1)।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Generate Parentheses</h2><details><summary>close == n হলেই stop safe?</summary><p>হ্যাঁ। closed ≤ opened ≤ n, তাই দুটোই n।</p></details><details><summary>Limit nesting</summary><p>Maximum nesting depth d-এর বেশি হতে দিয়ো না। n=2, d=1 → ()()। Open করার আগে opened−closed &lt; d check করো।</p></details><p><a href="module-6.html">Review the lesson</a></p></section><section class="practice-group"><h2>Word Search</h2><details><summary>Global visited across starts কেন ভুল?</summary><p>আগের failed path যে cell ব্যবহার করেছে, পরের path সেটি ব্যবহার করতে পারে।</p></details><details><summary>Return a matching route</summary><p>True-এর বদলে coordinate sequence ফেরাও। AB / DC, ABC → [(0,0),(0,1),(1,1)]। Reached last letter হলে path copy রাখো।</p></details><p><a href="module-7.html">Review the lesson</a></p></section><section class="practice-group"><h2>Palindrome Partitioning</h2><details><summary>2-character palindrome test-এ inner table দরকার?</summary><p>না। Equal endpoints যথেষ্ট, interior empty।</p></details><details><summary>Find the fewest cuts</summary><p>সব partition enumerate না করে minimum cuts বের করো। aab → 1। pal[start][end] true হলে prefix DP transition করো।</p></details><p><a href="module-8.html">Review the lesson</a></p></section><section class="practice-group"><h2>Phone Letter Combinations</h2><details><summary>Digit 7 আর 9 কেন branching factor বদলায়?</summary><p>দুটির mapping-এ চারটি letters।</p></details><details><summary>Produce combinations lazily</summary><p>List বানানোর বদলে generator লেখো। next for 23 → ad। Recursive calls-এ yield from ব্যবহার করো।</p></details><p><a href="module-9.html">Review the lesson</a></p></section><section class="practice-group"><h2>N Queens</h2><details><summary>Row check আলাদা set-এ নেই কেন?</summary><p>Recursive depth এক row। Row প্রতি এক placement করলেই যথেষ্ট।</p></details><details><summary>Count boards only</summary><p>Boards store না করে solution count return করো। n=5 → 10। Base case 1 return, branch counts sum করো।</p></details><p><a href="module-10.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

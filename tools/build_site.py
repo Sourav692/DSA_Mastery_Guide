@@ -19,6 +19,7 @@ TRACKS = [
     ("Tree", "Trees and tries", "DSA_Tree_Trie_Mastery_Plan.html"),
     ("Graph", "Graphs", "DSA_Graph_Mastery_Plan.html"),
     ("Applied_Patterns", "Applied patterns", "DSA_Applied_Patterns_Mastery_Plan.html"),
+    ("Algorithm_Patterns", "Algorithm patterns", "DSA_Algorithm_Patterns_Mastery_Plan.html"),
 ]
 
 
@@ -135,7 +136,7 @@ def build_index():
     text = re.sub(r"(<!-- courses:start -->).*?(\s*<!-- courses:end -->)",
                   lambda m: m[1] + "\n" + "\n".join(out) + m[2], text, flags=re.S)
     text = re.sub(r"\d+( lessons in| data structures| lessons with)", lambda m: f"{total}{m[1]}", text)
-    text = re.sub(r"\d+ courses in", f"{courses} courses in", text)
+    text = re.sub(r"\d+ courses in \w+ tracks", f"{courses} courses in {len(TRACKS)} tracks", text)
     path.write_text(text, encoding="utf-8")
     print(f"{courses} courses, {total} lessons")
 

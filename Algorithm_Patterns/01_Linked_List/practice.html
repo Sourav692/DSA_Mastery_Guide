@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mixed practice | DSA Mastery Guide</title>
+<meta name="description" content="Mixed practice in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Reverse Linked List</a>
+<a href="module-2.html">02 · Merge Two Lists</a>
+<a href="module-3.html">03 · Linked List Cycle</a>
+<a href="module-4.html">04 · Reorder List</a>
+<a href="module-5.html">05 · Remove Nth from End</a>
+<a href="module-6.html">06 · Copy Random List</a>
+<a href="module-7.html">07 · Add Two Numbers</a>
+<a href="module-8.html">08 · Find Duplicate</a>
+<a href="module-9.html">09 · LRU Cache</a>
+<a href="module-10.html">10 · Merge K Sorted Lists</a>
+<a href="module-11.html">11 · Reverse K Group</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Reverse Linked List</h2><details><summary>আগে next save না করলে কী হারাবে?</summary><p>Unprocessed suffix-এর entry হারাবে।</p></details><details><summary>Reverse recursively</summary><p>Tail থেকে unwind করে links reverse করো। 1→2→3 becomes 3→2→1। head.next.next = head করার পর head.next = None।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Merge Two Sorted Lists</h2><details><summary>Equal values দুটিই রাখবে?</summary><p>হ্যাঁ। Compare ties-এ first নিলেও second পরে attach হয়।</p></details><details><summary>Merge descending lists</summary><p>Descending input-এর জন্য selection বদলাও। [4,1] এবং [3,2] → [4,3,2,1]। প্রতিবার বড় head নাও।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Linked List Cycle</h2><details><summary>Value equality ব্যবহার করলে কী হয়?</summary><p>Distinct nodes-এর value একই হতে পারে। Identity check করো।</p></details><details><summary>Find the cycle length</summary><p>Meeting point থেকে loop ঘুরে steps গুনো। 1→2→3→2 cycle length 2। এক step move করে count 1 দিয়ে শুরু করো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Reorder List</h2><details><summary>Odd length-এ middle কোথায় থাকবে?</summary><p>First half-এ। Weave শেষে middle tail হয়।</p></details><details><summary>Compare a deque approach</summary><p>Node references deque-তে রাখো এবং দুই end থেকে পালা করে নাও। 1→2→3→4 becomes 1→4→2→3। শেষ node-এর next = None করো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Remove Nth from End</h2><details><summary>n list length হলে slow কোথায়?</summary><p>Dummy-তে। ফলে original head bypass হয়।</p></details><details><summary>Read without deleting</summary><p>Nth from end-এর node ফেরাও। 1→2→3, n=2 → node 2। একই gap রেখে slow.next return করো।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Copy Random List</h2><details><summary>Map key হিসেবে node.val কেন নয়?</summary><p>Equal values-এর distinct node আলাদা clone চায়।</p></details><details><summary>Trace backward random edges</summary><p>দ্বিতীয় node-এর random প্রথম node-এ দাও এবং clone assert করো। Copied second.random points to copied first। Identity check করতে is ব্যবহার করো।</p></details><p><a href="module-6.html">Review the lesson</a></p></section><section class="practice-group"><h2>Add Two Numbers</h2><details><summary>Loop condition-এ carry কেন আছে?</summary><p>Final sum নতুন most significant digit বানাতে পারে।</p></details><details><summary>Add in base b</summary><p>Base argument নাও এবং সব digits valid ধরে যোগ করো। Base 2-তে [1,1]+[1] → [0,0,1]। divmod-এর 10 বদলাও।</p></details><p><a href="module-7.html">Review the lesson</a></p></section><section class="practice-group"><h2>Find the Duplicate Number</h2><details><summary>First meeting-ই duplicate?</summary><p>না। First meeting cycle-এর ভেতরে। Entry পেতে দ্বিতীয় phase লাগে।</p></details><details><summary>Show the sequence</summary><p>ছোট input-এ seen set দিয়ে প্রথম repeated node খুঁজে Floyd result-এর সঙ্গে মিলাও। [3,1,3,4,2] → 3। Index 0 দিয়ে traversal শুরু করো।</p></details><p><a href="module-8.html">Review the lesson</a></p></section><section class="practice-group"><h2>LRU Cache</h2><details><summary>Eviction-এ শুধু list থেকে node সরালে?</summary><p>Map-এ stale key থেকে যাবে। দুই structure থেকে সরাও।</p></details><details><summary>Add a read without refresh</summary><p>peek(key) value দেবে কিন্তু recency বদলাবে না। put 1, put 2, peek 1, put 3 হলে 1 evicted। Map lookup করো, _remove বা _append call কোরো না।</p></details><p><a href="module-9.html">Review the lesson</a></p></section><section class="practice-group"><h2>Merge K Sorted Lists</h2><details><summary>Heap-এ সব nodes আগে ঢোকানো দরকার?</summary><p>না। Sorted list-এর first candidate আগের সব unmerged nodes-এর minimum।</p></details><details><summary>Merge in rounds</summary><p>Pairs merge করে list count অর্ধেক করতে থাকো। [1,4], [2], [3] → [1,2,3,4]। Odd list হলে next round-এ unchanged carry করো।</p></details><p><a href="module-10.html">Review the lesson</a></p></section><section class="practice-group"><h2>Reverse Nodes in K Group</h2><details><summary>Reverse করে পরে count check করলে কী ঝুঁকি?</summary><p>Short tail restore করতে হবে। Boundary আগে দেখলে links untouched থাকে।</p></details><details><summary>Reverse the short tail too</summary><p>শেষ incomplete group-ও উল্টে দাও। 1→2→3→4→5, k=3 → 3→2→1→5→4। শেষ available node-কে end ধরে boundary None দাও।</p></details><p><a href="module-11.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permutations | DSA Mastery Guide</title>
+<meta name="description" content="Permutations in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html" aria-current="page">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html" aria-current="page">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Permutations</h1><p>প্রতি depth-এ যেকোনো unused index choose করো।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>used[i] path-এ ওই index আছে কি না রাখে। Return-এর পর flag ও path দুটো restore করো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Permutations dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start [1,2,3]</th><td role="cell">Choose 1 then 2</td><td role="cell">Only 3 remains</td></tr><tr role="row"><th scope="row" role="rowheader">Emit [1,2,3]</th><td role="cell">Undo 3 and 2</td><td role="cell">Choose 3 next under 1</td></tr><tr role="row"><th scope="row" role="rowheader">Emit [1,3,2]</th><td role="cell">Undo to root for 2 and 3</td><td role="cell">Six permutations</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def permute(nums):
+    used = [False] * len(nums)
+    result, path = [], []
+
+    def visit():
+        if len(path) == len(nums):
+            result.append(path.copy())
+            return
+        for i, value in enumerate(nums):
+            if used[i]:
+                continue
+            used[i] = True
+            path.append(value)
+            visit()
+            path.pop()
+            used[i] = False
+
+    visit()
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert permute([1, 2]) == [[1, 2], [2, 1]]
+assert len({tuple(p) for p in permute([1, 2, 3])}) == 6
+assert permute([]) == [[]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·n!) সময় ও output, O(n) auxiliary space। Distinct input।</p>
+<h2>Practice</h2>
+<details><summary>Subsets-এর increasing index loop এখানে চলে?</summary><p>না। [2,1] তৈরি করতে পরে smaller index choose করতে হয়।</p></details>
+<h3>Build unique permutations</h3>
+<p>Repeated values allow করে distinct outputs দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,1,2] → 3 outputs। Value frequency map decrement এবং restore করো।</p></details>
+<p><a href="Notebooks/Module_04_Permutations.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/permutations/question?list=neetcode150">Permutations (LC 46)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

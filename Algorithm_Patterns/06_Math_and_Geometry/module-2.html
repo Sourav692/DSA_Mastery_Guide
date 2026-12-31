@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spiral Matrix | DSA Mastery Guide</title>
+<meta name="description" content="Spiral Matrix in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html" aria-current="page">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Rotate Image</a>
+<a href="module-2.html" aria-current="page">02 · Spiral Matrix</a>
+<a href="module-3.html">03 · Set Matrix Zeroes</a>
+<a href="module-4.html">04 · Happy Number</a>
+<a href="module-5.html">05 · Plus One</a>
+<a href="module-6.html">06 · Pow(x, n)</a>
+<a href="module-7.html">07 · Multiply Strings</a>
+<a href="module-8.html">08 · Detect Squares</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Spiral Matrix</h1><p>Unvisited rectangle-এর চার boundaries রাখো। প্রতি side emit করে boundary inward move করো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Bottom এবং left visit-এর আগে remaining row/column আছে কি না দেখো। এতে single row বা column duplicate হয় না।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Spiral Matrix dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Grid 1..9 in three rows</th><td role="cell">Top 1,2,3 then right 6,9</td><td role="cell">Shrink top and right</td></tr><tr role="row"><th scope="row" role="rowheader">Bottom 8,7 then left 4</th><td role="cell">Shrink bottom and left</td><td role="cell">Only center remains</td></tr><tr role="row"><th scope="row" role="rowheader">Read 5</th><td role="cell">Boundaries cross</td><td role="cell">Return clockwise order</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def spiral_order(matrix):
+    if not matrix or not matrix[0]:
+        return []
+    top,bottom = 0,len(matrix)-1
+    left,right = 0,len(matrix[0])-1
+    output = []
+    while top &lt;= bottom and left &lt;= right:
+        for c in range(left,right+1):
+            output.append(matrix[top][c])
+        top += 1
+        for r in range(top,bottom+1):
+            output.append(matrix[r][right])
+        right -= 1
+        if top &lt;= bottom:
+            for c in range(right,left-1,-1):
+                output.append(matrix[bottom][c])
+            bottom -= 1
+        if left &lt;= right:
+            for r in range(bottom,top-1,-1):
+                output.append(matrix[r][left])
+            left += 1
+    return output</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert spiral_order([[1,2,3],[4,5,6],[7,8,9]]) == [1,2,3,6,9,8,7,4,5]
+assert spiral_order([[1],[2],[3]]) == [1,2,3]
+assert spiral_order([[1,2,3]]) == [1,2,3]
+assert spiral_order([]) == []</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(RC) সময়, O(1) auxiliary space, output বাদে।</p>
+<h2>Practice</h2>
+<details><summary>Single remaining row-এ bottom pass চালানো safe?</summary><p>Top consume করার পরে top&gt;bottom। Guard না থাকলে duplicate হবে।</p></details>
+<h3>Fill a spiral matrix</h3>
+<p>Traversal order-এ 1..n² লিখে matrix ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>n=2 → [1,2] / [4,3]। Read-এর বদলে next counter assign করো।</p></details>
+<p><a href="Notebooks/Module_02_Spiral_Matrix.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/spiral-matrix/question?list=neetcode150">Spiral Matrix (LC 54)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

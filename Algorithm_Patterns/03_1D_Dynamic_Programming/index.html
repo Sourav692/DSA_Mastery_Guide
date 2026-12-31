@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-D Dynamic Programming | DSA Mastery Guide</title>
+<meta name="description" content="1-D Dynamic Programming in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Climbing Stairs</a>
+<a href="module-2.html">02 · Min Cost Stairs</a>
+<a href="module-3.html">03 · House Robber</a>
+<a href="module-4.html">04 · House Robber II</a>
+<a href="module-5.html">05 · Longest Palindrome</a>
+<a href="module-6.html">06 · Count Palindromes</a>
+<a href="module-7.html">07 · Decode Ways</a>
+<a href="module-8.html">08 · Coin Change</a>
+<a href="module-9.html">09 · Maximum Product</a>
+<a href="module-10.html">10 · Word Break</a>
+<a href="module-11.html">11 · Increasing Sequence</a>
+<a href="module-12.html">12 · Equal Partition</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>1-D Dynamic Programming</h1><p>State ও base case লিখে recurrence derive করো। Count, minimum, maximum আর feasibility আলাদা করো।</p><a href="module-1.html" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">01 · Climbing Stairs</a></th><td role="cell"><a href="https://neetcode.io/problems/climbing-stairs/question?list=neetcode150">Climbing Stairs (LC 70)</a></td><td role="cell"><a href="Notebooks/Module_01_Climbing_Stairs.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">02 · Min Cost Stairs</a></th><td role="cell"><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" aria-label="Min Cost Climbing Stairs (LC 746)">Min Cost Stairs (LC 746)</a></td><td role="cell"><a href="Notebooks/Module_02_Min_Cost_Climbing_Stairs.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">03 · House Robber</a></th><td role="cell"><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150">House Robber (LC 198)</a></td><td role="cell"><a href="Notebooks/Module_03_House_Robber.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">04 · House Robber II</a></th><td role="cell"><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150">House Robber II (LC 213)</a></td><td role="cell"><a href="Notebooks/Module_04_House_Robber_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">05 · Longest Palindrome</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" aria-label="Longest Palindromic Substring (LC 5)">Longest Palindrome (LC 5)</a></td><td role="cell"><a href="Notebooks/Module_05_Longest_Palindrome.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">06 · Count Palindromes</a></th><td role="cell"><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150">Palindromic Substrings (LC 647)</a></td><td role="cell"><a href="Notebooks/Module_06_Palindromic_Substrings.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">07 · Decode Ways</a></th><td role="cell"><a href="https://neetcode.io/problems/decode-ways/question?list=neetcode150">Decode Ways (LC 91)</a></td><td role="cell"><a href="Notebooks/Module_07_Decode_Ways.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-8.html">08 · Coin Change</a></th><td role="cell"><a href="https://neetcode.io/problems/coin-change/question?list=neetcode150">Coin Change (LC 322)</a></td><td role="cell"><a href="Notebooks/Module_08_Coin_Change.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-9.html">09 · Maximum Product</a></th><td role="cell"><a href="https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150" aria-label="Maximum Product Subarray (LC 152)">Maximum Product (LC 152)</a></td><td role="cell"><a href="Notebooks/Module_09_Maximum_Product_Subarray.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-10.html">10 · Word Break</a></th><td role="cell"><a href="https://neetcode.io/problems/word-break/question?list=neetcode150">Word Break (LC 139)</a></td><td role="cell"><a href="Notebooks/Module_10_Word_Break.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-11.html">11 · Increasing Sequence</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" aria-label="Longest Increasing Subsequence (LC 300)">Increasing Subsequence (LC 300)</a></td><td role="cell"><a href="Notebooks/Module_11_Longest_Increasing_Subsequence.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-12.html">12 · Equal Partition</a></th><td role="cell"><a href="https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150" aria-label="Partition Equal Subset Sum (LC 416)">Equal Subset Partition (LC 416)</a></td><td role="cell"><a href="Notebooks/Module_12_Equal_Subset_Partition.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="practice.html">Mixed practice</a> <a href="revision.html">Revision card</a>
+<a href="All_Modules.html">Read all lessons on one page</a>
+<a href="../03-1d-dynamic-programming.zip" download>Download course ZIP</a></div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

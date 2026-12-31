@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1-D Dynamic Programming · All lessons | DSA Mastery Guide</title>
+<meta name="description" content="1-D Dynamic Programming · All lessons in the Algorithm Patterns study guide.">
+<style>
+/* Hallmark v2.0.0 | Existing DSA course design | Study roadmap, lesson, practice and revision */
+/* Critique: Keep lesson text readable beside code and traces at mobile widths. */
+:root {
+  color-scheme: light;
+  --paper: #f3f8f5;
+  --surface: #fcfefa;
+  --ink: #182c29;
+  --muted: #4f6560;
+  --link: #13644e;
+  --header: #102e26;
+  --header-text: #ecfff4;
+  --pale: #e6f5ed;
+  --border: #d7e5de;
+  --code: #132923;
+  --code-ink: #e2faed;
+  --focus: #a36000;
+  --focus-inverse: #f6ce83;
+  --body-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono-font: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --radius: .85rem;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.65 var(--body-font); }
+[hidden] { display: none !important; }
+a { color: var(--link); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.skip { position: absolute; inset: .5rem auto auto .5rem; transform: translateY(-200%); z-index: 3; background: var(--surface); padding: .5rem .75rem; }
+.skip:focus { transform: none; }
+.top { background: var(--header); color: var(--header-text); }
+.top-inner { display: flex; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; align-items: baseline; max-width: 1260px; margin: auto; padding: .85rem clamp(.9rem, 4vw, 2.5rem); }
+.top a { color: var(--header-text); }
+.top a:focus-visible { outline-color: var(--focus-inverse); }
+.brand { font-weight: 750; }
+.layout { display: grid; grid-template-columns: minmax(10rem, 14rem) minmax(0, 1fr); align-items: start; gap: clamp(1.25rem, 4vw, 3rem); max-width: 1260px; margin: auto; padding: clamp(1.15rem, 4vw, 2.65rem) clamp(.9rem, 4vw, 2.5rem) 3.5rem; }
+.sidebar { position: sticky; top: 1rem; max-height: calc(100dvh - 2rem); overflow: auto; padding: .3rem; }
+.sidebar a, .mobile-menu nav a { display: block; padding: .37rem .55rem; border-radius: .4rem; }
+.sidebar a[aria-current="page"], .mobile-menu a[aria-current="page"] { background: var(--pale); font-weight: 750; }
+.mobile-menu { display: none; }
+main { min-width: 0; max-width: 880px; }
+.hero { padding: clamp(1.1rem, 4vw, 2.35rem); border: 1px solid var(--border); background: var(--pale); border-radius: var(--radius); }
+.hero p { margin-bottom: 0; }
+.hero .action { display: inline-block; margin-top: .9rem; font-weight: 700; }
+h1, h2, h3 { line-height: 1.22; min-width: 0; overflow-wrap: break-word; }
+h1, h2 { text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.7vw, 3.35rem); letter-spacing: -.035em; margin: 0; }
+h2 { font-size: clamp(1.35rem, 3vw, 1.9rem); margin: 1.65rem 0 .65rem; }
+h3 { font-size: 1.13rem; margin-bottom: .35rem; }
+p, li { max-width: 74ch; }
+section + section { margin-top: 2.6rem; }
+.practice-group { padding-bottom: 1rem; }
+section[id] { scroll-margin-top: 1rem; }
+.table-wrap { overflow: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); margin: .8rem 0 1.15rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+caption { text-align: left; padding: .55rem .7rem; font-weight: 700; }
+th, td { padding: .55rem .75rem; vertical-align: top; }
+table a { display: inline-block; white-space: nowrap; }
+thead { background: var(--pale); }
+tbody tr + tr { border-top: 1px solid var(--border); }
+.snippet { margin: 1rem 0; background: var(--code); color: var(--code-ink); border-radius: var(--radius); }
+.snippet figcaption { border-bottom: 1px solid var(--muted); padding: .5rem .85rem; font-size: .9rem; }
+pre { margin: 0; overflow: auto; padding: .85rem; line-height: 1.5; }
+code { font-family: var(--mono-font); font-size: .89em; }
+.note { margin: 1rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .65rem .9rem; background: var(--surface); }
+.note p, details p { margin: .35rem 0; }
+details { margin: .75rem 0; border: 1px solid var(--border); border-radius: var(--radius); padding: .6rem .8rem; background: var(--surface); }
+details:not([open]) > :not(summary) { display: none; }
+summary { color: var(--link); cursor: pointer; font-weight: 650; }
+.controls, .pager, .downloads { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.controls button { font: inherit; color: var(--link); background: var(--surface); border: 1px solid var(--border); border-radius: .4rem; padding: .3rem .55rem; cursor: pointer; }
+.controls button:active:not([aria-disabled="true"]) { background: var(--pale); }
+.controls button[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.pager { border-top: 1px solid var(--border); margin-top: 1.6rem; padding-top: .7rem; justify-content: space-between; }
+.roadmap-list { padding: 0; list-style: none; }
+.roadmap-list li { border-bottom: 1px solid var(--border); padding: .65rem 0; }
+.roadmap-list h3, .roadmap-list p { margin: 0 0 .35rem; }
+@media (max-width: 750px) {
+  .layout { display: block; }
+  .sidebar { display: none; }
+  .mobile-menu { display: block; margin: 0 0 .9rem; }
+}
+@media (max-width: 540px) {
+  .lesson-index table, .lesson-index tbody, .lesson-index tr, .lesson-index td, .lesson-index th { display: block; }
+  .lesson-index thead { position: absolute; inline-size: 1px; block-size: 1px; clip-path: inset(50%); overflow: clip; }
+  .lesson-index tbody tr { padding: .5rem .75rem; }
+  .lesson-index tbody td, .lesson-index tbody th { padding: .12rem 0; }
+  .lesson-index a { white-space: normal; }
+}
+</style>
+
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Climbing Stairs</a>
+<a href="#module-2">02 · Min Cost Stairs</a>
+<a href="#module-3">03 · House Robber</a>
+<a href="#module-4">04 · House Robber II</a>
+<a href="#module-5">05 · Longest Palindrome</a>
+<a href="#module-6">06 · Count Palindromes</a>
+<a href="#module-7">07 · Decode Ways</a>
+<a href="#module-8">08 · Coin Change</a>
+<a href="#module-9">09 · Maximum Product</a>
+<a href="#module-10">10 · Word Break</a>
+<a href="#module-11">11 · Increasing Sequence</a>
+<a href="#module-12">12 · Equal Partition</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="#index">Course roadmap</a>
+<a href="#module-1">01 · Climbing Stairs</a>
+<a href="#module-2">02 · Min Cost Stairs</a>
+<a href="#module-3">03 · House Robber</a>
+<a href="#module-4">04 · House Robber II</a>
+<a href="#module-5">05 · Longest Palindrome</a>
+<a href="#module-6">06 · Count Palindromes</a>
+<a href="#module-7">07 · Decode Ways</a>
+<a href="#module-8">08 · Coin Change</a>
+<a href="#module-9">09 · Maximum Product</a>
+<a href="#module-10">10 · Word Break</a>
+<a href="#module-11">11 · Increasing Sequence</a>
+<a href="#module-12">12 · Equal Partition</a>
+<a href="#practice">Mixed practice</a>
+<a href="#revision">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>1-D Dynamic Programming</h1><p>State ও base case লিখে recurrence derive করো। Count, minimum, maximum আর feasibility আলাদা করো।</p><a href="#module-1" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">01 · Climbing Stairs</a></th><td role="cell"><a href="https://neetcode.io/problems/climbing-stairs/question?list=neetcode150">Climbing Stairs (LC 70)</a></td><td role="cell"><a href="Notebooks/Module_01_Climbing_Stairs.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">02 · Min Cost Stairs</a></th><td role="cell"><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" aria-label="Min Cost Climbing Stairs (LC 746)">Min Cost Stairs (LC 746)</a></td><td role="cell"><a href="Notebooks/Module_02_Min_Cost_Climbing_Stairs.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">03 · House Robber</a></th><td role="cell"><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150">House Robber (LC 198)</a></td><td role="cell"><a href="Notebooks/Module_03_House_Robber.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">04 · House Robber II</a></th><td role="cell"><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150">House Robber II (LC 213)</a></td><td role="cell"><a href="Notebooks/Module_04_House_Robber_II.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">05 · Longest Palindrome</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" aria-label="Longest Palindromic Substring (LC 5)">Longest Palindrome (LC 5)</a></td><td role="cell"><a href="Notebooks/Module_05_Longest_Palindrome.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">06 · Count Palindromes</a></th><td role="cell"><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150">Palindromic Substrings (LC 647)</a></td><td role="cell"><a href="Notebooks/Module_06_Palindromic_Substrings.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">07 · Decode Ways</a></th><td role="cell"><a href="https://neetcode.io/problems/decode-ways/question?list=neetcode150">Decode Ways (LC 91)</a></td><td role="cell"><a href="Notebooks/Module_07_Decode_Ways.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">08 · Coin Change</a></th><td role="cell"><a href="https://neetcode.io/problems/coin-change/question?list=neetcode150">Coin Change (LC 322)</a></td><td role="cell"><a href="Notebooks/Module_08_Coin_Change.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">09 · Maximum Product</a></th><td role="cell"><a href="https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150" aria-label="Maximum Product Subarray (LC 152)">Maximum Product (LC 152)</a></td><td role="cell"><a href="Notebooks/Module_09_Maximum_Product_Subarray.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">10 · Word Break</a></th><td role="cell"><a href="https://neetcode.io/problems/word-break/question?list=neetcode150">Word Break (LC 139)</a></td><td role="cell"><a href="Notebooks/Module_10_Word_Break.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-11">11 · Increasing Sequence</a></th><td role="cell"><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" aria-label="Longest Increasing Subsequence (LC 300)">Increasing Subsequence (LC 300)</a></td><td role="cell"><a href="Notebooks/Module_11_Longest_Increasing_Subsequence.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-12">12 · Equal Partition</a></th><td role="cell"><a href="https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150" aria-label="Partition Equal Subset Sum (LC 416)">Equal Subset Partition (LC 416)</a></td><td role="cell"><a href="Notebooks/Module_12_Equal_Subset_Partition.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="#practice">Mixed practice</a> <a href="#revision">Revision card</a>
+
+<a href="../03-1d-dynamic-programming.zip" download>Download course ZIP</a></div>
+</section>
+<section id="module-1">
+<header class="hero"><h2>01 · Climbing Stairs</h2><p>শেষ move এক step বা দুই steps। তাই ways[i]=ways[i−1]+ways[i−2]।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>ways[0]=1 empty route, ways[1]=1। দুই আগের state-ই যথেষ্ট।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Climbing Stairs dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start ways for 0,1</th><td role="cell">1,1</td><td role="cell">One empty route</td></tr><tr role="row"><th scope="row" role="rowheader">Compute steps 2 and 3</th><td role="cell">2,3</td><td role="cell">Add last two counts</td></tr><tr role="row"><th scope="row" role="rowheader">Compute step 4</th><td role="cell">2+3=5</td><td role="cell">Return 5</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def climb_stairs(n):
+    previous = current = 1
+    for _ in range(2, n + 1):
+        previous, current = current, previous + current
+    return current</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert [climb_stairs(n) for n in range(6)] == [1, 1, 2, 3, 5, 8]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>ways[0]=0 হলে কী হয়?</summary><p>Direct 2-step route count হবে না।</p></details>
+<h3>Allow steps 1, 2, or 3</h3>
+<p>Three previous states যোগ করো।</p>
+<details><summary>Expected result and hint</summary><p>n=4 → 7। Negative indices-এর count 0 ধরো।</p></details>
+<p><a href="Notebooks/Module_01_Climbing_Stairs.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/climbing-stairs/question?list=neetcode150">Climbing Stairs (LC 70)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#module-2">Next lesson</a></nav>
+</section>
+<section id="module-2">
+<header class="hero"><h2>02 · Min Cost Climbing Stairs</h2><p>Step 0 বা 1-এ শুরু করা যায়। Step i-তে reach করার cost নির্ভর করে কোন আগের step থেকে উঠেছো।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>dp[i] হলো i-তে পৌঁছানোর cost, i-এর cost তখনও দেওয়া হয়নি। Top index n-এ কোনো cost নেই।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Min Cost Climbing Stairs dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Cost [10,15,20]</th><td role="cell">dp[0]=dp[1]=0</td><td role="cell">Both starts free</td></tr><tr role="row"><th scope="row" role="rowheader">Reach index 2</th><td role="cell">min(15,10)=10</td><td role="cell">Could start 0</td></tr><tr role="row"><th scope="row" role="rowheader">Reach top index 3</th><td role="cell">min(10+20,0+15)=15</td><td role="cell">Return 15</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def min_cost_climbing_stairs(cost):
+    earlier = later = 0
+    for i in range(2, len(cost) + 1):
+        earlier, later = later, min(later + cost[i-1], earlier + cost[i-2])
+    return later</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_cost_climbing_stairs([10, 15, 20]) == 15
+assert min_cost_climbing_stairs([1,100,1,1,1,100,1,1,100,1]) == 6
+assert min_cost_climbing_stairs([2, 3]) == 2</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Top-এর cost array-তে আছে?</summary><p>না। Top হলো index len(cost), transition শুধু আগের costs নেয়।</p></details>
+<h3>Reconstruct paid steps</h3>
+<p>Minimum cost path-এর paid indices ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[10,15,20] → [1]। প্রতিটি dp state-এর predecessor store করো।</p></details>
+<p><a href="Notebooks/Module_02_Min_Cost_Climbing_Stairs.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" aria-label="Min Cost Climbing Stairs (LC 746)">Min Cost Stairs (LC 746)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-1">Previous lesson</a><a href="#module-3">Next lesson</a></nav>
+</section>
+<section id="module-3">
+<header class="hero"><h2>03 · House Robber</h2><p>Current house skip করলে আগের best। Rob করলে previous house বাদ দিয়ে তার আগের best যোগ করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>later হলো processed prefix-এর optimum, earlier এক house ছোট prefix-এর optimum।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="House Robber dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Values [2,7,9,3,1]</th><td role="cell">Best after 2,7 is 7</td><td role="cell">Choose 7</td></tr><tr role="row"><th scope="row" role="rowheader">Read 9</th><td role="cell">max(7,2+9)=11</td><td role="cell">Choose 2 and 9</td></tr><tr role="row"><th scope="row" role="rowheader">Read 3, then 1</th><td role="cell">Best becomes 11 then 12</td><td role="cell">Return 12</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def rob(nums):
+    earlier = later = 0
+    for amount in nums:
+        earlier, later = later, max(later, earlier + amount)
+    return later</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert rob([2,7,9,3,1]) == 12
+assert rob([2,1,1,2]) == 4
+assert rob([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময়, O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Current larger than previous হলে সবসময় rob করবে?</summary><p>না। Compare পুরো compatible prefix totals।</p></details>
+<h3>Return robbed indices</h3>
+<p>DP table এবং reconstruction দিয়ে chosen houses বের করো।</p>
+<details><summary>Expected result and hint</summary><p>[2,7,9,3,1] → [0,2,4]। Take করলে দুই index পিছাও।</p></details>
+<p><a href="Notebooks/Module_03_House_Robber.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150">House Robber (LC 198)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-2">Previous lesson</a><a href="#module-4">Next lesson</a></nav>
+</section>
+<section id="module-4">
+<header class="hero"><h2>04 · House Robber II</h2><p>Circle-এ first ও last houses adjacent। দুই linear case চালাও, first বাদ অথবা last বাদ।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>যেকোনো valid selection ওই দুটির অন্তত একটিতে পড়ে। Singleton আলাদা handle করো।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="House Robber II dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Circle [2,3,2]</th><td role="cell">Exclude last: [2,3]</td><td role="cell">Best 3</td></tr><tr role="row"><th scope="row" role="rowheader">Exclude first: [3,2]</th><td role="cell">Best 3</td><td role="cell">Both valid</td></tr><tr role="row"><th scope="row" role="rowheader">Combine</th><td role="cell">Maximum of cases</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def rob_circle(nums):
+    if len(nums) &lt;= 1:
+        return nums[0] if nums else 0
+
+    def linear(start, end):
+        earlier = later = 0
+        for i in range(start, end):
+            earlier, later = later, max(later, earlier + nums[i])
+        return later
+
+    return max(linear(0, len(nums)-1), linear(1, len(nums)))</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert rob_circle([2,3,2]) == 3
+assert rob_circle([1,2,3,1]) == 4
+assert rob_circle([5]) == 5
+assert rob_circle([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় এবং O(1) auxiliary space, indices দিয়ে scan।</p>
+<h2>Practice</h2>
+<details><summary>দুটি case একে অপরকে overlap করলে সমস্যা?</summary><p>না। Maximum নিচ্ছি, selections count করছি না।</p></details>
+<h3>Show which case won</h3>
+<p>Amount-এর সঙ্গে excluded endpoint label দাও।</p>
+<details><summary>Expected result and hint</summary><p>[8,2,1,5] → best 9, exclude last। দুই linear result আলাদা রাখো।</p></details>
+<p><a href="Notebooks/Module_04_House_Robber_II.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150">House Robber II (LC 213)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-3">Previous lesson</a><a href="#module-5">Next lesson</a></nav>
+</section>
+<section id="module-5">
+<header class="hero"><h2>05 · Longest Palindrome</h2><p>প্রতিটি odd এবং even center থেকে equal characters পেলে expand করো।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>সব palindrome-এর একটি center আছে। Expansion থামলে সেই center-এর longest span [left+1,right)।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Palindrome dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text cbbd</th><td role="cell">Odd centers reach length 1</td><td role="cell">Best c initially</td></tr><tr role="row"><th scope="row" role="rowheader">Center between b and b</th><td role="cell">Expand to bb</td><td role="cell">Length 2</td></tr><tr role="row"><th scope="row" role="rowheader">Try outside c and d</th><td role="cell">Mismatch</td><td role="cell">Return bb</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def expand(text, left, right):
+    while left &gt;= 0 and right &lt; len(text) and text[left] == text[right]:
+        left -= 1
+        right += 1
+    return left + 1, right
+
+def longest_palindrome(text):
+    start = stop = 0
+    for i in range(len(text)):
+        for right in (i, i + 1):
+            left, end = expand(text, i, right)
+            if end - left &gt; stop - start:
+                start, stop = left, end
+    return text[start:stop]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert longest_palindrome(&quot;cbbd&quot;) == &quot;bb&quot;
+assert longest_palindrome(&quot;babad&quot;) in {&quot;bab&quot;,&quot;aba&quot;}
+assert longest_palindrome(&quot;&quot;) == &quot;&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময়, O(1) auxiliary space, returned substring ছাড়া।</p>
+<h2>Practice</h2>
+<details><summary>শুধু single character center নিলে?</summary><p>Even palindrome যেমন bb miss হবে।</p></details>
+<h3>Return indices</h3>
+<p>Substring-এর বদলে half-open range ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>cbbd → (1,3)। Saved start ও stop সরাসরি ফেরাও।</p></details>
+<p><a href="Notebooks/Module_05_Longest_Palindrome.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" aria-label="Longest Palindromic Substring (LC 5)">Longest Palindrome (LC 5)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-4">Previous lesson</a><a href="#module-6">Next lesson</a></nav>
+</section>
+<section id="module-6">
+<header class="hero"><h2>06 · Palindromic Substrings</h2><p>প্রতিটি center থেকে যতবার expand হয়, ততটি নতুন palindrome occurrence পাওয়া যায়।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>একই string value বিভিন্ন positions-এ থাকলে আলাদা count। প্রতিটি palindrome এক center এবং radius-এ count হয়।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Palindromic Substrings dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text aaa</th><td role="cell">Odd centers find a, a, aaa, a</td><td role="cell">Count 4</td></tr><tr role="row"><th scope="row" role="rowheader">Even center 0/1</th><td role="cell">Find aa</td><td role="cell">Count 5</td></tr><tr role="row"><th scope="row" role="rowheader">Even center 1/2</th><td role="cell">Find aa at another position</td><td role="cell">Count 6</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def count_substrings(text):
+    count = 0
+    for center in range(len(text)):
+        for right in (center, center + 1):
+            left = center
+            while left &gt;= 0 and right &lt; len(text) and text[left] == text[right]:
+                count += 1
+                left -= 1
+                right += 1
+    return count</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert count_substrings(&quot;aaa&quot;) == 6
+assert count_substrings(&quot;abc&quot;) == 3
+assert count_substrings(&quot;&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n²) সময় ও O(1) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>aaa-তে aa কয়বার count হয়?</summary><p>দুইবার, দুই আলাদা index range।</p></details>
+<h3>Count by parity</h3>
+<p>Odd ও even palindrome counts আলাদা return করো।</p>
+<details><summary>Expected result and hint</summary><p>aaa → (4,2)। Even branch-এ আলাদা accumulator রাখো।</p></details>
+<p><a href="Notebooks/Module_06_Palindromic_Substrings.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150">Palindromic Substrings (LC 647)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-5">Previous lesson</a><a href="#module-7">Next lesson</a></nav>
+</section>
+<section id="module-7">
+<header class="hero"><h2>07 · Decode Ways</h2><p>শেষ digit একা 1..9 হলে previous prefix-এর ways যোগ করো। শেষ pair 10..26 হলে আরও আগের prefix যোগ করো।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Zero একা decode হয় না। Empty prefix 1 way কারণ valid final token-এর আগে empty অংশ থাকতে পারে।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Decode Ways dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text 226</th><td role="cell">Prefix 2 has 1 way</td><td role="cell">Start [1,1]</td></tr><tr role="row"><th scope="row" role="rowheader">Read second 2</th><td role="cell">Single 2 or pair 22</td><td role="cell">2 ways</td></tr><tr role="row"><th scope="row" role="rowheader">Read 6</th><td role="cell">Single 6 gives 2; pair 26 gives 1</td><td role="cell">3 ways</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def num_decodings(text):
+    if not text:
+        return 0
+    earlier, later = 1, int(text[0] != &quot;0&quot;)
+    for i in range(1, len(text)):
+        count = later if text[i] != &quot;0&quot; else 0
+        if &quot;10&quot; &lt;= text[i-1:i+1] &lt;= &quot;26&quot;:
+            count += earlier
+        earlier, later = later, count
+    return later</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert num_decodings(&quot;226&quot;) == 3
+assert num_decodings(&quot;101&quot;) == 1
+assert num_decodings(&quot;06&quot;) == 0
+assert num_decodings(&quot;230&quot;) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) space। Digit string input।</p>
+<h2>Practice</h2>
+<details><summary>01 pair কেন valid নয়?</summary><p>Mapping-এ leading zero নেই। Allowed pair 10..26।</p></details>
+<h3>List short decodings</h3>
+<p>Count-এর বদলে decoded strings তৈরি করো।</p>
+<details><summary>Expected result and hint</summary><p>12 → AB, L। Valid single ও pair tokens দিয়ে DFS branch করো।</p></details>
+<p><a href="Notebooks/Module_07_Decode_Ways.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/decode-ways/question?list=neetcode150">Decode Ways (LC 91)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-6">Previous lesson</a><a href="#module-8">Next lesson</a></nav>
+</section>
+<section id="module-8">
+<header class="hero"><h2>08 · Coin Change</h2><p>dp[a] দিয়ে amount a বানানোর minimum coins রাখো। শেষ coin c হলে candidate dp[a−c]+1।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>dp[0]=0। Positive denominations-এর জন্য a−c ছোট state। Unreachable sentinel কখনো optimum improve করে না।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Coin Change dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Coins 1,3,4; amount 6</th><td role="cell">dp[0]=0; dp[3]=1</td><td role="cell">One 3 coin</td></tr><tr role="row"><th scope="row" role="rowheader">Compute dp[4]</th><td role="cell">Use 4</td><td role="cell">dp[4]=1</td></tr><tr role="row"><th scope="row" role="rowheader">Compute dp[6]</th><td role="cell">Via 3: dp[3]+1=2</td><td role="cell">Return 2</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def coin_change(coins, amount):
+    unreachable = amount + 1
+    dp = [0] + [unreachable] * amount
+    for value in range(1, amount + 1):
+        for coin in coins:
+            if coin &lt;= value:
+                dp[value] = min(dp[value], 1 + dp[value - coin])
+    return -1 if dp[amount] == unreachable else dp[amount]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert coin_change([1,3,4], 6) == 2
+assert coin_change([2], 3) == -1
+assert coin_change([2], 0) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Amount A, d coins। O(A·d) সময়, O(A) space।</p>
+<h2>Practice</h2>
+<details><summary>Largest available coin greedy কেন fail?</summary><p>6-এ 4+1+1 তিন coins, 3+3 দুই coins।</p></details>
+<h3>Return optimal coins</h3>
+<p>Minimum count-এর সঙ্গে coins ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,3,4], amount 6 → [3,3]। dp improve হলে chosen denomination record করো।</p></details>
+<p><a href="Notebooks/Module_08_Coin_Change.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/coin-change/question?list=neetcode150">Coin Change (LC 322)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-7">Previous lesson</a><a href="#module-9">Next lesson</a></nav>
+</section>
+<section id="module-9">
+<header class="hero"><h2>09 · Maximum Product Subarray</h2><p>Negative multiplier আগের minimum-কে maximum বানাতে পারে। তাই current index-এ ending maximum ও minimum দুটো রাখো।</p><a href="#module-9-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Candidates হলো current value, value×previous high এবং value×previous low। দুই state একসঙ্গে update করো।</p></aside>
+<section id="module-9-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Maximum Product Subarray dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read [-2,3,-4]</th><td role="cell">Start low=high=-2</td><td role="cell">Best -2</td></tr><tr role="row"><th scope="row" role="rowheader">Read 3</th><td role="cell">Ending low=-6, high=3</td><td role="cell">Best 3</td></tr><tr role="row"><th scope="row" role="rowheader">Read -4</th><td role="cell">Previous low × -4 = 24</td><td role="cell">Best 24</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_product(nums):
+    low = high = best = nums[0]
+    for i in range(1, len(nums)):
+        value = nums[i]
+        choices = (value, value * low, value * high)
+        low, high = min(choices), max(choices)
+        best = max(best, high)
+    return best</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_product([-2,3,-4]) == 24
+assert max_product([-2,0,-1]) == 0
+assert max_product([2,3,-2,4]) == 6
+assert max_product([-5]) == -5</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) arithmetic operations ও O(1) auxiliary state। Nonempty input।</p>
+<h2>Practice</h2>
+<details><summary>শুধু high রাখলে কী হারাবে?</summary><p>দুই negatives-এর product থেকে আসা positive candidate।</p></details>
+<h3>Track the winning segment</h3>
+<p>Best product-এর সঙ্গে interval দাও।</p>
+<details><summary>Expected result and hint</summary><p>[-2,3,-4] → (24,0,2)। Low ও high-এর start আলাদা রাখো।</p></details>
+<p><a href="Notebooks/Module_09_Maximum_Product_Subarray.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150" aria-label="Maximum Product Subarray (LC 152)">Maximum Product (LC 152)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-8">Previous lesson</a><a href="#module-10">Next lesson</a></nav>
+</section>
+<section id="module-10">
+<header class="hero"><h2>10 · Word Break</h2><p>dp[end] জানায় prefix text[:end] dictionary words দিয়ে segment হয় কি না।</p><a href="#module-10-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Matching word-এর start-এ dp[start] true হতে হবে। dp[0] true হলো empty prefix।</p></aside>
+<section id="module-10-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Word Break dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text leetcode; words leet,code</th><td role="cell">dp[0] is True</td><td role="cell">Try prefixes</td></tr><tr role="row"><th scope="row" role="rowheader">At end=4</th><td role="cell">leet starts at reachable 0</td><td role="cell">dp[4]=True</td></tr><tr role="row"><th scope="row" role="rowheader">At end=8</th><td role="cell">code starts at reachable 4</td><td role="cell">dp[8]=True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def word_break(text, words):
+    words = {word for word in words if word}
+    dp = [True] + [False] * len(text)
+    for end in range(1, len(text) + 1):
+        for word in words:
+            start = end - len(word)
+            if start &gt;= 0 and dp[start] and text.startswith(word, start, end):
+                dp[end] = True
+                break
+    return dp[-1]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert word_break(&quot;leetcode&quot;, [&quot;leet&quot;,&quot;code&quot;])
+assert word_break(&quot;applepenapple&quot;, [&quot;apple&quot;,&quot;pen&quot;])
+assert not word_break(&quot;catsandog&quot;, [&quot;cats&quot;,&quot;dog&quot;,&quot;sand&quot;,&quot;and&quot;,&quot;cat&quot;])
+assert word_break(&quot;&quot;, [])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n·Σlen(word)) worst-case character comparisons, O(n+d) extra storage for DP and d word references।</p>
+<h2>Practice</h2>
+<details><summary>Valid word একবার use করলে বাদ দেবে?</summary><p>না। Dictionary word পুনরায় ব্যবহার করা যায়।</p></details>
+<h3>Return one segmentation</h3>
+<p>Boolean-এর বদলে words বা None ফেরাও।</p>
+<details><summary>Expected result and hint</summary><p>leetcode → [leet,code]। Reachable end-এর predecessor start record করো।</p></details>
+<p><a href="Notebooks/Module_10_Word_Break.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/word-break/question?list=neetcode150">Word Break (LC 139)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-9">Previous lesson</a><a href="#module-11">Next lesson</a></nav>
+</section>
+<section id="module-11">
+<header class="hero"><h2>11 · Longest Increasing Subsequence</h2><p>tails[k] হলো length k+1-এর increasing subsequence-এর minimum possible tail।</p><a href="#module-11-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>bisect_left দিয়ে first tail ≥ x replace করো। Equal value নতুন length বানায় না। tails নিজে original subsequence হওয়ার guarantee নেই।</p></aside>
+<section id="module-11-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Longest Increasing Subsequence dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Read 10,9,2</th><td role="cell">Replace length-1 tail twice</td><td role="cell">tails [2]</td></tr><tr role="row"><th scope="row" role="rowheader">Read 5 then 3</th><td role="cell">Append 5, then replace it with 3</td><td role="cell">tails [2,3]</td></tr><tr role="row"><th scope="row" role="rowheader">Read 7,101,18</th><td role="cell">Append twice; replace 101</td><td role="cell">tails [2,3,7,18]; length 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>from bisect import bisect_left
+
+
+def length_of_lis(nums):
+    tails = []
+    for value in nums:
+        i = bisect_left(tails, value)
+        if i == len(tails):
+            tails.append(value)
+        else:
+            tails[i] = value
+    return len(tails)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert length_of_lis([10,9,2,5,3,7,101,18]) == 4
+assert length_of_lis([7,7,7]) == 1
+assert length_of_lis([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n log(n+1)) সময়, O(n) auxiliary space।</p>
+<h2>Practice</h2>
+<details><summary>Nondecreasing variant-এ কোন bisect?</summary><p>bisect_right, যাতে equal value existing tail-এর পরে append হতে পারে।</p></details>
+<h3>Build quadratic reference</h3>
+<p>dp[i] = best length ending at i রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[0,1,0,3,2,3] → 4। সব j &lt; i যেখানে nums[j] &lt; nums[i] consider করো।</p></details>
+<p><a href="Notebooks/Module_11_Longest_Increasing_Subsequence.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" aria-label="Longest Increasing Subsequence (LC 300)">Increasing Subsequence (LC 300)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-10">Previous lesson</a><a href="#module-12">Next lesson</a></nav>
+</section>
+<section id="module-12">
+<header class="hero"><h2>12 · Equal Subset Partition</h2><p>Total even হলে শুধু half sum বানানো যায় কি না check করো।</p><a href="#module-12-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Reachable sums update descending order-এ। এতে value current pass-এর state থেকে আবার ব্যবহার হয় না।</p></aside>
+<section id="module-12-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Equal Subset Partition dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Values [1,5,11,5]</th><td role="cell">Total 22 gives target 11</td><td role="cell">Reachable {0}</td></tr><tr role="row"><th scope="row" role="rowheader">Read 1 then 5</th><td role="cell">New sums 1,5,6</td><td role="cell">11 absent</td></tr><tr role="row"><th scope="row" role="rowheader">Read 11</th><td role="cell">0+11 reaches target</td><td role="cell">Return True</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def can_partition(nums):
+    total = sum(nums)
+    if total % 2:
+        return False
+    target = total // 2
+    reachable = [True] + [False] * target
+    for value in nums:
+        for amount in range(target, value - 1, -1):
+            reachable[amount] |= reachable[amount - value]
+        if reachable[target]:
+            return True
+    return reachable[target]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert can_partition([1,5,11,5])
+assert not can_partition([1,2,3,5])
+assert not can_partition([1,2,5])
+assert can_partition([])</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Target H=total/2, O(nH) সময় ও O(H) space। এটি pseudo-polynomial। Nonnegative inputs।</p>
+<h2>Practice</h2>
+<details><summary>Ascending update কেন false positive দিতে পারে?</summary><p>একটি value দিয়ে গঠিত sum একই pass-এ আবার ব্যবহার হয়ে যায়।</p></details>
+<h3>Build a bitset DP</h3>
+<p>Integer-এর bit s দিয়ে sum s reachable রাখো।</p>
+<details><summary>Expected result and hint</summary><p>[1,2,5] → False। প্রতি value-তে shifted reachable bits-এর সঙ্গে bitwise OR করো।</p></details>
+<p><a href="Notebooks/Module_12_Equal_Subset_Partition.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150" aria-label="Partition Equal Subset Sum (LC 416)">Equal Subset Partition (LC 416)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#module-11">Previous lesson</a><a href="#practice">Mixed practice</a></nav>
+</section>
+<section id="practice">
+<header class="hero"><h2>Mixed practice</h2><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Climbing Stairs</h2><details><summary>ways[0]=0 হলে কী হয়?</summary><p>Direct 2-step route count হবে না।</p></details><details><summary>Allow steps 1, 2, or 3</summary><p>Three previous states যোগ করো। n=4 → 7। Negative indices-এর count 0 ধরো।</p></details><p><a href="#module-1">Review the lesson</a></p></section><section class="practice-group"><h2>Min Cost Climbing Stairs</h2><details><summary>Top-এর cost array-তে আছে?</summary><p>না। Top হলো index len(cost), transition শুধু আগের costs নেয়।</p></details><details><summary>Reconstruct paid steps</summary><p>Minimum cost path-এর paid indices ফেরাও। [10,15,20] → [1]। প্রতিটি dp state-এর predecessor store করো।</p></details><p><a href="#module-2">Review the lesson</a></p></section><section class="practice-group"><h2>House Robber</h2><details><summary>Current larger than previous হলে সবসময় rob করবে?</summary><p>না। Compare পুরো compatible prefix totals।</p></details><details><summary>Return robbed indices</summary><p>DP table এবং reconstruction দিয়ে chosen houses বের করো। [2,7,9,3,1] → [0,2,4]। Take করলে দুই index পিছাও।</p></details><p><a href="#module-3">Review the lesson</a></p></section><section class="practice-group"><h2>House Robber II</h2><details><summary>দুটি case একে অপরকে overlap করলে সমস্যা?</summary><p>না। Maximum নিচ্ছি, selections count করছি না।</p></details><details><summary>Show which case won</summary><p>Amount-এর সঙ্গে excluded endpoint label দাও। [8,2,1,5] → best 9, exclude last। দুই linear result আলাদা রাখো।</p></details><p><a href="#module-4">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Palindrome</h2><details><summary>শুধু single character center নিলে?</summary><p>Even palindrome যেমন bb miss হবে।</p></details><details><summary>Return indices</summary><p>Substring-এর বদলে half-open range ফেরাও। cbbd → (1,3)। Saved start ও stop সরাসরি ফেরাও।</p></details><p><a href="#module-5">Review the lesson</a></p></section><section class="practice-group"><h2>Palindromic Substrings</h2><details><summary>aaa-তে aa কয়বার count হয়?</summary><p>দুইবার, দুই আলাদা index range।</p></details><details><summary>Count by parity</summary><p>Odd ও even palindrome counts আলাদা return করো। aaa → (4,2)। Even branch-এ আলাদা accumulator রাখো।</p></details><p><a href="#module-6">Review the lesson</a></p></section><section class="practice-group"><h2>Decode Ways</h2><details><summary>01 pair কেন valid নয়?</summary><p>Mapping-এ leading zero নেই। Allowed pair 10..26।</p></details><details><summary>List short decodings</summary><p>Count-এর বদলে decoded strings তৈরি করো। 12 → AB, L। Valid single ও pair tokens দিয়ে DFS branch করো।</p></details><p><a href="#module-7">Review the lesson</a></p></section><section class="practice-group"><h2>Coin Change</h2><details><summary>Largest available coin greedy কেন fail?</summary><p>6-এ 4+1+1 তিন coins, 3+3 দুই coins।</p></details><details><summary>Return optimal coins</summary><p>Minimum count-এর সঙ্গে coins ফেরাও। [1,3,4], amount 6 → [3,3]। dp improve হলে chosen denomination record করো।</p></details><p><a href="#module-8">Review the lesson</a></p></section><section class="practice-group"><h2>Maximum Product Subarray</h2><details><summary>শুধু high রাখলে কী হারাবে?</summary><p>দুই negatives-এর product থেকে আসা positive candidate।</p></details><details><summary>Track the winning segment</summary><p>Best product-এর সঙ্গে interval দাও। [-2,3,-4] → (24,0,2)। Low ও high-এর start আলাদা রাখো।</p></details><p><a href="#module-9">Review the lesson</a></p></section><section class="practice-group"><h2>Word Break</h2><details><summary>Valid word একবার use করলে বাদ দেবে?</summary><p>না। Dictionary word পুনরায় ব্যবহার করা যায়।</p></details><details><summary>Return one segmentation</summary><p>Boolean-এর বদলে words বা None ফেরাও। leetcode → [leet,code]। Reachable end-এর predecessor start record করো।</p></details><p><a href="#module-10">Review the lesson</a></p></section><section class="practice-group"><h2>Longest Increasing Subsequence</h2><details><summary>Nondecreasing variant-এ কোন bisect?</summary><p>bisect_right, যাতে equal value existing tail-এর পরে append হতে পারে।</p></details><details><summary>Build quadratic reference</summary><p>dp[i] = best length ending at i রাখো। [0,1,0,3,2,3] → 4। সব j &lt; i যেখানে nums[j] &lt; nums[i] consider করো।</p></details><p><a href="#module-11">Review the lesson</a></p></section><section class="practice-group"><h2>Equal Subset Partition</h2><details><summary>Ascending update কেন false positive দিতে পারে?</summary><p>একটি value দিয়ে গঠিত sum একই pass-এ আবার ব্যবহার হয়ে যায়।</p></details><details><summary>Build a bitset DP</summary><p>Integer-এর bit s দিয়ে sum s reachable রাখো। [1,2,5] → False। প্রতি value-তে shifted reachable bits-এর সঙ্গে bitwise OR করো।</p></details><p><a href="#module-12">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#index">Course roadmap</a><a href="#revision">Revision card</a></nav>
+</section>
+<section id="revision">
+<header class="hero"><h2>Revision card</h2><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>State meaning, base case, transition লিখে তারপর iteration order ঠিক করো।</li><li>Maximum Product-এ ending minimum আর maximum। Palindromes-এ odd ও even centers।</li><li>0/1 subset sum descending, unlimited Coin Change-এ smaller amounts first।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="#module-1">Climbing Stairs</a></th><td role="cell">O(n) সময়, O(1) space।</td><td role="cell"><a href="https://neetcode.io/problems/climbing-stairs/question?list=neetcode150">Climbing Stairs (LC 70)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-2">Min Cost Climbing Stairs</a></th><td role="cell">O(n) সময়, O(1) space।</td><td role="cell"><a href="https://neetcode.io/problems/min-cost-climbing-stairs/question?list=neetcode150" aria-label="Min Cost Climbing Stairs (LC 746)">Min Cost Stairs (LC 746)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-3">House Robber</a></th><td role="cell">O(n) সময়, O(1) space।</td><td role="cell"><a href="https://neetcode.io/problems/house-robber/question?list=neetcode150">House Robber (LC 198)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-4">House Robber II</a></th><td role="cell">O(n) সময় এবং O(1) auxiliary space, indices দিয়ে scan।</td><td role="cell"><a href="https://neetcode.io/problems/house-robber-ii/question?list=neetcode150">House Robber II (LC 213)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-5">Longest Palindrome</a></th><td role="cell">O(n²) সময়, O(1) auxiliary space, returned substring ছাড়া।</td><td role="cell"><a href="https://neetcode.io/problems/longest-palindromic-substring/question?list=neetcode150" aria-label="Longest Palindromic Substring (LC 5)">Longest Palindrome (LC 5)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-6">Palindromic Substrings</a></th><td role="cell">O(n²) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/palindromic-substrings/question?list=neetcode150">Palindromic Substrings (LC 647)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-7">Decode Ways</a></th><td role="cell">O(n) সময় ও O(1) space। Digit string input।</td><td role="cell"><a href="https://neetcode.io/problems/decode-ways/question?list=neetcode150">Decode Ways (LC 91)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-8">Coin Change</a></th><td role="cell">Amount A, d coins। O(A·d) সময়, O(A) space।</td><td role="cell"><a href="https://neetcode.io/problems/coin-change/question?list=neetcode150">Coin Change (LC 322)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-9">Maximum Product Subarray</a></th><td role="cell">O(n) arithmetic operations ও O(1) auxiliary state। Nonempty input।</td><td role="cell"><a href="https://neetcode.io/problems/maximum-product-subarray/question?list=neetcode150" aria-label="Maximum Product Subarray (LC 152)">Maximum Product (LC 152)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-10">Word Break</a></th><td role="cell">O(n·Σlen(word)) worst-case character comparisons, O(n+d) extra storage for DP and d word references।</td><td role="cell"><a href="https://neetcode.io/problems/word-break/question?list=neetcode150">Word Break (LC 139)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-11">Longest Increasing Subsequence</a></th><td role="cell">O(n log(n+1)) সময়, O(n) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/longest-increasing-subsequence/question?list=neetcode150" aria-label="Longest Increasing Subsequence (LC 300)">Increasing Subsequence (LC 300)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="#module-12">Equal Subset Partition</a></th><td role="cell">Target H=total/2, O(nH) সময় ও O(H) space। এটি pseudo-polynomial। Nonnegative inputs।</td><td role="cell"><a href="https://neetcode.io/problems/partition-equal-subset-sum/question?list=neetcode150" aria-label="Partition Equal Subset Sum (LC 416)">Equal Subset Partition (LC 416)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="#practice">Mixed practice</a><a href="#index">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+<script>
+"use strict";
+
+for (const trace of document.querySelectorAll("[data-trace]")) {
+    const steps = [...trace.querySelectorAll("tbody tr")];
+    const controls = trace.querySelector(".controls");
+    const previous = controls.querySelector("[data-previous]");
+    const next = controls.querySelector("[data-next]");
+    const all = controls.querySelector("[data-all]");
+    const status = controls.querySelector("[role=status]");
+    let step = 0;
+    let showingAll = true;
+
+    function render() {
+        steps.forEach((row, index) => {
+            row.hidden = !showingAll && index !== step;
+        });
+        previous.setAttribute("aria-disabled", String(showingAll || step === 0));
+        next.setAttribute("aria-disabled", String(!showingAll && step === steps.length - 1));
+        all.setAttribute("aria-disabled", String(showingAll));
+        next.textContent = showingAll ? "Start trace" : "Next step";
+        status.textContent = showingAll ? `${steps.length} steps` : `Step ${step + 1} of ${steps.length}`;
+    }
+
+    previous.addEventListener("click", () => {
+        if (!showingAll && step > 0) {
+            step -= 1;
+            render();
+        }
+    });
+    next.addEventListener("click", () => {
+        if (showingAll) {
+            showingAll = false;
+            step = 0;
+        } else if (step < steps.length - 1) {
+            step += 1;
+        }
+        render();
+    });
+    all.addEventListener("click", () => {
+        showingAll = true;
+        render();
+    });
+
+    render();
+    controls.hidden = false;
+}
+</script>
+</body>
+</html>

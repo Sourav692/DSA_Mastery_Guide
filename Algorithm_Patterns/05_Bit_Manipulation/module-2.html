@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number of 1 Bits | DSA Mastery Guide</title>
+<meta name="description" content="Number of 1 Bits in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html" aria-current="page">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Single Number</a>
+<a href="module-2.html" aria-current="page">02 · Number of 1 Bits</a>
+<a href="module-3.html">03 · Counting Bits</a>
+<a href="module-4.html">04 · Reverse Bits</a>
+<a href="module-5.html">05 · Missing Number</a>
+<a href="module-6.html">06 · Sum of Two Integers</a>
+<a href="module-7.html">07 · Reverse Integer</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-2">
+<header class="hero"><h1>02 · Number of 1 Bits</h1><p>n−1 করলে least significant set bit clear হয় এবং নিচের zeros ones হয়। AND করলে ওই set bit-টিই শুধু clear থাকে।</p><a href="#module-2-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>প্রতি n &amp;= n−1 iteration এক set bit সরায়। Zero হলে সব counted।</p></aside>
+<section id="module-2-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Number of 1 Bits dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Start 10110₂</th><td role="cell">Clear lowest 1</td><td role="cell">10100₂</td></tr><tr role="row"><th scope="row" role="rowheader">Clear next 1</th><td role="cell">10000₂</td><td role="cell">Count 2</td></tr><tr role="row"><th scope="row" role="rowheader">Clear last 1</th><td role="cell">0</td><td role="cell">Return 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def hamming_weight(n):
+    count = 0
+    while n:
+        n &amp;= n-1
+        count += 1
+    return count</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert hamming_weight(0b10110) == 3
+assert hamming_weight(0) == 0
+assert hamming_weight(0xffffffff) == 32</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Set bits b হলে O(b) iterations, O(1) space। Nonnegative integer input।</p>
+<h2>Practice</h2>
+<details><summary>Negative Python int-এ same loop safe?</summary><p>না। Fixed-width bits চাইলে আগে mask দিয়ে unsigned view নাও।</p></details>
+<h3>Count set bits in signed 32-bit words</h3>
+<p>Negative inputs mask করে count দাও।</p>
+<details><summary>Expected result and hint</summary><p>−1 → 32। n &amp;= 0xffffffff।</p></details>
+<p><a href="Notebooks/Module_02_Number_of_1_Bits.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/number-of-one-bits/question?list=neetcode150">Number of 1 Bits (LC 191)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-1.html">Previous lesson</a><a href="module-3.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

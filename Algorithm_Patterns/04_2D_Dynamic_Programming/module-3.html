@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock Trading with Cooldown | DSA Mastery Guide</title>
+<meta name="description" content="Stock Trading with Cooldown in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html" aria-current="page">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Unique Paths</a>
+<a href="module-2.html">02 · LCS</a>
+<a href="module-3.html" aria-current="page">03 · Stock Cooldown</a>
+<a href="module-4.html">04 · Coin Change II</a>
+<a href="module-5.html">05 · Target Sum</a>
+<a href="module-6.html">06 · Interleaving String</a>
+<a href="module-7.html">07 · Increasing Path</a>
+<a href="module-8.html">08 · Subsequence Count</a>
+<a href="module-9.html">09 · Edit Distance</a>
+<a href="module-10.html">10 · Burst Balloons</a>
+<a href="module-11.html">11 · Regex Matching</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Stock Trading with Cooldown</h1><p>প্রতিদিন শেষে hold, sold today, আর rest states রাখো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Buy কেবল previous rest থেকে। Previous sold থেকে আজ rest-এ যাওয়া যায়, buy করতে পরের দিন পর্যন্ত অপেক্ষা।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Stock Trading with Cooldown dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Day 0 price 1</th><td role="cell">hold=-1, sold impossible, rest=0</td><td role="cell">Buy or rest</td></tr><tr role="row"><th scope="row" role="rowheader">Day 1 price 2</th><td role="cell">sold=1</td><td role="cell">Selling starts cooldown</td></tr><tr role="row"><th scope="row" role="rowheader">Day 2 price 3</th><td role="cell">sold=2, rest=1</td><td role="cell">Yesterday&#x27;s sale enters rest</td></tr><tr role="row"><th scope="row" role="rowheader">Finish [1,2,3,0,2]</th><td role="cell">Buy at 0 using rest=1, then sell at 2</td><td role="cell">Best 3</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def max_profit_cooldown(prices):
+    hold = sold = float(&quot;-inf&quot;)
+    rest = 0
+    for price in prices:
+        hold, sold, rest = max(hold, rest - price), hold + price, max(rest, sold)
+    return max(sold, rest)</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert max_profit_cooldown([1,2,3,0,2]) == 3
+assert max_profit_cooldown([1]) == 0
+assert max_profit_cooldown([5,4,3]) == 0
+assert max_profit_cooldown([]) == 0</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n) সময় ও O(1) space।</p>
+<h2>Practice</h2>
+<details><summary>Final hold state answer হতে পারে?</summary><p>না। Realized profit-এর জন্য শেষে stock held নয়।</p></details>
+<h3>Add a transaction fee</h3>
+<p>প্রতিটি sale-এ fee বাদ দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,3], fee 1 → 1। শুধু transition into sold বদলাও।</p></details>
+<p><a href="Notebooks/Module_03_Stock_Trading_with_Cooldown.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/buy-and-sell-crypto-with-cooldown/question?list=neetcode150" aria-label="Best Time to Buy and Sell Stock with Cooldown (LC 309)">Stock with Cooldown (LC 309)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

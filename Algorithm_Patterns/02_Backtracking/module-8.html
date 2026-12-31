@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palindrome Partitioning | DSA Mastery Guide</title>
+<meta name="description" content="Palindrome Partitioning in the Algorithm Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Algorithm_Patterns_Mastery_Plan.html" class="brand">Algorithm Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html" aria-current="page">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Subsets</a>
+<a href="module-2.html">02 · Combination Sum</a>
+<a href="module-3.html">03 · Combination Sum II</a>
+<a href="module-4.html">04 · Permutations</a>
+<a href="module-5.html">05 · Subsets II</a>
+<a href="module-6.html">06 · Generate Parentheses</a>
+<a href="module-7.html">07 · Word Search</a>
+<a href="module-8.html" aria-current="page">08 · Palindrome Cuts</a>
+<a href="module-9.html">09 · Phone Letters</a>
+<a href="module-10.html">10 · N Queens</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-8">
+<header class="hero"><h1>08 · Palindrome Partitioning</h1><p>বর্তমান start থেকে সব palindrome prefixes চেষ্টা করো।</p><a href="#module-8-trace" class="action">Jump to dry run</a></header>
+<h2>Invariant</h2>
+<aside class="note"><p>Cut আগে palindrome table দিয়ে check করা যায়। Index n-এ গেলে path একটি complete partition।</p></aside>
+<section id="module-8-trace" data-trace>
+<h2>Dry run</h2>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Palindrome Partitioning dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Step</th><th scope="col" role="columnheader">Action or input</th><th scope="col" role="columnheader">State or result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">Text aab</th><td role="cell">Choose prefix a</td><td role="cell">Remaining ab</td></tr><tr role="row"><th scope="row" role="rowheader">Choose a then b</th><td role="cell">Complete</td><td role="cell">Record [a,a,b]</td></tr><tr role="row"><th scope="row" role="rowheader">Choose prefix aa at root</th><td role="cell">Remaining b</td><td role="cell">Record [aa,b]</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def palindrome_partitions(text):
+    n = len(text)
+    pal = [[False] * n for _ in range(n)]
+    for i in range(n - 1, -1, -1):
+        for j in range(i, n):
+            pal[i][j] = text[i] == text[j] and (j-i &lt; 2 or pal[i+1][j-1])
+    result, path = [], []
+
+    def visit(start):
+        if start == n:
+            result.append(path.copy())
+            return
+        for end in range(start, n):
+            if pal[start][end]:
+                path.append(text[start:end+1])
+                visit(end+1)
+                path.pop()
+
+    visit(0)
+    return result</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert palindrome_partitions(&quot;aab&quot;) == [[&quot;a&quot;, &quot;a&quot;, &quot;b&quot;], [&quot;aa&quot;, &quot;b&quot;]]
+assert palindrome_partitions(&quot;aba&quot;) == [[&quot;a&quot;, &quot;b&quot;, &quot;a&quot;], [&quot;aba&quot;]]
+assert palindrome_partitions(&quot;&quot;) == [[]]</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(n² + n·2ⁿ) সময়, O(n²) auxiliary space এবং আলাদা output।</p>
+<h2>Practice</h2>
+<details><summary>2-character palindrome test-এ inner table দরকার?</summary><p>না। Equal endpoints যথেষ্ট, interior empty।</p></details>
+<h3>Find the fewest cuts</h3>
+<p>সব partition enumerate না করে minimum cuts বের করো।</p>
+<details><summary>Expected result and hint</summary><p>aab → 1। pal[start][end] true হলে prefix DP transition করো।</p></details>
+<p><a href="Notebooks/Module_08_Palindrome_Partitioning.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/palindrome-partitioning/question?list=neetcode150">Palindrome Partitioning (LC 131)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-7.html">Previous lesson</a><a href="module-9.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
