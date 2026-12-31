@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search · Practice | DSA Mastery Guide</title>
+<meta name="description" content="Binary Search · Practice in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html" aria-current="page">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="practice">
+<header class="hero"><h1>Mixed practice</h1><p>উত্তর খোলার আগে input, state আর stopping condition হাতে লিখে দেখো।</p></header>
+<section class="practice-group"><h2>Binary Search</h2><details><summary>left = mid + 1-এর বদলে left = mid লিখলে কী সমস্যা?</summary><p>দুটি element বাকি থাকলে mid আর left একই index হয়। তখন left = mid কিছুই বদলায় না, loop আর থামে না।</p></details><details><summary>Search insert position</summary><p>Target থাকলে তার index দাও। না থাকলে sorted order ঠিক রেখে কোথায় বসবে সেই index দাও। [1,3,5,6], target 2 → 1। Loop একই থাকবে। Target না পেলে শেষে left-ই insert position।</p></details><p><a href="module-1.html">Review the lesson</a></p></section><section class="practice-group"><h2>Search a 2D Matrix</h2><details><summary>row বের করতে mid // rows কেন ভুল?</summary><p>প্রতি row-তে cols টি value থাকে। তাই কতগুলো পুরো row পার হয়েছে জানতে cols দিয়ে ভাগ করতে হয়।</p></details><details><summary>Largest value at most target</summary><p>Target-এর সমান বা ছোট সবচেয়ে বড় value return করো। এমন value না থাকলে None। [[1,3,5,7],[10,11,16,20]]: target 15 → 11, target 0 → None। value &lt;= target হলে answer save করে ডানে যাও, নইলে বামে যাও।</p></details><p><a href="module-2.html">Review the lesson</a></p></section><section class="practice-group"><h2>Koko Eating Bananas</h2><details><summary>এখানে left &lt;= right আর right = speed একসাথে লিখলে কী হয়?</summary><p>left আর right সমান হলে speed-ও সমান। Speed feasible হলে right = speed কিছু বদলায় না, loop চলতেই থাকে। তাই এই shape-এ left &lt; right।</p></details><details><summary>Ship capacity within days</summary><p>Package-গুলো একই order-এ days দিনের মধ্যে পাঠাতে সবচেয়ে কম ship capacity কত? weights [3,2,2,4,1,4], days 3 → 6। Range max(weights) থেকে sum(weights)। একটি capacity ধরে greedy ভাবে দিন গোনো।</p></details><p><a href="module-3.html">Review the lesson</a></p></section><section class="practice-group"><h2>Find Minimum in Rotated Sorted Array</h2><details><summary>nums[mid]-কে nums[left]-এর সাথে তুলনা করলে কী গোলমাল হয়?</summary><p>nums[mid] &gt;= nums[left] দুই অবস্থায় হতে পারে। [3,4,5,1,2]-তে minimum ডানে, কিন্তু [1,2,3,4,5]-এ বামে। nums[right]-এর সাথে তুলনায় এই দ্বিধা নেই।</p></details><details><summary>Count rotations</summary><p>Array কতবার ডানদিকে rotate হয়েছে তা return করো। [4,5,6,7,0,1,2] → 4, [1,2,3] → 0। Minimum-এর value নয়, তার index চাই। Loop শেষে left return করো।</p></details><p><a href="module-4.html">Review the lesson</a></p></section><section class="practice-group"><h2>Search in Rotated Sorted Array</h2><details><summary>nums[left] &lt;= nums[mid]-এ equal sign কেন দরকার?</summary><p>দুটি element বাকি থাকলে left আর mid একই index হয়। তখন বাম half-এ একটিই value, আর সেটি sorted। &lt; লিখলে [3,1]-এ target 1 খুঁজে পাওয়া যায় না।</p></details><details><summary>Rotated search with duplicates</summary><p>Value repeat হতে পারে। Target আছে কি না True বা False-এ জানাও। [1,0,1,1,1], target 0 → True। nums[left], nums[mid], nums[right] সমান হলে কোন half sorted বোঝা যায় না। তখন left এক বাড়াও, right এক কমাও। Worst case O(n)।</p></details><p><a href="module-5.html">Review the lesson</a></p></section><section class="practice-group"><h2>Time Based Key Value Store</h2><details><summary>Timestamp মিলে গেলেই return না করে search চালালে answer ভুল হবে?</summary><p>না। Match পেলে answer save হয়, আর ডানের সব timestamp বড় বলে সেই answer আর বদলায় না। শুধু কয়েকটি বাড়তি step লাগে।</p></details><details><summary>First value at or after a time</summary><p>get_after(key, timestamp) যোগ করো। timestamp-এর সমান বা পরের প্রথম value দাও, না থাকলে empty string। load: (1, low), (4, mid), (7, high)। get_after(load, 5) → high, get_after(load, 8) → empty string। Condition উল্টো করো: time &gt;= timestamp হলে answer save করে বামে যাও।</p></details><p><a href="module-6.html">Review the lesson</a></p></section><section class="practice-group"><h2>Median of Two Sorted Arrays</h2><details><summary>বড় array-তে search করলে কী ভাঙতে পারে?</summary><p>i বেশি বড় হলে j = half - i negative হয়ে যায়। Python-এ negative index error না দিয়ে শেষ থেকে value পড়তে পারে, তাই ভুলটা চোখে পড়ে না।</p></details><details><summary>Kth smallest of two arrays</summary><p>দুই sorted array মিলিয়ে k-তম ছোট value বের করো, merge না করে। k 1 থেকে শুরু। [1,3,8], [7,9,10,11], k 5 → 9। half-এর জায়গায় k বসাও। i-এর range max(0, k - len(b)) থেকে min(k, len(a))। Cut ঠিক হলে max(a_left, b_left)।</p></details><p><a href="module-7.html">Review the lesson</a></p></section>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="revision.html">Revision card</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

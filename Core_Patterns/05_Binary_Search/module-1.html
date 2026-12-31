@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search | DSA Mastery Guide</title>
+<meta name="description" content="Binary Search in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html" aria-current="page">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-1">
+<header class="hero"><h1>01 · Binary Search</h1><p>Sorted array-র মাঝের value দেখো। Target বড় হলে বাম অর্ধেক বাদ, ছোট হলে ডান অর্ধেক বাদ। প্রতিটি comparison-এ search space প্রায় অর্ধেক হয়।</p><a href="#module-1-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>Array sorted, তাই nums[mid] target-এর চেয়ে ছোট হলে mid ও তার বামের সব value-ও ছোট।</li><li>ওই পুরো অংশ বাদ দিতে left = mid + 1 করো। mid নিজে check হয়ে গেছে, তাকে আর রাখার দরকার নেই।</li><li>nums[mid] বড় হলে একই যুক্তিতে right = mid - 1।</li><li>left == right হলেও একটি value check করা বাকি। তাই loop condition left &lt;= right।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>Target array-তে থাকলে তার index সবসময় left থেকে right-এর মধ্যে (দুই প্রান্ত সহ)। left &gt; right হলে search space খালি, মানে target নেই।</p></aside>
+<section id="module-1-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>nums = [1,3,5,7,9,11,13,15], target = 13</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Binary Search dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">left 0, right 7</th><td role="cell">mid 3, value 7 &lt; 13</td><td role="cell">left = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 7</th><td role="cell">mid 5, value 11 &lt; 13</td><td role="cell">left = 6</td></tr><tr role="row"><th scope="row" role="rowheader">left 6, right 7</th><td role="cell">mid 6, value 13</td><td role="cell">Return index 6</td></tr><tr role="row"><th scope="row" role="rowheader">Same array, target 12</th><td role="cell">mid 3, 5, 6 দেখার পর 13 &gt; 12, তাই right = 5</td><td role="cell">left 6 &gt; right 5, return -1</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def search(nums, target):
+    left, right = 0, len(nums) - 1
+    while left &lt;= right:
+        mid = left + (right - left) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert search([1, 3, 5, 7, 9, 11, 13, 15], 13) == 6
+assert search([1, 3, 5, 7, 9, 11, 13, 15], 12) == -1
+assert search([-1, 0, 3, 5, 9, 12], 9) == 4
+assert search([5], 5) == 0
+assert search([], 1) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(log n) সময় ও O(1) auxiliary space। Array ascending order-এ sorted থাকতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>left = mid + 1-এর বদলে left = mid লিখলে কী সমস্যা?</summary><p>দুটি element বাকি থাকলে mid আর left একই index হয়। তখন left = mid কিছুই বদলায় না, loop আর থামে না।</p></details>
+<h3>Search insert position</h3>
+<p>Target থাকলে তার index দাও। না থাকলে sorted order ঠিক রেখে কোথায় বসবে সেই index দাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,3,5,6], target 2 → 1। Loop একই থাকবে। Target না পেলে শেষে left-ই insert position।</p></details>
+<p><a href="Notebooks/Module_01_Binary_Search.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/binary-search/question?list=neetcode150">Binary Search (LC 704)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="index.html">Course roadmap</a><a href="module-2.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search | DSA Mastery Guide</title>
+<meta name="description" content="Binary Search in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html" aria-current="page">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="index">
+<header class="hero"><h1>Binary Search</h1><p>Sorted order দেখে প্রতি step-এ অর্ধেক search space বাদ দাও। তারপর একই idea দিয়ে answer range, rotated array, timestamps আর partition-এ search করো।</p><a href="module-1.html" class="action">Start first lesson</a></header>
+<h2>Learning path</h2>
+<div class="table-wrap lesson-index" tabindex="0" role="region" aria-label="Learning path"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Tracker problems</th><th scope="col" role="columnheader">Notebook</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">01 · Binary Search</a></th><td role="cell"><a href="https://neetcode.io/problems/binary-search/question?list=neetcode150">Binary Search (LC 704)</a></td><td role="cell"><a href="Notebooks/Module_01_Binary_Search.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">02 · 2D Matrix</a></th><td role="cell"><a href="https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150">Search a 2D Matrix (LC 74)</a></td><td role="cell"><a href="Notebooks/Module_02_Search_2D_Matrix.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">03 · Koko's Speed</a></th><td role="cell"><a href="https://neetcode.io/problems/eating-bananas/question?list=neetcode150">Koko Eating Bananas (LC 875)</a></td><td role="cell"><a href="Notebooks/Module_03_Koko_Eating_Bananas.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">04 · Rotated Minimum</a></th><td role="cell"><a href="https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150">Find Minimum in Rotated Sorted Array (LC 153)</a></td><td role="cell"><a href="Notebooks/Module_04_Find_Minimum_Rotated_Array.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">05 · Rotated Search</a></th><td role="cell"><a href="https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150">Search in Rotated Sorted Array (LC 33)</a></td><td role="cell"><a href="Notebooks/Module_05_Search_Rotated_Array.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">06 · Time Map</a></th><td role="cell"><a href="https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150">Time Based Key Value Store (LC 981)</a></td><td role="cell"><a href="Notebooks/Module_06_Time_Based_Key_Value_Store.ipynb" download>Download .ipynb</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">07 · Median of Two</a></th><td role="cell"><a href="https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150">Median of Two Sorted Arrays (LC 4)</a></td><td role="cell"><a href="Notebooks/Module_07_Median_of_Two_Sorted_Arrays.ipynb" download>Download .ipynb</a></td></tr></tbody></table></div>
+<p>প্রথমে dry run হাতে করো। তারপর Python example চালাও, notebook exercise লেখো, আর tracker problem নিজে solve করো।</p>
+<div class="downloads"><a href="practice.html">Mixed practice</a> <a href="revision.html">Revision card</a>
+<a href="All_Modules.html">Read all lessons on one page</a>
+<a href="../05-binary-search.zip" download>Download course ZIP</a></div>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Koko Eating Bananas | DSA Mastery Guide</title>
+<meta name="description" content="Koko Eating Bananas in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html" aria-current="page">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html" aria-current="page">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-3">
+<header class="hero"><h1>03 · Koko Eating Bananas</h1><p>এখানে sorted array নেই, কিন্তু sorted answer আছে। Speed বাড়লে সময় কখনো বাড়ে না। তাই ছোট speed-গুলো fail করে, একটি speed থেকে সব pass করে। সেই প্রথম pass খুঁজে বের করো।</p><a href="#module-3-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>সম্ভাব্য speed 1 থেকে max(piles)। max(piles) speed-এ প্রতি pile এক ঘণ্টায় শেষ, তাই তার বেশি লাগে না।</li><li>একটি speed-এ মোট সময় বের করো। প্রতি pile-এ ceil(pile / speed) ঘণ্টা, কারণ এক ঘণ্টায় একটির বেশি pile ধরা যায় না।</li><li>সময় hours-এর মধ্যে হলে speed কাজ করে। তবে আরও ছোট speed-ও কাজ করতে পারে, তাই right = speed। speed-কে বাদ দিও না।</li><li>সময় বেশি লাগলে এই speed ও তার ছোট সব বাদ: left = speed + 1।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>সবচেয়ে ছোট feasible speed সবসময় left থেকে right-এর মধ্যে। right সবসময় feasible, আর left-এর চেয়ে ছোট সব speed fail করে।</p></aside>
+<section id="module-3-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>piles = [3,6,7,11], hours = 8</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Koko Eating Bananas dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">left 1, right 11</th><td role="cell">speed 6, time 1+1+2+2 = 6</td><td role="cell">6 ≤ 8, right = 6</td></tr><tr role="row"><th scope="row" role="rowheader">left 1, right 6</th><td role="cell">speed 3, time 1+2+3+4 = 10</td><td role="cell">10 &gt; 8, left = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 6</th><td role="cell">speed 5, time 1+2+2+3 = 8</td><td role="cell">8 ≤ 8, right = 5</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 5</th><td role="cell">speed 4, time 1+2+2+3 = 8</td><td role="cell">8 ≤ 8, right = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 4</th><td role="cell">Loop শেষ</td><td role="cell">Return 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def min_eating_speed(piles, hours):
+    left, right = 1, max(piles)
+    while left &lt; right:
+        speed = (left + right) // 2
+        needed = sum((pile + speed - 1) // speed for pile in piles)
+        if needed &lt;= hours:
+            right = speed
+        else:
+            left = speed + 1
+    return left</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert min_eating_speed([3, 6, 7, 11], 8) == 4
+assert min_eating_speed([30, 11, 23, 4, 20], 5) == 30
+assert min_eating_speed([30, 11, 23, 4, 20], 6) == 23
+assert min_eating_speed([1], 1) == 1
+assert min_eating_speed([5], 10) == 1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>n piles ও সবচেয়ে বড় pile m ধরে O(n log m) সময়, O(1) auxiliary space। hours অন্তত piles-এর সংখ্যার সমান হতে হবে, নইলে কোনো speed-ই যথেষ্ট নয়।</p>
+<h2>Practice</h2>
+<details><summary>এখানে left &lt;= right আর right = speed একসাথে লিখলে কী হয়?</summary><p>left আর right সমান হলে speed-ও সমান। Speed feasible হলে right = speed কিছু বদলায় না, loop চলতেই থাকে। তাই এই shape-এ left &lt; right।</p></details>
+<h3>Ship capacity within days</h3>
+<p>Package-গুলো একই order-এ days দিনের মধ্যে পাঠাতে সবচেয়ে কম ship capacity কত?</p>
+<details><summary>Expected result and hint</summary><p>weights [3,2,2,4,1,4], days 3 → 6। Range max(weights) থেকে sum(weights)। একটি capacity ধরে greedy ভাবে দিন গোনো।</p></details>
+<p><a href="Notebooks/Module_03_Koko_Eating_Bananas.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/eating-bananas/question?list=neetcode150">Koko Eating Bananas (LC 875)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-2.html">Previous lesson</a><a href="module-4.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

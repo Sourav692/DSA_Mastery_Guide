@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Time Based Key Value Store | DSA Mastery Guide</title>
+<meta name="description" content="Time Based Key Value Store in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html" aria-current="page">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html" aria-current="page">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-6">
+<header class="hero"><h1>06 · Time Based Key Value Store</h1><p>প্রতি key-র জন্য (timestamp, value) pair-এর list রাখো। Timestamps বাড়তে থাকা order-এ আসে, তাই list নিজে থেকেই sorted। get মানে t-এর সমান বা আগের সবচেয়ে শেষ entry খোঁজা।</p><a href="#module-6-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>set শুধু list-এর শেষে append করে। আলাদা sort লাগে না।</li><li>get-এ exact timestamp নাও থাকতে পারে। তাই t-এর বেশি নয় এমন শেষ entry চাই।</li><li>entries[mid]-এর timestamp ≤ t হলে সেটি valid। Value save করো, তারপর আরও পরের entry খুঁজতে ডানে যাও।</li><li>timestamp &gt; t হলে mid ও তার ডানের সব entry ভবিষ্যতের, তাই বামে যাও।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>answer হলো এখন পর্যন্ত পাওয়া সবচেয়ে শেষ valid entry, যার timestamp ≤ t। তার চেয়ে ভালো entry থাকলে সেটি left থেকে right-এর মধ্যে।</p></aside>
+<section id="module-6-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>load: (1, low), (4, mid), (7, high)</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Time Based Key Value Store dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">get(load, 5): left 0, right 2</th><td role="cell">mid 1, time 4 ≤ 5</td><td role="cell">answer = mid, left = 2</td></tr><tr role="row"><th scope="row" role="rowheader">left 2, right 2</th><td role="cell">mid 2, time 7 &gt; 5</td><td role="cell">right = 1</td></tr><tr role="row"><th scope="row" role="rowheader">left 2 &gt; right 1</th><td role="cell">Loop শেষ</td><td role="cell">Return mid</td></tr><tr role="row"><th scope="row" role="rowheader">get(load, 0)</th><td role="cell">সব timestamp 0-এর পরে</td><td role="cell">Return empty string</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>class TimeMap:
+    def __init__(self):
+        self.entries = {}
+
+    def set(self, key, value, timestamp):
+        self.entries.setdefault(key, []).append((timestamp, value))
+
+    def get(self, key, timestamp):
+        entries = self.entries.get(key, [])
+        answer = &quot;&quot;
+        left, right = 0, len(entries) - 1
+        while left &lt;= right:
+            mid = (left + right) // 2
+            if entries[mid][0] &lt;= timestamp:
+                answer = entries[mid][1]
+                left = mid + 1
+            else:
+                right = mid - 1
+        return answer</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>store = TimeMap()
+store.set(&quot;load&quot;, &quot;low&quot;, 1)
+store.set(&quot;load&quot;, &quot;mid&quot;, 4)
+store.set(&quot;load&quot;, &quot;high&quot;, 7)
+assert store.get(&quot;load&quot;, 5) == &quot;mid&quot;
+assert store.get(&quot;load&quot;, 4) == &quot;mid&quot;
+assert store.get(&quot;load&quot;, 100) == &quot;high&quot;
+assert store.get(&quot;load&quot;, 0) == &quot;&quot;
+assert store.get(&quot;missing&quot;, 5) == &quot;&quot;</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>set-এ O(1) average amortized সময়। একটি key-র m entries থাকলে get-এ O(log m) সময়। মোট n entries-এ O(n) space। একই key-র timestamps strictly increasing হতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>Timestamp মিলে গেলেই return না করে search চালালে answer ভুল হবে?</summary><p>না। Match পেলে answer save হয়, আর ডানের সব timestamp বড় বলে সেই answer আর বদলায় না। শুধু কয়েকটি বাড়তি step লাগে।</p></details>
+<h3>First value at or after a time</h3>
+<p>get_after(key, timestamp) যোগ করো। timestamp-এর সমান বা পরের প্রথম value দাও, না থাকলে empty string।</p>
+<details><summary>Expected result and hint</summary><p>load: (1, low), (4, mid), (7, high)। get_after(load, 5) → high, get_after(load, 8) → empty string। Condition উল্টো করো: time &gt;= timestamp হলে answer save করে বামে যাও।</p></details>
+<p><a href="Notebooks/Module_06_Time_Based_Key_Value_Store.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150">Time Based Key Value Store (LC 981)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-5.html">Previous lesson</a><a href="module-7.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

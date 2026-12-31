@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find Minimum in Rotated Sorted Array | DSA Mastery Guide</title>
+<meta name="description" content="Find Minimum in Rotated Sorted Array in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html" aria-current="page">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html" aria-current="page">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-4">
+<header class="hero"><h1>04 · Find Minimum in Rotated Sorted Array</h1><p>Sorted array rotate করলে দুটি sorted টুকরো পাওয়া যায়। Minimum হলো দ্বিতীয় টুকরোর প্রথম value। mid কোন টুকরোয় আছে তা nums[right]-এর সাথে তুলনা করলেই বোঝা যায়।</p><a href="#module-4-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>[4,5,6,7,0,1,2]-তে বড় টুকরো 4,5,6,7 আর ছোট টুকরো 0,1,2।</li><li>nums[mid] &gt; nums[right] মানে মাঝখানে কোথাও value নেমে গেছে। mid নিজে minimum হতে পারে না, তাই left = mid + 1।</li><li>নইলে mid থেকে right পর্যন্ত sorted। Minimum হয় mid, নয়তো তার বামে। তাই right = mid, mid রেখে দাও।</li><li>left আর right মিলে গেলে সেটিই minimum।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>Minimum-এর index সবসময় left থেকে right-এর মধ্যে। nums[mid] &gt; nums[right] হলে mid বড় টুকরোয়, তাই minimum mid-এর ডানে।</p></aside>
+<section id="module-4-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>nums = [4,5,6,7,0,1,2]</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Find Minimum in Rotated Sorted Array dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">left 0, right 6</th><td role="cell">mid 3, 7 &gt; nums[6] = 2</td><td role="cell">left = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 6</th><td role="cell">mid 5, 1 &lt; nums[6] = 2</td><td role="cell">right = 5</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 5</th><td role="cell">mid 4, 0 &lt; nums[5] = 1</td><td role="cell">right = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 4</th><td role="cell">Loop শেষ</td><td role="cell">Return nums[4] = 0</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def find_min(nums):
+    left, right = 0, len(nums) - 1
+    while left &lt; right:
+        mid = (left + right) // 2
+        if nums[mid] &gt; nums[right]:
+            left = mid + 1
+        else:
+            right = mid
+    return nums[left]</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_min([4, 5, 6, 7, 0, 1, 2]) == 0
+assert find_min([3, 4, 5, 1, 2]) == 1
+assert find_min([11, 13, 15, 17]) == 11
+assert find_min([2, 1]) == 1
+assert find_min([7]) == 7</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(log n) সময় ও O(1) auxiliary space। Array nonempty এবং সব value unique।</p>
+<h2>Practice</h2>
+<details><summary>nums[mid]-কে nums[left]-এর সাথে তুলনা করলে কী গোলমাল হয়?</summary><p>nums[mid] &gt;= nums[left] দুই অবস্থায় হতে পারে। [3,4,5,1,2]-তে minimum ডানে, কিন্তু [1,2,3,4,5]-এ বামে। nums[right]-এর সাথে তুলনায় এই দ্বিধা নেই।</p></details>
+<h3>Count rotations</h3>
+<p>Array কতবার ডানদিকে rotate হয়েছে তা return করো।</p>
+<details><summary>Expected result and hint</summary><p>[4,5,6,7,0,1,2] → 4, [1,2,3] → 0। Minimum-এর value নয়, তার index চাই। Loop শেষে left return করো।</p></details>
+<p><a href="Notebooks/Module_04_Find_Minimum_Rotated_Array.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150">Find Minimum in Rotated Sorted Array (LC 153)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-3.html">Previous lesson</a><a href="module-5.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

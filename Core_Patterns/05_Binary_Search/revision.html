@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Search · Revision | DSA Mastery Guide</title>
+<meta name="description" content="Binary Search · Revision in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html" aria-current="page">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="revision">
+<header class="hero"><h1>Revision card</h1><p>Prompt-এর কোন শব্দ technique ঠিক করে, আর code-এর কোন state সেটা ধরে রাখে তা মিলিয়ে দেখো।</p></header>
+<h2>Decision cues</h2>
+<ul><li>Exact value খুঁজলে left &lt;= right, আর দুই move-ই mid বাদ দেয়: left = mid + 1 বা right = mid - 1।</li><li>প্রথম valid জায়গা (boundary) খুঁজলে left &lt; right, আর valid mid রেখে দাও: right = mid। Koko ও Find Minimum এই shape।</li><li>“Minimum speed” বা “minimum capacity” চাইলে array নয়, answer range-এ search করো। শর্ত: একবার feasible হলে তার চেয়ে বড় সব value-ও feasible।</li><li>Rotated array-তে mid-এর অন্তত এক পাশ সবসময় sorted। আগে sorted half চেনো, তারপর target সেখানে আছে কি না দেখো।</li><li>“At or before time t” চাইলে valid entry পেয়ে answer save করো, তারপর ডানদিকে আরও ভালো entry খোঁজো।</li></ul>
+<h2>Complexity and problem index</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Revision reference"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Lesson</th><th scope="col" role="columnheader">Complexity and constraints</th><th scope="col" role="columnheader">Tracker problems</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader"><a href="module-1.html">Binary Search</a></th><td role="cell">O(log n) সময় ও O(1) auxiliary space। Array ascending order-এ sorted থাকতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/binary-search/question?list=neetcode150">Binary Search (LC 704)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-2.html">Search a 2D Matrix</a></th><td role="cell">O(log(rows × cols)) সময় ও O(1) auxiliary space।</td><td role="cell"><a href="https://neetcode.io/problems/search-2d-matrix/question?list=neetcode150">Search a 2D Matrix (LC 74)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-3.html">Koko Eating Bananas</a></th><td role="cell">n piles ও সবচেয়ে বড় pile m ধরে O(n log m) সময়, O(1) auxiliary space। hours অন্তত piles-এর সংখ্যার সমান হতে হবে, নইলে কোনো speed-ই যথেষ্ট নয়।</td><td role="cell"><a href="https://neetcode.io/problems/eating-bananas/question?list=neetcode150">Koko Eating Bananas (LC 875)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-4.html">Find Minimum in Rotated Sorted Array</a></th><td role="cell">O(log n) সময় ও O(1) auxiliary space। Array nonempty এবং সব value unique।</td><td role="cell"><a href="https://neetcode.io/problems/find-minimum-in-rotated-sorted-array/question?list=neetcode150">Find Minimum in Rotated Sorted Array (LC 153)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-5.html">Search in Rotated Sorted Array</a></th><td role="cell">O(log n) সময় ও O(1) auxiliary space। সব value unique হতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150">Search in Rotated Sorted Array (LC 33)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-6.html">Time Based Key Value Store</a></th><td role="cell">set-এ O(1) average amortized সময়। একটি key-র m entries থাকলে get-এ O(log m) সময়। মোট n entries-এ O(n) space। একই key-র timestamps strictly increasing হতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/time-based-key-value-store/question?list=neetcode150">Time Based Key Value Store (LC 981)</a></td></tr><tr role="row"><th scope="row" role="rowheader"><a href="module-7.html">Median of Two Sorted Arrays</a></th><td role="cell">Array length m ও n হলে O(log(min(m, n))) সময় ও O(1) auxiliary space। দুই array-ই sorted, আর অন্তত একটিতে value থাকতে হবে।</td><td role="cell"><a href="https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150">Median of Two Sorted Arrays (LC 4)</a></td></tr></tbody></table></div>
+<nav class="pager" aria-label="Adjacent lessons"><a href="practice.html">Mixed practice</a><a href="index.html">Course roadmap</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

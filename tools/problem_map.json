@@ -33,6 +33,15 @@
     "5": {"questions": [{"id": 853, "solution": "car_fleet"}]},
     "6": {"questions": [{"id": 84, "solution": "largest_rectangle_area"}]}
   },
+  "Core_Patterns/05_Binary_Search": {
+    "1": {"questions": [{"id": 704, "solution": "search"}]},
+    "2": {"questions": [{"id": 74, "solution": "search_matrix"}]},
+    "3": {"questions": [{"id": 875, "solution": "min_eating_speed"}]},
+    "4": {"questions": [{"id": 153, "solution": "find_min"}]},
+    "5": {"questions": [{"id": 33, "solution": "search_rotated"}]},
+    "6": {"questions": [{"id": 981, "solution": "TimeMap"}]},
+    "7": {"questions": [{"id": 4, "solution": "find_median_sorted_arrays"}]}
+  },
   "Tree/01_DFS_Recursion_Mastery": {
     "1": {"none": "এটা recursion-এর ভিত্তি: node count দিয়ে base case আর return শেখা।"},
     "2": {"none": "এটা call stack বোঝার module, আলাদা কোনো problem pattern নয়।"},

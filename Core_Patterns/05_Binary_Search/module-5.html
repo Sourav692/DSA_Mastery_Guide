@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search in Rotated Sorted Array | DSA Mastery Guide</title>
+<meta name="description" content="Search in Rotated Sorted Array in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html" aria-current="page">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html" aria-current="page">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-5">
+<header class="hero"><h1>05 · Search in Rotated Sorted Array</h1><p>পুরো range sorted না হলেও mid-এর অন্তত এক পাশ সবসময় sorted। Sorted পাশের দুই প্রান্ত দেখেই বলা যায় target সেখানে থাকতে পারে কি না।</p><a href="#module-5-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>nums[mid] target হলে সাথে সাথে return।</li><li>nums[left] &lt;= nums[mid] হলে বাম half sorted। নইলে ডান half sorted।</li><li>Sorted half-এর প্রথম ও শেষ value-র মধ্যে target পড়লে সেখানে যাও।</li><li>না পড়লে target ওই half-এ নেই। অন্য half-এ যাও, সেটি sorted না হলেও চলবে।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>Target array-তে থাকলে তার index left থেকে right-এর মধ্যে। প্রতি step-এ sorted half-এর range check করে ঠিক এক পাশ বাদ যায়।</p></aside>
+<section id="module-5-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>nums = [4,5,6,7,0,1,2], target = 0</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Search in Rotated Sorted Array dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">left 0, right 6</th><td role="cell">mid 3, value 7। বাম half 4..7 sorted, 0 এর মধ্যে নেই</td><td role="cell">left = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 6</th><td role="cell">mid 5, value 1। বাম half 0..1 sorted, 0 এর মধ্যে আছে</td><td role="cell">right = 4</td></tr><tr role="row"><th scope="row" role="rowheader">left 4, right 4</th><td role="cell">mid 4, value 0</td><td role="cell">Return index 4</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def search_rotated(nums, target):
+    left, right = 0, len(nums) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if nums[mid] == target:
+            return mid
+        if nums[left] &lt;= nums[mid]:
+            if nums[left] &lt;= target &lt; nums[mid]:
+                right = mid - 1
+            else:
+                left = mid + 1
+        else:
+            if nums[mid] &lt; target &lt;= nums[right]:
+                left = mid + 1
+            else:
+                right = mid - 1
+    return -1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert search_rotated([4, 5, 6, 7, 0, 1, 2], 0) == 4
+assert search_rotated([4, 5, 6, 7, 0, 1, 2], 3) == -1
+assert search_rotated([3, 1], 1) == 1
+assert search_rotated([1, 2, 3, 4], 4) == 3
+assert search_rotated([], 5) == -1</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>O(log n) সময় ও O(1) auxiliary space। সব value unique হতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>nums[left] &lt;= nums[mid]-এ equal sign কেন দরকার?</summary><p>দুটি element বাকি থাকলে left আর mid একই index হয়। তখন বাম half-এ একটিই value, আর সেটি sorted। &lt; লিখলে [3,1]-এ target 1 খুঁজে পাওয়া যায় না।</p></details>
+<h3>Rotated search with duplicates</h3>
+<p>Value repeat হতে পারে। Target আছে কি না True বা False-এ জানাও।</p>
+<details><summary>Expected result and hint</summary><p>[1,0,1,1,1], target 0 → True। nums[left], nums[mid], nums[right] সমান হলে কোন half sorted বোঝা যায় না। তখন left এক বাড়াও, right এক কমাও। Worst case O(n)।</p></details>
+<p><a href="Notebooks/Module_05_Search_Rotated_Array.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/find-target-in-rotated-sorted-array/question?list=neetcode150">Search in Rotated Sorted Array (LC 33)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-4.html">Previous lesson</a><a href="module-6.html">Next lesson</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>

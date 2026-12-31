@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Median of Two Sorted Arrays | DSA Mastery Guide</title>
+<meta name="description" content="Median of Two Sorted Arrays in the Core Patterns study guide.">
+<link rel="stylesheet" href="../style.css">
+<script src="../course.js" defer></script>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../../assets/site.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-inner"><a class="home" href="../../index.html">DSA Mastery</a><a href="../DSA_Core_Patterns_Mastery_Plan.html" class="brand">Core Patterns</a><a href="../../DSA_Problem_Tracker.html">Problem tracker</a></div></header>
+<div class="layout">
+<nav class="sidebar" aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html" aria-current="page">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav>
+<div>
+<details class="mobile-menu"><summary>Study navigation</summary><nav aria-label="Study navigation"><a href="index.html">Course roadmap</a>
+<a href="module-1.html">01 · Binary Search</a>
+<a href="module-2.html">02 · 2D Matrix</a>
+<a href="module-3.html">03 · Koko's Speed</a>
+<a href="module-4.html">04 · Rotated Minimum</a>
+<a href="module-5.html">05 · Rotated Search</a>
+<a href="module-6.html">06 · Time Map</a>
+<a href="module-7.html" aria-current="page">07 · Median of Two</a>
+<a href="practice.html">Mixed practice</a>
+<a href="revision.html">Revision card</a><a href="tracker.html" data-page="tracker">Course tracker</a></nav></details>
+<main id="main" tabindex="-1">
+<section id="module-7">
+<header class="hero"><h1>07 · Median of Two Sorted Arrays</h1><p>দুই array merge না করে দুটিকেই এমন ভাবে কাটো যাতে বাম পাশে মোট অর্ধেক value থাকে। Cut ঠিক হলে বাম পাশের সব value ডান পাশের সমান বা ছোট, আর median cut-এর ঠিক পাশেই।</p><a href="#module-7-trace" class="action">Jump to dry run</a></header>
+<h2>Think it through</h2>
+<ol><li>half = (total + 1) // 2। Total odd হলে বাড়তি value বাম পাশে থাকে, তাই median হয় বাম পাশের maximum।</li><li>ছোট array-তে search করো। তাহলে j কখনো negative হয় না, বড় array-র বাইরেও যায় না।</li><li>প্রতি array-র ভিতরের order আগে থেকেই ঠিক। তাই শুধু দুটি cross check লাগে: a_left &lt;= b_right আর b_left &lt;= a_right।</li><li>a_left বেশি বড় হলে a থেকে কম নাও (right = i - 1)। b_left বেশি বড় হলে a থেকে বেশি নাও (left = i + 1)।</li><li>Cut একদম প্রান্তে হলে পাশে কোনো value থাকে না। সেখানে -inf বা inf ধরো।</li></ol>
+<h2>Invariant</h2>
+<aside class="note"><p>ছোট array থেকে i টি value নিলে বড় array থেকে j = half - i টি নিতেই হবে। সঠিক i সবসময় left থেকে right-এর মধ্যে।</p></aside>
+<section id="module-7-trace" data-trace>
+<h2>Dry run</h2>
+<p><code>a = [1,3,8], b = [7,9,10,11], total = 7, half = 4</code></p>
+<div class="controls" hidden>
+<button type="button" data-previous>Previous step</button>
+<button type="button" data-next>Start trace</button>
+<button type="button" data-all>Show all steps</button>
+<span role="status"></span>
+</div>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Median of Two Sorted Arrays dry run"><table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Search range</th><th scope="col" role="columnheader">Check</th><th scope="col" role="columnheader">Result</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">left 0, right 3</th><td role="cell">i 1, j 3। b_left 10 &gt; a_right 3</td><td role="cell">left = 2</td></tr><tr role="row"><th scope="row" role="rowheader">left 2, right 3</th><td role="cell">i 2, j 2। b_left 9 &gt; a_right 8</td><td role="cell">left = 3</td></tr><tr role="row"><th scope="row" role="rowheader">left 3, right 3</th><td role="cell">i 3, j 1। 8 ≤ 9 আর 7 ≤ inf</td><td role="cell">Cut ঠিক আছে</td></tr><tr role="row"><th scope="row" role="rowheader">Total odd</th><td role="cell">max(a_left 8, b_left 7)</td><td role="cell">Return 8</td></tr></tbody></table></div>
+</section>
+<h2>Python implementation</h2>
+<figure class="snippet"><figcaption>Worked solution</figcaption><pre tabindex="0" aria-label="Worked solution"><code>def find_median_sorted_arrays(a, b):
+    if len(a) &gt; len(b):
+        a, b = b, a
+    total = len(a) + len(b)
+    half = (total + 1) // 2
+    left, right = 0, len(a)
+    while left &lt;= right:
+        i = (left + right) // 2
+        j = half - i
+        a_left = a[i - 1] if i &gt; 0 else float(&quot;-inf&quot;)
+        a_right = a[i] if i &lt; len(a) else float(&quot;inf&quot;)
+        b_left = b[j - 1] if j &gt; 0 else float(&quot;-inf&quot;)
+        b_right = b[j] if j &lt; len(b) else float(&quot;inf&quot;)
+        if a_left &lt;= b_right and b_left &lt;= a_right:
+            if total % 2:
+                return max(a_left, b_left)
+            return (max(a_left, b_left) + min(a_right, b_right)) / 2
+        if a_left &gt; b_right:
+            right = i - 1
+        else:
+            left = i + 1</code></pre></figure>
+<details><summary>Show example assertions</summary><figure class="snippet"><figcaption>Python assertions</figcaption><pre tabindex="0" aria-label="Python assertions"><code>assert find_median_sorted_arrays([1, 3, 8], [7, 9, 10, 11]) == 8
+assert find_median_sorted_arrays([1, 3], [2]) == 2
+assert find_median_sorted_arrays([1, 2], [3, 4]) == 2.5
+assert find_median_sorted_arrays([], [1]) == 1
+assert find_median_sorted_arrays([2, 2], [2, 2]) == 2</code></pre></figure></details>
+<h2>Complexity</h2>
+<p>Array length m ও n হলে O(log(min(m, n))) সময় ও O(1) auxiliary space। দুই array-ই sorted, আর অন্তত একটিতে value থাকতে হবে।</p>
+<h2>Practice</h2>
+<details><summary>বড় array-তে search করলে কী ভাঙতে পারে?</summary><p>i বেশি বড় হলে j = half - i negative হয়ে যায়। Python-এ negative index error না দিয়ে শেষ থেকে value পড়তে পারে, তাই ভুলটা চোখে পড়ে না।</p></details>
+<h3>Kth smallest of two arrays</h3>
+<p>দুই sorted array মিলিয়ে k-তম ছোট value বের করো, merge না করে। k 1 থেকে শুরু।</p>
+<details><summary>Expected result and hint</summary><p>[1,3,8], [7,9,10,11], k 5 → 9। half-এর জায়গায় k বসাও। i-এর range max(0, k - len(b)) থেকে min(k, len(a))। Cut ঠিক হলে max(a_left, b_left)।</p></details>
+<p><a href="Notebooks/Module_07_Median_of_Two_Sorted_Arrays.ipynb" download>Download the Python notebook</a></p>
+<p>Tracker problems</p><p><a href="https://neetcode.io/problems/median-of-two-sorted-arrays/question?list=neetcode150">Median of Two Sorted Arrays (LC 4)</a></p>
+<nav class="pager" aria-label="Adjacent lessons"><a href="module-6.html">Previous lesson</a><a href="practice.html">Mixed practice</a></nav>
+</section>
+</main>
+</div>
+</div>
+</body>
+</html>
